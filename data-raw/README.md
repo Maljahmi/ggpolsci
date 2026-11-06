@@ -9,7 +9,17 @@ Build scripts for the party data. Nothing in this folder ships in the package
    which parties are in (spec 4.2) and fetches Wikidata and Wikipedia colors.
 2. `Rscript data-raw/02_build_review.R` builds the review sheet, the swatch
    page and the prefill list (see "Review sheet" below).
-3. `data-raw/03_freeze.R` checks the reviewed sheet and writes `data/` (a later step).
+3. `Rscript data-raw/03_freeze.R` checks the reviewed sheet against the rules in
+   `validate_party_table()`, and the small tables (`family_colors.csv`,
+   `ep_group_colors.csv`, `journal_specs.csv`, `elections_example.csv`) against
+   their own rules. If any
+   row fails it prints the problems, one per line, and writes nothing. Rows whose
+   notes start with `defer:` are set aside in `review/deferred.csv`. When
+   everything passes it writes `data/*.rda`, `inst/extdata/party_colors.csv` and,
+   after a full freeze that has a previous CSV, `review/color_changes.md`. A full
+   freeze needs every row checked and every country present. With `--draft` it
+   keeps only the rows with `checked_on`, skips the every-country check and marks
+   `party_table` as a draft (`attr(party_table, "draft")` is `TRUE`).
 
 Set `refresh <- TRUE` at the top of `01_fetch.R` to download and fetch
 everything again. With `refresh <- FALSE` a rerun only fetches colors for
@@ -96,14 +106,20 @@ Flags (separated by `;`, always in this order):
 - `changed`: a checked row whose source color is not the one seen at the last
   run (from the sheet's `wikidata_color`/`wikipedia_color`; when the baseline is
   `inst/extdata/party_colors.csv`, from the checked `color`).
-- `duplicate`: the Party Facts ID is on more than one row, or an unlinked row has
-  the same country and short or English name as another row.
+- `duplicate`: the Party Facts ID is on more than one row.
+- `same_name`: another row in the same country has one of this row's names (short,
+  English or native name, or an alias, compared without case, accents and
+  punctuation), so a lookup by that name stops as ambiguous. If the two rows are the
+  same party, put `defer:` at the start of the extra row's notes and fill its
+  `checked_on`, so the next run keeps the note; the freeze then leaves that row out
+  (and the flag skips deferred rows). If they are different parties, write "same
+  name" in the notes of both rows; the flag then goes away.
 - `relink`: the Party Facts entry ended before the party's last ParlGov
   seat-winning election (probably the wrong link), or a checked row's Party Facts
   ID differs from the one the sources now give for its ParlGov ID.
 
-A row with `checked_on` gets only `changed`, `similar`, `pale`, `duplicate` and
-`relink`; the others apply to unchecked rows.
+A row with `checked_on` gets only `changed`, `similar`, `pale`, `duplicate`,
+`same_name` and `relink`; the others apply to unchecked rows.
 
 The merge never overwrites checked work. The baseline is the existing sheet, else
 `inst/extdata/party_colors.csv`, else nothing. Only rows with a `checked_on` are

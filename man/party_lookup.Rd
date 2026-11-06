@@ -24,9 +24,10 @@ match gets a row of \code{NA}.
 \description{
 Finds the rows of the party table that match names or IDs. Names are
 compared with the short, English and native names and with each alias,
-first exactly and then after folding case, accents and punctuation. Names
-in non-Latin scripts (Greek, Hebrew, Japanese, Korean) match exactly, apart
-from case.
+first exactly and then after folding case, accents and punctuation. The
+names in the table are in Latin letters (Party Facts romanizes other
+scripts), so type the romanized name. Text in another script is compared
+exactly, apart from case.
 }
 \details{
 With \code{by = "auto"}, numbers are read as Party Facts IDs and text (including

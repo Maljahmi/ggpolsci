@@ -98,3 +98,8 @@ test_that("close colors within a country are named in an intentional note", {
   }
   expect_identical(bad, character())
 })
+test_that("the shipped table passes the whole validator", {
+  expect_identical(
+    validate_party_table(party_table, draft = isTRUE(attr(party_table, "draft"))),
+    character())
+})

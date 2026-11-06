@@ -435,13 +435,20 @@ ggplot(specs, aes(rank, estimate, shape = sample)) +
   theme(legend.position = "bottom")
 ```
 
+```{r speccurve-means, include = FALSE}
+has <- function(v) grepl(v, specs$controls)
+spec_mean <- function(i) format(round(mean(specs$estimate[i]), 2), nsmall = 2)
+```
+
 Each of the `r nrow(specs)` points is the estimate from one model, with its 95 percent confidence
 interval. The models differ in which controls they include and which voters they
 use, and the points are ordered by the size of the estimate. If the line of points
 is flat and stays above the dashed zero line, the conclusion does not depend on
 those choices. The curve covers only the choices that the author lists, so it
-shows less than the reader may think. Here the models without college overstate
-the effect, because college raises both the chance of contact and turnout. A
+shows less than the reader may think. Here the models without age or without college overstate
+the effect, because both raise the chance of contact and turnout: the models without age average
+`r spec_mean(!has("age"))` points and those without college `r spec_mean(!has("college"))`, against `r spec_mean(has("age") & has("college"))` for
+the models with both. Only the models with both come close to the true 3 points. A
 curve shows how results depend on choices; it does not make a biased
 specification reasonable.
 

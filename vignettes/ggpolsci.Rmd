@@ -58,6 +58,19 @@ p <- ggplot(uk, aes(vote_share, party, fill = party)) +
 p
 ```
 
+```{r snp-number, include = FALSE}
+# The contrast the message prints, read from the message itself
+msgs <- character()
+withCallingHandlers(
+  invisible(ggplot_build(p)),
+  message = function(m) {
+    msgs <<- c(msgs, conditionMessage(m))
+    invokeRestart("muffleMessage")
+  })
+snp_contrast <- regmatches(msgs, regexec("SNP is pale on white \\(contrast ([0-9.]+)\\)", msgs))
+snp_contrast <- Filter(length, snp_contrast)[[1]][2]
+```
+
 `theme_polsci()` is a plain theme with a light grid and the title on the left.
 
 ## The message about SNP
@@ -65,7 +78,7 @@ p
 The scale printed a message. `scale_fill_party()` checks, every time the plot is
 drawn, that the colors on the plot can be told apart. Here it found that the
 color of the Scottish National Party (SNP) is pale on a white background (a
-contrast of 1.10; the check flags anything below 1.5). That is a note to
+contrast of `r snp_contrast`; the check flags anything below 1.5). That is a note to
 you, not an error: the chart is drawn. The bar is a pale yellow and still
 visible, but it would be faint in print. The
 [readable-figures guide](readable-figures.html) explains the check and what

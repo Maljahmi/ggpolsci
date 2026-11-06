@@ -75,6 +75,28 @@ validate_party_table <- function(tbl, countries = v1_countries(), draft = FALSE,
   }
   for (v in c("partyfacts_id", "parlgov_id", "manifesto_id")) repeated(v)
 
+  # same name within a country: a lookup by that name would stop as ambiguous,
+  # so every row of the group must say "same name" in its notes
+  if (nrow(tbl) > 1) {
+    k <- name_keys(tbl)
+    k <- k[!is.na(k$folded) & nzchar(k$folded), , drop = FALSE]
+    ctry <- ifelse(blank(tbl$country), "", as.character(tbl$country))
+    k$key <- paste(ctry[k$row], k$folded, sep = "|")
+    noted <- !blank(tbl$notes) & grepl("same name", tbl$notes, ignore.case = TRUE)
+    shown <- character()
+    for (key in unique(k$key[duplicated(k$key)])) {
+      hit <- k[k$key == key, , drop = FALSE]
+      r <- sort(unique(hit$row))
+      if (length(r) < 2 || all(noted[r])) next
+      id <- paste(ctry[r[1]], paste(r, collapse = ","))
+      if (id %in% shown) next
+      shown <- c(shown, id)
+      add(sprintf(paste0("rows %s (%s) share the name \"%s\"; if they are different ",
+                         "parties, write \"same name\" in the notes of each row"),
+                  paste(rows[r], collapse = ", "), ctry[r[1]], hit$text[1]))
+    }
+  }
+
   bad_src <- which(!blank(tbl$color_source) &
                      !tbl$color_source %in% c("wikidata", "wikipedia", "party", "manual"))
   add(sprintf("%s: color_source '%s' is not wikidata, wikipedia, party or manual",

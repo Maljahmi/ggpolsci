@@ -14,7 +14,9 @@ A data frame with one row per party and 21 columns:
 \item{country}{Character. Three-letter ISO country code, such as "GBR".}
 \item{name_short}{Character. The usual abbreviation, such as "Lab".}
 \item{name_english}{Character. The English name.}
-\item{name_native}{Character. The name in the party's own language.}
+\item{name_native}{Character. The name in the party's own language, as
+Party Facts gives it: in Latin letters for languages written in other
+scripts.}
 \item{aliases}{Character. Other names the party goes by, separated by
 " | ".}
 \item{color}{Character. The party color as uppercase \verb{#RRGGBB}.}
@@ -24,10 +26,13 @@ A data frame with one row per party and 21 columns:
 \item{checked_on}{Date. The day the row was checked.}
 \item{checked_by}{Character. Initials of the person who checked it.}
 \item{family}{Character. The party family in ParlGov's scheme, or
-"no family".}
+"no family". "No family" means ParlGov gives the party no family, or the
+party is not coded. Parties in the six countries ParlGov does not cover
+are "no family" unless coded by hand (the notes then say so).}
 \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
-10 (right); missing where ParlGov has none. Used only to order parties
-within a country.}
+10 (right); missing where ParlGov has none, which includes every party
+in the six countries ParlGov does not cover. Used only to order parties
+within a country; parties without a score come last.}
 \item{year_first, year_last}{Integer. The years the party was active:
 from Party Facts' core table, corrected by hand where another source
 shows otherwise (see \code{notes}). \code{year_last} is missing for a party that
@@ -57,6 +62,17 @@ This development version ships a draft table: only the rows checked so far
 (the United Kingdom and Germany). \code{attr(party_table, "draft")} is \code{TRUE}
 until every v1.0 country is checked.
 
+Which parties are in: for the countries in ParlGov, the parties that won a
+seat in a national parliament election since 2000, minus the ones Party
+Facts marks as technical. ParlGov's catch-all rows, such as "others" and
+"one seat", are usually left out, so a party that ParlGov counts only
+inside one of them is missing. For the
+United States, Mexico, Chile, Colombia, Costa Rica and South Korea, which
+ParlGov does not cover, the table holds Party Facts' core parties that were
+active in 2000 or later and won at least 1\% of the vote. Parties from
+elections after ParlGov's last update come from a hand-entered list. The
+countries of version 1.0 are AUS, AUT, BEL, BGR, CAN, CHE, CYP, CZE, DEU, DNK, ESP, EST, FIN, FRA, GBR, GRC, HRV, HUN, IRL, ISL, ISR, ITA, JPN, LTU, LUX, LVA, MLT, NLD, NOR, NZL, POL, PRT, ROU, SVK, SVN, SWE, TUR, USA, MEX, CHL, COL, CRI, KOR.
+
 The same table is in a CSV file, found with
 \code{system.file("extdata", "party_colors.csv", package = "ggpolsci")}. The file
 is UTF-8. Read it with
@@ -70,10 +86,13 @@ read on 2026-11-05 from the Party Facts website and from ParlGov's
 development version. Their stable releases (the DOIs below) are CC0 1.0.
 ParlGov is the source of the families, the left-right scores and the
 ParlGov IDs. \code{manifesto_id} (the Manifesto Project's party ID) and
-\code{wikidata_id} come through Party Facts' links.
+\code{wikidata_id} come through Party Facts' links. The parties of the six
+countries ParlGov does not cover come from Party Facts alone and have no
+ParlGov family or score.
 
-An empty value (\code{NA}) means missing. Native names can be in non-Latin
-scripts.
+An empty value (\code{NA}) means missing. Names are in Latin letters, because
+Party Facts romanizes names written in other scripts (Greek, Hebrew,
+Japanese, Korean); type the romanized name when you look a party up.
 }
 \section{License}{
 

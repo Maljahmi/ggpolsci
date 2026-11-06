@@ -33,3 +33,57 @@ test_that("colors, links, families, IDs, years and dates are checked", {
   expect_length(validate_party_table(fixture_table(), countries = six,
                                      families = "Liberal"), sum(!fixture_table()$family %in% "Liberal"))
 })
+
+# Two rows of one country that share a name: a lookup by that name is ambiguous
+same_name_pair <- function(country = c("GBR", "GBR")) {
+  tbl <- fixture_table()[c(1, 2), ]
+  tbl$country <- country
+  tbl$name_short <- "XX"
+  tbl$name_english <- c("First Party", "Second Party")
+  tbl$name_native <- c("First Party", "Second Party")
+  tbl$aliases <- NA_character_
+  tbl$partyfacts_id <- c(9101L, 9102L)
+  tbl$parlgov_id <- NA_integer_
+  tbl$manifesto_id <- NA_integer_
+  attr(tbl, "sheet_row") <- c(12L, 40L)
+  tbl
+}
+test_that("two rows of one country with the same name are one problem", {
+  tbl <- same_name_pair()
+  p <- validate_party_table(tbl, countries = "GBR")
+  expect_length(p, 1)
+  expect_match(p, "rows 12, 40 (GBR) share the name \"XX\"", fixed = TRUE)
+  expect_match(p, "write \"same name\" in the notes of each row", fixed = TRUE)
+})
+test_that("\"same name\" in the notes of every row of the group passes", {
+  tbl <- same_name_pair()
+  tbl$notes <- c("Same name, different party", "same name")
+  expect_length(validate_party_table(tbl, countries = "GBR"), 0)
+  tbl$notes <- c("Same name, different party", NA)
+  expect_length(validate_party_table(tbl, countries = "GBR"), 1)
+})
+test_that("the same name in two countries is not a clash", {
+  tbl <- same_name_pair(c("GBR", "DEU"))
+  expect_length(validate_party_table(tbl, countries = c("GBR", "DEU")), 0)
+})
+test_that("an alias against another row's English name, and case, accents and punctuation", {
+  tbl <- same_name_pair()
+  tbl$name_short <- c("AA", "BB")
+  tbl$aliases <- c("Second Party", NA)
+  expect_length(validate_party_table(tbl, countries = "GBR"), 1)
+  tbl <- same_name_pair()
+  tbl$name_short <- c("MIRA", "Mira")
+  expect_length(validate_party_table(tbl, countries = "GBR"), 1)
+  tbl$name_short <- c("Caf\u00e9-Party", "cafe-PARTY")
+  expect_length(validate_party_table(tbl, countries = "GBR"), 1)
+})
+test_that("linked rows with different Party Facts IDs are caught too", {
+  tbl <- same_name_pair()
+  expect_false(anyNA(tbl$partyfacts_id))
+  expect_length(validate_party_table(tbl, countries = "GBR"), 1)
+})
+test_that("one row's own repeated name is not a clash", {
+  tbl <- fixture_table()[1, ]
+  tbl$aliases <- "Lab | lab"
+  expect_length(validate_party_table(tbl, countries = "GBR"), 0)
+})

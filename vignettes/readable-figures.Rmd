@@ -35,9 +35,28 @@ p <- ggplot(de, aes(seats, party, fill = party)) +
 p
 ```
 
+```{r numbers, include = FALSE}
+# The number a readability message prints, read from the message itself, so the
+# text below follows the data. `pattern` has one group around the number.
+message_number <- function(plot, pattern) {
+  msgs <- character()
+  withCallingHandlers(
+    invisible(ggplot_build(plot)),
+    message = function(m) {
+      msgs <<- c(msgs, conditionMessage(m))
+      invokeRestart("muffleMessage")
+    })
+  hit <- regmatches(msgs, regexec(pattern, msgs))
+  hit <- hit[lengths(hit) > 0]
+  hit[[1]][2]
+}
+de_distance <- message_number(
+  p, "B90/Gr and SPD look alike with deuteranopia \\(distance ([0-9.]+)\\)")
+```
+
 The scale prints a message every time it draws the plot. It says that the
 Greens (B90/Gr) and the SPD look alike with deuteranopia, a common kind of red-green
-color blindness. The number is their color distance, 7.2.
+color blindness. The number is their color distance, `r de_distance`.
 
 The check uses two measures:
 
@@ -63,8 +82,14 @@ ggplot(uk, aes(1, party, fill = party)) +
         panel.grid = element_blank())
 ```
 
+```{r uk-number, include = FALSE}
+uk_distance <- message_number(
+  ggplot(uk, aes(1, party, fill = party)) + geom_col() + scale_fill_party(country = "GBR"),
+  "Lab and SDLP look alike \\(distance ([0-9.]+)\\)")
+```
+
 The two bars have the same length, so only the colors differ. The pair looks
-alike in normal vision (distance 7.2). With names on the axis, that is fine for
+alike in normal vision (distance `r uk_distance`). With names on the axis, that is fine for
 a reader, and the message is only a reminder.
 
 ## See it with `check_colorblind()`

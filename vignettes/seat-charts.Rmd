@@ -75,6 +75,13 @@ plot again. Keep those rows: they are `r sum(uk$seats[is.na(uk$partyfacts_id)])`
 of the `r sum(uk$seats)` seats, and the majority line below needs them. The
 message is a reminder that those seats are grey.
 
+ParlGov's scores put the Liberal Democrats
+(`r party_table$left_right[party_table$country == "GBR" & party_table$name_short == "LD"]`)
+just left of Labour
+(`r party_table$left_right[party_table$country == "GBR" & party_table$name_short == "Lab"]`),
+so the chart seats them on Labour's left. If you expect the reverse, remember that
+the order is ParlGov's, not the package's.
+
 ## The majority line
 
 `majority = TRUE` draws a dashed line at the middle of the half circle. As many

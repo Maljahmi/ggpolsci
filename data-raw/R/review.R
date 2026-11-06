@@ -7,7 +7,7 @@
 helper_cols <- c("flags", "wikidata_color", "wikipedia_color", "wikipedia_url",
                  "similar_to", "guide_family", "guide_left_right")
 flag_names <- c("missing", "disagree", "similar", "pale", "unlinked", "new",
-                "changed", "duplicate", "relink")
+                "changed", "duplicate", "same_name", "relink")
 
 is_blank <- function(x) is.na(x) | trimws(x) == ""
 
@@ -239,23 +239,30 @@ color_checks <- function(s) {
   list(similar = similar, pale = pale, similar_to = similar_to, pairs = pairs, labels = lab)
 }
 
-# Rows that share a Party Facts ID, and groups (same country and folded
-# short or English name) that hold at least one unlinked row.
+# Rows whose Party Facts ID is on more than one row.
 duplicate_flags <- function(s) {
   pf <- ifelse(is_blank(s$partyfacts_id), NA_character_, trimws(s$partyfacts_id))
-  d <- !is.na(pf) & (duplicated(pf) | duplicated(pf, fromLast = TRUE))
-  unl <- is.na(pf)
+  !is.na(pf) & (duplicated(pf) | duplicated(pf, fromLast = TRUE))
+}
+
+# Rows that share a name with another row of the same country. Uses the
+# package's own matching keys (short, English and native names and aliases,
+# folded), so the flag marks the names a lookup finds ambiguous. Two keys of
+# one row never clash. A row whose notes say "same name" is left out.
+same_name_flags <- function(s) {
+  out <- rep(FALSE, nrow(s))
+  if (nrow(s) == 0) return(out)
+  k <- name_keys(s)
+  # deferred rows (notes start with "defer:") are dropped by the freeze, so
+  # they neither clash nor get flagged (same test as freeze.R)
+  defer <- !is.na(s$notes) & grepl("^\\s*defer:", s$notes, ignore.case = TRUE)
+  k <- k[!is.na(k$folded) & nzchar(k$folded) & !defer[k$row], , drop = FALSE]
   ctry <- ifelse(is.na(s$country), "", s$country)
-  for (v in c("name_short", "name_english")) {
-    f <- fold_text(s[[v]])
-    key <- ifelse(is.na(s[[v]]) | is.na(f) | f == "", NA_character_, paste(ctry, f, sep = "|"))
-    idx <- which(!is.na(key))
-    if (!length(idx)) next
-    has_unl <- stats::ave(as.integer(unl[idx]), key[idx], FUN = max) == 1
-    size <- stats::ave(seq_along(idx), key[idx], FUN = length)
-    d[idx[has_unl & size >= 2]] <- TRUE
-  }
-  d
+  k <- unique(data.frame(row = k$row, key = paste(ctry[k$row], k$folded, sep = "|"),
+                         stringsAsFactors = FALSE))
+  out[unique(k$row[k$key %in% k$key[duplicated(k$key)]])] <- TRUE
+  noted <- !is.na(s$notes) & grepl("same name", s$notes, ignore.case = TRUE)
+  out & !noted
 }
 
 # Cell equality for edit detection: blanks match blanks, numbers match as
@@ -394,6 +401,7 @@ merge_review <- function(draft, base, wd, wk, today_note = NULL) {
     new = !chk_row & s$.new,
     changed = changed,
     duplicate = duplicate_flags(s),
+    same_name = same_name_flags(s),
     relink = (!chk_row & s$.relink) | (chk_row & c(relink_chk)))
   fl[is.na(fl)] <- FALSE
   s$flags <- apply(fl, 1, function(r) paste(flag_names[r], collapse = ";"))

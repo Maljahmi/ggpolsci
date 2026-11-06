@@ -32,6 +32,30 @@ test_that("unmatched values give NA rows and one message", {
   expect_true(is.na(r$partyfacts_id[2]))
   expect_message(party_colors(c("9001", "9002")), "by = \"partyfacts\"", fixed = TRUE)
 })
+test_that("the not-found message says to check the spelling and ?party_table", {
+  local_party_table()
+  expect_message(
+    party_lookup("Foo", country = "GBR"),
+    paste0("party_lookup(): 1 party not found: Foo. ",
+           "Check the spelling; ?party_table says which parties are included."),
+    fixed = TRUE)
+})
+test_that("ambiguous names say which parties they are", {
+  tbl <- fixture_table()[c(1, 4), ]
+  tbl$name_short <- "PC"
+  tbl$name_english <- c("Communist Party", "Civic Party")
+  tbl$name_native <- c("Partido Comunista", "Civic Party")
+  tbl$country <- "CHL"
+  tbl$partyfacts_id <- c(162L, 7985L)
+  tbl$aliases <- NA_character_
+  tbl$name_short[2] <- "pc"
+  local_party_table(tbl)
+  e <- expect_error(party_lookup("Pc"), "2 parties")
+  msg <- conditionMessage(e)
+  expect_match(msg, "PC: Communist Party (Partido Comunista), CHL, Party Facts ID 162",
+               fixed = TRUE)
+  expect_match(msg, "pc: Civic Party, CHL, Party Facts ID 7985", fixed = TRUE)
+})
 test_that("non-Latin native names match exactly", {
   local_party_table()
   nd <- "\u039d\u03ad\u03b1 \u0394\u03b7\u03bc\u03bf\u03ba\u03c1\u03b1\u03c4\u03af\u03b1"
@@ -84,7 +108,9 @@ test_that("country codes: bad format, uncovered and several", {
                fixed = TRUE)
   e <- expect_error(party_lookup("Lab", country = "BRA"), "no parties for country code BRA.",
                     fixed = TRUE)
-  expect_match(conditionMessage(e), "ggpolsci covers 43 countries; see ?party_table.", fixed = TRUE)
+  expect_match(conditionMessage(e),
+               paste0("Codes are ISO 3166 alpha-3, such as \"DEU\" for Germany; ",
+                      "?party_table lists the countries covered."), fixed = TRUE)
   expect_error(party_lookup("Lab", country = c("UK", "BRA")), "unknown country code: UK.",
                fixed = TRUE)
   expect_error(party_lookup("Lab", country = c("BRA", "ARG")), "country code BRA, ARG.",

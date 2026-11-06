@@ -2,9 +2,10 @@
 #'
 #' Finds the rows of the party table that match names or IDs. Names are
 #' compared with the short, English and native names and with each alias,
-#' first exactly and then after folding case, accents and punctuation. Names
-#' in non-Latin scripts (Greek, Hebrew, Japanese, Korean) match exactly, apart
-#' from case.
+#' first exactly and then after folding case, accents and punctuation. The
+#' names in the table are in Latin letters (Party Facts romanizes other
+#' scripts), so type the romanized name. Text in another script is compared
+#' exactly, apart from case.
 #'
 #' With `by = "auto"`, numbers are read as Party Facts IDs and text (including
 #' factors and digit strings such as `"9001"`) as names. For ParlGov or
@@ -111,7 +112,7 @@ inform_unmatched <- function(values, fn, noun = c("party", "parties"),
   } else if (ids_hint && all(grepl("^[0-9]+$", values))) {
     "They look like IDs; pass `by = \"partyfacts\"`."
   } else {
-    "Check the spelling or pass `country =`."
+    "Check the spelling; ?party_table says which parties are included."
   }
   msg <- paste0(fn, "(): ", n, " ", word, " not found: ",
                 paste(values, collapse = ", "), ". ", end)
@@ -254,7 +255,8 @@ check_countries <- function(codes, tbl, fn) {
                   ". Use ISO 3166 alpha-3 codes, for example \"GBR\".")
   } else {
     msg <- paste0(fn, "(): no parties for country code ", paste(bad, collapse = ", "),
-                  ". ggpolsci covers ", length(known), " countries; see ?party_table.")
+                  ". Codes are ISO 3166 alpha-3, such as \"DEU\" for Germany; ",
+                  "?party_table lists the countries covered.")
   }
   cli::cli_abort("{msg}", call = NULL)
 }
@@ -300,9 +302,24 @@ id_values <- function(x) {
 abort_ambiguous <- function(ambiguous, tbl, fn) {
   # braces in names must not be read as glue
   esc <- function(s) gsub("}", "}}", gsub("{", "{{", s, fixed = TRUE), fixed = TRUE)
+  # "PC: Communist Party of Chile (Partido Comunista de Chile), CHL, Party Facts ID 162"
   describe <- function(r) {
-    paste0(tbl$name_native[r], ", ", tbl$country[r], ", Party Facts ID ",
-           tbl$partyfacts_id[r])
+    ok <- function(v) !is.na(v) & nzchar(trimws(v))
+    vapply(r, function(i) {
+      eng <- tbl$name_english[i]
+      nat <- tbl$name_native[i]
+      nm <- if (ok(eng)) eng else NA_character_
+      if (ok(nat) && !(ok(eng) && tolower(nat) == tolower(eng))) {
+        nm <- if (is.na(nm)) nat else paste0(nm, " (", nat, ")")
+      }
+      first <- if (ok(tbl$name_short[i])) {
+        if (is.na(nm)) tbl$name_short[i] else paste0(tbl$name_short[i], ": ", nm)
+      } else nm
+      parts <- c(first,
+                 if (ok(tbl$country[i])) tbl$country[i],
+                 if (!is.na(tbl$partyfacts_id[i])) paste("Party Facts ID", tbl$partyfacts_id[i]))
+      paste(parts, collapse = ", ")
+    }, character(1))
   }
   one <- length(ambiguous) == 1
   lines <- character()
