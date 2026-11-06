@@ -1,0 +1,264 @@
+#' Save a figure at journal size
+#'
+#' Saves a plot with the width, resolution and file type a journal asks for.
+#' Without `journal`, `"single"` is 3.5 inches wide, `"double"` is 7 inches,
+#' and raster files get 300 dpi. With `journal`, the rules come from
+#' `journal_specs`, and the function says where each rule it used comes from
+#' and which values are package defaults. The file type comes from the
+#' extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
+#' files are compressed with LZW.
+#'
+#' With a journal, only width, minimum resolution and preferred file types are
+#' applied. Font and color advice in `journal_specs` is not applied; the
+#' function tells you when a journal has some.
+#'
+#' @param plot A ggplot. The default is the last plot drawn.
+#' @param file File name, with an extension such as `.pdf`, `.png` or `.tiff`.
+#' @param journal Optional journal name or abbreviation, matched without regard
+#'   to case or accents. See `journal_specs` for the journals covered.
+#' @param width `"single"`, `"double"`, or a width in inches above 0.
+#' @param height Height in inches above 0. The default is 0.75 times the width.
+#' @param ... Passed to [ggplot2::ggsave()], except `dpi` and `units`. `dpi`
+#'   sets the resolution of raster files; with a journal it cannot be lower
+#'   than the journal's minimum. Sizes are always in inches, so `units` is not
+#'   allowed.
+#' @return `file`, invisibly.
+#' @section Legends:
+#' [theme_polsci()] puts the legend at the bottom. With many parties the legend
+#' can run past the edge of a 3.5-inch figure. Use more rows, for example
+#' `+ ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))`, or move the
+#' legend with `+ ggplot2::theme(legend.position = "right")`.
+#' @examples
+#' library(ggplot2)
+#' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_polsci()
+#' out <- tempfile(fileext = ".png")
+#' save_figure(p, out)
+#' unlink(out)
+#' @export
+save_figure <- function(plot = ggplot2::last_plot(), file, journal = NULL,
+                        width = c("single", "double"), height = NULL, ...) {
+  if (is.null(plot)) {
+    sf_abort(paste0("save_figure(): plot is NULL. Pass a ggplot, ",
+                    "or leave plot out to save the last plot."))
+  }
+  dots <- list(...)
+  if ("units" %in% names(dots)) {
+    sf_abort("save_figure(): sizes are in inches, so units = cannot be used.")
+  }
+  dpi <- dots[["dpi"]]
+  dots[["dpi"]] <- NULL
+  if (is.character(width) && length(width) > 1L) width <- width[[1]]
+  s <- figure_settings(file, journal, width, height, dpi = dpi,
+                       device_given = !is.null(dots[["device"]]))
+  args <- c(list(filename = file, plot = plot, width = s$width,
+                 height = s$height, units = "in", dpi = s$dpi), dots)
+  if (!is.null(s$device) && is.null(args$device)) args$device <- s$device
+  if (file_ext(file) %in% c("tif", "tiff") && is.null(args$compression)) {
+    args$compression <- "lzw"
+  }
+  do.call(ggplot2::ggsave, args)
+  invisible(file)
+}
+
+# Width, height, dpi and device for a file, with a journal's rules if given.
+figure_settings <- function(file, journal, width, height, dpi = NULL,
+                            device_given = FALSE) {
+  ext <- file_ext(file)
+  if (identical(ext, "")) {
+    sf_abort(paste0("save_figure(): the file name needs an extension, ",
+                    "such as .pdf or .png."))
+  }
+  width_ok <- (is.character(width) && length(width) == 1L &&
+                 width %in% c("single", "double")) ||
+    positive_number(width)
+  if (!width_ok) {
+    sf_abort(paste0("save_figure(): width must be \"single\", \"double\" ",
+                    "or a number of inches above 0."))
+  }
+  if (!is.null(height) && !positive_number(height)) {
+    sf_abort("save_figure(): height must be a number of inches above 0.")
+  }
+  if (!is.null(dpi) && !positive_number(dpi)) {
+    sf_abort("save_figure(): dpi must be a number above 0.")
+  }
+  vector_file <- ext %in% c("pdf", "eps", "svg")
+  if (ext %in% c("pdf", "eps") && !device_given && !has_cairo()) {
+    sf_abort(paste0("save_figure(): saving .pdf or .eps needs cairo, which ",
+                    "this R does not have. Pass device = grDevices::pdf ",
+                    "(or grDevices::postscript) to save anyway; fonts may ",
+                    "then not be embedded."))
+  }
+
+  rules <- NULL
+  if (!is.null(journal)) rules <- journal_rules(journal)
+  # first row of a rule, or NULL
+  row_of <- function(name) {
+    if (is.null(rules)) return(NULL)
+    r <- rules[rules$rule == name, , drop = FALSE]
+    if (nrow(r)) r[1, , drop = FALSE] else NULL
+  }
+  num_of <- function(r) {
+    if (is.null(r)) NA_real_ else suppressWarnings(as.numeric(r$value[[1]]))
+  }
+  used <- list()                 # rule rows that shaped this save
+  defaults <- character()        # values that are package defaults
+  short <- if (is.null(rules)) NULL else journal_short(rules)
+
+  if (is.numeric(width)) {
+    w <- width
+  } else {
+    key <- if (identical(width, "double")) "double_width_in" else "single_width_in"
+    r <- row_of(key)
+    w <- num_of(r)
+    if (is.na(w)) {
+      w <- if (identical(width, "double")) 7 else 3.5
+      defaults <- c(defaults, paste0("width ", format(w), " in"))
+    } else {
+      used <- c(used, list(r))
+    }
+  }
+  h <- if (is.null(height)) 0.75 * w else height
+
+  min_dpi <- num_of(row_of("min_dpi"))
+  floor_dpi <- if (is.na(min_dpi)) 300 else max(300, min_dpi)
+  if (!is.null(dpi)) {
+    if (!vector_file && !is.na(min_dpi) && dpi < min_dpi) {
+      sf_abort(paste0("save_figure(): ", short, " asks for at least ",
+                      format(min_dpi), " dpi; dpi = ", format(dpi),
+                      " is lower."))
+    }
+    out_dpi <- dpi
+  } else {
+    out_dpi <- floor_dpi
+    if (!vector_file) {
+      if (is.na(min_dpi)) {
+        defaults <- c(defaults, "300 dpi")
+      } else {
+        used <- c(used, list(row_of("min_dpi")))
+      }
+    }
+  }
+
+  types <- row_of("file_types")
+  if (is.null(types)) {
+    if (!is.null(rules)) defaults <- c(defaults, "any file type")
+  } else {
+    ok <- trimws(strsplit(tolower(types$value[[1]]), ",", fixed = TRUE)[[1]])
+    if (!ext %in% ok) {
+      sf_abort(paste0("save_figure(): ", short, " prefers ",
+                      paste(ok, collapse = ", "),
+                      ". Use one of these extensions, or drop `journal =`."))
+    }
+    used <- c(used, list(types))
+  }
+
+  if (!is.null(rules)) say_rules_source(rules, used, defaults, short)
+  device <- switch(ext, pdf = grDevices::cairo_pdf, eps = grDevices::cairo_ps, NULL)
+  list(width = w, height = h, dpi = out_dpi, device = device)
+}
+
+# Rows of journal_specs for one journal. Errors if the journal is unknown.
+journal_rules <- function(journal) {
+  js <- js_table()
+  key <- fold_text(journal)
+  hit <- rep(FALSE, nrow(js))
+  if (length(key) == 1L && !is.na(key)) {
+    hit <- fold_text(js$journal) == key | fold_text(js$abbreviation) == key
+  }
+  if (!any(hit)) {
+    avail <- unique(js$journal)
+    sf_abort(paste0("save_figure(): journal \"", paste(journal, collapse = ", "),
+                    "\" is not in journal_specs. Available journals: ",
+                    paste(avail, collapse = ", "),
+                    ". Check the spelling, or drop `journal =`."))
+  }
+  rules <- js[hit, , drop = FALSE]
+  rules[rules$journal == rules$journal[[1]], , drop = FALSE]
+}
+
+# Short name for messages: the abbreviation if the table has one
+journal_short <- function(rules) {
+  a <- rules$abbreviation[[1]]
+  if (is.na(a) || !nzchar(a)) rules$journal[[1]] else a
+}
+
+# "a", "a and b", "a, b and c"
+join_and <- function(x) {
+  n <- length(x)
+  if (n <= 1L) return(x)
+  paste0(paste(x[-n], collapse = ", "), " and ", x[[n]])
+}
+
+# "url (checked date)" for one rule row
+source_phrase <- function(row) {
+  d <- suppressWarnings(as.Date(row$checked_on[[1]]))
+  when <- if (is.na(d)) "check date not recorded" else paste0("checked ", format(d))
+  paste0(row$source_url[[1]], " (", when, ")")
+}
+
+# Tell the user where each applied rule came from and what is a default
+say_rules_source <- function(rules, used, defaults, short) {
+  name <- rules$journal[[1]]
+  if (length(used)) {
+    src <- unique(vapply(used, source_phrase, character(1)))
+    first <- paste0("save_figure(): Using ", name, " figure rules from ",
+                    join_and(src), ".")
+  } else {
+    has_any <- any(rules$rule %in% c("single_width_in", "double_width_in",
+                                     "min_dpi", "file_types"))
+    applies <- if (has_any) " that apply to this file" else ""
+    first <- paste0("save_figure(): journal_specs has no size, resolution or ",
+                    "file-type rules for ", name, applies, ", ",
+                    "so the package defaults apply.")
+  }
+  extra <- character()
+  if (length(used) && length(defaults)) {
+    extra <- c(extra, paste0("Package defaults: ",
+                             paste(defaults, collapse = ", "), "."))
+  }
+  kinds <- c(font = any(rules$rule == "font"),
+             color = any(rules$rule == "color_note"))
+  if (any(kinds)) {
+    what <- paste(names(kinds)[kinds], collapse = " and ")
+    extra <- c(extra, paste0(short, " also gives ", what, " advice, which ",
+                             "save_figure() does not apply; see journal_specs."))
+  }
+  all <- c(first, extra)
+  old <- options(cli.width = max(80L, max(nchar(all, type = "width")) + 10L))
+  on.exit(options(old))
+  l1 <- first
+  l2 <- if (length(extra) > 0L) extra[[1]] else ""
+  l3 <- if (length(extra) > 1L) extra[[2]] else ""
+  if (length(extra) == 0L) {
+    cli::cli_inform("{l1}")
+  } else if (length(extra) == 1L) {
+    cli::cli_inform(c("{l1}", i = "{l2}"))
+  } else {
+    cli::cli_inform(c("{l1}", i = "{l2}", i = "{l3}"))
+  }
+}
+
+# Error with the text kept literal and the line width widened to fit
+sf_abort <- function(msg) {
+  old <- options(cli.width = max(80L, nchar(msg, type = "width") + 10L))
+  on.exit(options(old))
+  cli::cli_abort("{msg}", call = NULL)
+}
+
+# One finite number above 0
+positive_number <- function(x) {
+  is.numeric(x) && length(x) == 1L && is.finite(x) && x > 0
+}
+
+# Cairo devices need a cairo build of R (a function so tests can mock it)
+has_cairo <- function() {
+  isTRUE(unname(capabilities("cairo")))
+}
+
+# Lowercase extension without the dot ("" if none)
+file_ext <- function(file) {
+  parts <- strsplit(basename(file), ".", fixed = TRUE)[[1]]
+  if (length(parts) < 2L) return("")
+  ext <- parts[[length(parts)]]
+  if (grepl("^[[:alnum:]]+$", ext)) tolower(ext) else ""
+}

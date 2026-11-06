@@ -1,0 +1,12 @@
+file,url,downloaded_on,bytes,md5
+2026-11-05/btw25_ergebnisse_en.html,https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html,2026-11-05,33863,f11c313839c0e283db16ed6827e84d45
+2026-11-05/btw25_kerg2.csv,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv,2026-11-05,1792225,dbbadd8ed8bdce42211845d3ecc6f314
+2026-11-05/ep_results_home_en.html,https://results.elections.europa.eu/en/,2026-11-05,440864,d2541e81bc0cf413039ba70540bd286f
+2026-11-05/gbr2024_candidacies.csv,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05,3537368,12b02bff9aa83251a39c7283d9a986c6
+2026-11-05/gbr2024_political_parties.csv,https://electionresults.parliament.uk/general-elections/6/political-parties.csv,2026-11-05,30341,17bea830a5569be2ee930c606edefa6c
+2026-11-05/parlgov_election.csv,https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv,2026-11-05,1142264,38f80f5207237d4c47744c01ffe89491
+2026-11-05/parlgov_party.csv,https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv,2026-11-05,257997,e1eb903274ed7cc92a4d15543946bacf
+2026-11-05/partyfacts_core.csv,https://partyfacts.herokuapp.com/download/core-parties-csv/,2026-11-05,1218636,bda1a31238e14b0cd8c494a2fc4917cd
+2026-11-05/partyfacts_external.csv,https://partyfacts.herokuapp.com/download/external-parties-csv/,2026-11-05,6380932,d23859f5677007afc16a3ee7459db259
+2026-11-05/wikidata_colors.csv,"https://www.wikidata.org/w/api.php (wbgetentities, property P465)",2026-11-05,57644,572b559c5f6a5e4fb7ac19ffce17db59
+2026-11-05/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-05,50422,d368e0a89ae201caa228f5dd81f407a3

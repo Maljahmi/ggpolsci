@@ -1,0 +1,131 @@
+#' Cite the party colors in a plot
+#'
+#' Writes one sentence for a figure note or a methods section: the package
+#' version, its DOI, how many parties the plot shows, where their colors come
+#' from and when they were checked.
+#'
+#' The sentence counts the parties that the plot's party legends show, each
+#' once, even when two scales (for example `fill` and `colour`) show the same
+#' party. A party listed in `limits =` is counted even when it has no data,
+#' because the legend shows it. Values that match no party, and `NA`, are left
+#' out. The sources are listed in the order Wikidata, Wikipedia, party
+#' websites and manual, and a source with no parties is left out. A party whose
+#' source is not recorded is counted as "source not recorded", so the source
+#' counts always add up to the number of parties. When all the colors were
+#' checked on one day, the sentence gives that one date. The DOI is left out
+#' until the package has one.
+#'
+#' The sentence does not mention `tint`. If you lightened the colors, add that
+#' yourself.
+#'
+#' A patchwork figure is not supported yet: cite each plot on its own.
+#'
+#' @param plot A ggplot with at least one party scale
+#'   ([scale_fill_party()] or [scale_color_party()]). The default is the last
+#'   plot drawn.
+#' @return One character string. The function builds the plot, so a message
+#'   that lists values that matched no party can appear again; it explains a
+#'   lower count. The readability message of the party scales and the seat
+#'   chart's message about repeated parties are held back.
+#' @seealso [check_colorblind()]
+#' @examplesIf exists("party_table")
+#' library(ggplot2)
+#' uk <- data.frame(party = c("Lab", "Con", "LD"), share = c(33.7, 23.7, 12.2))
+#' p <- ggplot(uk, aes(party, share, fill = party)) +
+#'   geom_col() +
+#'   scale_fill_party(country = "GBR", check = FALSE)
+#' cite_party_colors(p)
+#' @export
+cite_party_colors <- function(plot = ggplot2::last_plot()) {
+  if (!ggplot2::is_ggplot(plot)) {
+    msg <- paste0("cite_party_colors(): `plot` must be a ggplot. ",
+                  "Draw a plot first, or pass one.")
+    inform_wide(msg, abort = TRUE)
+  }
+  if (inherits(plot, "patchwork")) {
+    msg <- paste0("cite_party_colors(): patchwork figures are not supported ",
+                  "yet. Cite each plot on its own, for example ",
+                  "cite_party_colors(p1).")
+    inform_wide(msg, abort = TRUE)
+  }
+  built <- withCallingHandlers(
+    ggplot2::ggplot_build(plot),
+    ggpolsci_readability = function(cnd) rlang::cnd_muffle(cnd),
+    ggpolsci_repeated_party = function(cnd) rlang::cnd_muffle(cnd)
+  )
+  scales <- built$plot$scales$scales
+  is_party <- vapply(scales, function(s) {
+    inherits(s, "ScaleLookup") && identical(s$kind, "party")
+  }, logical(1))
+  if (!any(is_party)) {
+    msg <- "cite_party_colors(): this plot has no ggpolsci party scale."
+    cli::cli_abort(c("{msg}", i = "Add scale_fill_party() or scale_color_party()."),
+                   call = NULL)
+  }
+  rows <- unique(unlist(lapply(scales[is_party], function(s) {
+    limits <- as.character(s$get_limits())
+    limits <- limits[!is.na(limits) & nzchar(trimws(limits))]
+    match_parties(limits, country = s$country, by = s$by,
+                  fn = "cite_party_colors")
+  })))
+  rows <- rows[!is.na(rows)]
+  if (length(rows) == 0) {
+    msg <- paste0("cite_party_colors(): the plot's party scales show no ",
+                  "party from the party table.")
+    inform_wide(msg, abort = TRUE)
+  }
+  tbl <- pc_table()[rows, , drop = FALSE]
+
+  n <- nrow(tbl)
+  parties <- paste(n, if (n == 1) "party" else "parties")
+  text <- paste0("Party colors from ggpolsci ", package_version_text(),
+                 package_doi_text(), ": ", parties, "; sources: ",
+                 source_counts_text(tbl$color_source))
+  dates <- as.Date(tbl$checked_on)
+  dates <- dates[!is.na(dates)]
+  if (length(dates) > 0) {
+    first <- format(min(dates), "%Y-%m-%d")
+    last <- format(max(dates), "%Y-%m-%d")
+    text <- paste0(text, "; checked ",
+                   if (first == last) first else paste(first, "to", last))
+  }
+  paste0(text, ".")
+}
+
+package_version_text <- function() {
+  as.character(utils::packageVersion("ggpolsci"))
+}
+
+# " (doi:...)" from the DESCRIPTION field, or "" while the field is empty
+package_doi_text <- function() {
+  format_doi(suppressWarnings(
+    utils::packageDescription("ggpolsci", fields = "Config/ggpolsci/doi")
+  ))
+}
+
+format_doi <- function(doi) {
+  if (!is.character(doi) || length(doi) != 1 || is.na(doi) || !nzchar(trimws(doi))) {
+    return("")
+  }
+  doi <- sub("^(doi:|https?://(dx\\.)?doi\\.org/)", "", trimws(doi),
+             ignore.case = TRUE)
+  paste0(" (doi:", doi, ")")
+}
+
+# "Wikidata (4), Wikipedia (1)": fixed order, zero counts left out; any other
+# source value comes next in alphabetical order, and parties with no recorded
+# source come last
+source_counts_text <- function(src) {
+  known <- c(wikidata = "Wikidata", wikipedia = "Wikipedia",
+             party = "party websites", manual = "manual")
+  other <- sort(setdiff(unique(src[!is.na(src)]), names(known)), method = "radix")
+  keys <- c(names(known), other)
+  labels <- c(unname(known), other)
+  counts <- vapply(keys, function(k) sum(src == k, na.rm = TRUE), integer(1))
+  if (anyNA(src)) {
+    labels <- c(labels, "source not recorded")
+    counts <- c(counts, sum(is.na(src)))
+  }
+  show <- counts > 0
+  paste0(labels[show], " (", counts[show], ")", collapse = ", ")
+}

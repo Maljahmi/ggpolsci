@@ -1,0 +1,22 @@
+# Test helpers shared by every test file.
+
+# The 21-column fixture table, read as UTF-8 with the package's column types.
+fixture_table <- function() {
+  path <- testthat::test_path("fixtures", "party_colors_fixture.csv")
+  cols <- party_columns()
+  int_cols <- c("partyfacts_id", "parlgov_id", "manifesto_id",
+                "year_first", "year_last")
+  date_cols <- c("checked_on", "valid_from", "valid_to")
+  classes <- rep("character", length(cols))
+  names(classes) <- cols
+  classes[int_cols] <- "integer"
+  classes[date_cols] <- "Date"
+  classes["left_right"] <- "numeric"
+  utils::read.csv(path, colClasses = classes, na.strings = "",
+                  fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+}
+
+# Make pc_table() return `tbl` for the rest of the calling test
+local_party_table <- function(tbl = fixture_table(), env = parent.frame()) {
+  testthat::local_mocked_bindings(pc_table = function() tbl, .env = env)
+}

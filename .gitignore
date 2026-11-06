@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+*.Rcheck/
+*.tar.gz
+docs/
+data-raw/sources/*
+!data-raw/sources/MANIFEST.csv
+data-raw/review/swatches.html
+data-raw/review/recent_elections_prefill.csv
+data-raw/review/party_colors_review_previous.csv
+~$*
+Rplots.pdf

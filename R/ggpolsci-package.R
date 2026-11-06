@@ -1,0 +1,7 @@
+#' ggpolsci: Party Colors, Seat Charts and Figure Tools for Political Science
+#'
+#' A checked table of party colors keyed by Party Facts IDs, color scales for
+#' ggplot2, seat charts, a figure theme, readability checks and citation text.
+#'
+#' @keywords internal
+"_PACKAGE"

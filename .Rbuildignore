@@ -1,0 +1,11 @@
+^data-raw$
+^LICENSE\.md$
+^\.github$
+^\.gitattributes$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$
+^cran-comments\.md$
+^.*\.Rproj$
+^\.Rproj\.user$

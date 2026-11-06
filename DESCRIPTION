@@ -1,0 +1,27 @@
+Package: ggpolsci
+Title: Party Colors, Seat Charts and Figure Tools for Political Science
+Version: 0.0.0.9000
+Authors@R:
+    person("Mohamed", "Aljahmi", , "maljahmi00@gmail.com", role = c("aut", "cre", "cph"))
+Description: A checked table of party colors keyed by Party Facts IDs, color
+    scales for ggplot2, seat charts, a figure theme, readability checks and
+    citation text for political science figures.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/testthat/edition: 3
+Imports:
+    cli,
+    farver,
+    ggplot2 (>= 4.0.0),
+    grDevices,
+    grid,
+    rlang,
+    stats,
+    utils
+Suggests:
+    patchwork,
+    testthat (>= 3.0.0),
+    vdiffr,
+    withr
+Config/roxygen2/version: 8.1.0
