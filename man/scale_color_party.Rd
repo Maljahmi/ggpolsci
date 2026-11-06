@@ -136,7 +136,7 @@ color is never called pale.
 \examples{
 \dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
-# Great Britain, 2024 general election (vote share, percent)
+# United Kingdom, 2024 general election (vote share, percent)
 uk <- data.frame(party = c("Lab", "Con", "LD", "GP", "SNP"),
                  share = c(33.7, 23.7, 12.2, 6.4, 2.5))
 ggplot(uk, aes(party, share, fill = party)) +

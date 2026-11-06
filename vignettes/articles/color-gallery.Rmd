@@ -1,0 +1,84 @@
+---
+title: "Color gallery"
+description: "Every party color in the package, with its source link and check date."
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ggpolsci)
+tab <- party_table
+```
+
+The table below lists every party color in ggpolsci: `r nrow(tab)` parties in
+`r length(unique(tab$country))` countries so far. Each color has a source link
+and a check date. The table is a draft that grows as more countries are checked,
+and it makes no claim to cover every party. Type in the box to filter the rows
+by country, party name (English or native) or hex code.
+
+<label for="gallery-filter">Filter the table</label>
+<input type="text" id="gallery-filter" placeholder="for example `r tab$country[1]`, `r tab$name_short[1]` or `r tab$color[1]`">
+
+<p id="gallery-count" aria-live="polite">`r nrow(tab)` of `r nrow(tab)` rows shown</p>
+
+```{r gallery, results = "asis", echo = FALSE}
+# Escape the characters that HTML treats as markup; a missing value becomes ""
+esc <- function(x) {
+  x <- enc2utf8(as.character(x))
+  x[is.na(x)] <- ""
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  x <- gsub(">", "&gt;", x, fixed = TRUE)
+  gsub("\"", "&quot;", x, fixed = TRUE)
+}
+
+tab <- tab[order(tab$country, tab$name_short, method = "radix"), ]
+
+swatch <- sprintf(
+  paste0("<span role=\"img\" aria-label=\"%s, %s\" style=\"display:inline-block;",
+         "width:2.5em;height:1.2em;background:%s;border:1px solid #888;",
+         "vertical-align:middle\"></span>"),
+  esc(tab$name_short), esc(tab$color), esc(tab$color))
+
+# A small extra line under the party name, left out when the text is empty
+small <- function(x) ifelse(nzchar(x), paste0("<br><small>", x, "</small>"), "")
+native <- esc(tab$name_native)
+native[native == esc(tab$name_english)] <- ""
+
+# A link labeled with the source type, or just the label when there is no link
+source_cell <- ifelse(
+  nzchar(esc(tab$source_url)),
+  sprintf("<a href=\"%s\">%s</a>", esc(tab$source_url), esc(tab$color_source)),
+  esc(tab$color_source))
+
+rows <- sprintf(
+  paste0("<tr><td>%s</td><td>%s %s%s</td><td>%s</td>",
+         "<td><code>%s</code></td><td>%s</td><td>%s</td></tr>"),
+  esc(tab$country), esc(tab$name_short), small(esc(tab$name_english)),
+  small(native), swatch, esc(tab$color), source_cell,
+  esc(format(tab$checked_on)))
+
+cat("<table id=\"gallery-table\" class=\"table\">\n",
+    "<thead><tr><th>Country</th><th>Party</th><th>Color</th><th>Hex</th>",
+    "<th>Source</th><th>Checked on</th></tr></thead>\n<tbody>\n",
+    paste(rows, collapse = "\n"), "\n</tbody></table>\n", sep = "")
+```
+
+<script>
+document.getElementById("gallery-filter").addEventListener("input", function () {
+  var needle = this.value.toLowerCase();
+  var rows = document.querySelectorAll("#gallery-table tbody tr");
+  var shown = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var text = rows[i].textContent.replace(/\s+/g, " ").toLowerCase();
+    var hit = text.indexOf(needle) !== -1;
+    rows[i].style.display = hit ? "" : "none";
+    if (hit) shown++;
+  }
+  document.getElementById("gallery-count").textContent =
+    shown + " of " + rows.length + " rows shown";
+});
+</script>
+
+The source column says where the color comes from: `wikidata`, `wikipedia`,
+`party` or `manual`. Open the link to see the page that supports the color.
+`?party_table` explains every column.

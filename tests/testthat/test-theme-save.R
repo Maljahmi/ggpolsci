@@ -29,6 +29,11 @@ test_that("theme_polsci", {
     ggplot2::labs(title = "Title", caption = "Source: mtcars")
   vdiffr::expect_doppelganger("theme-polsci", p + th)
 })
+test_that("theme_polsci lets theme(panel.grid = element_blank()) remove the grid", {
+  th <- theme_polsci() + ggplot2::theme(panel.grid = ggplot2::element_blank())
+  expect_s3_class(ggplot2::calc_element("panel.grid.major.x", th), "element_blank")
+  expect_s3_class(ggplot2::calc_element("panel.grid.major.y", th), "element_blank")
+})
 
 js2 <- rbind(
   js,
@@ -152,4 +157,33 @@ test_that("TIFFs are LZW-compressed and PDF/EPS use cairo", {
   save_figure(ggplot2::ggplot(), e, width = "double")
   expect_match(paste(readLines(e, n = 20, warn = FALSE), collapse = " "),
                "BoundingBox: 0 0 504 378", fixed = TRUE)
+})
+test_that("TIFFs use the cairo device so compression works on macOS", {
+  local_mocked_bindings(has_cairo = function() TRUE)
+  s <- figure_settings("a.tiff", NULL, "single", NULL)
+  expect_identical(s$device, grDevices::tiff)
+  expect_equal(s$device_args, list(type = "cairo"))
+  expect_identical(figure_settings("a.tif", NULL, "single", NULL)$device,
+                   grDevices::tiff)
+  local_mocked_bindings(has_cairo = function() FALSE)
+  s <- figure_settings("a.tiff", NULL, "single", NULL)
+  expect_null(s$device)
+  expect_length(s$device_args, 0L)
+})
+test_that("save_figure() sends type only with the device it picks", {
+  seen <- NULL
+  local_mocked_bindings(ggsave = function(...) { seen <<- list(...); invisible() },
+                        .package = "ggplot2")
+  local_mocked_bindings(has_cairo = function() TRUE)
+  save_figure(ggplot2::ggplot(), "a.tiff")
+  expect_identical(seen$device, grDevices::tiff)
+  expect_equal(seen$type, "cairo")
+  expect_equal(seen$compression, "lzw")
+  save_figure(ggplot2::ggplot(), "a.tiff", device = "tiff")
+  expect_equal(seen$device, "tiff")
+  expect_false("type" %in% names(seen))
+  save_figure(ggplot2::ggplot(), "a.tiff", type = "Xlib")
+  expect_equal(seen$type, "Xlib")
+  save_figure(ggplot2::ggplot(), "a.png")
+  expect_false("type" %in% names(seen))
 })

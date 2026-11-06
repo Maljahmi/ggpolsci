@@ -7,9 +7,16 @@ Description: A checked table of party colors keyed by Party Facts IDs, color
     scales for ggplot2, seat charts, a figure theme, readability checks and
     citation text for political science figures.
 License: MIT + file LICENSE
+URL: https://github.com/Maljahmi/ggpolsci
+BugReports: https://github.com/Maljahmi/ggpolsci/issues
 Encoding: UTF-8
+LazyData: true
+LazyDataCompression: xz
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
+VignetteBuilder: knitr
+Depends:
+    R (>= 4.1)
 Imports:
     cli,
     farver,
@@ -20,7 +27,9 @@ Imports:
     stats,
     utils
 Suggests:
+    knitr,
     patchwork,
+    rmarkdown,
     testthat (>= 3.0.0),
     vdiffr,
     withr

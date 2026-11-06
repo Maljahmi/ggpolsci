@@ -3,10 +3,11 @@
 #' Saves a plot with the width, resolution and file type a journal asks for.
 #' Without `journal`, `"single"` is 3.5 inches wide, `"double"` is 7 inches,
 #' and raster files get 300 dpi. With `journal`, the rules come from
-#' `journal_specs`, and the function says where each rule it used comes from
+#' [`journal_specs`], and the function says where each rule it used comes from
 #' and which values are package defaults. The file type comes from the
 #' extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
-#' files are compressed with LZW.
+#' files use R's Cairo TIFF device where R has Cairo (standard R builds do)
+#' and are compressed with LZW.
 #'
 #' With a journal, only width, minimum resolution and preferred file types are
 #' applied. Font and color advice in `journal_specs` is not applied; the
@@ -15,7 +16,7 @@
 #' @param plot A ggplot. The default is the last plot drawn.
 #' @param file File name, with an extension such as `.pdf`, `.png` or `.tiff`.
 #' @param journal Optional journal name or abbreviation, matched without regard
-#'   to case or accents. See `journal_specs` for the journals covered.
+#'   to case or accents. See [`journal_specs`] for the journals covered.
 #' @param width `"single"`, `"double"`, or a width in inches above 0.
 #' @param height Height in inches above 0. The default is 0.75 times the width.
 #' @param ... Passed to [ggplot2::ggsave()], except `dpi` and `units`. `dpi`
@@ -52,7 +53,13 @@ save_figure <- function(plot = ggplot2::last_plot(), file, journal = NULL,
                        device_given = !is.null(dots[["device"]]))
   args <- c(list(filename = file, plot = plot, width = s$width,
                  height = s$height, units = "in", dpi = s$dpi), dots)
-  if (!is.null(s$device) && is.null(args$device)) args$device <- s$device
+  if (!is.null(s$device) && is.null(args$device)) {
+    args$device <- s$device
+    # extra device arguments only go with the device chosen here
+    for (nm in names(s$device_args)) {
+      if (is.null(args[[nm]])) args[[nm]] <- s$device_args[[nm]]
+    }
+  }
   if (file_ext(file) %in% c("tif", "tiff") && is.null(args$compression)) {
     args$compression <- "lzw"
   }
@@ -154,7 +161,15 @@ figure_settings <- function(file, journal, width, height, dpi = NULL,
 
   if (!is.null(rules)) say_rules_source(rules, used, defaults, short)
   device <- switch(ext, pdf = grDevices::cairo_pdf, eps = grDevices::cairo_ps, NULL)
-  list(width = w, height = h, dpi = out_dpi, device = device)
+  device_args <- list()
+  # Without ragg, ggplot2 uses grDevices::tiff, which on macOS defaults to
+  # quartz and ignores the compression. Ask for Cairo where R has it.
+  if (ext %in% c("tif", "tiff") && has_cairo()) {
+    device <- grDevices::tiff
+    device_args <- list(type = "cairo")
+  }
+  list(width = w, height = h, dpi = out_dpi, device = device,
+       device_args = device_args)
 }
 
 # Rows of journal_specs for one journal. Errors if the journal is unknown.

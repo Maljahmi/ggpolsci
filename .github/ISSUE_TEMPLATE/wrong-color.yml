@@ -1,0 +1,57 @@
+name: Wrong color
+description: Report a party color that looks wrong or is missing.
+title: "[Wrong color] "
+labels: ["wrong color"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. If the color checks out, the fix goes into the next release, or sooner if the color is badly wrong.
+        Please file one party per report.
+        The table covers national parties; joint lists and alliances are not in version 1.0.
+        For a European Parliament group or party-family color, open a blank issue instead.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      description: Three-letter ISO 3166-1 alpha-3 code, for example USA, GBR or DEU (not UK or GER).
+      placeholder: GBR
+    validations:
+      required: true
+  - type: input
+    id: party
+    attributes:
+      label: Party name
+      description: Short or English name, for example Lab or Labour Party. The native name is welcome too.
+      placeholder: Labour Party
+    validations:
+      required: true
+  - type: input
+    id: party_facts_id
+    attributes:
+      label: Party Facts ID
+      description: "Optional. Each party's page in the Party Facts list shows its ID: https://partyfacts.herokuapp.com/data/partycodes/"
+    validations:
+      required: false
+  - type: input
+    id: color
+    attributes:
+      label: Proposed color
+      description: A hex code.
+      placeholder: "#RRGGBB"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: "A page that shows this color used for the party: best is the party's own site or material, or an official election results site. A Wikidata or Wikipedia page helps only if it changed after the check date in the table."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else we should know, such as the years the color was used.
+    validations:
+      required: false

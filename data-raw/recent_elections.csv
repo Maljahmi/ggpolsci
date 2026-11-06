@@ -1,1 +1,21 @@
-country,election_date,party,partyfacts_id,seats,source_url,entered_on
+﻿country,election_date,party,partyfacts_id,seats,source_url,entered_on
+GBR,2024-07-04,Lab,1516,411,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,Con,1567,121,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,LD,1388,72,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,SNP,986,9,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,SF,963,7,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,Reform,7364,5,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,DUP,335,5,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,GP,1794,4,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,Plaid,1002,4,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,SDLP,762,2,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,All,1477,1,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,TUV,,1,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+GBR,2024-07-04,UUP,1366,1,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-11-05
+DEU,2025-02-23,CDU,1375,164,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05
+DEU,2025-02-23,AfD,1976,152,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05
+DEU,2025-02-23,SPD,383,120,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05
+DEU,2025-02-23,B90/Gr,1816,85,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05
+DEU,2025-02-23,Linke,1545,64,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05
+DEU,2025-02-23,CSU,1731,44,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05
+DEU,2025-02-23,SSW,50,1,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv (votes); https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html (seats),2026-11-05

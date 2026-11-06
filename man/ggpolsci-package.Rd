@@ -9,6 +9,14 @@
 A checked table of party colors keyed by Party Facts IDs, color scales for
 ggplot2, seat charts, a figure theme, readability checks and citation text.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/Maljahmi/ggpolsci}
+  \item Report bugs at \url{https://github.com/Maljahmi/ggpolsci/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Mohamed Aljahmi \email{maljahmi00@gmail.com} [copyright holder]
 

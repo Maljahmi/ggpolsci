@@ -59,9 +59,11 @@ Democrats", are not matched; recode them first.
 
 Values match the group abbreviation (EPP, S&D, PfE, ECR, Renew,
 Greens/EFA, The Left, ESN, NI), the full name or an alias such as "Renew
-Europe" or "GUE/NGL". Group names from older terms, for example ALDE, ID,
-EFDD and ENF, are not matched, because those groups ended or were renamed;
-recode them first. GUE/NGL and Renew Europe are matched.
+Europe". Older and French names of current groups match through the
+aliases: EPP-ED, PPE and PPE-DE (EPP); PES and PSE (S&D); ELDR and ALDE
+(Renew); Verts/ALE, the French abbreviation of Greens/EFA; and GUE/NGL (The
+Left). ALDE and ELDR get Renew Europe's color, their successor's. Groups
+that ended, such as ID, EFDD and ENF, are not matched; recode them first.
 
 The official colors of EPP and ECR, and of S&D and The Left, look alike, so
 the readability message usually appears on a plot of all the groups. Use

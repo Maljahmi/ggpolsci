@@ -90,7 +90,7 @@
 #'   1291-1298.
 #' @examplesIf exists("party_table")
 #' library(ggplot2)
-#' # Great Britain, 2024 general election (vote share, percent)
+#' # United Kingdom, 2024 general election (vote share, percent)
 #' uk <- data.frame(party = c("Lab", "Con", "LD", "GP", "SNP"),
 #'                  share = c(33.7, 23.7, 12.2, 6.4, 2.5))
 #' ggplot(uk, aes(party, share, fill = party)) +
@@ -314,7 +314,7 @@ inform_problems <- function(labels, cols, fn, unknown = NULL) {
     text <- c(text, paste0("and ", n - 5L, " more", hidden_detail(hidden)))
   }
   msg <- paste0(fn, "(): some colors may be hard to tell apart: ",
-                paste(text, collapse = "; "), ". Try `tint`, set colors by ",
+                paste(text, collapse = "; "), ". Add direct labels, set colors by ",
                 "hand with a manual scale, or use `check = FALSE`.")
   # no wrapping, so fixed phrases stay on one line
   old <- options(cli.width = max(80L, nchar(msg, type = "width") + 10L))

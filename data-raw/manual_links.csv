@@ -1,6 +1,7 @@
 ﻿parlgov_id,action,partyfacts_id,note
-659,link,1388,"draft: ParlGov ""Lib"" won seats 2001-2019 (Liberal Democrats); Party Facts links it to the pre-1988 Liberal Party (540)"
-2731,link,1477,"draft: Alliance Party of Northern Ireland, unlinked in Party Facts"
-2850,link,50,"draft: SSW, unlinked in Party Facts"
-2191,drop,,"draft: aggregate of diaspora seats, not a party"
-425,drop,,"draft: aggregate of national-minority organizations, not a party"
+659,link,1388,"ParlGov ""Lib"" won seats 2001-2019 (Liberal Democrats); Party Facts links it to the pre-1988 Liberal Party (540)"
+2731,link,1477,"Alliance Party of Northern Ireland, unlinked in Party Facts"
+2850,link,50,"SSW, unlinked in Party Facts"
+2191,drop,,"aggregate of diaspora seats, not a party"
+425,drop,,"aggregate of national-minority organizations, not a party"
+1057,link,1082,"Respect -- The Unity Coalition, unlinked in Party Facts"

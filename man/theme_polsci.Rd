@@ -23,7 +23,11 @@ facet labels. It reads in black and white.
 \details{
 With many parties the bottom legend can run past the figure edge. Use
 \code{+ ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))} or
-\code{+ ggplot2::theme(legend.position = "right")}.
+\code{+ ggplot2::theme(legend.position = "right")}. AJPS wants the legend below
+or inside the plot, so use \code{guide_legend(nrow = 2)} there.
+
+AJPS asks for no background gridlines. To remove them, add
+\code{+ ggplot2::theme(panel.grid = ggplot2::element_blank())}.
 }
 \examples{
 library(ggplot2)

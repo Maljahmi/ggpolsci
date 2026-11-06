@@ -1,0 +1,116 @@
+---
+title: "Getting started: an election-results chart"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started: an election-results chart}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 3.2)
+```
+
+ggpolsci gives each party in your figure its own color from a checked table, and
+tells you when the colors are hard to tell apart. This guide makes one chart,
+from start to finish: the vote shares of the main parties in the United Kingdom
+general election of 2024.
+
+## The data
+
+The package ships a small table of election results, `elections_example`. Here
+are the six parties with the most votes in the United Kingdom. The code picks
+them: it orders the rows by `votes` and keeps the first six. The table is a
+small example for learning, not data for research.
+
+```{r data}
+library(ggpolsci)
+library(ggplot2)
+
+uk <- subset(elections_example, country == "GBR")
+uk <- uk[order(uk$votes, decreasing = TRUE), ][1:6, ]
+uk[, c("party", "vote_share")]
+```
+
+The `party` column holds short names such as `Lab` and `Con`. We put the parties
+in order of vote share, so the bars run from the largest to the smallest.
+
+```{r order}
+uk$party <- reorder(uk$party, uk$vote_share)
+```
+
+## The chart
+
+`scale_fill_party()` colors each bar with its party's color. `country = "GBR"`
+tells it to look for the parties in the United Kingdom only, so a short name
+that two countries share cannot be mixed up. `label_party()` swaps the short
+names for the English names. The bars are horizontal because the names are long.
+
+```{r chart}
+p <- ggplot(uk, aes(vote_share, party, fill = party)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_party(country = "GBR") +
+  scale_y_discrete(labels = label_party("english", country = "GBR")) +
+  labs(x = "Share of the vote (percent)", y = NULL,
+       title = "United Kingdom, general election 2024") +
+  theme_polsci()
+p
+```
+
+`theme_polsci()` is a plain theme with a light grid and the title on the left.
+
+## The message about SNP
+
+The scale printed a message. `scale_fill_party()` checks, every time the plot is
+drawn, that the colors on the plot can be told apart. Here it found that the
+color of the Scottish National Party (SNP) is pale on a white background (a
+contrast of 1.10; the check flags anything below 1.5). That is a note to
+you, not an error: the chart is drawn. The bar is a pale yellow and still
+visible, but it would be faint in print. The
+[readable-figures guide](readable-figures.html) explains the check and what
+you can do about it, such as labeling the bar directly.
+
+## Matching parties
+
+Here the values in `party` are short names. The scale also accepts English and
+native names. IDs work too if you say what they are: make the column a factor
+and pass `by = "partyfacts"`, `by = "parlgov"` or `by = "manifesto"`, for example
+`fill = factor(id)` with `scale_fill_party(by = "partyfacts")`. (`party_lookup()`
+and `party_colors()` read plain numbers as Party Facts IDs.) The exact rules are
+in `?party_lookup`. A value that matches no party is drawn in grey, and a message
+lists it.
+
+## Save the figure
+
+`save_figure()` saves at a standard size: `"single"` is 3.5 inches wide,
+`"double"` is 7 inches, and raster files such as PNG and TIFF get 300 dpi. The file type comes
+from the extension.
+
+```{r save}
+f <- save_figure(p, tempfile(fileext = ".png"), width = "double")
+file.exists(f)
+unlink(f)
+```
+
+The SNP message came again. `save_figure()` draws the plot once more, so the scale
+checks the colors once more. It is the same message as above.
+
+## Cite the colors
+
+`cite_party_colors()` writes one sentence for a figure note: the package
+version, how many parties the plot shows, where their colors come from and when
+they were checked.
+
+```{r cite}
+cite_party_colors(p)
+```
+
+Paste it into the note under the figure. It does not mention `tint`, so if you
+lighten the colors, say so yourself.
+
+## Next
+
+* [Comparing countries with party families](party-families.html)
+* [Seat charts](seat-charts.html)
+* [Readable and citable figures](readable-figures.html)

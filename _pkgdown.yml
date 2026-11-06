@@ -1,0 +1,48 @@
+template:
+  bootstrap: 5
+
+reference:
+  - title: "Party colors"
+    desc: "Look up parties and their colors."
+    contents:
+      - party_lookup
+      - party_colors
+      - add_party_colors
+      - party_factor
+      - label_party
+  - title: "Scales"
+    desc: "Color scales for ggplot2."
+    contents:
+      - starts_with("scale_")
+  - title: "Seat charts"
+    contents:
+      - geom_parliament
+      - parliament_layout
+  - title: "Figures"
+    desc: "Theme, saving, readability checks and citation text."
+    contents:
+      - theme_polsci
+      - save_figure
+      - check_colorblind
+      - cite_party_colors
+  - title: "Data"
+    contents:
+      - party_table
+      - party_family_colors
+      - ep_group_colors
+      - journal_specs
+      - elections_example
+
+articles:
+  - title: "Guides"
+    navbar: "Guides"
+    contents:
+      - ggpolsci
+      - party-families
+      - seat-charts
+      - readable-figures
+  - title: "Galleries"
+    navbar: "Galleries"
+    contents:
+      - articles/color-gallery
+      - articles/recipes

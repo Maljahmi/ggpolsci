@@ -1,0 +1,138 @@
+---
+title: "Comparing countries with party families"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Comparing countries with party families}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 3)
+```
+
+Party colors tell you who is who inside one country. To compare countries, you
+need a scheme that fits every country. Party families do that: each party is put
+in one family, such as social democracy or conservative, and each family has
+one color. This guide compares the seats of the United Kingdom (2024) and Germany
+(2025) by family.
+
+## The scheme
+
+The families are ParlGov's. ParlGov is a database of parties, elections and
+cabinets. The colors are this package's choices: one color per family, each with
+a short reason. The table `party_family_colors` lists the ten families. A party
+that ParlGov puts in no family has the family "no family".
+
+```{r families}
+library(ggpolsci)
+library(ggplot2)
+
+party_family_colors[, c("family", "color")]
+```
+
+See `?party_family_colors` for more. The colors follow European conventions:
+social democrats are red and conservatives are blue. That is the reverse of the
+colors of the two big American parties, so for a figure of US parties use
+`scale_fill_party()` instead.
+
+## Seats by family
+
+We use seats, not votes. `elections_example` holds only the parties that won
+seats, so its vote shares do not add up to 100 percent, while its seats are
+complete: `r sum(elections_example$seats[elections_example$country == "GBR"])`
+for the United Kingdom and
+`r sum(elections_example$seats[elections_example$country == "DEU"])` for Germany.
+
+`party_lookup()` finds each party in the party table. We match by Party Facts ID
+and keep the family. `aggregate()` adds up the seats.
+
+```{r seats}
+e <- elections_example
+e$family <- party_lookup(e$partyfacts_id)$family
+
+fam <- aggregate(seats ~ country + family, data = e, FUN = sum)
+fam
+```
+
+## The part the table does not cover
+
+Three rows of `e` get no family (`NA`): the independents, the Speaker, and the
+TUV, a Northern Ireland party that is not in the party table. `aggregate()`
+drops rows with `NA`, so we add them back as their own group. Then every seat is
+counted, and we count the unmatched seats in code.
+
+```{r unmatched}
+unmatched <- aggregate(seats ~ country, data = subset(e, is.na(family)),
+                       FUN = sum)
+unmatched$family <- NA_character_
+fam <- rbind(fam, unmatched[names(fam)])
+fam$share <- 100 * fam$seats / ave(fam$seats, fam$country, FUN = sum)
+tapply(e$seats * is.na(e$family), e$country, sum)
+```
+
+That is `r sum(e$seats[e$country == "GBR" & is.na(e$family)])` seats in the United
+Kingdom and `r sum(e$seats[e$country == "DEU" & is.na(e$family)])` in Germany.
+`scale_fill_family()` draws `NA` in grey, the `unknown` color, and prints no
+message for it. A family name that the scale does not know is drawn in grey
+too, but with a message that lists it.
+
+## The chart
+
+```{r chart, fig.height = 3.6}
+fam$family <- factor(fam$family, levels = party_family_colors$family)
+
+ggplot(fam, aes(share, country, fill = family)) +
+  geom_col(position = position_stack(reverse = TRUE)) +
+  scale_fill_family(name = "Family",
+                    labels = function(x) ifelse(is.na(x), "Not in the table", x)) +
+  scale_y_discrete(labels = c(DEU = "Germany", GBR = "United Kingdom")) +
+  guides(fill = guide_legend(nrow = 3)) +
+  labs(x = "Share of seats (percent)", y = NULL) +
+  theme_polsci()
+```
+
+The grey piece is "Not in the table": seats of independents, the Speaker and
+the TUV, which the party table does not cover. The figure compares the two
+parliaments on one scale. Families are ParlGov's, so they are a rough guide: they
+put parties from different countries together that differ in many ways.
+
+Seat shares also reflect the electoral system. Under first past the post, Labour
+turned `r round(elections_example$vote_share[elections_example$party == "Lab"], 1)`
+percent of the vote into
+`r round(100 * e$seats[e$party == "Lab"] / sum(e$seats[e$country == "GBR"]), 1)` percent of the seats. Germany's proportional
+system, with a 5 percent threshold, keeps seats closer to votes: the SPD won
+`r round(elections_example$vote_share[elections_example$party == "SPD"], 1)`
+percent of the vote and
+`r format(round(100 * e$seats[e$party == "SPD"] / sum(e$seats[e$country == "DEU"]), 1), nsmall = 1)`
+percent of the seats. The chart compares parliaments, not voters.
+
+## European Parliament groups
+
+`scale_fill_epgroup()` and `scale_color_epgroup()` do the same for the groups of
+the European Parliament. They match a group by its short name (EPP, S&D,
+Renew), its full name, or an alias. Older names match their successors, so
+"EPP-ED" gets the color of EPP. `ep_group_colors` lists the groups, their
+aliases and their colors. A group that has ended, such as ID, is not matched.
+Recode each party to the group it joined: most ID parties joined Patriots for
+Europe, and the AfD helped found Europe of Sovereign Nations (ESN).
+
+The chart below uses old names only: EPP-ED, PES and ALDE.
+
+```{r ep}
+old <- data.frame(group = c("EPP-ED", "PES", "ALDE"), n = 1)
+ggplot(old, aes(group, n, fill = group)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_epgroup() +
+  labs(x = NULL, y = NULL) +
+  theme_polsci() +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(),
+        panel.grid = element_blank())
+```
+
+The colors the Parliament's results site uses for S&D and The Left look alike,
+as do those for EPP and ECR. A plot of all the groups therefore prints the
+readability message about them. The [readable-figures guide](readable-figures.html)
+explains the message and what you can do. Using `check = FALSE` only turns the
+message off. The colors still look alike.

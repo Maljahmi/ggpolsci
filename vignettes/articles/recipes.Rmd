@@ -1,0 +1,546 @@
+---
+title: "Recipe gallery"
+description: "Ten figures political scientists draw often, each with code, the method behind it and the words to go with it."
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.5, out.width = "100%")
+# Load the packages here, so the recipes below can call them as package::function()
+pkgs <- c("ggpolsci", "ggplot2", "modelsummary", "marginaleffects", "fixest",
+          "ggfixest", "rdrobust", "projoint", "cobalt")
+for (p in pkgs) loadNamespace(p)
+library(ggpolsci)
+library(ggplot2)
+```
+
+Ten figures that political scientists draw often, each in a few lines. Nine are
+styled with `theme_polsci()`; the seat chart uses `theme_void()`, since it has no
+axes. Six use other packages for the method (the specification curve uses only
+`lm()` and ggplot2, and the last three use ggpolsci's own scales and seat chart),
+so those packages must be installed to run the code. ggpolsci does not need them.
+To save a figure at a journal's size and resolution, see `save_figure()` and the
+`journal_specs` table.
+
+```{r library, eval = FALSE}
+library(ggpolsci)
+library(ggplot2)
+```
+
+Every recipe below assumes these two lines have run. The method packages are
+called with `::`, so they only need to be installed.
+
+**Every number in the first seven recipes comes from simulated data.** The data
+are made up for the recipe, with a seed so they repeat. No result here is a
+finding about the world: the point is to show the figure, the method behind it
+and the words to go with it. The last three recipes use `elections_example`, a
+small table of real results that ships with the package.
+
+The recipes show figures, not research designs. Each method has assumptions that
+the simulation satisfies by construction and real data may not.
+
+## 1. Coefficient plot
+
+Use it to show a regression at a glance: each dot is an estimate and each line
+is its confidence interval. `modelsummary::modelplot()` draws it from a fitted
+model.
+
+The simulated data are 600 House candidates. We regress the candidate's vote
+share on incumbency, whether the candidate has held elective office before,
+spending, the district's unemployment rate and its share of college graduates (in
+tens of percentage points).
+
+```{r coef, fig.alt = "Coefficient plot with five dots and 95 percent confidence intervals. Incumbency, prior office and spending have positive estimates; unemployment is negative; college share is near zero."}
+set.seed(101)
+n <- 600
+house <- data.frame(
+  incumbent = rbinom(n, 1, 0.5),
+  prior_office = rbinom(n, 1, 0.3),
+  spending = rexp(n, 1 / 1.5),
+  unemployment = rnorm(n, 5, 1.5),
+  college = rnorm(n, 3, 0.8)
+)
+house$vote_share <- with(house,
+  47 + 4 * incumbent + 2.5 * prior_office + 1.2 * spending -
+    0.8 * unemployment + 0.5 * college + rnorm(n, 0, 5))
+
+m <- lm(vote_share ~ incumbent + prior_office + spending + unemployment +
+          college, data = house)
+
+# The names left of the = are the model's terms; the words on the right are
+# what the figure shows. Terms left out of the map are dropped.
+terms <- c(incumbent = "Incumbent",
+           prior_office = "Has held elective office",
+           spending = "Spending ($ millions)",
+           unemployment = "Unemployment rate (points)",
+           college = "College graduates (per 10 points)")
+
+# modelplot() draws the first entry at the bottom, so rev() puts the first
+# term on top
+modelsummary::modelplot(m, coef_map = rev(terms)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  labs(x = "Change in vote share (percentage points)", y = NULL) +
+  theme_polsci()
+```
+
+The dots are least squares estimates, and the lines are 95 percent confidence
+intervals (`modelplot()`'s default; change it with `conf_level`). The dashed line
+marks zero, so a line that crosses it is an estimate you cannot tell from no
+effect at that level. The intercept is left out of the plot with `coef_map`. The
+intervals use the usual standard errors; for real data, ask whether you need
+robust or clustered ones, which `modelplot()` takes through `vcov`. In this
+simulation the true effect of incumbency is 4 points, and the estimate should sit
+near it.
+
+## 2. Interaction
+
+Use it when the effect of one variable depends on another. A table of
+coefficients makes the reader do the arithmetic. `marginaleffects::plot_slopes()`
+does it for them.
+
+The simulated data are 1,000 counties. Turnout rises with the number of campaign
+contacts per voter, and more steeply where the last race was close.
+
+```{r interaction, fig.alt = "A rising line with a gray confidence band. The slope of turnout on campaign contacts grows from about 1 where the last race was a landslide to about 3.5 where it was a tie."}
+set.seed(102)
+n <- 1000
+county <- data.frame(contacts = runif(n, 0, 5), closeness = runif(n))
+county$turnout <- with(county,
+  45 + 1 * contacts + 5 * closeness + 2.5 * contacts * closeness +
+    rnorm(n, 0, 4))
+
+m <- lm(turnout ~ contacts * closeness, data = county)
+
+marginaleffects::plot_slopes(m, variables = "contacts",
+                             condition = "closeness") +
+  labs(x = "Closeness of the last race (0 = a landslide, 1 = a tie)",
+       y = "Slope of turnout on contacts\n(points per extra contact)") +
+  theme_polsci()
+```
+
+The line is the slope of `contacts` (the change in turnout for one more contact
+per voter), drawn at each value of `closeness`. The band is a 95 percent
+confidence interval for that slope. It is not a plot of turnout itself. In this
+simulation the true slope is 1 where the race was a landslide and 3.5 where it
+was a tie, and the line should rise from the first to the second. If the band
+includes zero at some values of `closeness`, the data cannot tell the slope from
+no effect there.
+
+## 3. Event study
+
+Use it for a before-and-after design with a comparison group, to see the effect
+over time and to check that the groups moved together before the change.
+
+The simulated data are 50 states over the 11 elections from 2000 to 2020. In 2012
+half of the states adopt a voter registration reform and the other half never do.
+We measure time in election cycles from the reform (0 is 2012, -1 is 2010).
+
+```{r event, fig.alt = "Event study. Estimates before the reform are small and all positive, about 0.4 to 1.0, with one interval that misses zero; the reference cycle is at zero; estimates after the reform rise from about 2.3 to about 5.0 points, with 95 percent confidence intervals."}
+set.seed(103)
+panel <- expand.grid(state = 1:50, year = seq(2000, 2020, by = 2))
+panel$treated <- as.integer(panel$state <= 25)
+panel$time_to_treatment <- (panel$year - 2012) / 2
+
+state_effect <- rnorm(50, 55, 6)
+year_effect <- rnorm(11, 0, 2)
+panel$turnout <- state_effect[panel$state] +
+  year_effect[match(panel$year, seq(2000, 2020, by = 2))] +
+  panel$treated * (panel$time_to_treatment >= 0) *
+    (2 + 0.5 * panel$time_to_treatment) +
+  rnorm(nrow(panel), 0, 1)
+
+es <- fixest::feols(
+  turnout ~ i(time_to_treatment, treated, ref = -1) | state + year,
+  data = panel, cluster = ~state)
+
+ggfixest::ggiplot(es) +
+  labs(x = "Election cycles since the reform", y = "Change in turnout (points)",
+       title = NULL) +
+  theme_polsci()
+```
+
+Each dot is the difference in turnout between treated and never-treated states in
+that cycle, compared with the same difference in the last cycle before the reform
+(-1, the reference period: its dot sits at zero by construction, and the dashed
+vertical line marks it). The lines are 95
+percent confidence intervals, with standard errors clustered by state. Dots
+before 0 should sit near zero: that is the check on whether the two groups were
+moving together before the reform. The test below puts the five pre-period dots
+together.
+
+```{r event-pre}
+pre <- grep("::-", names(coef(es)), value = TRUE)
+pre_test <- fixest::wald(es, keep = "::-", print = FALSE)
+pre_ci <- confint(es)[pre, ]
+post <- grep("::[0-9]", names(coef(es)), value = TRUE)
+```
+
+The simulation has no pre-trend, so the dots before 0 differ from zero only by
+chance. In this draw the reference cycle happened to be low for the treated
+states, so every pre-period dot sits a little above zero
+(`r sprintf("%.2f", min(coef(es)[pre]))` to `r sprintf("%.2f", max(coef(es)[pre]))`),
+and `r sum(pre_ci[, 1] > 0)` of the `r length(pre)` intervals misses zero. A joint
+test of the pre-period dots, `fixest::wald()` with `keep = "::-"`, gives
+p = `r sprintf("%.2f", pre_test$p)`. With real data, a pattern like this calls for
+a closer look. After the reform the dots run from
+`r sprintf("%.1f", min(coef(es)[post]))` to `r sprintf("%.1f", max(coef(es)[post]))`;
+the simulated effect is 2 points at 0 and grows by half a point each cycle.
+
+This design has one treatment date for all treated units. When units are treated
+at different times, a plain two-way fixed effects event study can give wrong
+answers, because already-treated units serve as comparisons for later ones. Use
+an estimator built for staggered timing, such as `fixest::sunab()`, in that case.
+
+## 4. Regression discontinuity
+
+Use it when a rule gives treatment to units just above a cutoff. The familiar
+example is a close election: a party that barely wins is much like one that barely
+loses, so a jump in the outcome at the cutoff is the effect of winning.
+
+The simulated data are 1,500 elections. The running variable is the Democratic
+margin of victory in percentage points (zero is a tie), and the outcome is the
+party's vote share in the next election. The simulated jump at the cutoff is 5
+points.
+
+```{r rd, fig.alt = "Binned means of next-election vote share against the Democratic margin of victory, with a fitted curve on each side of zero. The fit jumps up by about 5 points at zero."}
+set.seed(104)
+n <- 1500
+rd <- data.frame(margin = runif(n, -30, 30))
+rd$next_share <- 47 + 0.2 * rd$margin + 5 * (rd$margin > 0) +
+  rnorm(n, 0, 4)
+
+# hide = TRUE: rdplot() returns its bins and fit without drawing its own plot
+bins <- rdrobust::rdplot(rd$next_share, rd$margin, c = 0, hide = TRUE)
+
+means <- bins$vars_bins
+fit <- bins$vars_poly
+# The left fit comes first and the right fit starts again at the cutoff, so
+# a step back or a repeat of x starts a new line
+fit$side <- cumsum(c(0, diff(fit$rdplot_x) <= 0))
+
+ggplot() +
+  geom_point(data = means, aes(rdplot_mean_x, rdplot_mean_y), color = "grey30") +
+  geom_line(data = fit, aes(rdplot_x, rdplot_y, group = side), linewidth = 0.9) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  labs(x = "Democratic margin of victory (percentage points)",
+       y = "Democratic vote share in the next election") +
+  theme_polsci()
+```
+
+The dots are binned means: `rdplot()` splits the margin into bins and averages
+the outcome within each. The lines are a polynomial fit on each side of the
+cutoff. The figure shows the data. The estimate comes from
+`rdrobust::rdrobust()`, which picks a bandwidth around the cutoff and fits a local
+regression there:
+
+```{r rd-estimate}
+est <- rdrobust::rdrobust(rd$next_share, rd$margin, c = 0)
+cat(sprintf("Conventional estimate: %.1f points, robust 95%% CI [%.1f, %.1f], bandwidth %.1f\n",
+            est$coef["Conventional", 1], est$ci["Robust", 1],
+            est$ci["Robust", 2], est$bws["h", 1]))
+```
+
+This is the estimate for the simulated data, whose true jump is 5. A real
+analysis would also test for sorting at the cutoff and show that the result
+holds for other bandwidths. Lee (2008, *Journal of Econometrics*) is the source
+of the close-election design, and Caughey and Sekhon (2011, *Political Analysis*)
+show why sorting needs a check in close House races.
+
+## 5. Conjoint
+
+Use it for a survey experiment in which respondents choose between profiles
+whose features are randomized, such as two candidates. The figure shows how much
+each feature changes the chance that a profile is chosen.
+
+The simulated data are 1,000 respondents, who each choose between two candidates in
+four tasks. The first task is shown a second time, which lets `projoint` estimate
+how often a respondent's answer is just noise. Each candidate has a party, an
+office held and a position on immigration.
+
+```{r conjoint, fig.alt = "Dot plot of marginal means for party, office and immigration position, in black for corrected and gray for uncorrected estimates, around a dashed line at 0.5. Corrected estimates are farther from 0.5."}
+set.seed(105)
+n_id <- 1000
+levs <- list(
+  Party = c("Democrat", "Republican"),
+  Office = c("None", "State legislator", "Governor"),
+  Immigration = c("Keep current rules", "Stricter limits", "More open"))
+effects <- list(Party = c(0, 0.5), Office = c(0, 0.5, 1),
+                Immigration = c(0, 0.4, -0.4))
+
+profiles <- expand.grid(id = 1:n_id, task = 1:4, profile = 1:2)
+profiles <- profiles[order(profiles$id, profiles$task, profiles$profile), ]
+utility <- 0
+for (a in names(levs)) {
+  pick <- sample(seq_along(levs[[a]]), nrow(profiles), replace = TRUE)
+  profiles[[a]] <- factor(levs[[a]][pick], levels = levs[[a]])
+  utility <- utility + effects[[a]][pick]
+}
+
+# The left profile wins when its utility plus a logistic shock is higher
+shock <- rlogis(nrow(profiles) / 2) - rlogis(nrow(profiles) / 2)
+left <- seq(1, nrow(profiles), by = 2)
+gap <- utility[left] - utility[left + 1] + shock
+choose_left <- as.integer(gap > 0)
+
+# Each answer is flipped with probability 0.2 (noise), so the repeated answer
+# differs from the first one about a third of the time
+answer <- function(true_left) {
+  flip <- rbinom(length(true_left), 1, 0.2)
+  ifelse(flip == 1, 1 - true_left, true_left)
+}
+first <- answer(choose_left)
+again <- answer(choose_left)
+
+profiles$selected <- as.vector(rbind(first, 1 - first))
+# Only the profiles of the first task have a repeated answer
+profiles$selected_repeated <- ifelse(profiles$task == 1,
+                                     as.vector(rbind(again, 1 - again)), NA)
+
+pj <- projoint::make_projoint_data(
+  profiles, .attribute_vars = names(levs), .id_var = "id",
+  .task_var = "task", .profile_var = "profile",
+  .selected_var = "selected", .selected_repeated_var = "selected_repeated")
+
+mm <- projoint::projoint(pj, .structure = "profile_level", .estimand = "mm")
+
+plot(mm, .estimates = "both") +
+  scale_color_manual(values = c(corrected = "black", uncorrected = "gray60")) +
+  theme_polsci()
+```
+
+The dots are marginal means: the share of times a profile with each level is
+chosen, from tasks in which the two profiles differ on that feature (`projoint`
+leaves out tasks in which both profiles have the same level). A value of 0.5 means
+that the level does not change the choice. `projoint` draws two sets of
+estimates. The uncorrected ones treat every answer as the respondent's true
+choice. The corrected ones adjust for answers that are noise, using the repeated
+task. A respondent who answers the same question differently the second time
+shows that the answers are not perfectly reliable, and ignoring that pulls the
+uncorrected estimates toward 0.5. The correction needs the repeated task, so
+build it into the survey. In this simulation 20 percent of answers are flipped,
+and the corrected estimates should sit farther from 0.5. The standard errors are
+`projoint`'s defaults: clustered by respondent.
+
+In a real survey, repeat one earlier task with the two profiles in swapped
+positions, which is `projoint`'s design, and record the repeated choice for each
+profile, as `selected_repeated` does here. (The simulated repeat keeps the
+original positions, so it needs no swap.) For survey exports,
+`projoint::reshape_projoint()` handles the swap with `.flipped = TRUE`, its
+default.
+
+## 6. Covariate balance
+
+Use it when you compare treated and untreated units that were not randomly
+assigned. The figure shows whether weighting made the two groups alike on the
+variables that you measured.
+
+The simulated data are 1,000 voters. Some received a canvasser visit, and the
+visits went more often to older, more educated, more partisan voters. We
+estimate each voter's chance of a visit with a logistic regression (the
+propensity score) and weight by its inverse, so the weighted groups resemble each
+other.
+
+```{r balance, fig.alt = "Love plot of absolute standardized mean differences for four voter characteristics. Unweighted differences range from about 0.24 to 0.41; weighted differences are near zero, left of the 0.1 line."}
+set.seed(106)
+n <- 1000
+voters <- data.frame(
+  age = round(rnorm(n, 50, 15)),
+  college = rbinom(n, 1, 0.4),
+  strong_partisan = rbinom(n, 1, 0.5),
+  voted_before = rbinom(n, 1, 0.6)
+)
+visit_logit <- with(voters,
+  -2.2 + 0.03 * age + 0.6 * college + 0.7 * strong_partisan +
+    0.5 * voted_before)
+voters$visited <- rbinom(n, 1, plogis(visit_logit))
+
+ps_model <- glm(visited ~ age + college + strong_partisan + voted_before,
+                family = binomial, data = voters)
+ps <- fitted(ps_model)
+
+# Weights for the average treatment effect: 1 / p for visited voters and
+# 1 / (1 - p) for the others
+voters$w <- ifelse(voters$visited == 1, 1 / ps, 1 / (1 - ps))
+
+cobalt::love.plot(
+  visited ~ age + college + strong_partisan + voted_before,
+  data = voters, weights = voters$w, estimand = "ATE",
+  binary = "std", abs = TRUE, thresholds = c(m = 0.1),
+  var.names = c(age = "Age", college = "College degree",
+                strong_partisan = "Strong partisan",
+                voted_before = "Voted last time"),
+  sample.names = c("Unweighted", "Weighted"),
+  title = NULL) +
+  theme_polsci()
+```
+
+Each dot is a standardized mean difference: the gap between the visited and
+unvisited voters on one variable, divided by its standard deviation, so
+variables on different scales can be compared. The dashed line at 0.1 is a
+common rule of thumb for a gap small enough to ignore. Before weighting, the
+gaps are larger; after weighting the dots should fall left of the line. Balance
+on the measured variables says nothing about the unmeasured ones, which is
+where selection into treatment can still bias a comparison.
+
+## 7. Specification curve
+
+Use it to show how much an estimate depends on the choices behind it. Instead of
+reporting one model, fit every specification you could defend and show every
+estimate.
+
+The simulated data are 800 voters. We estimate the effect of a campaign contact
+on turnout (the true effect in the simulation is 3 points) under every
+combination of three controls (age, college and income, each in or out)
+and three samples: everyone, voters under 65 and voters outside the top income
+decile.
+
+```{r speccurve, fig.alt = "Specification curve with 24 estimates of the effect of contact on turnout, ordered from smallest to largest, each with a 95 percent confidence interval. All lie above zero."}
+set.seed(107)
+n <- 800
+sv <- data.frame(age = round(rnorm(n, 48, 16)), college = rbinom(n, 1, 0.4),
+                 income = rlnorm(n, 4, 0.5))
+sv$contacted <- rbinom(n, 1, plogis(-1 + 0.02 * (sv$age - 48) +
+                                      0.5 * sv$college))
+sv$turnout <- 40 + 3 * sv$contacted + 0.15 * sv$age + 6 * sv$college +
+  0.02 * sv$income + rnorm(n, 0, 12)
+
+controls <- c("age", "college", "income")
+samples <- list("Everyone" = rep(TRUE, n),
+                "Under 65" = sv$age < 65,
+                "Not top income decile" = sv$income < quantile(sv$income, 0.9))
+
+specs <- list()
+for (s in names(samples)) {
+  for (k in 0:3) {
+    for (cs in if (k == 0) list(character(0)) else combn(controls, k, simplify = FALSE)) {
+      f <- reformulate(c("contacted", cs), response = "turnout")
+      fit <- lm(f, data = sv[samples[[s]], ])
+      ci <- confint(fit)["contacted", ]
+      specs[[length(specs) + 1]] <- data.frame(
+        sample = s, controls = paste(cs, collapse = " + "),
+        estimate = coef(fit)["contacted"], lower = ci[1], upper = ci[2])
+    }
+  }
+}
+specs <- do.call(rbind, specs)
+specs <- specs[order(specs$estimate), ]
+specs$rank <- seq_len(nrow(specs))
+
+ggplot(specs, aes(rank, estimate, shape = sample)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_pointrange(aes(ymin = lower, ymax = upper), size = 0.3) +
+  labs(x = "Specification, ordered from the smallest estimate to the largest",
+       y = "Estimated effect of contact on turnout (points)", shape = "Sample") +
+  theme_polsci() +
+  theme(legend.position = "bottom")
+```
+
+Each of the `r nrow(specs)` points is the estimate from one model, with its 95 percent confidence
+interval. The models differ in which controls they include and which voters they
+use, and the points are ordered by the size of the estimate. If the line of points
+is flat and stays above the dashed zero line, the conclusion does not depend on
+those choices. The curve covers only the choices that the author lists, so it
+shows less than the reader may think. Here the models without college overstate
+the effect, because college raises both the chance of contact and turnout. A
+curve shows how results depend on choices; it does not make a biased
+specification reasonable.
+
+## 8. Seat chart
+
+Use `geom_parliament()` to draw one dot for each seat of a parliament. The
+[seat charts guide](seat-charts.html) covers the options.
+
+```{r seats, fig.alt = "Seat chart of the House of Commons after the 2024 election, from left to right. Labour holds most seats, Conservatives are on the right, and independents and others are gray."}
+uk <- subset(elections_example, country == "GBR")
+uk$party <- party_factor(uk$party, country = "GBR")
+
+ggplot(uk, aes(seats = seats, fill = party)) +
+  geom_parliament(majority = TRUE) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  theme_void() +
+  theme(legend.position = "bottom")
+```
+
+The two messages come from `party_factor()` and the scale, and both list the
+same three entries: Independent, Speaker and TUV. They are not in the party
+table, so their seats are gray. `party_factor()` seats the parties from left to
+right by their ParlGov scores, and unscored ones come last, at the right edge.
+`check = FALSE` turns off the readability message, since so many small parties
+always have colors that look alike. That hides the message, not the problem. The
+dashed line marks the middle of the half circle, with as many seats on each side;
+the guide explains how to count a majority.
+
+## 9. Election results
+
+Use bars of vote share when you want to compare parties in one election.
+`label_party()` swaps the short names for the English names.
+
+```{r results, fig.alt = "Horizontal bar chart of vote shares in Germany in 2025, each bar in its party's color, from the CDU and the AfD down to the SSW."}
+de <- subset(elections_example, country == "DEU")
+de$party <- reorder(de$party, de$vote_share)
+
+ggplot(de, aes(vote_share, party, fill = party)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_party(country = "DEU", check = FALSE) +
+  scale_y_discrete(labels = label_party("english", country = "DEU")) +
+  labs(x = "Share of second votes (percent)", y = NULL,
+       title = "Germany, federal election 2025") +
+  theme_polsci()
+```
+
+Here the scale looks for the parties in Germany only, so a short name that two
+countries share cannot be mixed up. The shares are second votes, the votes for
+party lists. `elections_example` holds only the parties that won seats, so the
+bars do not add up to 100 percent. The readability check is off with
+`check = FALSE` because the bars are labeled with party names, so color is not
+the only cue. With the check on, the scale says that the Greens and the SPD look
+alike for readers with deuteranopia; leave it on in your own work and read what
+it says.
+
+## 10. Cross-national family chart
+
+Use party families to compare countries, since party colors only mean something
+within one country. Each party is put in one of ParlGov's families, and each
+family has one color.
+
+```{r families, fig.alt = "Stacked bars of seat shares by party family for the United Kingdom and Germany. Social democracy fills most of the UK bar; Germany is split among Christian democracy, right-wing, social democracy, green and left families."}
+e <- elections_example
+e$family <- party_lookup(e$partyfacts_id)$family
+
+fam <- aggregate(seats ~ country + family, data = e, FUN = sum)
+unmatched <- aggregate(seats ~ country, data = subset(e, is.na(family)),
+                       FUN = sum)
+unmatched$family <- NA_character_
+fam <- rbind(fam, unmatched[names(fam)])
+fam$share <- 100 * fam$seats / ave(fam$seats, fam$country, FUN = sum)
+fam$family <- factor(fam$family, levels = party_family_colors$family)
+
+ggplot(fam, aes(share, country, fill = family)) +
+  geom_col(position = position_stack(reverse = TRUE)) +
+  scale_fill_family(name = "Family",
+                    labels = function(x) ifelse(is.na(x), "Not in the table", x)) +
+  scale_y_discrete(labels = c(DEU = "Germany", GBR = "United Kingdom")) +
+  guides(fill = guide_legend(nrow = 3)) +
+  labs(x = "Share of seats (percent)", y = NULL) +
+  theme_polsci()
+```
+
+The bars are shares of seats, and the gray piece holds the seats that the party
+table does not cover: independents, the Speaker and the TUV. Seat shares also
+reflect the electoral system: under first past the post, Labour won
+`r round(100 * e$seats[e$country == "GBR" & e$party == "Lab"] / sum(e$seats[e$country == "GBR"]))`
+percent of UK seats with
+`r round(e$vote_share[e$country == "GBR" & e$party == "Lab"])` percent of the
+vote. To compare support, chart vote shares. Families put
+parties of different countries together that differ in many ways, so the chart is
+a rough guide. The [party families guide](party-families.html) explains the
+scheme.
+
+## What this page ran on
+
+```{r versions, echo = FALSE}
+v <- vapply(pkgs, function(p) as.character(utils::packageVersion(p)), "")
+knitr::kable(data.frame(Package = names(v), Version = unname(v)))
+```
+
+R version `r paste(R.version$major, R.version$minor, sep = ".")`.

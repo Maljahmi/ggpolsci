@@ -19,7 +19,7 @@ save_figure(
 \item{file}{File name, with an extension such as \code{.pdf}, \code{.png} or \code{.tiff}.}
 
 \item{journal}{Optional journal name or abbreviation, matched without regard
-to case or accents. See \code{journal_specs} for the journals covered.}
+to case or accents. See \code{\link{journal_specs}} for the journals covered.}
 
 \item{width}{\code{"single"}, \code{"double"}, or a width in inches above 0.}
 
@@ -37,10 +37,11 @@ allowed.}
 Saves a plot with the width, resolution and file type a journal asks for.
 Without \code{journal}, \code{"single"} is 3.5 inches wide, \code{"double"} is 7 inches,
 and raster files get 300 dpi. With \code{journal}, the rules come from
-\code{journal_specs}, and the function says where each rule it used comes from
+\code{\link{journal_specs}}, and the function says where each rule it used comes from
 and which values are package defaults. The file type comes from the
 extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
-files are compressed with LZW.
+files use R's Cairo TIFF device where R has Cairo (standard R builds do)
+and are compressed with LZW.
 }
 \details{
 With a journal, only width, minimum resolution and preferred file types are

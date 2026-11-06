@@ -1,0 +1,120 @@
+---
+title: "Seat charts"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Seat charts}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4.5)
+```
+
+A seat chart draws one dot for each seat of a parliament, on rows of a half
+circle. `geom_parliament()` makes it. This guide draws the House of Commons
+after the 2024 election, and then Germany next to it.
+
+## A first chart
+
+Map `seats` to the number of seats and `fill` to the party. Both are needed.
+
+```{r first}
+library(ggpolsci)
+library(ggplot2)
+
+uk <- subset(elections_example, country == "GBR")
+
+# A bare theme with the legend at the bottom
+seat_theme <- theme_void() + theme(legend.position = "bottom")
+
+ggplot(uk, aes(seats = seats, fill = party)) +
+  geom_parliament() +
+  scale_fill_party(country = "GBR", name = "Party") +
+  seat_theme
+```
+
+The scale printed two messages. The first lists the parties it could not find:
+Independent, Speaker and TUV. The spelling is right: the independents and the Speaker are not parties,
+and the TUV has no Party Facts entry, so it is not in the table. Their seats are
+drawn in grey, and they still count. The second message is the readability check. It lists colors that
+look alike or are pale on white (it names the first five and
+counts the rest), and the
+[readable-figures guide](readable-figures.html) explains it. With so many small
+parties the list is long, so from here on we turn it off with `check = FALSE`.
+That hides the message, not the problem: the colors still look alike.
+
+By default the seats follow the order of the party names,
+alphabetically with capital letters first, so the order says nothing about
+politics.
+
+## From left to right
+
+`party_factor()` makes a factor whose levels run from the party with the lowest
+`left_right` score to the party with the highest. The score is ParlGov's, from 0
+(left) to 10 (right), and it orders parties within one country. A seat chart seats the parties
+in the order of the levels, from the left edge of the arc to the right edge.
+
+```{r left-right}
+uk$party <- party_factor(uk$party, country = "GBR")
+
+ggplot(uk, aes(seats = seats, fill = party)) +
+  geom_parliament() +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  seat_theme
+```
+
+Parties with no score, and values that match no party, come last, in alphabetical
+order. Here that is Independent, Speaker and TUV, so the grey seats sit at the
+right end. (`scale_fill_party(order = "left_right")` sorts the legend only. It
+does not move the seats.) The not-found message now comes twice, once from
+`party_factor()` and once from the scale. They say the same thing. Both look
+up the parties each time they run, so the message returns whenever you draw the
+plot again. Keep those rows: they are `r sum(uk$seats[is.na(uk$partyfacts_id)])`
+of the `r sum(uk$seats)` seats, and the majority line below needs them. The
+message is a reminder that those seats are grey.
+
+## The majority line
+
+`majority = TRUE` draws a dashed line at the middle of the half circle. As many
+seats lie to the left of it as to the right.
+
+```{r majority}
+ggplot(uk, aes(seats = seats, fill = party)) +
+  geom_parliament(majority = TRUE) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  seat_theme
+```
+
+Labour holds `r uk$seats[uk$party == "Lab"]` of `r sum(uk$seats)` seats. More
+than half is `r floor(sum(uk$seats) / 2) + 1`, so Labour has a majority on its
+own. In a chart with parties from the left edge, a group that ends on the line
+has a majority only if it holds more than half of all seats, so count them.
+
+## Two countries
+
+Use `facet_wrap()` for several parliaments. Every panel is laid out on its own.
+Give the scale both countries, and give `party_factor()` both too. With two
+countries, `party_factor()` sorts the parties of both by score in one list, so
+the legend mixes the countries. The order is not a ranking of the countries, and
+the scores of different countries are not comparable. Each panel seats its own
+parties in that order.
+
+```{r facets}
+both <- elections_example
+both$party <- party_factor(both$party, country = c("GBR", "DEU"))
+
+ggplot(both, aes(seats = seats, fill = party)) +
+  geom_parliament() +
+  facet_wrap(~ country,
+             labeller = as_labeller(c(GBR = "United Kingdom", DEU = "Germany"))) +
+  scale_fill_party(country = c("GBR", "DEU"), name = "Party", check = FALSE) +
+  seat_theme
+```
+
+The two not-found messages come again. Germany's one
+seat for the SSW, a party with no `left_right` score, sits at the right end of
+its half circle, where unscored parties go. Both countries share one legend, so
+the chart needs a color for each party of both. Lab and SPD are both red, but
+each sits in its own panel.
