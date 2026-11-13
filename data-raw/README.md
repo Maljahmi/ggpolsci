@@ -27,6 +27,21 @@ Party Facts IDs missing from the newest color files. Rows whose Wikidata item
 or Wikipedia color came back empty count as fetched and are not asked again,
 so the yearly update uses `refresh <- TRUE`.
 
+Pinned sources. Without a date, `01_fetch.R` downloads into
+`sources/<today>` and `02_build_review.R` reads the newest folder that holds
+every file. With a date, both use that folder only:
+`Rscript data-raw/01_fetch.R 2026-11-05 --no-fetch` downloads no table and
+fetches no color, so the folder is used as it is (it stops if the folder lacks a
+table, and a date without `--no-fetch` stops too); `Rscript
+data-raw/02_build_review.R 2026-11-05` reads that folder and ignores newer ones.
+To fetch colors, run `01_fetch.R` without a date: that writes a new dated folder. `02_build_review.R` records the
+folder it read in `sources/review_sources.txt`. The first pass on the 41
+unchecked countries was made and checked against `sources/2026-11-05`, and its
+apply step runs `Rscript data-raw/01_fetch.R 2026-11-05 --no-fetch` and
+`Rscript data-raw/02_build_review.R 2026-11-05`, so the folder is used exactly
+as the proposals were checked against it: the v1.0 rows of those countries are
+built from that folder. The first-pass self-check runs the same commands.
+
 The count printouts compare with the first build (2026-11-05). They only
 print; a count more than 10% away is flagged for a look at the rules.
 
@@ -126,7 +141,7 @@ The merge never overwrites checked work. The baseline is the existing sheet, els
 kept as they are (all 21 columns); their helper columns and flags are refreshed,
 and they stay even if the party left the universe. Every other row is rebuilt from
 the sources, so an edit to a row without `checked_on` is lost on the next run:
-fill in `checked_on` once you have checked a row. Before each run the old sheet is copied to `review/party_colors_review_previous.csv` (git-ignored), and the run warns with the rows that lost edits. Each run replaces that copy, so copy it elsewhere before running again if you need the lost edits. Rows are matched by Party Facts
+fill in `checked_on` once you have checked a row. Before each run the old sheet is copied to `review/party_colors_review_previous.csv` (git-ignored), and the run warns with the rows that lost edits. Each run replaces that copy, so copy it elsewhere before running again if you need the lost edits. Rows without `checked_on` whose Party Facts ID changed are listed apart: when `manual_links.csv` links their ParlGov ID, the run says so and nothing needs doing (the row now carries the linked party's names, years and Manifesto ID); otherwise it warns that the sources link them elsewhere now. Rows are matched by Party Facts
 ID, then ParlGov ID, then country and name. Flagged rows come first, then rows by
 country and `name_short`.
 
@@ -146,8 +161,9 @@ hand fixes for ParlGov parties:
 
 Each ParlGov ID may appear once. Save it from Excel as "CSV UTF-8". After a
 change, rerun `01_fetch.R` (it fetches colors for newly linked IDs) and then
-`02_build_review.R`. The rows whose note starts with "draft:" (three links and two drops of non-party aggregates, HRV 2191 and ROU 425) are drafts
-for Mohamed to confirm.
+`02_build_review.R`. The first six rows (four links, and two drops of non-party
+aggregates, HRV 2191 and ROU 425) are confirmed. The first-pass apply step adds
+the link fixes of each country Mohamed OKs below them.
 
 ## Yearly update (spec 7)
 

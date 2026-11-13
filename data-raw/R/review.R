@@ -62,6 +62,26 @@ source_dir <- function(src_root, files) {
        ". Run 01_fetch.R first.", call. = FALSE)
 }
 
+# The pinned folder src_root/<pin> (a date), which must hold every file in `files`.
+# Newer dated folders are not used; a message names them.
+pinned_dir <- function(src_root, pin, files) {
+  if (!grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", pin)) {
+    stop("A pinned source date is YYYY-MM-DD, not '", pin, "'.", call. = FALSE)
+  }
+  p <- file.path(src_root, pin)
+  miss <- files[!file.exists(file.path(p, files))]
+  if (length(miss)) {
+    stop("The pinned folder ", p, " lacks ", paste(miss, collapse = ", "),
+         ". Run 01_fetch.R ", pin, " first.", call. = FALSE)
+  }
+  d <- list.dirs(src_root, recursive = FALSE, full.names = FALSE)
+  newer <- d[grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", d) & d > pin]
+  if (length(newer)) {
+    message("Pinned to ", p, "; newer folder(s) not used: ", paste(newer, collapse = ", "))
+  }
+  p
+}
+
 # ParlGov's last parliament election with seats since 2000, per party
 parlgov_last_year <- function(election) {
   e <- election[election$election_type == "parliament", ]
@@ -279,9 +299,10 @@ same_cell <- function(a, b) {
 }
 
 # --- the merge -------------------------------------------------------------
-# draft: build_draft() output. base: baseline sheet (or NULL). Returns the
-# sheet with all columns, `.`-columns removed, unsorted flags set.
-merge_review <- function(draft, base, wd, wk, today_note = NULL) {
+# draft: build_draft() output. base: baseline sheet (or NULL). link_pg: ParlGov IDs
+# that manual_links.csv links (to tell link fixes from other rebuilt rows). Returns
+# the sheet with all columns, `.`-columns removed, unsorted flags set.
+merge_review <- function(draft, base, wd, wk, today_note = NULL, link_pg = character()) {
   n <- nrow(draft)
   info <- list(checked_kept = 0L, checked_orphans = 0L, unchecked_dropped = 0L,
                bad_dates = character(), dates_normalized = 0L)
@@ -305,8 +326,10 @@ merge_review <- function(draft, base, wd, wk, today_note = NULL) {
   }
   m <- if (is.null(chk)) rep(NA_integer_, n) else match_baseline(draft, chk)
 
-  # unchecked baseline rows are rebuilt; list the ones whose cells differ
-  info$lost <- character()
+  # unchecked baseline rows are rebuilt; list the ones whose cells differ. Rows whose
+  # Party Facts ID changed are listed apart: through a link in manual_links.csv
+  # (relinked, expected) or because the sources now link them elsewhere (other_pf).
+  info$lost <- info$relinked <- info$other_pf <- character()
   if (!is.null(base) && nrow(base) && any(!is_chk)) {
     unc <- base[!is_chk, , drop = FALSE]
     free <- which(is.na(m))
@@ -317,9 +340,17 @@ merge_review <- function(draft, base, wd, wk, today_note = NULL) {
       for (v in party_columns()) {
         diff_any <- diff_any | !same_cell(draft[[v]][free[ii]], unc[[v]][m2[ii]])
       }
-      d <- draft[free[ii][diff_any], , drop = FALSE]
-      info$lost <- paste(ifelse(is.na(d$country), "", d$country),
-                         ifelse(is_blank(d$name_short), d$name_english, d$name_short))
+      pf_new <- !same_cell(draft$partyfacts_id[free[ii]], unc$partyfacts_id[m2[ii]])
+      by_link <- pf_new & !is.na(draft$parlgov_id[free[ii]]) &
+        draft$parlgov_id[free[ii]] %in% as.character(link_pg)
+      lab <- function(k) {
+        d <- draft[free[ii][k], , drop = FALSE]
+        paste(ifelse(is.na(d$country), "", d$country),
+              ifelse(is_blank(d$name_short), d$name_english, d$name_short))
+      }
+      info$lost <- lab(diff_any & !pf_new)
+      info$relinked <- lab(by_link)
+      info$other_pf <- lab(pf_new & !by_link)
     }
   }
 
@@ -637,12 +668,12 @@ build_review <- function(src_root = "data-raw/sources",
                          fam_path = "data-raw/family_colors.csv",
                          ep_path = "data-raw/ep_group_colors.csv",
                          extdata_path = "inst/extdata/party_colors.csv",
-                         verbose = TRUE) {
+                         verbose = TRUE, pin = NULL) {
   say <- function(...) if (verbose) cat(..., "\n", sep = "")
   need <- c("partyfacts_core.csv", "partyfacts_external.csv", "parlgov_election.csv",
             "parlgov_party.csv", "wikidata_colors.csv", "wikipedia_colors.csv")
-  sdir <- source_dir(src_root, need)
-  say("Reading sources from ", sdir)
+  sdir <- if (is.null(pin)) source_dir(src_root, need) else pinned_dir(src_root, pin, need)
+  say("Reading sources from ", sdir, if (is.null(pin)) " (the newest complete folder)" else " (pinned)")
   core <- read_chr(file.path(sdir, "partyfacts_core.csv"))
   external <- read_chr(file.path(sdir, "partyfacts_external.csv"))
   election <- read_chr(file.path(sdir, "parlgov_election.csv"))
@@ -671,7 +702,8 @@ build_review <- function(src_root = "data-raw/sources",
     base <- read_chr(extdata_path)
     base_from <- extdata_path
   }
-  sheet <- merge_review(draft, base, wd, wk)
+  sheet <- merge_review(draft, base, wd, wk,
+                        link_pg = links$parlgov_id[links$action %in% "link"])
   info <- attr(sheet, "info")
   attr(sheet, "info") <- NULL
   if (length(info$bad_dates)) {
@@ -686,6 +718,24 @@ build_review <- function(src_root = "data-raw/sources",
               overwrite = TRUE)
   }
   write_review_csv(sheet, sheet_path)
+  # which source folder the sheet was built from (apply_rows.R checks it)
+  write_text_lf(paste0(basename(sdir), "\n"), file.path(src_root, "review_sources.txt"))
+  if (length(info$relinked)) {
+    k <- length(info$relinked)
+    more <- if (k > 20) paste0(", and ", k - 20, " more") else ""
+    message(k, " row(s) without checked_on now carry the Party Facts ID that manual_links.csv ",
+            "gives them, with that party's names, years and Manifesto ID: ",
+            paste(utils::head(info$relinked, 20), collapse = ", "), more,
+            ". This is what a link fix does; nothing to do.")
+  }
+  if (length(info$other_pf)) {
+    k <- length(info$other_pf)
+    more <- if (k > 20) paste0(", and ", k - 20, " more") else ""
+    warning(k, " row(s) without checked_on have another Party Facts ID than in the previous sheet, ",
+            "although manual_links.csv does not link them: ",
+            paste(utils::head(info$other_pf, 20), collapse = ", "), more,
+            ". The sources link their ParlGov party elsewhere now; check these rows.", call. = FALSE)
+  }
   if (length(info$lost)) {
     k <- length(info$lost)
     shown <- paste(utils::head(info$lost, 20), collapse = ", ")

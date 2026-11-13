@@ -1,9 +1,15 @@
 # Step 1 of the data build: download the party sources, decide which parties
 # are in the v1.0 table, and fetch Wikidata and Wikipedia colors.
-# Run from the package root:  Rscript data-raw/01_fetch.R
+# Run from the package root:
+#   Rscript data-raw/01_fetch.R              downloads into data-raw/sources/<today>
+#   Rscript data-raw/01_fetch.R 2026-11-05 --no-fetch
+#                                            pinned: uses data-raw/sources/2026-11-05 as it is,
+#                                            downloads no table and fetches no color (the
+#                                            first-pass apply order, offline runs and scratch
+#                                            checks); a pinned date without --no-fetch stops
 # Takes 15 to 30 minutes the first time; reruns fetch only what is missing.
 
-refresh <- FALSE   # TRUE: download and fetch everything again
+refresh <- FALSE   # TRUE: download and fetch everything again (not with a pinned date)
 
 stopifnot(file.exists("DESCRIPTION"), dir.exists("data-raw"))
 for (p in c("httr2", "jsonlite", "readr", "partycoloR", "pkgload")) {
@@ -12,10 +18,47 @@ for (p in c("httr2", "jsonlite", "readr", "partycoloR", "pkgload")) {
 source("data-raw/R/universe.R")
 source("data-raw/R/fetch_colors.R")
 
+args <- commandArgs(trailingOnly = TRUE)
+no_fetch <- "--no-fetch" %in% args
+pin <- setdiff(args, "--no-fetch")
+if (length(pin) > 1 || (length(pin) && (!grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", pin) ||
+                                         is.na(as.Date(pin, "%Y-%m-%d"))))) {
+  stop("Usage: Rscript data-raw/01_fetch.R [YYYY-MM-DD] [--no-fetch]", call. = FALSE)
+}
+pinned <- length(pin) == 1
+if (pinned && !no_fetch) {
+  stop("A pinned run changes nothing in its folder: add --no-fetch ",
+       "(Rscript data-raw/01_fetch.R ", pin, " --no-fetch). To fetch colors, run without a date; ",
+       "that writes a new dated folder.", call. = FALSE)
+}
+
+sources <- c(
+  partyfacts_core.csv = "https://partyfacts.herokuapp.com/download/core-parties-csv/",
+  partyfacts_external.csv = "https://partyfacts.herokuapp.com/download/external-parties-csv/",
+  parlgov_election.csv = "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv",
+  parlgov_party.csv = "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv"
+)
 today <- as.character(Sys.Date())
+folder <- if (pinned) pin else today   # the dated folder this run reads and writes
 src_root <- "data-raw/sources"
-src_dir <- file.path(src_root, today)
-dir.create(src_dir, recursive = TRUE, showWarnings = FALSE)
+src_dir <- file.path(src_root, folder)
+if (pinned) {
+  if (refresh) stop("refresh <- TRUE downloads again; it cannot be used with a pinned date.", call. = FALSE)
+  lack <- names(sources)[!file.exists(file.path(src_dir, names(sources)))]
+  if (length(lack)) {
+    stop("The pinned folder ", src_dir, " lacks ", paste(lack, collapse = ", "),
+         "; nothing was downloaded.", call. = FALSE)
+  }
+  cat("Pinned to", src_dir, ": no table is downloaded\n")
+  d <- list.dirs(src_root, recursive = FALSE, full.names = FALSE)
+  newer <- d[grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", d) & d > pin]
+  if (length(newer)) {
+    cat("CHECK: newer source folder(s)", paste(newer, collapse = ", "), "exist. 02_build_review.R",
+        pin, "ignores them; apply_rows.R stops until they are moved out of", src_root, "\n")
+  }
+} else {
+  dir.create(src_dir, recursive = TRUE, showWarnings = FALSE)
+}
 manifest_path <- file.path(src_root, "MANIFEST.csv")
 t0 <- Sys.time()
 
@@ -34,13 +77,7 @@ update_manifest <- function(file, url) {
   write_csv_lf(row[order(row$file), ], manifest_path)
 }
 
-# --- 1. download the four tables ---
-sources <- c(
-  partyfacts_core.csv = "https://partyfacts.herokuapp.com/download/core-parties-csv/",
-  partyfacts_external.csv = "https://partyfacts.herokuapp.com/download/external-parties-csv/",
-  parlgov_election.csv = "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv",
-  parlgov_party.csv = "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv"
-)
+# --- 1. download the four tables (never into a pinned folder) ---
 for (f in names(sources)) {
   path <- file.path(src_dir, f)
   if (file.exists(path) && !refresh) {
@@ -49,7 +86,7 @@ for (f in names(sources)) {
   }
   cat("Downloading", sources[[f]], "\n")
   download_file(sources[[f]], path)
-  update_manifest(file.path(today, f), sources[[f]])
+  update_manifest(file.path(folder, f), sources[[f]])
 }
 
 # --- 2. recent elections file: header only, never overwritten ---
@@ -100,6 +137,12 @@ gate("ParlGov seat-winners since 2000", cnt$parlgov_seat_winners, 592)
 gate("... linked to Party Facts", cnt$parlgov_linked, 532)
 gate("Six other countries", cnt$six_total, 123)
 
+if (no_fetch) {
+  cat("\n--no-fetch: no colors fetched; the color files in", src_dir, "are left as they are.\n")
+  cat("Run time:", format(round(difftime(Sys.time(), t0, units = "mins"), 1)), "\n")
+  quit(save = "no", status = 0)
+}
+
 # --- 4. colors for universe parties with a Wikipedia link in core ---
 ids <- sort(unique(uni$partyfacts_id[!is.na(uni$partyfacts_id)]))
 wp <- core[match(ids, as.integer(core$partyfacts_id)), c("partyfacts_id", "wikipedia")]
@@ -108,8 +151,13 @@ wp <- wp[!is.na(wp$wikipedia), ]
 names(wp)[2] <- "wikipedia_url"
 cat("Universe parties with a Wikipedia URL in core:", nrow(wp), "of", length(ids), "\n")
 
-# newest earlier color file, to carry over rows (reruns fetch only the rest)
+# newest earlier color file, to carry over rows (reruns fetch only the rest); a pinned run
+# uses only the pinned folder's own file
 newest <- function(fname) {
+  if (pinned) {
+    p <- file.path(src_dir, fname)
+    return(if (file.exists(p)) p else NA_character_)
+  }
   d <- sort(list.dirs(src_root, recursive = FALSE, full.names = FALSE), decreasing = TRUE)
   d <- d[grepl("^\\d{4}-\\d{2}-\\d{2}$", d) & file.exists(file.path(src_root, d, fname))]
   if (length(d)) file.path(src_root, d[1], fname) else NA_character_
@@ -143,7 +191,7 @@ if (nrow(todo)) {
 wd <- wd[key(wd) %in% key(wp), ]
 wd <- wd[order(wd$partyfacts_id), ]
 write_csv_lf(wd, file.path(src_dir, "wikidata_colors.csv"))
-update_manifest(file.path(today, "wikidata_colors.csv"),
+update_manifest(file.path(folder, "wikidata_colors.csv"),
                 "https://www.wikidata.org/w/api.php (wbgetentities, property P465)")
 
 # 4b. Wikipedia infobox colors (partycoloR); non-English pages give NA
@@ -157,7 +205,7 @@ if (nrow(todo)) {
   wk$fetched_on <- as.character(wk$fetched_on)
   write_csv_lf(wk, file.path(src_dir, "wikipedia_colors.csv"))
 }
-update_manifest(file.path(today, "wikipedia_colors.csv"),
+update_manifest(file.path(folder, "wikipedia_colors.csv"),
                 "https://en.wikipedia.org (infobox colors via partycoloR::get_party_color)")
 
 # --- 5. summary ---
