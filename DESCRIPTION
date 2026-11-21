@@ -4,8 +4,12 @@ Version: 0.0.0.9000
 Authors@R:
     person("Mohamed", "Aljahmi", , "maljahmi00@gmail.com", role = c("aut", "cre", "cph"))
 Description: A checked table of party colors keyed by Party Facts IDs, color
-    scales for ggplot2, seat charts, a figure theme, readability checks and
-    citation text for political science figures.
+    scales for 'ggplot2', seat charts, a figure theme, readability checks and
+    citation text for political science figures. Party identifiers follow
+    Party Facts (Döring and Regel 2019) <doi:10.1177/1354068818820671>;
+    families and left-right scores come from ParlGov (Döring and Manow
+    2024) <doi:10.7910/DVN/2VZ5ZC>. The color-blind simulation follows
+    Machado, Oliveira and Fernandes (2009) <doi:10.1109/TVCG.2009.113>.
 License: MIT + file LICENSE
 URL: https://github.com/Maljahmi/ggpolsci
 BugReports: https://github.com/Maljahmi/ggpolsci/issues
@@ -30,7 +34,7 @@ Suggests:
     knitr,
     patchwork,
     rmarkdown,
-    testthat (>= 3.0.0),
+    testthat (>= 3.1.7),
     vdiffr,
     withr
 Config/roxygen2/version: 8.1.0

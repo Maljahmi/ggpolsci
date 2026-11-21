@@ -8,7 +8,7 @@ test_that("the scale maps parties to their colors", {
   ld <- ggplot2::layer_data(bars(gbr, country = "GBR", check = FALSE))
   expect_equal(ld$fill[order(ld$x)], c("#E4003B", "#0087DC", "#FAA61A", "#02A95B", "#FDF38E"))
   expect_s3_class(scale_colour_party(), "ScaleDiscrete")
-  vdiffr::expect_doppelganger("party-scale-bars", bars(gbr, country = "GBR", check = FALSE))
+  expect_doppelganger_skip("party-scale-bars", bars(gbr, country = "GBR", check = FALSE))
 })
 test_that("NA and unknown values get the unknown color; unused levels are skipped", {
   local_party_table()
@@ -107,7 +107,7 @@ test_that("twenty or more parties still give one capped message", {
   expect_equal(lengths(regmatches(msgs, gregexpr("look alike", msgs))), 5)
 })
 
-# ---- fix round 1 ----
+# ---- readability message ----
 test_that("a pair that is close in normal vision is named for normal vision", {
   p <- color_problems(c(Lab = "#E4003B", SPD = "#E3000F"))
   expect_equal(p$vision, "normal")
@@ -239,4 +239,26 @@ test_that("the not-found ending can be replaced, and the ID hint is for parties 
   msgs <- testthat::capture_messages(ggplot2::ggplot_build(p))
   expect_match(msgs, "scale_fill_family(): 1 party not found: 123. Use family names.", fixed = TRUE)
   expect_no_match(msgs, "partyfacts")
+})
+
+test_that("add_party_colors() reads country per row only for a column of data", {
+  local_party_table()
+  three <- data.frame(p = c("Lab", "Con", "SPD"))
+  two <- data.frame(p = c("Lab", "SPD"))
+  a <- add_party_colors(three, p, country = c("DEU", "GBR"))$party_color
+  expect_equal(a, party_colors(c("Lab", "Con", "SPD"), country = c("DEU", "GBR")) |> unname())
+  b <- add_party_colors(two, p, country = c("DEU", "GBR"))$party_color
+  expect_equal(b, party_colors(c("Lab", "SPD"), country = c("DEU", "GBR")) |> unname())
+  expect_false(any(b == "#999999"))
+  two$iso <- c("GBR", "DEU")
+  expect_equal(add_party_colors(two, p, country = iso)$party_color,
+               party_colors(c("Lab", "SPD"), country = c("GBR", "DEU")) |> unname())
+})
+
+test_that("add_party_colors() reads .data$col and .data[[\"col\"]] per row", {
+  local_party_table()
+  two <- data.frame(p = c("Lab", "SPD"), iso = c("GBR", "DEU"))
+  want <- party_colors(c("Lab", "SPD"), country = c("GBR", "DEU")) |> unname()
+  expect_equal(add_party_colors(two, p, country = .data$iso)$party_color, want)
+  expect_equal(add_party_colors(two, p, country = .data[["iso"]])$party_color, want)
 })

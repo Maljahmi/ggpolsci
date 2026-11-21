@@ -10,3 +10,7 @@ file,url,downloaded_on,bytes,md5
 2026-11-05/partyfacts_external.csv,https://partyfacts.herokuapp.com/download/external-parties-csv/,2026-11-05,6380932,d23859f5677007afc16a3ee7459db259
 2026-11-05/wikidata_colors.csv,"https://www.wikidata.org/w/api.php (wbgetentities, property P465)",2026-11-05,57818,b071dfb24f070c6311b6c8dc560e8f64
 2026-11-05/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-05,50566,ae22cf84a7b3b15eef35b24d873ff347
+releases/parlgov2024_view_election.tab,https://dataverse.harvard.edu/api/access/datafile/10437092,2026-11-20,1243626,a2d77d71d69b9e6a3adecc7dd700a5bc
+releases/parlgov2024_view_party.tab,https://dataverse.harvard.edu/api/access/datafile/10437089,2026-11-20,283618,ec07a5d77624ebe6e2415289ba65c315
+releases/partyfacts2023_core-parties.tab,https://dataverse.harvard.edu/api/access/datafile/7675615,2026-11-20,1639902,879d3fe33c37ea407f1429373adab5fe
+releases/partyfacts2023_external-parties.csv,https://dataverse.harvard.edu/api/access/datafile/7675616,2026-11-20,9122082,67819915af6ad69450ef09f20f9ac368

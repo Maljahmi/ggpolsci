@@ -90,6 +90,9 @@ seat_layout <- function(n_total, rows = NULL, fn = "parliament_layout") {
   y[abs(y) < 1e-12] <- 0
   gap <- pi * sum(r) / n_total
   dot <- 0.45 * (if (R == 1) gap else min(0.6 / (R - 1), gap))
+  # 1 or 2 seats would get dots as wide as the half circle; keep them no
+  # larger than the dots of 3 seats, which is the layout's smallest case here
+  dot <- min(dot, 0.45 * pi / 3)
   list(x = x, y = y, row = row, dot = dot)
 }
 
@@ -130,13 +133,14 @@ StatParliament <- ggplot2::ggproto("StatParliament", ggplot2::Stat,
     }
     out <- data.frame(
       x = lay$x, y = lay$y, fill = out_fill, group = group, row = lay$row,
-      radius = lay$dot,
+      seat = seq_along(group), radius = lay$dot,
       xmin = lay$x - lay$dot, xmax = lay$x + lay$dot,
       ymin = lay$y - lay$dot, ymax = lay$y + lay$dot,
       stringsAsFactors = FALSE
     )
     # other mapped aesthetics (colour, alpha, ...) come from each party's first row
-    extra <- setdiff(names(data), c("seats", "fill", "PANEL", "group", "x", "y"))
+    extra <- setdiff(names(data), c("seats", "fill", "PANEL", "group", "x", "y",
+                                       "seat"))
     first <- match(seq_along(lev), idx)
     for (col in extra) {
       out[[col]] <- data[[col]][first[group]]
@@ -177,17 +181,21 @@ draw_key_parliament <- function(data, params, size) {
   fill <- rlang::`%||%`(data$fill, "grey50")
   grid::circleGrob(
     r = grid::unit(0.38, "snpc"),
-    gp = grid::gpar(col = rlang::`%||%`(data$colour, NA),
+    gp = grid::gpar(col = rlang::`%||%`(data$colour, "white"),
                     fill = ggplot2::alpha(fill, rlang::`%||%`(data$alpha, NA)),
-                    lwd = rlang::`%||%`(data$linewidth, 0.5) * ggplot2::.pt)
+                    lwd = rlang::`%||%`(data$linewidth, 0.2) * ggplot2::.pt)
   )
 }
 
 #' @noRd
 GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
   required_aes = c("x", "y"),
-  default_aes = ggplot2::aes(fill = "grey50", colour = NA, alpha = NA,
-                             linewidth = 0.5),
+  # a thin white outline keeps neighboring dots apart, also when two parties
+  # have like colors or turn the same gray; size is the text size of the
+  # majority label, a little smaller than the theme's text
+  default_aes = ggplot2::aes(fill = "grey50", colour = "white", alpha = NA,
+                             linewidth = 0.2,
+                             size = ggplot2::from_theme(0.8 * fontsize)),
   draw_key = draw_key_parliament,
 
   draw_panel = function(data, panel_params, coord, majority = FALSE) {
@@ -195,6 +203,11 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
       cli::cli_abort(paste0("geom_parliament(): needs a Cartesian coord, ",
                             "such as coord_cartesian() or coord_fixed()."),
                      call = NULL)
+    }
+    if (inherits(coord, "CoordFlip")) {
+      cli::cli_abort(paste0("geom_parliament(): does not work with ",
+                            "coord_flip(). Use coord_cartesian() or ",
+                            "coord_fixed()."), call = NULL)
     }
     if (nrow(data) == 0) return(grid::nullGrob())
     xr <- panel_params$x.range
@@ -208,14 +221,84 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
       gp = grid::gpar(fill = ggplot2::alpha(data$fill, data$alpha),
                       col = data$colour, lwd = data$linewidth * ggplot2::.pt)
     )
-    if (!isTRUE(majority)) return(dots)
-    top <- max(data$y) + max(data$radius)
-    line <- coord$transform(data.frame(x = c(0, 0), y = c(0, top)), panel_params)
-    seg <- grid::segmentsGrob(line$x[1], line$y[1], line$x[2], line$y[2],
-                              gp = grid::gpar(col = "grey30", lty = 2, lwd = 1))
-    grid::grobTree(dots, seg)
+    if (isFALSE(majority)) return(dots)
+    grid::grobTree(dots, majority_grob(data, panel_params, coord, majority))
   }
 )
+
+# Seats needed: more than half for TRUE, at least that share for a share
+# below 1, or the number itself
+majority_seats <- function(majority, total) {
+  if (isTRUE(majority)) return(floor(total / 2) + 1)
+  if (majority < 1) return(max(1, ceiling(majority * total - 1e-9)))
+  round(majority)
+}
+
+# Where the majority line goes in one panel: the seat that reaches the
+# majority, counted in seat order from the left end of the arc, the line's
+# angle and its inner and outer ends (in data units from the center). A
+# threshold of half the seats or fewer is not a majority, so its label says
+# "Threshold" instead.
+majority_spec <- function(data, majority) {
+  total <- max(data$seat)
+  need <- majority_seats(majority, total)
+  if (need > total) {
+    msg <- paste0("geom_parliament(): `majority` is ", need, " seats, more ",
+                  "than the ", total, " seats in a panel.")
+    cli::cli_abort("{msg}", call = NULL)
+  }
+  at <- which(data$seat == need)[1]
+  dist <- sqrt(data$x^2 + data$y^2)
+  dot <- max(data$radius)
+  list(need = need, total = total, at = at,
+       angle = atan2(data$y[at], data$x[at]),
+       inner = max(0, min(dist, 0.4) - dot), outer = max(dist) + dot,
+       label = paste0(if (2 * need > total) "Majority" else "Threshold",
+                      ": ", need, " of ", total))
+}
+
+# A dashed line through the seat that reaches the majority, and a label such
+# as "Majority: 326 of 650" at the bottom of the half circle
+majority_grob <- function(data, panel_params, coord, majority) {
+  m <- majority_spec(data, majority)
+  dist <- sqrt(data$x^2 + data$y^2)
+  dot <- max(data$radius)
+  ends <- coord$transform(data.frame(x = c(m$inner, m$outer) * cos(m$angle),
+                                     y = c(m$inner, m$outer) * sin(m$angle)),
+                          panel_params)
+  # a white band under the dashes keeps the line visible on dark colors
+  band <- grid::segmentsGrob(ends$x[1], ends$y[1], ends$x[2], ends$y[2],
+                             gp = grid::gpar(col = "white", lwd = 3.5))
+  seg <- grid::segmentsGrob(ends$x[1], ends$y[1], ends$x[2], ends$y[2],
+                            gp = grid::gpar(col = "grey20", lty = 2, lwd = 1.2))
+  # the label sits in the empty middle; the room is the inner row's width
+  base <- min(data$y) - dot
+  side <- 0.75 * (min(dist) - dot)
+  spot <- coord$transform(data.frame(x = c(0, -side, side), y = base),
+                          panel_params)
+  label <- grid::gTree(
+    text = m$label, x = spot$x[1], y = spot$y[1],
+    room = abs(spot$x[3] - spot$x[2]),
+    fontsize = data$size[m$at] * ggplot2::.pt, cl = "ggpolsci_majority_label"
+  )
+  grid::grobTree(band, seg, label)
+}
+
+# Draw the label on one line, or on two ("Majority:" above "326 of 650") when
+# one line is wider than the room in the middle of the half circle
+#' @exportS3Method grid::makeContent
+makeContent.ggpolsci_majority_label <- function(x) {
+  gp <- grid::gpar(col = "grey20", fontsize = x$fontsize)
+  wide <- grid::convertWidth(grid::grobWidth(grid::textGrob(x$text, gp = gp)),
+                             "inches", valueOnly = TRUE)
+  room <- grid::convertWidth(grid::unit(x$room, "npc"), "inches",
+                             valueOnly = TRUE)
+  text <- if (wide <= room) x$text else sub(": ", ":\n", x$text, fixed = TRUE)
+  grid::setChildren(x, grid::gList(grid::textGrob(
+    text, x = grid::unit(x$x, "npc"), y = grid::unit(x$y, "npc"),
+    hjust = 0.5, vjust = 0, gp = gp
+  )))
+}
 
 #' Seat charts: one dot per seat on a half circle
 #'
@@ -242,7 +325,7 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
 #' about a coord already present. A coord without `ratio = 1` stretches the
 #' half circle; the dots stay round and do not overlap. The coord must be
 #' Cartesian, such as [ggplot2::coord_cartesian()] or [ggplot2::coord_fixed()];
-#' `coord_polar()` is an error. With facets, keep the scales fixed: free scales
+#' `coord_polar()` and `coord_flip()` are errors. With facets, keep the scales fixed: free scales
 #' need a coord without a fixed ratio, which stretches the half circle.
 #'
 #' @section Facets, repeated rows and checks:
@@ -260,19 +343,55 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
 #' Other mapped aesthetics, such as `colour`, `alpha` or `linewidth`, are
 #' taken from each party's first row in the panel.
 #'
+#' @section Majority line:
+#' `majority = TRUE` marks where a majority is reached. A majority is more
+#' than half of the seats: `floor(seats / 2) + 1`, so 326 of 650. Count that
+#' many seats in seat order, from the left end of the arc; a dashed line
+#' across the rows runs through the last of them, and a label such as
+#' "Majority: 326 of 650" sits at the bottom of the half circle. Seats are
+#' ordered by angle, so the line is at the middle when a middle seat reaches
+#' the majority, and just right of it otherwise. Seats at the same angle count
+#' from the inner row out, so when several seats sit on the line, the label
+#' tells you how far to count: parties seated together from the left edge have
+#' a majority when they hold at least that many seats.
+#'
+#' A number sets another threshold, labeled the same way: a number of seats
+#' (`majority = 434`) or a share between 0 and 1 (not 1), rounded up to whole
+#' seats (`majority = 2/3` gives 434 of 650). A threshold of half the seats or
+#' fewer is not a majority, so its label says "Threshold", for example
+#' "Threshold: 325 of 650" for `majority = 0.5`. `majority = 1` is an error,
+#' because it would mean one seat, not all seats. With facets, each panel gets
+#' its own line and label. A threshold above a panel's seats is an error. The label is
+#' 0.8 times the theme's text size; set `size` to change it.
+#'
+#' @section Same name in ggpol:
+#' The ggpol package also has a function called `geom_parliament()`. If you
+#' load both packages, the one attached last hides the other. Call
+#' `ggpolsci::geom_parliament()` to be sure you get this one.
+#'
+#' @section Dot outline:
+#' Each dot has a thin white outline (`colour = "white"`, `linewidth = 0.2`),
+#' and so has the legend key. It keeps neighboring dots apart where two
+#' parties meet, also when their colors look alike or print as the same gray,
+#' and it stays thin enough for a 650-seat chart 3.5 inches wide. On a white
+#' background the outline looks like a small gap. On a gray or dark
+#' background, set `colour` to the background color. Use `colour = NA` for no
+#' outline, or `colour = "grey25"` for a dark one around pale colors.
+#'
 #' @inheritParams ggplot2::geom_point
 #' @param ... Other arguments passed on to the layer, such as `colour` (the dot
-#'   outline) or `alpha`. The layer arguments `na.rm` (default `FALSE`),
+#'   outline, white by default; `NA` for none), `linewidth` (the outline width,
+#'   0.2 by default), `alpha` or `size` (the text size of the majority label,
+#'   in mm as in [ggplot2::geom_text()]). The layer arguments `na.rm` (default `FALSE`),
 #'   `show.legend` (default `NA`), `inherit.aes` (default `TRUE`) and
 #'   `key_glyph` (default `NULL`) work as in other layers.
 #' @param rows The number of rows of dots: one whole number of 1 or more. The
 #'   default depends on the total number of seats; see [parliament_layout()].
-#' @param majority If `TRUE`, draw a dashed vertical line at the middle of the
-#'   half circle. The line marks the middle: as many seats lie left of it as
-#'   right of it. In each row with an odd number of seats, one seat sits on the
-#'   line; these are the middle seats. Parties seated together from the left
-#'   edge have a majority only if they hold more than half of all seats, so a
-#'   group that ends on the line may or may not have one. Count its seats.
+#' @param majority `TRUE` draws a dashed line where a majority (more than
+#'   half of the seats) is reached, with a label such as "Majority: 326 of
+#'   650". A number of seats, or a share between 0 and 1 (not 1) such as
+#'   `2/3`, sets another threshold. `FALSE` (the default) draws no line. See the section
+#'   "Majority line".
 #' @return A list of a ggplot2 layer and a coord, which `+` adds to a plot.
 #' @seealso [parliament_layout()], [party_factor()], [scale_fill_party()]
 #' @examples
@@ -293,10 +412,7 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
 geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
                             majority = FALSE) {
   rows <- check_rows(rows, "geom_parliament")
-  if (!is.logical(majority) || length(majority) != 1L || is.na(majority)) {
-    cli::cli_abort("geom_parliament(): `majority` must be TRUE or FALSE.",
-                   call = NULL)
-  }
+  majority <- check_majority(majority)
   dots <- rlang::list2(...)
   pick <- function(name, default) {
     if (name %in% names(dots)) dots[[name]] else default
@@ -314,4 +430,31 @@ geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
     params = c(list(rows = rows, majority = majority, na.rm = na.rm), dots)
   )
   list(layer, ggplot2::coord_cartesian(ratio = 1, default = TRUE))
+}
+
+# TRUE, FALSE, a whole number of seats (2 or more) or a share between 0 and 1
+# (not 1)
+check_majority <- function(majority) {
+  if (is.logical(majority) && length(majority) == 1L && !is.na(majority)) {
+    return(majority)
+  }
+  ok <- is.numeric(majority) && length(majority) == 1L &&
+    is.finite(majority) && majority > 0 &&
+    (majority < 1 || abs(majority - round(majority)) < 1e-8)
+  if (!ok) {
+    cli::cli_abort(c(paste0("geom_parliament(): `majority` must be TRUE, ",
+                            "FALSE, a number of seats or a share between 0 ",
+                            "and 1 (not 1)."),
+                     i = "For a two-thirds majority, use `majority = 2/3`."),
+                   call = NULL)
+  }
+  if (majority == 1) {
+    cli::cli_abort(c(paste0("geom_parliament(): `majority = 1` would be one ",
+                            "seat, not all seats."),
+                     i = paste0("Use `majority = TRUE` for a majority, a ",
+                                "number of seats, or a share below 1 such as ",
+                                "`2/3`.")),
+                   call = NULL)
+  }
+  as.numeric(majority)
 }

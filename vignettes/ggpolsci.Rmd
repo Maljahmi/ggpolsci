@@ -59,7 +59,9 @@ p
 ```
 
 ```{r snp-number, include = FALSE}
-# The contrast the message prints, read from the message itself
+# The contrast the message prints, read from the message itself. The message
+# was shown above and comes once per session, so ask for it again.
+old <- options(rlib_message_verbosity = "verbose")
 msgs <- character()
 withCallingHandlers(
   invisible(ggplot_build(p)),
@@ -67,6 +69,7 @@ withCallingHandlers(
     msgs <<- c(msgs, conditionMessage(m))
     invokeRestart("muffleMessage")
   })
+options(old)
 snp_contrast <- regmatches(msgs, regexec("SNP is pale on white \\(contrast ([0-9.]+)\\)", msgs))
 snp_contrast <- Filter(length, snp_contrast)[[1]][2]
 ```
@@ -75,14 +78,17 @@ snp_contrast <- Filter(length, snp_contrast)[[1]][2]
 
 ## The message about SNP
 
-The scale printed a message. `scale_fill_party()` checks, every time the plot is
+The scale printed a message. `scale_fill_party()` checks, when the plot is
 drawn, that the colors on the plot can be told apart. Here it found that the
 color of the Scottish National Party (SNP) is pale on a white background (a
 contrast of `r snp_contrast`; the check flags anything below 1.5). That is a note to
 you, not an error: the chart is drawn. The bar is a pale yellow and still
 visible, but it would be faint in print. The
 [readable-figures guide](readable-figures.html) explains the check and what
-you can do about it, such as labeling the bar directly.
+you can do about it, such as labeling the bar directly. Each message is shown
+once per session, so drawing the same plot again stays quiet. A message hidden with `suppressMessages()` or the chunk option
+`message = FALSE` also counts as shown; `options(rlib_message_verbosity =
+"verbose")` shows each message every time.
 
 ## Matching parties
 
@@ -106,14 +112,16 @@ file.exists(f)
 unlink(f)
 ```
 
-The SNP message came again. `save_figure()` draws the plot once more, so the scale
-checks the colors once more. It is the same message as above.
+The SNP message did not come again. `save_figure()` draws the plot once more, and
+the scale checks the colors once more, but the message is the same as above, and
+each message is shown once per session.
 
 ## Cite the colors
 
 `cite_party_colors()` writes one sentence for a figure note: the package
 version, how many parties the plot shows, where their colors come from and when
-they were checked.
+they were checked. A second sentence names Party Facts and ParlGov, the sources
+of the party IDs, names, families and left-right scores.
 
 ```{r cite}
 cite_party_colors(p)

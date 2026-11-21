@@ -250,6 +250,49 @@ order_party_table <- function(x) {
   x[order(x$country, x$name_short, x$partyfacts_id, method = "radix"), , drop = FALSE]
 }
 
+# --- Year check and the shipped side files ---------------------------------
+
+# The latest year each party won seats, from ParlGov parliament elections
+# (by parlgov_id) and recent_elections.csv (by partyfacts_id). Returns a data
+# frame with partyfacts_id, parlgov_id and won (the year), one row per source.
+seat_win_years <- function(election, recent) {
+  e <- election[election$election_type == "parliament" &
+                  suppressWarnings(as.numeric(election$seats)) > 0, , drop = FALSE]
+  e <- e[!is.na(e$party_id), , drop = FALSE]
+  r <- recent[suppressWarnings(as.numeric(recent$seats)) > 0 &
+                !is_blank(recent$partyfacts_id), , drop = FALSE]
+  yr <- function(d) as.integer(substr(d, 1, 4))
+  a <- if (nrow(e)) tapply(yr(e$election_date), e$party_id, max) else integer()
+  b <- if (nrow(r)) tapply(yr(r$election_date), trimws(r$partyfacts_id), max) else integer()
+  list(parlgov = a, partyfacts = b)
+}
+
+# A party whose year_last is before a year it won seats has a wrong year_last,
+# unless its notes say why the year is kept ("year_last <year> kept: ...").
+year_last_problems <- function(tbl, wins) {
+  w1 <- wins$parlgov[as.character(tbl$parlgov_id)]
+  w2 <- wins$partyfacts[as.character(tbl$partyfacts_id)]
+  won <- suppressWarnings(pmax(as.integer(w1), as.integer(w2), na.rm = TRUE))
+  kept <- !is.na(tbl$notes) & grepl("year_last [0-9]{4} kept", tbl$notes)
+  bad <- which(!is.na(tbl$year_last) & !is.na(won) & won > tbl$year_last & !kept)
+  sprintf("%s, %s: year_last %s, but the party won seats in %s (leave year_last empty if the party still exists, or say in notes 'year_last %s kept: <why>')",
+          tbl$country[bad], tbl$name_short[bad], tbl$year_last[bad], won[bad], tbl$year_last[bad])
+}
+
+# The parties not in the table, for users: the deferred rows of the sheet and
+# the seat-winning parties that have no Party Facts entry and so no row at all.
+not_covered_table <- function(deferred, missing) {
+  d <- data.frame(country = deferred$country, name_short = deferred$name_short,
+                  name_english = deferred$name_english,
+                  partyfacts_id = deferred$partyfacts_id,
+                  reason = trimws(sub("^\\s*defer:\\s*", "", deferred$notes,
+                                      ignore.case = TRUE)),
+                  stringsAsFactors = FALSE)
+  m <- missing[c("country", "name_short", "name_english", "partyfacts_id", "reason")]
+  out <- rbind(d, m)
+  out[order(out$country, out$name_short, method = "radix"), , drop = FALSE]
+}
+
 # Run the whole freeze. All paths are arguments so a test can write elsewhere.
 # `data_dir`: where the .rda files go; `extdata_dir`: party_colors.csv;
 # `review_dir`: color_changes.md and deferred.csv.
@@ -257,7 +300,8 @@ run_freeze <- function(draft = FALSE,
                        sheet_path = "data-raw/review/party_colors_review.csv",
                        small_dir = "data-raw",
                        data_dir = "data", extdata_dir = "inst/extdata",
-                       review_dir = "data-raw/review") {
+                       review_dir = "data-raw/review",
+                       src_root = "data-raw/sources") {
   sheet <- read_chr(sheet_path)
   sheet$.row <- seq_len(nrow(sheet)) + 1L
   cat("Review sheet:", nrow(sheet), "rows\n")
@@ -268,6 +312,11 @@ run_freeze <- function(draft = FALSE,
   v <- validate_party_table(tbl, countries = v1_countries(), draft = draft,
                             families = trimws(fam))
   problems <- c(problems, v)
+  wins <- seat_win_years(read_parlgov("election", src_root),
+                         read_recent(file.path(small_dir, "recent_elections.csv")))
+  problems <- c(problems, year_last_problems(tbl, wins))
+  missing_pf <- read_chr(file.path(small_dir, "not_covered_extra.csv"))
+  hand <- read_chr(file.path(small_dir, "family_by_hand.csv"))
 
   small <- list()
   for (nm in names(small_specs)) {
@@ -323,6 +372,13 @@ run_freeze <- function(draft = FALSE,
   def_path <- file.path(review_dir, "deferred.csv")
   readr::write_excel_csv(pt$deferred, def_path, na = "", eol = "\n")
   written <- c(written, sprintf("%s (%d rows)", def_path, nrow(pt$deferred)))
+  nc <- not_covered_table(pt$deferred, missing_pf)
+  nc_path <- file.path(extdata_dir, "not_covered.csv")
+  write_csv_lf(nc, nc_path)
+  written <- c(written, sprintf("%s (%d rows)", nc_path, nrow(nc)))
+  ev_path <- file.path(extdata_dir, "family_evidence.csv")
+  write_csv_lf(hand, ev_path)
+  written <- c(written, sprintf("%s (%d rows)", ev_path, nrow(hand)))
 
   cat(if (draft) "DRAFT freeze: only rows with checked_on, so the data is not complete.\n"
       else "Freeze complete.\n")

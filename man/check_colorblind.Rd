@@ -11,15 +11,32 @@ check_colorblind(plot = ggplot2::last_plot())
 drawn. A patchwork figure needs the patchwork package.}
 }
 \value{
-The four panels as a grid graphics tree, invisibly. The panels are
-its children, named \code{as_is}, \code{deutan}, \code{protan} and \code{tritan}.
+The five panels as a grid graphics tree, invisibly. The panels are
+its children, named \code{as_is}, \code{deutan}, \code{protan}, \code{tritan} and
+\code{grayscale}. They are laid out in two rows of three.
 }
 \description{
-Draws four copies of a plot on the current graphics device: as is, and as
-seen with deuteranopia, protanopia and tritanopia. Use it to see whether
-the party colors can still be told apart.
+Draws five copies of a plot on the current graphics device: as is, as seen
+with deuteranopia, protanopia and tritanopia, and in grayscale, as a black
+and white print shows it. Use it to see whether the party colors can still
+be told apart.
 }
 \details{
+The grayscale panel turns each color into the gray of the same lightness
+(CIELAB L*). Two colors with about the same lightness become the same gray,
+even when they look very different in color: Labour red and Conservative
+blue are an example. The party scales do not check grayscale, because
+most sets of party colors would fail. \code{\link[=save_figure]{save_figure()}} checks it for
+journals that ask for figures that read in grayscale; see its section on
+the grayscale check.
+
+The readability message of the party scales comes once per session for
+each distinct problem (a message hidden with \code{suppressMessages()} or the
+knitr chunk option \code{message = FALSE} also counts as shown; set
+\code{options(rlib_message_verbosity = "verbose")} to see it again). To turn it
+off for every scale, use \code{options(ggpolsci.check = FALSE)}; this also turns
+off the grayscale check of \code{\link[=save_figure]{save_figure()}}.
+
 The plot is built once, and each panel recolors the line, fill and text
 colors of the built plot, including the colors of the theme and of images
 made of colors (such as \code{\link[ggplot2:geom_raster]{ggplot2::geom_raster()}}). Messages given while
@@ -36,6 +53,10 @@ differences that milder color blindness does not.
 complete dichromacy. That is the cautious choice: most color-blind
 readers see more difference than the preview shows.
 \item Tritanopia is shown but is not used in the warnings of the party scales.
+\item The grayscale panel uses lightness only (CIELAB L*). A printer or a
+grayscale conversion in other software can give different grays, so a
+pair close to the cutoff of \code{\link[=save_figure]{save_figure()}} may pass in one and fail in
+another.
 \item The panels show colors only, so shapes, labels and line types still help
 readers more than the preview suggests.
 \item Images made of colors, such as the tiles of \code{\link[ggplot2:geom_raster]{ggplot2::geom_raster()}} and

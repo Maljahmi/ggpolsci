@@ -16,6 +16,41 @@ read_chr <- function(path) {
                   check.names = FALSE)
 }
 
+# ParlGov comes from the ParlGov 2024 Release on Harvard Dataverse (Holger
+# Doring and Philip Manow, CC0 1.0, doi:10.7910/DVN/2VZ5ZC), not from the
+# changing development files on parlgov.org. The two files are kept in
+# data-raw/sources/releases/ and checked by md5, so every build reads the
+# same release.
+parlgov_release <- data.frame(
+  which = c("party", "election"),
+  file = c("parlgov2024_view_party.tab", "parlgov2024_view_election.tab"),
+  url = c("https://dataverse.harvard.edu/api/access/datafile/10437089",
+          "https://dataverse.harvard.edu/api/access/datafile/10437092"),
+  md5 = c("ec07a5d77624ebe6e2415289ba65c315", "a2d77d71d69b9e6a3adecc7dd700a5bc"),
+  stringsAsFactors = FALSE
+)
+
+# Read one ParlGov release file ("party" or "election") with every column as
+# character. Dataverse writes tab-separated text with \" inside quotes. Only
+# empty fields are missing, as in read_chr().
+read_parlgov <- function(which, src_root = "data-raw/sources") {
+  r <- parlgov_release[parlgov_release$which == which, ]
+  path <- file.path(src_root, "releases", r$file)
+  if (!file.exists(path)) {
+    stop("Missing ", path, ". Download it from ", r$url,
+         " (ParlGov 2024 Release, doi:10.7910/DVN/2VZ5ZC).", call. = FALSE)
+  }
+  if (!identical(unname(tools::md5sum(path)), r$md5)) {
+    stop(path, " is not the ParlGov 2024 Release file (its md5 differs).",
+         call. = FALSE)
+  }
+  x <- readr::read_delim(path, delim = "\t", na = "", trim_ws = FALSE,
+                         col_types = readr::cols(.default = "c"),
+                         escape_backslash = TRUE, escape_double = FALSE,
+                         progress = FALSE)
+  as.data.frame(x, stringsAsFactors = FALSE)
+}
+
 # Read recent_elections.csv; a header-only file gives a zero-row frame.
 read_recent <- function(path) {
   x <- read_chr(path)

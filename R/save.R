@@ -11,7 +11,9 @@
 #'
 #' With a journal, only width, minimum resolution and preferred file types are
 #' applied. Font and color advice in `journal_specs` is not applied; the
-#' function tells you when a journal has some.
+#' function tells you when a journal has some. For journals that ask for
+#' figures that read in grayscale, the colors are checked; see the section on
+#' the grayscale check.
 #'
 #' @param plot A ggplot. The default is the last plot drawn.
 #' @param file File name, with an extension such as `.pdf`, `.png` or `.tiff`.
@@ -29,6 +31,36 @@
 #' can run past the edge of a 3.5-inch figure. Use more rows, for example
 #' `+ ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))`, or move the
 #' legend with `+ ggplot2::theme(legend.position = "right")`.
+#' @section Grayscale check:
+#' APSR asks for figures that are readable in grayscale, and PSRM asks for no
+#' colors other than grays. When `journal` is one of these, the function
+#' checks the colors of the plot's party, family and EP group scales after
+#' saving. Two colors whose CIELAB lightness (L*, from 0 for black to 100 for
+#' white) differs by less than 10 print as almost the same gray, and one
+#' message names those pairs. Labour red and Conservative blue are such a
+#' pair. The fix is something other than color: outlines, direct labels,
+#' line types or shapes, or colors that differ more in lightness. The file is
+#' saved either way. For PSRM, a message (once per session) also says that
+#' the journal asks for gray figures when no pair is close: passing the check
+#' does not make a color figure fine for PSRM.
+#'
+#' The cutoff comes from the option `ggpolsci.min_lightness` (default 10).
+#' L* is made so that equal steps look like equal steps of gray, and a step
+#' of 10 is a tenth of the range from black to white. Grays closer than that
+#' are hard to tell apart in a small legend key, or after printing, which
+#' shifts grays. Like the other cutoffs, 10 is a rule of thumb; raise it for
+#' small marks. Other grayscale conversions, such as those of printers or
+#' office software, can give different grays, so a pair close to the cutoff
+#' may pass here and still look alike in another conversion.
+#'
+#' For a patchwork figure, the colors of all its plots are checked together,
+#' since they print side by side; a part that is not a ggplot is not checked,
+#' and a message says so. Only the party, family and EP group
+#' scales are checked. Scales made with
+#' `check = FALSE` and manual scales, such as
+#' `scale_fill_manual(values = party_colors(...))`, are not checked, and
+#' `options(ggpolsci.check = FALSE)` turns the check off. [check_colorblind()]
+#' shows the plot in grayscale.
 #' @examples
 #' library(ggplot2)
 #' p <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + theme_polsci()
@@ -42,6 +74,17 @@ save_figure <- function(plot = ggplot2::last_plot(), file, journal = NULL,
     sf_abort(paste0("save_figure(): plot is NULL. Pass a ggplot, ",
                     "or leave plot out to save the last plot."))
   }
+  if (is.character(plot)) {
+    sf_abort(paste0("save_figure(): the plot comes first, then the file name: ",
+                    "save_figure(plot, file). Got a text value for `plot`; ",
+                    "pass the plot first, then the file name, e.g. ",
+                    "save_figure(p, \"fig.pdf\"); or name it: ",
+                    "file = \"fig.pdf\"."))
+  }
+  if (missing(file)) {
+    sf_abort(paste0("save_figure(): `file` is missing. Use ",
+                    "save_figure(plot, file), e.g. save_figure(p, \"fig.pdf\")."))
+  }
   dots <- list(...)
   if ("units" %in% names(dots)) {
     sf_abort("save_figure(): sizes are in inches, so units = cannot be used.")
@@ -53,17 +96,27 @@ save_figure <- function(plot = ggplot2::last_plot(), file, journal = NULL,
                        device_given = !is.null(dots[["device"]]))
   args <- c(list(filename = file, plot = plot, width = s$width,
                  height = s$height, units = "in", dpi = s$dpi), dots)
-  if (!is.null(s$device) && is.null(args$device)) {
+  chose_device <- !is.null(s$device) && is.null(args$device)
+  if (chose_device) {
     args$device <- s$device
     # extra device arguments only go with the device chosen here
     for (nm in names(s$device_args)) {
       if (is.null(args[[nm]])) args[[nm]] <- s$device_args[[nm]]
     }
   }
-  if (file_ext(file) %in% c("tif", "tiff") && is.null(args$compression)) {
+  # compression only goes with a TIFF device that takes it: the one chosen
+  # here, ggsave()'s default, "tiff", or a device function with that argument
+  dev <- args$device
+  takes_compression <- chose_device || is.null(dev) || identical(dev, "tiff") ||
+    (is.function(dev) && "compression" %in% names(formals(dev)))
+  if (file_ext(file) %in% c("tif", "tiff") && is.null(args$compression) &&
+      takes_compression) {
     args$compression <- "lzw"
   }
+  # a bad option stops before the file is written
+  if (!is.null(journal)) option_number("ggpolsci.min_lightness", 10)
   do.call(ggplot2::ggsave, args)
+  if (!is.null(journal)) inform_grayscale(plot, journal_rules(journal))
   invisible(file)
 }
 

@@ -20,7 +20,7 @@ test_that("the geom draws one dot per seat in fill order, per panel", {
   ld <- ggplot2::layer_data(p)
   expect_equal(as.vector(table(ld$group)), c(411, 121, 72))
   expect_lt(mean(ld$x[ld$group == 1]), mean(ld$x[ld$group == 3]))
-  vdiffr::expect_doppelganger("parliament-gbr", p + ggplot2::theme_void())
+  expect_doppelganger_skip("parliament-gbr", p + ggplot2::theme_void())
   two <- data.frame(party = c("A", "B", "A", "B"), n = c(3, 2, 4, 0), year = c(1, 1, 2, 2))
   lf <- ggplot2::layer_data(ggplot2::ggplot(two, ggplot2::aes(seats = n, fill = party)) +
                               geom_parliament() + ggplot2::facet_wrap(~year))
@@ -80,11 +80,11 @@ test_that("every whole dot lies inside the panel", {
     expect_true(all(d$y + d$radius <= pp$y.range[2] + 1e-9), info = n)
   }
 })
-test_that("other Cartesian coords draw, and non-Cartesian coords are errors", {
+test_that("other Cartesian coords draw, and flipped and non-Cartesian coords are errors", {
   withr::local_pdf(NULL)
   p <- one_party(20)
   expect_no_error(build_plot(p + ggplot2::coord_cartesian()))
-  expect_no_error(build_plot(p + ggplot2::coord_flip()))
+  expect_error(build_plot(p + ggplot2::coord_flip()), "does not work with coord_flip")
   expect_error(build_plot(p + ggplot2::coord_polar()), "needs a Cartesian coord")
 })
 test_that("panels with no seat rows are empty, not errors", {
@@ -125,7 +125,7 @@ test_that("text parties are sorted in radix order, so the legend and seats agree
   expect_equal(sc$get_limits(), c("LD", "Lab"))
   expect_equal(as.vector(table(b$data[[1]]$group)), c(72, 411))
 })
-test_that("the majority line has the same number of seats on each side", {
+test_that("the layout has the same number of seats on each side of the middle", {
   count <- function(n) {
     l <- parliament_layout(n)
     c(sum(l$x < -1e-9), sum(abs(l$x) <= 1e-9), sum(l$x > 1e-9))
@@ -191,4 +191,14 @@ test_that("unused factor levels leave no dots and no legend key", {
                                geom_parliament())
   expect_equal(as.vector(table(b$data[[1]]$group)), c(3, 2))
   expect_equal(b$plot$scales$get_scales("fill")$get_limits(), c("A", "B"))
+})
+
+test_that("1 or 2 seats get a dot that stays inside the half circle", {
+  expect_lte(seat_layout(1)$dot, 0.5)
+  expect_lte(seat_layout(2)$dot, 0.5)
+  expect_equal(seat_layout(3)$dot, 0.45 * pi / 3)
+  expect_equal(seat_layout(10, rows = 1)$dot, 0.45 * pi / 10)
+  p <- ggplot2::ggplot(data.frame(party = "A", n = 1), ggplot2::aes(seats = n, fill = party)) +
+    geom_parliament()
+  expect_lte(ggplot2::layer_data(p)$radius[1], 0.5)
 })

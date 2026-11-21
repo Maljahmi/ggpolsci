@@ -3,8 +3,8 @@
 #' Discrete color and fill scales that give each party its own color. Party
 #' names or IDs are matched as in [party_lookup()]. Values that match no party,
 #' and `NA`, get the `unknown` color; one message lists the values that were
-#' not found. Levels of a factor that the plot does not use are never looked
-#' up.
+#' not found (once per session). Levels of a factor that the plot does not use are never looked
+#' up, unless `drop = FALSE` or `limits` keeps them.
 #'
 #' Party Facts IDs stored as numbers cannot go straight into a ggplot2
 #' discrete scale. Turn them into a factor and say what they are, for example
@@ -20,14 +20,25 @@
 #'
 #' @section Readability check:
 #' With `check = TRUE`, the scale also checks the colors of the parties in the
-#' plot and gives at most one message each time the plot is drawn or saved. It
+#' plot and gives at most one message when the plot is drawn or saved. It
 #' lists up to 5 problems and then says how many more there are, and how many
 #' of those are pale colors. A problem is a pair of colors that look alike, or
 #' a color that is pale on white. A pair is described as "look alike" when the
 #' colors are close in normal vision; otherwise it names the color blindness
-#' (deuteranopia or protanopia) in which they become close. The cutoffs come
-#' from two options:
+#' (deuteranopia or protanopia) in which they become close.
 #'
+#' Each distinct message, and each distinct not-found message, is shown once
+#' per session, so drawing the same plot again stays quiet. A plot with other
+#' problems gives a new message. A message hidden with `suppressMessages()`
+#' or the knitr chunk option `message = FALSE` also counts as shown. To see
+#' the messages again, and every message every time, set
+#' `options(rlib_message_verbosity = "verbose")`.
+#'
+#' Options:
+#'
+#' * `ggpolsci.check` (default `TRUE`): the default of `check` for every
+#'   scale of the package. Use `options(ggpolsci.check = FALSE)` to turn the
+#'   check off for the whole session, for example in a report.
 #' * `ggpolsci.min_distance` (default 10): the smallest color difference
 #'   (CIEDE2000) that counts as different enough. For example, use
 #'   `options(ggpolsci.min_distance = 15)` for a plot with small marks.
@@ -40,6 +51,9 @@
 #'   the colorspace package, at full severity (complete dichromacy). That is
 #'   the cautious choice.
 #' * Tritanopia is not checked, because it is rare.
+#' * Grayscale is not checked, because most sets of party colors would fail.
+#'   [check_colorblind()] shows a grayscale preview, and [save_figure()]
+#'   checks grayscale for journals that ask for it.
 #' * The distance cutoff of 10 is a rule of thumb. Small marks such as points
 #'   and thin lines may need 15 to 20.
 #' * "Pale" means a contrast below 1.5 to 1 against white, so the color is
@@ -79,7 +93,8 @@
 #'   tinted.
 #' @param unknown The color for `NA` and for values that match no party.
 #' @param check `TRUE` to check that the colors can be told apart, or `FALSE`
-#'   for no check. See the section on the readability check.
+#'   for no check. The default is `getOption("ggpolsci.check", TRUE)`. See the
+#'   section on the readability check.
 #' @return A ggplot2 discrete scale.
 #' @seealso [party_colors()] for the colors as a vector, [party_lookup()] for
 #'   the matching rules, [party_factor()] for a party column ordered from left
@@ -120,7 +135,8 @@
 #' @export
 scale_color_party <- function(..., country = NULL, by = "auto",
                               order = c("data", "left_right"), tint = 0,
-                              unknown = "grey60", check = TRUE) {
+                              unknown = "grey60",
+                              check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   party_scale("colour", "scale_color_party", call, ..., country = country,
               by = by, order = order, tint = tint, unknown = unknown,
@@ -135,7 +151,8 @@ scale_colour_party <- scale_color_party
 #' @export
 scale_fill_party <- function(..., country = NULL, by = "auto",
                              order = c("data", "left_right"), tint = 0,
-                             unknown = "grey60", check = TRUE) {
+                             unknown = "grey60",
+                             check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   party_scale("fill", "scale_fill_party", call, ..., country = country,
               by = by, order = order, tint = tint, unknown = unknown,
@@ -276,7 +293,10 @@ ScaleLookup <- ggplot2::ggproto(
       inform_unmatched(unmatched_values(limits, cols), self$fn_name,
                        noun = self$noun,
                        ids_hint = self$kind == "party" && ids_hint(limits, self$by),
-                       hint = self$hint)
+                       hint = self$hint,
+                       suggest = if (self$kind == "party") {
+                         party_suggestions(limits, cols, self$country, self$by)
+                       } else list())
       if (isTRUE(self$check)) {
         shows_unknown <- (has_na && translate) || anyNA(cols)
         inform_problems(limits, cols, self$fn_name,
@@ -316,10 +336,8 @@ inform_problems <- function(labels, cols, fn, unknown = NULL) {
   msg <- paste0(fn, "(): some colors may be hard to tell apart: ",
                 paste(text, collapse = "; "), ". Add direct labels, set colors by ",
                 "hand with a manual scale, or use `check = FALSE`.")
-  # no wrapping, so fixed phrases stay on one line
-  old <- options(cli.width = max(80L, nchar(msg, type = "width") + 10L))
-  on.exit(options(old))
-  cli::cli_inform("{msg}", class = "ggpolsci_readability")
+  # once per session for each distinct message
+  inform_once(msg, class = "ggpolsci_readability")
   invisible(NULL)
 }
 
@@ -341,9 +359,13 @@ describe_problem <- function(p) {
     return(paste0(p$a, " is pale on white (contrast ",
                   formatC(v, format = "f", digits = 2), ")"))
   }
-  how <- switch(p$vision, deutan = " with deuteranopia",
-                protan = " with protanopia", "")
   v <- floor(p$value * 10 + 1e-9) / 10
+  if (identical(p$vision, "grayscale")) {
+    return(paste0(p$a, " and ", p$b, " look alike in grayscale (lightness ",
+                  "difference ", formatC(v, format = "f", digits = 1), ")"))
+  }
+  how <- switch(p$vision, deutan = " with deuteranopia",
+                protan = " with protanopia", tritan = " with tritanopia", "")
   paste0(p$a, " and ", p$b, " look alike", how, " (distance ",
          formatC(v, format = "f", digits = 1), ")")
 }

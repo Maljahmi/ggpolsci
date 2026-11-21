@@ -3,7 +3,11 @@
 #' A light theme built on [ggplot2::theme_minimal()]. It has a pale major
 #' grid, no minor grid, black axis text, a bold title and a gray caption, both
 #' aligned to the left edge of the plot, a legend at the bottom and bold
-#' facet labels. It reads in black and white.
+#' facet labels. The theme itself uses only black and grays, so its text,
+#' grid and axes print well in black and white. That says nothing about the
+#' colors of the data: two party colors can print as the same gray. See
+#' [check_colorblind()] for a grayscale preview, and the grayscale check of
+#' [save_figure()].
 #'
 #' With many parties the bottom legend can run past the figure edge. Use
 #' `+ ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))` or

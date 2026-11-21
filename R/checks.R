@@ -53,9 +53,13 @@ rgba_to_hex <- function(r, g, b, alpha = rep(255, length(r))) {
 round_half_up <- function(x) floor(x + 0.5)
 
 #' Simulate color-blind vision (Machado, Oliveira & Fernandes 2009)
+#'
+#' `"grayscale"` gives the gray of the same CIELAB lightness, as a black and
+#' white print shows the color.
 #' @noRd
-simulate_cvd <- function(col, type = c("deutan", "protan", "tritan")) {
+simulate_cvd <- function(col, type = c("deutan", "protan", "tritan", "grayscale")) {
   type <- match.arg(type)
+  if (type == "grayscale") return(simulate_gray(col))
   m <- rgba_matrix(col)
   lin <- srgb_to_linear(m[1:3, , drop = FALSE] / 255)
   sim <- cvd_matrices[[type]] %*% lin
@@ -70,15 +74,31 @@ colors_to_lab <- function(col) {
   farver::convert_colour(m, from = "rgb", to = "lab")
 }
 
+# Colors to the gray of the same CIELAB lightness L*; alpha is kept
+simulate_gray <- function(col) {
+  m <- rgba_matrix(col)
+  if (length(col) == 0) return(character())
+  l <- colors_to_lab(col)[, 1]
+  rgb <- farver::convert_colour(cbind(l, 0, 0), from = "lab", to = "rgb")
+  rgb <- round_half_up(pmin(pmax(rgb, 0), 255))
+  rgba_to_hex(rgb[, 1], rgb[, 2], rgb[, 3], m[4, ])
+}
+
 #' CIEDE2000 distance, elementwise with recycling
 #'
-#' Both colors are simulated first when `vision` is not normal.
+#' Both colors are simulated first when `vision` is a color blindness. For
+#' `"grayscale"` the distance is the difference in CIELAB lightness L*, the
+#' only way two grays differ.
 #' @noRd
-color_distance <- function(a, b, vision = c("normal", "deutan", "protan", "tritan")) {
+color_distance <- function(a, b, vision = c("normal", "deutan", "protan", "tritan",
+                                            "grayscale")) {
   vision <- match.arg(vision)
   n <- if (length(a) == 0 || length(b) == 0) 0L else max(length(a), length(b))
   a <- rep_len(as.character(a), n)
   b <- rep_len(as.character(b), n)
+  if (vision == "grayscale") {
+    return(unname(abs(colors_to_lab(a)[, 1] - colors_to_lab(b)[, 1])))
+  }
   if (vision != "normal") {
     a <- simulate_cvd(a, vision)
     b <- simulate_cvd(b, vision)
@@ -123,17 +143,46 @@ tint_color <- function(col, tint) {
   rgba_to_hex(mixed[1, ], mixed[2, ], mixed[3, ], m[4, ])
 }
 
+# A numeric option that must be one positive finite number
+option_number <- function(name, default) {
+  value <- getOption(name, default)
+  if (!positive_number(value)) {
+    msg <- paste0("`options(", name, ")` must be one positive, finite number, ",
+                  "not ", paste(format(utils::head(value, 3)), collapse = ", "),
+                  ". Use options(", name, " = ", format(default), ") for the ",
+                  "default.")
+    cli::cli_abort("{msg}", call = NULL)
+  }
+  value
+}
+
 #' Find look-alike and pale colors in a named color vector
 #'
-#' Returns one "similar" row per pair whose smallest distance over normal,
-#' deutan and protan vision is below `min_distance`, then one "pale" row per
-#' color whose contrast against white is below `min_contrast`. A pair that is
-#' also below `min_distance` in normal vision is labeled "normal", with that
-#' distance; otherwise the label is the vision with the smallest distance.
+#' Returns one "similar" row per pair whose smallest distance over the color
+#' visions in `vision` (by default normal, deutan and protan) is below
+#' `min_distance`, then, when `vision` has `"grayscale"`, one "similar" row
+#' with vision "grayscale" per pair whose lightness differs by less than
+#' `min_lightness`, then one "pale" row per color whose contrast against white
+#' is below `min_contrast`. A pair that is also below `min_distance` in normal
+#' vision is labeled "normal", with that distance; otherwise the label is the
+#' vision with the smallest distance.
 #' @noRd
 color_problems <- function(colors,
-                           min_distance = getOption("ggpolsci.min_distance", 10),
-                           min_contrast = getOption("ggpolsci.min_contrast", 1.5)) {
+                           min_distance = option_number("ggpolsci.min_distance", 10),
+                           min_contrast = option_number("ggpolsci.min_contrast", 1.5),
+                           vision = c("normal", "deutan", "protan"),
+                           min_lightness = option_number("ggpolsci.min_lightness", 10)) {
+  # read the options now, so a bad value is an error even when unused
+  force(min_distance)
+  force(min_contrast)
+  force(min_lightness)
+  all_visions <- c("normal", "deutan", "protan", "tritan", "grayscale")
+  if (!is.character(vision) || length(vision) == 0 || anyNA(vision) ||
+      !all(vision %in% all_visions)) {
+    cli::cli_abort(paste0("color_problems(): `vision` must be one or more of ",
+                          paste0("\"", all_visions, "\"", collapse = ", "), "."),
+                   call = NULL)
+  }
   labels <- names(colors)
   if (is.null(labels)) labels <- as.character(seq_along(colors))
   colors <- as.character(colors)
@@ -141,33 +190,50 @@ color_problems <- function(colors,
   known <- !is.na(colors)
   labels <- labels[known]
   colors <- colors[known]
-  visions <- c("normal", "deutan", "protan")
+  visions <- intersect(all_visions[1:4], vision)
 
   empty <- data.frame(type = character(), a = character(), b = character(),
                       vision = character(), value = numeric(),
                       stringsAsFactors = FALSE)
   similar <- empty
+  gray <- empty
   if (length(colors) >= 2) {
     idx <- utils::combn(length(colors), 2)
-    d <- vapply(visions, function(v) {
-      color_distance(colors[idx[1, ]], colors[idx[2, ]], v)
-    }, numeric(ncol(idx)))
-    d <- matrix(d, ncol = length(visions))
-    best <- apply(d, 1, which.min)
-    # a pair that is close in normal vision is named for normal vision
-    best[d[, 1] < min_distance] <- 1L
-    value <- d[cbind(seq_len(nrow(d)), best)]
-    keep <- which(value < min_distance)
-    if (length(keep) > 0) {
-      similar <- data.frame(type = "similar",
-                            a = labels[idx[1, keep]],
-                            b = labels[idx[2, keep]],
-                            vision = visions[best[keep]],
-                            value = value[keep],
-                            stringsAsFactors = FALSE)
-      similar <- similar[order(similar$value, method = "radix"), , drop = FALSE]
+    if (length(visions) > 0) {
+      d <- vapply(visions, function(v) {
+        color_distance(colors[idx[1, ]], colors[idx[2, ]], v)
+      }, numeric(ncol(idx)))
+      d <- matrix(d, ncol = length(visions))
+      best <- apply(d, 1, which.min)
+      # a pair that is close in normal vision is named for normal vision
+      if (visions[1] == "normal") best[d[, 1] < min_distance] <- 1L
+      value <- d[cbind(seq_len(nrow(d)), best)]
+      keep <- which(value < min_distance)
+      if (length(keep) > 0) {
+        similar <- data.frame(type = "similar",
+                              a = labels[idx[1, keep]],
+                              b = labels[idx[2, keep]],
+                              vision = visions[best[keep]],
+                              value = value[keep],
+                              stringsAsFactors = FALSE)
+        similar <- similar[order(similar$value, method = "radix"), , drop = FALSE]
+      }
+    }
+    if ("grayscale" %in% vision) {
+      dl <- color_distance(colors[idx[1, ]], colors[idx[2, ]], "grayscale")
+      keep <- which(dl < min_lightness)
+      if (length(keep) > 0) {
+        gray <- data.frame(type = "similar",
+                           a = labels[idx[1, keep]],
+                           b = labels[idx[2, keep]],
+                           vision = "grayscale",
+                           value = dl[keep],
+                           stringsAsFactors = FALSE)
+        gray <- gray[order(gray$value, method = "radix"), , drop = FALSE]
+      }
     }
   }
+  similar <- rbind(similar, gray)
 
   pale <- empty
   if (length(colors) >= 1) {
@@ -191,9 +257,25 @@ color_problems <- function(colors,
 
 #' Preview a plot as color-blind readers may see it
 #'
-#' Draws four copies of a plot on the current graphics device: as is, and as
-#' seen with deuteranopia, protanopia and tritanopia. Use it to see whether
-#' the party colors can still be told apart.
+#' Draws five copies of a plot on the current graphics device: as is, as seen
+#' with deuteranopia, protanopia and tritanopia, and in grayscale, as a black
+#' and white print shows it. Use it to see whether the party colors can still
+#' be told apart.
+#'
+#' The grayscale panel turns each color into the gray of the same lightness
+#' (CIELAB L*). Two colors with about the same lightness become the same gray,
+#' even when they look very different in color: Labour red and Conservative
+#' blue are an example. The party scales do not check grayscale, because
+#' most sets of party colors would fail. [save_figure()] checks it for
+#' journals that ask for figures that read in grayscale; see its section on
+#' the grayscale check.
+#'
+#' The readability message of the party scales comes once per session for
+#' each distinct problem (a message hidden with `suppressMessages()` or the
+#' knitr chunk option `message = FALSE` also counts as shown; set
+#' `options(rlib_message_verbosity = "verbose")` to see it again). To turn it
+#' off for every scale, use `options(ggpolsci.check = FALSE)`; this also turns
+#' off the grayscale check of [save_figure()].
 #'
 #' The plot is built once, and each panel recolors the line, fill and text
 #' colors of the built plot, including the colors of the theme and of images
@@ -209,6 +291,10 @@ color_problems <- function(colors,
 #'   complete dichromacy. That is the cautious choice: most color-blind
 #'   readers see more difference than the preview shows.
 #' * Tritanopia is shown but is not used in the warnings of the party scales.
+#' * The grayscale panel uses lightness only (CIELAB L*). A printer or a
+#'   grayscale conversion in other software can give different grays, so a
+#'   pair close to the cutoff of [save_figure()] may pass in one and fail in
+#'   another.
 #' * The panels show colors only, so shapes, labels and line types still help
 #'   readers more than the preview suggests.
 #' * Images made of colors, such as the tiles of [ggplot2::geom_raster()] and
@@ -219,8 +305,9 @@ color_problems <- function(colors,
 #'
 #' @param plot A ggplot or a patchwork figure. The default is the last plot
 #'   drawn. A patchwork figure needs the patchwork package.
-#' @return The four panels as a grid graphics tree, invisibly. The panels are
-#'   its children, named `as_is`, `deutan`, `protan` and `tritan`.
+#' @return The five panels as a grid graphics tree, invisibly. The panels are
+#'   its children, named `as_is`, `deutan`, `protan`, `tritan` and
+#'   `grayscale`. They are laid out in two rows of three.
 #' @seealso [scale_fill_party()], whose `check` argument warns about colors
 #'   that are hard to tell apart.
 #' @references Machado, G. M., Oliveira, M. M. and Fernandes, L. A. F. (2009).
@@ -253,12 +340,14 @@ check_colorblind <- function(plot = ggplot2::last_plot()) {
   panels <- list(as_is = list("As is", NULL),
                  deutan = list("Deuteranopia", "deutan"),
                  protan = list("Protanopia", "protan"),
-                 tritan = list("Tritanopia", "tritan"))
+                 tritan = list("Tritanopia", "tritan"),
+                 grayscale = list("Grayscale", "grayscale"))
+  # two rows of three; the last cell stays empty
   cells <- lapply(seq_along(panels), function(i) {
     p <- panels[[i]]
     g <- simulate_grob(base, p[[2]], seen)
     preview_panel(g, p[[1]], names(panels)[i],
-                  row = (i - 1L) %/% 2L + 1L, col = (i - 1L) %% 2L + 1L)
+                  row = (i - 1L) %/% 3L + 1L, col = (i - 1L) %% 3L + 1L)
   })
   if (isTRUE(seen$image)) {
     msg <- paste0("check_colorblind(): an image in this plot (such as an ",
@@ -266,7 +355,7 @@ check_colorblind <- function(plot = ggplot2::last_plot()) {
     inform_wide(msg, class = "ggpolsci_image")
   }
   out <- grid::gTree(children = do.call(grid::gList, cells),
-                     vp = grid::viewport(layout = grid::grid.layout(2, 2)),
+                     vp = grid::viewport(layout = grid::grid.layout(2, 3)),
                      name = "colorblind_preview")
   grid::grid.newpage()
   grid::grid.draw(out)

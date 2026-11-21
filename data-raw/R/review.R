@@ -670,14 +670,15 @@ build_review <- function(src_root = "data-raw/sources",
                          extdata_path = "inst/extdata/party_colors.csv",
                          verbose = TRUE, pin = NULL) {
   say <- function(...) if (verbose) cat(..., "\n", sep = "")
-  need <- c("partyfacts_core.csv", "partyfacts_external.csv", "parlgov_election.csv",
-            "parlgov_party.csv", "wikidata_colors.csv", "wikipedia_colors.csv")
+  need <- c("partyfacts_core.csv", "partyfacts_external.csv",
+            "wikidata_colors.csv", "wikipedia_colors.csv")
   sdir <- if (is.null(pin)) source_dir(src_root, need) else pinned_dir(src_root, pin, need)
   say("Reading sources from ", sdir, if (is.null(pin)) " (the newest complete folder)" else " (pinned)")
   core <- read_chr(file.path(sdir, "partyfacts_core.csv"))
   external <- read_chr(file.path(sdir, "partyfacts_external.csv"))
-  election <- read_chr(file.path(sdir, "parlgov_election.csv"))
-  party <- read_chr(file.path(sdir, "parlgov_party.csv"))
+  # ParlGov: the 2024 Release in <src_root>/releases (see read_parlgov())
+  election <- read_parlgov("election", src_root)
+  party <- read_parlgov("party", src_root)
   wd <- read_chr(file.path(sdir, "wikidata_colors.csv"))
   wk <- read_chr(file.path(sdir, "wikipedia_colors.csv"))
   recent <- read_recent(recent_path)

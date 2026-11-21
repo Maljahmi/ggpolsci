@@ -9,7 +9,10 @@ A data frame with one row per party and 21 columns:
 \describe{
 \item{partyfacts_id}{Integer. The Party Facts ID. Unique.}
 \item{parlgov_id}{Integer. The ParlGov party ID.}
-\item{manifesto_id}{Integer. The Manifesto Project party ID.}
+\item{manifesto_id}{Integer. The Manifesto Project party ID, through Party
+Facts' links. Seven rows linked by hand to a ParlGov party carry the
+Manifesto ID of the predecessor that Party Facts links (BEL CD&V, CHE
+FDP, CZE US-DEU, FRA EELV, FRA LR, FRA MoDem, ITA FI).}
 \item{wikidata_id}{Character. The Wikidata item, such as "Q49766".}
 \item{country}{Character. Three-letter ISO country code, such as "GBR".}
 \item{name_short}{Character. The usual abbreviation, such as "Lab".}
@@ -18,7 +21,12 @@ A data frame with one row per party and 21 columns:
 Party Facts gives it: in Latin letters for languages written in other
 scripts.}
 \item{aliases}{Character. Other names the party goes by, separated by
-" | ".}
+" | ". Common English words such as "Democrats" or "Republicans"
+match the US parties unless \code{country} is given, so pass \code{country}.
+Some aliases name an older party that ParlGov counts as the same
+party (for example UMP for The Republicans, PdL for Forza Italia);
+the lookup then returns the newer party's row and Party Facts ID, and
+the notes on those rows give the older party's Party Facts ID.}
 \item{color}{Character. The party color as uppercase \verb{#RRGGBB}.}
 \item{color_source}{Character. Where the color comes from: "wikidata",
 "wikipedia", "party" or "manual".}
@@ -27,12 +35,26 @@ scripts.}
 \item{checked_by}{Character. Initials of the person who checked it.}
 \item{family}{Character. The party family in ParlGov's scheme, or
 "no family". "No family" means ParlGov gives the party no family, or the
-party is not coded. Parties in the six countries ParlGov does not cover
-are "no family" unless coded by hand (the notes then say so).}
+party is not coded. In ParlGov countries, 24 rows have no ParlGov ID
+(mostly parties and lists from elections after ParlGov's last update,
+such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. In ParlGov countries, 24 rows have no ParlGov ID
+(mostly parties and lists from elections after ParlGov's last update,
+such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. For the six countries ParlGov does not cover, the
+family was coded by hand from each party's Wikidata ideology, political
+alignment and international memberships (read 2026-11-19); an alliance
+led by one party takes that party's family. The evidence for each party
+is in \code{inst/extdata/family_evidence.csv}, which has the same columns as
+\code{data-raw/family_by_hand.csv}. Read it with
+\code{read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))}.}
 \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
 10 (right); missing where ParlGov has none, which includes every party
 in the six countries ParlGov does not cover. Used only to order parties
-within a country; parties without a score come last.}
+within a country; parties without a score come last. Many parties
+share their family's most common score (for example 57 parties at 6.0,
+the Liberal value, and 51 at 8.7, the Right-wing value), which suggests
+ParlGov filled in parties without expert data with a family value.
+Treat the scores as rough, good for ordering parties, not for measuring
+distances between them.}
 \item{year_first, year_last}{Integer. The years the party was active:
 from Party Facts' core table, corrected by hand where another source
 shows otherwise (see \code{notes}). \code{year_last} is missing for a party that
@@ -58,20 +80,43 @@ One row per party, keyed by its Party Facts ID. Every color has a source
 link and a check date.
 }
 \details{
-This development version ships a draft table: only the rows checked so far
-(the United Kingdom and Germany). \code{attr(party_table, "draft")} is \code{TRUE}
-until every v1.0 country is checked.
+The table has 660 parties in 43 countries.
 
 Which parties are in: for the countries in ParlGov, the parties that won a
 seat in a national parliament election since 2000, minus the ones Party
 Facts marks as technical. ParlGov's catch-all rows, such as "others" and
 "one seat", are usually left out, so a party that ParlGov counts only
-inside one of them is missing. For the
-United States, Mexico, Chile, Colombia, Costa Rica and South Korea, which
-ParlGov does not cover, the table holds Party Facts' core parties that were
-active in 2000 or later and won at least 1\% of the vote. Parties from
-elections after ParlGov's last update come from a hand-entered list. The
-countries of version 1.0 are AUS, AUT, BEL, BGR, CAN, CHE, CYP, CZE, DEU, DNK, ESP, EST, FIN, FRA, GBR, GRC, HRV, HUN, IRL, ISL, ISR, ITA, JPN, LTU, LUX, LVA, MLT, NLD, NOR, NZL, POL, PRT, ROU, SVK, SVN, SWE, TUR, USA, MEX, CHL, COL, CRI, KOR.
+inside one of them is missing. Only parties that have a Party Facts entry
+are included.
+
+For the United States, Mexico, Chile, Colombia, Costa Rica and South
+Korea, which ParlGov does not cover, the table holds Party Facts' core
+parties that were active in 2000 or later and won at least 1\% of the
+vote. For these six countries the table stops at Party Facts core. There is
+no recent-elections step. Large parties with no Party Facts entry are
+missing: the Republican Party of Chile, the Historic Pact (Colombia), the
+Social Democratic Progress Party and the New Republic Party (Costa Rica),
+and the Rebuilding Korea Party. The rule leaves out three more kinds of
+rows: parties for which no published color was found, rows that are the
+same party as another row, and old parties that pass the activity test
+only because Party Facts leaves \code{year_last} empty (for example 19th- and
+early-20th-century Costa Rican parties).
+
+A list of parties that are not covered ships with the package, in
+\code{inst/extdata/not_covered.csv}. Read it with
+\code{read.csv(system.file("extdata", "not_covered.csv", package = "ggpolsci"))}.
+Its columns are \code{country}, \code{name_short}, \code{name_english}, \code{partyfacts_id}
+and \code{reason}. It holds the rows set aside during the build, ParlGov seat
+winners that Party Facts lists only as technical entries, and the
+seat-winning parties named above that have no Party Facts entry. For the
+six countries outside ParlGov, no full search for such parties was made, so
+the list can miss some. It holds the rows set aside during the build, ParlGov seat
+winners that Party Facts lists only as technical entries, and the
+seat-winning parties named above that have no Party Facts entry. For the
+six countries outside ParlGov, no full search for such parties was made, so
+the list can miss some.
+
+The countries of version 1.0 are AUS, AUT, BEL, BGR, CAN, CHE, CYP, CZE, DEU, DNK, ESP, EST, FIN, FRA, GBR, GRC, HRV, HUN, IRL, ISL, ISR, ITA, JPN, LTU, LUX, LVA, MLT, NLD, NOR, NZL, POL, PRT, ROU, SVK, SVN, SWE, TUR, USA, MEX, CHL, COL, CRI, KOR.
 
 The same table is in a CSV file, found with
 \code{system.file("extdata", "party_colors.csv", package = "ggpolsci")}. The file
@@ -81,14 +126,30 @@ missing, while the text "NA" is a real party abbreviation (the National
 Alliance in Latvia). In Excel, open it with Data > From Text/CSV and choose
 UTF-8.
 
-What the build read: the IDs, names, families and left-right scores were
-read on 2026-11-05 from the Party Facts website and from ParlGov's
-development version. Their stable releases (the DOIs below) are CC0 1.0.
-ParlGov is the source of the families, the left-right scores and the
-ParlGov IDs. \code{manifesto_id} (the Manifesto Project's party ID) and
+What the build read: the families, the left-right scores and the ParlGov
+IDs come from the ParlGov 2024 Release (CC0 1.0; its last election is
+2023-06-25). The Party Facts IDs, names and years were read from the Party
+Facts website on 2026-11-05, and checked against the CC0 Party Facts 2023
+release. 655 of the 660 parties are in that release, with the same links
+to ParlGov. Two short names (BGR V, CZE STAN) and the years of seven
+parties differ (for example, CDU and CSU start in 1945 on the website and
+in 1949 in the release); the table keeps the website's values. The other
+five parties entered Party Facts later (BGR MECh and Velichie, COL CJL,
+HRV Fokus, NLD NSC). 41 of the 532 links to ParlGov are the package's own,
+made by hand in \code{data-raw/manual_links.csv}. \code{manifesto_id} (the Manifesto Project's party ID) and
 \code{wikidata_id} come through Party Facts' links. The parties of the six
 countries ParlGov does not cover come from Party Facts alone and have no
-ParlGov family or score.
+ParlGov score; their families were coded by hand (see \code{family}).
+
+Two family schemes. For the countries in ParlGov, \code{family} is ParlGov's
+code. Some of these codes are provisional, and they can disagree with a
+party's memberships. Examples: GERB in Bulgaria is coded Right-wing though
+it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
+Conservative though it belongs to ALDE; Katter's Australian Party is coded
+Social democracy. The six hand-coded countries use stated rules instead
+(see the \code{family} item). A chart of families across countries therefore
+mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
+expert-survey input, so their \code{left_right} sits at the family mean.
 
 An empty value (\code{NA}) means missing. Names are in Latin letters, because
 Party Facts romanizes names written in other scripts (Greek, Hebrew,
@@ -96,9 +157,12 @@ Japanese, Korean); type the romanized name when you look a party up.
 }
 \section{License}{
 
-CC0 1.0. The values are facts: IDs, names, families and scores that the CC0
-releases of Party Facts and ParlGov also publish, and colors, each with a
-source link (most from Wikidata, which is CC0).
+CC0 1.0. The values are facts: families and scores from the CC0 ParlGov
+2024 Release; IDs and years that the CC0 Party Facts 2023 release also
+publishes (except the five newer parties and the seven years named above,
+which come from the Party Facts website); names that start from Party
+Facts, some edited by hand; and colors, each with a source
+link (most from Wikidata, which is CC0).
 }
 
 \examples{

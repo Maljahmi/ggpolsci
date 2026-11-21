@@ -37,3 +37,37 @@ test_that("small-table source_url allows labeled links only", {
   expect_false(valid_links("TODO"))
   expect_false(valid_links("https://a.org;https://b.org"))
 })
+
+test_that("year_last_problems flags a year_last before a later seat win", {
+  tbl <- data.frame(country = c("AAA", "AAA", "AAA"), name_short = c("X", "Y", "Z"),
+                    partyfacts_id = c(1L, 2L, 3L), parlgov_id = c(10L, NA, 30L),
+                    year_last = c(2010L, 2010L, 2010L),
+                    notes = c(NA, NA, "year_last 2010 kept: a successor"))
+  wins <- list(parlgov = c(`10` = 2015L, `30` = 2020L), partyfacts = c(`2` = 2008L))
+  p <- year_last_problems(tbl, wins)
+  expect_length(p, 1)
+  expect_match(p, "AAA, X: year_last 2010, but the party won seats in 2015")
+})
+
+test_that("seat_win_years uses parliament seats and recent elections", {
+  el <- data.frame(election_type = c("parliament", "parliament", "ep"),
+                   seats = c("3", "0", "5"), party_id = c("10", "11", "10"),
+                   election_date = c("2019-05-01", "2023-01-01", "2024-06-09"))
+  re <- data.frame(seats = c("2", "0"), partyfacts_id = c("7", "8"),
+                   election_date = c("2025-02-23", "2025-02-23"))
+  w <- seat_win_years(el, re)
+  expect_equal(unname(w$parlgov[["10"]]), 2019L)
+  expect_false("11" %in% names(w$parlgov))
+  expect_equal(unname(w$partyfacts[["7"]]), 2025L)
+})
+
+test_that("not_covered_table joins deferred rows and parties missing from Party Facts", {
+  def <- data.frame(country = "BBB", name_short = "Q", name_english = "Q party",
+                    partyfacts_id = "5", notes = "defer: no published color found")
+  miss <- data.frame(country = "AAA", name_short = "R", name_english = "R party",
+                     partyfacts_id = NA, reason = "no Party Facts entry", source_url = "u")
+  nc <- not_covered_table(def, miss)
+  expect_equal(nc$country, c("AAA", "BBB"))
+  expect_equal(nc$reason[2], "no published color found")
+  expect_named(nc, c("country", "name_short", "name_english", "partyfacts_id", "reason"))
+})

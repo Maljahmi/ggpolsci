@@ -1,0 +1,47 @@
+Licenses of the data in ggpolsci
+================================
+
+The package code is under the MIT license (see the file LICENSE).
+
+The package ships five datasets. They are not all under the same license.
+Each dataset is described in its help page, for example ?party_table.
+
+CC0 1.0 (public domain dedication)
+----------------------------------
+
+- party_table: IDs, names, families and scores, and colors with a source link
+  (most from Wikidata, which is CC0). Sources: Party Facts, ParlGov, the
+  Manifesto Project IDs through Party Facts' links, Wikidata and Wikipedia.
+  The same table is in inst/extdata/party_colors.csv.
+- party_family_colors: the ten family colors are the package's own choices;
+  the family names come from ParlGov.
+- ep_group_colors: group colors read from the European Parliament's results
+  site (https://results.elections.europa.eu/en/).
+- journal_specs: figure rules read from journals' author guidelines.
+
+No attribution is required for these four datasets. Please cite the package
+and the data sources (see cite_party_colors() and citation("ggpolsci")).
+
+elections_example (not CC0)
+---------------------------
+
+Each row keeps the license of its source. The "license" column says which
+applies. Credit the sources when you reuse the data.
+
+- United Kingdom rows (general election of 2024-07-04), from the House of
+  Commons Library's election results (https://electionresults.parliament.uk/).
+  License: Open Parliament Licence v3.0
+  (https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+  Attribution statement: Contains Parliamentary information licensed under
+  the Open Parliament Licence v3.0.
+
+- German rows (federal election of 2025-02-23), from the Federal Returning
+  Officer (Bundeswahlleiterin, https://www.bundeswahlleiterin.de/).
+  License: Data licence Germany - attribution - version 2.0 (dl-de/by-2-0,
+  https://www.govdata.de/dl-de/by-2-0).
+  Attribution statement: (c) Die Bundeswahlleiterin, Wiesbaden 2025; Data
+  licence Germany - attribution - version 2.0 (dl-de/by-2-0). The dataset
+  links are in the "source_url" column.
+
+- Changes: only parties that won seats are kept (plus the UK's Independent
+  and Speaker rows), and vote shares were computed from the votes and rounded.

@@ -15,6 +15,11 @@
 #' checked on one day, the sentence gives that one date. The DOI is left out
 #' until the package has one.
 #'
+#' A second sentence names the sources of the party IDs, names, families and
+#' left-right scores in the table: Party Facts (Döring and Regel 2019,
+#' <doi:10.1177/1354068818820671>) and ParlGov (Döring and Manow
+#' 2024, <doi:10.7910/DVN/2VZ5ZC>).
+#'
 #' The sentence does not mention `tint`. If you lightened the colors, add that
 #' yourself.
 #'
@@ -24,9 +29,11 @@
 #'   ([scale_fill_party()] or [scale_color_party()]). The default is the last
 #'   plot drawn.
 #' @return One character string. The function builds the plot, so a message
-#'   that lists values that matched no party can appear again; it explains a
-#'   lower count. The readability message of the party scales and the seat
-#'   chart's message about repeated parties are held back.
+#'   that lists values that matched no party can appear, if it has not been
+#'   shown in this session; it explains a lower count. The readability message of the party scales and the seat
+#'   chart's message about repeated parties are held back. The readability
+#'   message still comes when the plot is drawn, also if you cite the plot
+#'   first.
 #' @seealso [check_colorblind()]
 #' @examplesIf exists("party_table")
 #' library(ggplot2)
@@ -48,11 +55,13 @@ cite_party_colors <- function(plot = ggplot2::last_plot()) {
                   "cite_party_colors(p1).")
     inform_wide(msg, abort = TRUE)
   }
-  built <- withCallingHandlers(
+  # the readability message is held back here but not marked as shown, so
+  # the plot still gives it when it is drawn
+  built <- with_unmarked_messages("ggpolsci_readability", withCallingHandlers(
     ggplot2::ggplot_build(plot),
     ggpolsci_readability = function(cnd) rlang::cnd_muffle(cnd),
     ggpolsci_repeated_party = function(cnd) rlang::cnd_muffle(cnd)
-  )
+  ))
   scales <- built$plot$scales$scales
   is_party <- vapply(scales, function(s) {
     inherits(s, "ScaleLookup") && identical(s$kind, "party")
@@ -89,7 +98,14 @@ cite_party_colors <- function(plot = ggplot2::last_plot()) {
     text <- paste0(text, "; checked ",
                    if (first == last) first else paste(first, "to", last))
   }
-  paste0(text, ".")
+  paste0(text, ". ", data_sources_text())
+}
+
+# The party table's IDs, names, families and left-right scores come from these
+data_sources_text <- function() {
+  paste0("Party IDs, names, families and left-right scores: Party Facts ",
+         "(D\u00f6ring and Regel 2019) and ParlGov ",
+         "(D\u00f6ring and Manow 2024).")
 }
 
 package_version_text <- function() {

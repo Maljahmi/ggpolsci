@@ -1,0 +1,40 @@
+bibentry(
+  "Manual",
+  key = "ggpolsci",
+  title = "ggpolsci: Party Colors, Seat Charts and Figure Tools for Political Science",
+  author = person("Mohamed", "Aljahmi"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/Maljahmi/ggpolsci"
+  # DOI: add the Zenodo DOI here at release
+)
+
+bibentry(
+  "Article",
+  key = "partyfacts",
+  title = "Party Facts: A database of political parties worldwide",
+  author = c(person("Holger", "Döring"), person("Sven", "Regel")),
+  journal = "Party Politics",
+  year = "2019",
+  volume = "25",
+  number = "2",
+  pages = "97--109",
+  doi = "10.1177/1354068818820671",
+  textVersion = paste0("Döring, Holger and Sven Regel. 2019. \"Party Facts: A ",
+                       "database of political parties worldwide.\" Party ",
+                       "Politics 25(2): 97-109. doi:10.1177/1354068818820671")
+)
+
+bibentry(
+  "Misc",
+  key = "parlgov",
+  title = "ParlGov 2024 Release",
+  author = c(person("Holger", "Döring"),
+             person("Philip", "Manow")),
+  year = "2024",
+  publisher = "Harvard Dataverse",
+  doi = "10.7910/DVN/2VZ5ZC",
+  textVersion = paste0("Döring, Holger and Philip Manow. ",
+                       "ParlGov 2024 Release. Harvard Dataverse. ",
+                       "doi:10.7910/DVN/2VZ5ZC")
+)

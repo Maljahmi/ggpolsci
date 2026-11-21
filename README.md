@@ -2,7 +2,7 @@
 
 ggpolsci gives political scientists a checked table of party colors, ggplot2 color scales, seat charts and a figure theme. Every color is keyed to a Party Facts ID and has a source link and a check date.
 
-This is a development version. The color table is a draft: it has only the parties checked so far, those of the United Kingdom and Germany. `attr(party_table, "draft")` is `TRUE` until every v1.0 country is checked. Parties of other countries are not in the draft yet; they plot in gray with a "not found" message.
+This is a development version, ahead of the 1.0.0 release. The color table has 660 parties in 43 countries, and every row has been checked. Parties that are not in the table plot in gray with a "not found" message.
 
 ## Installation
 
@@ -28,11 +28,23 @@ ggplot(uk, aes(party, vote_share, fill = party)) +
 
 The scale also checks that the colors can be told apart and prints a message when two look alike or one is pale on white. Here it says that the SNP yellow is pale. Pass `check = FALSE` to turn the check off.
 
+## What the table covers
+
+Only parties that have a Party Facts entry are included. The table is not a full list of the parties that won seats.
+
+- For the countries in ParlGov, the parties that won a seat in a national parliament election since 2000 are in, minus the ones Party Facts marks as technical.
+- For USA, MEX, CHL, COL, CRI and KOR, the table stops at Party Facts core. There is no recent-elections step. Large parties that have no Party Facts entry are missing: the Republican Party of Chile, the Historic Pact (Colombia), the Social Democratic Progress Party and the New Republic Party (Costa Rica), and the Rebuilding Korea Party.
+- The six-country rule also leaves out parties for which no published color was found, rows that are the same party as another row, and old parties that pass only because Party Facts leaves `year_last` empty (for example 19th- and early-20th-century Costa Rican parties).
+
+A list of parties that are not covered ships with the package. Read it with `read.csv(system.file("extdata", "not_covered.csv", package = "ggpolsci"))`. Its columns are `country`, `name_short`, `name_english`, `partyfacts_id` and `reason`. It holds the rows set aside during the build, ParlGov seat winners that Party Facts lists only as technical entries, and seat winners with no Party Facts entry. For the six countries outside ParlGov no full search for such parties was made, so the list can miss some.
+
+Families for the countries in ParlGov are ParlGov's codes; the 24 rows there without a ParlGov ID (mostly lists from elections after ParlGov's last update, such as Fidesz-KDNP and KO) have "no family". Some are provisional and can disagree with a party's memberships (GERB in Bulgaria is coded Right-wing though it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded Conservative though it belongs to ALDE; Katter's Australian Party in Australia is coded Social democracy). The six hand-coded countries use stated rules instead, so a chart of families across countries mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input, so their `left_right` sits at the family mean. The evidence for the hand-coded families ships as `inst/extdata/family_evidence.csv`; read it with `read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))`.
+
 ## Citing the colors
 
 `cite_party_colors()` writes one sentence for a figure note. For the plot above it prints:
 
-> Party colors from ggpolsci 0.0.0.9000: 6 parties; sources: Wikidata (6); checked 2026-11-05.
+> Party colors from ggpolsci 0.0.0.9000: 6 parties; sources: Wikidata (6); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024).
 
 ## A wrong color
 
@@ -44,11 +56,11 @@ The package has five datasets: `party_table`, `party_family_colors`, `ep_group_c
 
 The party table is also a CSV file, at `system.file("extdata", "party_colors.csv", package = "ggpolsci")`. The file is UTF-8. Read it with `read.csv(path, na.strings = "", encoding = "UTF-8")`. In Excel, open it with Data > From Text/CSV and choose UTF-8.
 
-What the build read: the IDs, names, families and left-right scores in `party_table` were read on 2026-11-05 from the Party Facts website and ParlGov's development version. Their stable releases are CC0 1.0. ParlGov is the source of the families, the left-right scores and the ParlGov IDs. The Manifesto Project and Wikidata IDs come through Party Facts' links. The colors come from Wikidata (property P465) and Wikipedia, and for a few rows from a party's own site or an official results site. Each row's `source_url` supports its color.
+What the build read: the families, left-right scores and ParlGov IDs in `party_table` come from the ParlGov 2024 Release (CC0 1.0; its last election is 2023-06-25). The Party Facts IDs, names and years were read from the Party Facts website on 2026-11-05 and checked against the CC0 Party Facts 2023 release: 655 of the 660 parties are in it, with the same links to ParlGov; two short names and the years of seven parties differ, and the table keeps the website's values. The other five parties entered Party Facts later (see `?party_table`). The Manifesto Project and Wikidata IDs come through Party Facts' links. The colors come from Wikidata (property P465) and Wikipedia, and for a few rows from a party's own site or an official results site. Each row's `source_url` supports its color.
 
-- `party_table`, `party_family_colors`, `ep_group_colors` and `journal_specs` are released under CC0 1.0. Their values are facts: IDs, names, families and scores that the CC0 releases of Party Facts and ParlGov also publish, colors (most from Wikidata, which is CC0), group colors from the European Parliament's results site, and figure rules from journal guidelines. Each row has a source link.
+- `party_table`, `party_family_colors`, `ep_group_colors` and `journal_specs` are released under CC0 1.0. Their values are facts: families and scores from the CC0 ParlGov 2024 Release, IDs and years that the CC0 Party Facts 2023 release also publishes (except the five newer parties and seven years), names that start from Party Facts (some edited by hand), colors (most from Wikidata, which is CC0), group colors from the European Parliament's results site, and figure rules from journal guidelines. Each row has a source link.
 - `elections_example` is not CC0. Its rows keep the licenses of their sources, and the `license` column says which applies.
   - United Kingdom rows: Contains Parliamentary information licensed under the Open Parliament Licence v3.0 (<https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/>).
   - German rows: (c) Die Bundeswahlleiterin, Wiesbaden 2025; Data licence Germany - attribution - version 2.0 (dl-de/by-2-0, <https://www.govdata.de/dl-de/by-2-0>); the dataset links are in `source_url`.
   - Changes: only parties that won seats are kept (plus the UK's Independent and Speaker rows), and vote shares were computed from the votes and rounded.
-- The package code is under the MIT license.
+- The package code is under the MIT license. The file `LICENSE.note` in the package root lists each dataset's license and the attribution it needs.

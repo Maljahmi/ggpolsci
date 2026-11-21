@@ -18,7 +18,11 @@ A ggplot2 theme.
 A light theme built on \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}. It has a pale major
 grid, no minor grid, black axis text, a bold title and a gray caption, both
 aligned to the left edge of the plot, a legend at the bottom and bold
-facet labels. It reads in black and white.
+facet labels. The theme itself uses only black and grays, so its text,
+grid and axes print well in black and white. That says nothing about the
+colors of the data: two party colors can print as the same gray. See
+\code{\link[=check_colorblind]{check_colorblind()}} for a grayscale preview, and the grayscale check of
+\code{\link[=save_figure]{save_figure()}}.
 }
 \details{
 With many parties the bottom legend can run past the figure edge. Use

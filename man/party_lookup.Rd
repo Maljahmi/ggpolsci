@@ -35,8 +35,24 @@ factors and digit strings such as \code{"9001"}) as names. For ParlGov or
 Manifesto IDs, or for IDs stored as text, say so with \code{by}.
 
 If one value matches two or more parties, the function stops and names
-each party. Pass \code{country} or use IDs to settle it. Values that match no
-party get an \code{NA} row, and one message lists them.
+each party. Pass \code{country} or use IDs to settle it. Common English words
+such as "Democrats" or "Republicans" match the US parties unless \code{country}
+is given, so pass \code{country} for other countries' parties.
+
+Some aliases name an older party that ParlGov counts as the same party as
+a newer one, such as UMP for The Republicans (France) or PdL for Forza
+Italia. The lookup then returns the newer party's row and Party Facts ID;
+the notes on those rows give the older party's Party Facts ID.
+
+Values that match no party get an \code{NA} row, and one message lists them.
+When a name is close to names in the table (of the same countries, or of
+all countries without \code{country}), the message asks "Did you mean" and
+gives up to three. A name that holds the value as a whole word is
+suggested only when \code{country} is given. The same message is shown once
+per session. A message hidden with \code{suppressMessages()} or the knitr chunk
+option \code{message = FALSE} also counts as shown. To see the messages again,
+set \code{options(rlib_message_verbosity = "verbose")}, which shows each
+message every time.
 }
 \examples{
 \dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}

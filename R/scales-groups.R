@@ -3,8 +3,8 @@
 #' Discrete color and fill scales for ParlGov party families (such as "Social
 #' democracy") and for European Parliament groups (such as "EPP"). Values that
 #' match nothing, and `NA`, get the `unknown` color; one message lists the
-#' values that were not found. Levels of a factor that the plot does not use
-#' are never looked up. Case, accents and punctuation do not matter. These
+#' values that were not found (once per session). Levels of a factor that the plot does not use
+#' are never looked up, unless `drop = FALSE` or `limits` keeps them. Case, accents and punctuation do not matter. These
 #' scales have no `country`, `by`, `order` or `tint` argument.
 #'
 #' @section Families:
@@ -25,12 +25,18 @@
 #' that ended, such as ID, EFDD and ENF, are not matched; recode them first.
 #'
 #' The official colors of EPP and ECR, and of S&D and The Left, look alike, so
-#' the readability message usually appears on a plot of all the groups. Use
-#' `check = FALSE` to turn it off.
+#' the readability message usually appears on a plot of all the groups. It
+#' comes once per session. Use `check = FALSE` to turn it off for one scale,
+#' or `options(ggpolsci.check = FALSE)` for all of them.
 #'
 #' @section Readability check:
 #' With `check = TRUE`, the scales run the same readability check as
-#' [scale_color_party()]; see its section on the readability check.
+#' [scale_color_party()]; see its section on the readability check. Each
+#' distinct message is shown once per session. A message hidden with
+#' `suppressMessages()` or the knitr chunk option `message = FALSE` also
+#' counts as shown; set `options(rlib_message_verbosity = "verbose")` to see
+#' the messages again. The option `ggpolsci.check` sets the default of
+#' `check` for every scale.
 #'
 #' @param ... Other arguments passed on to [ggplot2::discrete_scale()], such as
 #'   `name`, `breaks`, `labels`, `limits`, `guide` or `na.translate`. A first
@@ -40,7 +46,8 @@
 #'   `unknown` for the color of `NA`.
 #' @param unknown The color for `NA` and for values that match nothing.
 #' @param check `TRUE` to check that the colors can be told apart, or `FALSE`
-#'   for no check. See [scale_color_party()].
+#'   for no check. The default is `getOption("ggpolsci.check", TRUE)`. See
+#'   [scale_color_party()].
 #' @return A ggplot2 discrete scale.
 #' @seealso [scale_color_party()] for the party scales.
 #' @examplesIf exists("party_table")
@@ -60,7 +67,8 @@
 #'   scale_fill_epgroup(check = FALSE)
 #' @name scale_color_family
 #' @export
-scale_color_family <- function(..., unknown = "grey60", check = TRUE) {
+scale_color_family <- function(..., unknown = "grey60",
+                               check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   group_scale("colour", "scale_color_family", call, ..., unknown = unknown,
               check = check, kind = "family")
@@ -72,7 +80,8 @@ scale_colour_family <- scale_color_family
 
 #' @rdname scale_color_family
 #' @export
-scale_fill_family <- function(..., unknown = "grey60", check = TRUE) {
+scale_fill_family <- function(..., unknown = "grey60",
+                              check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   group_scale("fill", "scale_fill_family", call, ..., unknown = unknown,
               check = check, kind = "family")
@@ -80,7 +89,8 @@ scale_fill_family <- function(..., unknown = "grey60", check = TRUE) {
 
 #' @rdname scale_color_family
 #' @export
-scale_color_epgroup <- function(..., unknown = "grey60", check = TRUE) {
+scale_color_epgroup <- function(..., unknown = "grey60",
+                                check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   group_scale("colour", "scale_color_epgroup", call, ..., unknown = unknown,
               check = check, kind = "epgroup")
@@ -92,7 +102,8 @@ scale_colour_epgroup <- scale_color_epgroup
 
 #' @rdname scale_color_family
 #' @export
-scale_fill_epgroup <- function(..., unknown = "grey60", check = TRUE) {
+scale_fill_epgroup <- function(..., unknown = "grey60",
+                               check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   group_scale("fill", "scale_fill_epgroup", call, ..., unknown = unknown,
               check = check, kind = "epgroup")

@@ -165,3 +165,10 @@ test_that("regression checks for messages and matching", {
   expect_equal(length(strsplit(m2, "\n")[[1]]), 1)
   expect_false(grepl("\n[^\n]", sub("\n$", "", m2)))
 })
+
+test_that("party_lookup(NULL) keeps the input column", {
+  local_party_table()
+  r <- party_lookup(NULL)
+  expect_equal(names(r), c("input", party_columns()))
+  expect_equal(nrow(r), 0L)
+})

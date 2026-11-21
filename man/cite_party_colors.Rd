@@ -13,9 +13,11 @@ plot drawn.}
 }
 \value{
 One character string. The function builds the plot, so a message
-that lists values that matched no party can appear again; it explains a
-lower count. The readability message of the party scales and the seat
-chart's message about repeated parties are held back.
+that lists values that matched no party can appear, if it has not been
+shown in this session; it explains a lower count. The readability message of the party scales and the seat
+chart's message about repeated parties are held back. The readability
+message still comes when the plot is drawn, also if you cite the plot
+first.
 }
 \description{
 Writes one sentence for a figure note or a methods section: the package
@@ -33,6 +35,11 @@ source is not recorded is counted as "source not recorded", so the source
 counts always add up to the number of parties. When all the colors were
 checked on one day, the sentence gives that one date. The DOI is left out
 until the package has one.
+
+A second sentence names the sources of the party IDs, names, families and
+left-right scores in the table: Party Facts (Döring and Regel 2019,
+\url{doi:10.1177/1354068818820671}) and ParlGov (Döring and Manow
+2024, \url{doi:10.7910/DVN/2VZ5ZC}).
 
 The sentence does not mention \code{tint}. If you lightened the colors, add that
 yourself.

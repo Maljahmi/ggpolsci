@@ -13,7 +13,7 @@ scale_color_party(
   order = c("data", "left_right"),
   tint = 0,
   unknown = "grey60",
-  check = TRUE
+  check = getOption("ggpolsci.check", TRUE)
 )
 
 scale_colour_party(
@@ -23,7 +23,7 @@ scale_colour_party(
   order = c("data", "left_right"),
   tint = 0,
   unknown = "grey60",
-  check = TRUE
+  check = getOption("ggpolsci.check", TRUE)
 )
 
 scale_fill_party(
@@ -33,7 +33,7 @@ scale_fill_party(
   order = c("data", "left_right"),
   tint = 0,
   unknown = "grey60",
-  check = TRUE
+  check = getOption("ggpolsci.check", TRUE)
 )
 }
 \arguments{
@@ -67,7 +67,8 @@ tinted.}
 \item{unknown}{The color for \code{NA} and for values that match no party.}
 
 \item{check}{\code{TRUE} to check that the colors can be told apart, or \code{FALSE}
-for no check. See the section on the readability check.}
+for no check. The default is \code{getOption("ggpolsci.check", TRUE)}. See the
+section on the readability check.}
 }
 \value{
 A ggplot2 discrete scale.
@@ -76,8 +77,8 @@ A ggplot2 discrete scale.
 Discrete color and fill scales that give each party its own color. Party
 names or IDs are matched as in \code{\link[=party_lookup]{party_lookup()}}. Values that match no party,
 and \code{NA}, get the \code{unknown} color; one message lists the values that were
-not found. Levels of a factor that the plot does not use are never looked
-up.
+not found (once per session). Levels of a factor that the plot does not use are never looked
+up, unless \code{drop = FALSE} or \code{limits} keeps them.
 }
 \details{
 Party Facts IDs stored as numbers cannot go straight into a ggplot2
@@ -95,14 +96,25 @@ not once per scale.
 \section{Readability check}{
 
 With \code{check = TRUE}, the scale also checks the colors of the parties in the
-plot and gives at most one message each time the plot is drawn or saved. It
+plot and gives at most one message when the plot is drawn or saved. It
 lists up to 5 problems and then says how many more there are, and how many
 of those are pale colors. A problem is a pair of colors that look alike, or
 a color that is pale on white. A pair is described as "look alike" when the
 colors are close in normal vision; otherwise it names the color blindness
-(deuteranopia or protanopia) in which they become close. The cutoffs come
-from two options:
+(deuteranopia or protanopia) in which they become close.
+
+Each distinct message, and each distinct not-found message, is shown once
+per session, so drawing the same plot again stays quiet. A plot with other
+problems gives a new message. A message hidden with \code{suppressMessages()}
+or the knitr chunk option \code{message = FALSE} also counts as shown. To see
+the messages again, and every message every time, set
+\code{options(rlib_message_verbosity = "verbose")}.
+
+Options:
 \itemize{
+\item \code{ggpolsci.check} (default \code{TRUE}): the default of \code{check} for every
+scale of the package. Use \code{options(ggpolsci.check = FALSE)} to turn the
+check off for the whole session, for example in a report.
 \item \code{ggpolsci.min_distance} (default 10): the smallest color difference
 (CIEDE2000) that counts as different enough. For example, use
 \code{options(ggpolsci.min_distance = 15)} for a plot with small marks.
@@ -116,6 +128,9 @@ How the check works, and what it leaves out:
 the colorspace package, at full severity (complete dichromacy). That is
 the cautious choice.
 \item Tritanopia is not checked, because it is rare.
+\item Grayscale is not checked, because most sets of party colors would fail.
+\code{\link[=check_colorblind]{check_colorblind()}} shows a grayscale preview, and \code{\link[=save_figure]{save_figure()}}
+checks grayscale for journals that ask for it.
 \item The distance cutoff of 10 is a rule of thumb. Small marks such as points
 and thin lines may need 15 to 20.
 \item "Pale" means a contrast below 1.5 to 1 against white, so the color is

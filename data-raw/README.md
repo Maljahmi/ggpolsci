@@ -1,10 +1,7 @@
 # data-raw
-
 Build scripts for the party data. Nothing in this folder ships in the package
 (it is excluded from the build). All scripts run from the package root.
-
 ## Order
-
 1. `Rscript data-raw/01_fetch.R` downloads Party Facts and ParlGov, decides
    which parties are in (spec 4.2) and fetches Wikidata and Wikipedia colors.
 2. `Rscript data-raw/02_build_review.R` builds the review sheet, the swatch
@@ -20,13 +17,11 @@ Build scripts for the party data. Nothing in this folder ships in the package
    freeze needs every row checked and every country present. With `--draft` it
    keeps only the rows with `checked_on`, skips the every-country check and marks
    `party_table` as a draft (`attr(party_table, "draft")` is `TRUE`).
-
 Set `refresh <- TRUE` at the top of `01_fetch.R` to download and fetch
 everything again. With `refresh <- FALSE` a rerun only fetches colors for
 Party Facts IDs missing from the newest color files. Rows whose Wikidata item
 or Wikipedia color came back empty count as fetched and are not asked again,
 so the yearly update uses `refresh <- TRUE`.
-
 Pinned sources. Without a date, `01_fetch.R` downloads into
 `sources/<today>` and `02_build_review.R` reads the newest folder that holds
 every file. With a date, both use that folder only:
@@ -41,28 +36,32 @@ apply step runs `Rscript data-raw/01_fetch.R 2026-11-05 --no-fetch` and
 `Rscript data-raw/02_build_review.R 2026-11-05`, so the folder is used exactly
 as the proposals were checked against it: the v1.0 rows of those countries are
 built from that folder. The first-pass self-check runs the same commands.
-
 The count printouts compare with the first build (2026-11-05). They only
 print; a count more than 10% away is flagged for a look at the rules.
-
 ## Packages the scripts need
-
 httr2, jsonlite, readr, partycoloR, pkgload (for `01_fetch.R`). `02_build_review.R`
 needs readr, pkgload and farver (the package also needs its own imports, which
 `pkgload::load_all()` checks). Later steps add their own; they are listed in each script.
-
 ## Files
-
 - `sources/<date>/`: raw downloads and fetched color files. Git-ignored; they
   stay on the laptop.
   - `partyfacts_core.csv`, `partyfacts_external.csv`
-  - `parlgov_election.csv`, `parlgov_party.csv`
+  - `parlgov_election.csv`, `parlgov_party.csv`: ParlGov's development
+    version, read by the 2026-11-05 build only; no longer read
   - `wikidata_colors.csv`: partyfacts_id, wikipedia_url, wikidata_id, color
     (property P465), n_colors, fetched_on
   - `wikipedia_colors.csv`: partyfacts_id, wikipedia_url, color (infobox, via
     partycoloR), fetched_on. Only English-edition pages give a color, and a
     page whose request failed looks the same as one with no color; the script
     tries English pages without a color a second time.
+- `sources/releases/`: the CC0 releases from Harvard Dataverse. The two
+  ParlGov 2024 Release files (`parlgov2024_view_party.tab`,
+  `parlgov2024_view_election.tab`) are read by every build and kept in git;
+  the Party Facts 2023 release files are kept only for the check described
+  under "License record" (git-ignored).
+- `not_covered_extra.csv`: seat winners that have no row in the review sheet
+  (technical Party Facts entries and parties with no Party Facts entry), for
+  `inst/extdata/not_covered.csv`.
 - `sources/MANIFEST.csv`: kept in git. One row per file: path relative to
   `sources/`, source URL, date, bytes, md5.
 - `recent_elections.csv`: elections after ParlGov's last one, entered by hand.
@@ -75,9 +74,7 @@ needs readr, pkgload and farver (the package also needs its own imports, which
 - `review/party_colors_review.csv`: the review sheet (kept in git as the record of
   the checks). `review/swatches.html` and `review/recent_elections_prefill.csv` are
   rebuilt on every run and git-ignored.
-
 ## Which parties are in
-
 - ParlGov: parliament elections since 2000-01-01, parties with seats. Parties
   whose Party Facts entry has a `technical` value are dropped, as are unlinked
   ones named "independent(s)" or "other(s)", and ParlGov's non-party rows named
@@ -95,21 +92,42 @@ needs readr, pkgload and farver (the package also needs its own imports, which
 - Every Party Facts ID in `recent_elections.csv`; rows without an ID become
   `unlinked`. A Party Facts ID reached by several routes keeps the first of
   `parlgov`, `partyfacts`, `recent`.
-
 ## Review sheet
-
 `02_build_review.R` writes `review/party_colors_review.csv`: the 21 columns of the
 party table (spec 4.1), then helper columns `flags`, `wikidata_color`,
 `wikipedia_color`, `wikipedia_url`, `similar_to`, `guide_family` and
 `guide_left_right`. The freeze drops the helper columns. The proposed color is
 the Wikidata color, else the Wikipedia color. `aliases` start empty; add them in
 review. `guide_*` stay empty until V-Party is wired in (not yet).
-
+## Families for the six countries outside ParlGov
+ParlGov does not cover the United States, Mexico, Chile, Colombia, Costa Rica
+and South Korea, so their 104 parties were coded by hand (2026-11-19) into
+ParlGov's families. The evidence is each party's Wikidata ideology (P1142),
+political alignment (P1387) and memberships (P463), read 2026-11-19 with the
+project's user agent. Membership of the International Democracy Union means
+Conservative; of the Socialist International or the Progressive Alliance,
+Social democracy (unless the first-listed ideology is liberalism); of the Liberal
+International, Liberal; of the Global Greens, Green/Ecologist; of the
+Centrist Democrat International, Christian democracy (unless Wikidata also
+lists right-wing populism; then Conservative). Otherwise the listed ideologies decide: communism or
+Marxism means Communist/Socialist, even when social democracy is also listed;
+socialism without social democracy means Communist/Socialist; regionalism or a
+single issue means Special issue. When ideologies point two ways, the
+first-listed one decides. A party named Communist is Communist/Socialist. An
+alliance led by one party takes that party's family. A party with no usable
+ideology on Wikidata takes the family of its clear predecessors and successors
+when they all share one; otherwise it is "no family", unless its name states the
+family. The rules give no route to Right-wing, so every Right-wing code is a
+judgment call. `family_by_hand.csv` lists, for every party, the family, a one-line
+reason, the Wikidata values and the source link. Its `judgment` column marks
+the 17 parties where the rules leave room for another reading (for example the
+US Democrats as Liberal, Mexico's PRI as Social democracy, and Colombia's
+Democratic Centre as Conservative while Citizen Option, with similar
+ideologies, is Right-wing); check those first. Left-right scores stay empty for
+these countries.
 Open the sheet in Excel and save it as "CSV UTF-8 (Comma delimited)". Dates may
 be typed as `2026-11-05` or `11/5/2026`; the next run writes ISO dates.
-
 Flags (separated by `;`, always in this order):
-
 - `missing`: neither source has a color.
 - `disagree`: the Wikidata and Wikipedia colors are 10 or more apart (CIEDE2000).
 - `similar`: within 10 of another party in the same country in normal vision,
@@ -132,10 +150,8 @@ Flags (separated by `;`, always in this order):
 - `relink`: the Party Facts entry ended before the party's last ParlGov
   seat-winning election (probably the wrong link), or a checked row's Party Facts
   ID differs from the one the sources now give for its ParlGov ID.
-
 A row with `checked_on` gets only `changed`, `similar`, `pale`, `duplicate`,
 `same_name` and `relink`; the others apply to unchecked rows.
-
 The merge never overwrites checked work. The baseline is the existing sheet, else
 `inst/extdata/party_colors.csv`, else nothing. Only rows with a `checked_on` are
 kept as they are (all 21 columns); their helper columns and flags are refreshed,
@@ -144,31 +160,23 @@ the sources, so an edit to a row without `checked_on` is lost on the next run:
 fill in `checked_on` once you have checked a row. Before each run the old sheet is copied to `review/party_colors_review_previous.csv` (git-ignored), and the run warns with the rows that lost edits. Each run replaces that copy, so copy it elsewhere before running again if you need the lost edits. Rows without `checked_on` whose Party Facts ID changed are listed apart: when `manual_links.csv` links their ParlGov ID, the run says so and nothing needs doing (the row now carries the linked party's names, years and Manifesto ID); otherwise it warns that the sources link them elsewhere now. Rows are matched by Party Facts
 ID, then ParlGov ID, then country and name. Flagged rows come first, then rows by
 country and `name_short`.
-
 Besides the sheet: `review/swatches.html` shows each country's colors with
 color-blind simulations and source links. Rows whose two source colors differ show both. Each country opens with a "Close pairs" block: the pairs `similar` names, normal-vision pairs first, each tagged `won seats together`, `never won seats together` or `no election data`. Pairs that never won seats together are the easiest to accept. The file `review/recent_elections_prefill.csv`
 lists, per ParlGov country, parties active at its last ParlGov election with a
 vote share of at least 1% in Party Facts, as a starting list for
 `recent_elections.csv`.
-
 ## Fixing a link
-
 `manual_links.csv` (columns `parlgov_id`, `action`, `partyfacts_id`, `note`) holds
 hand fixes for ParlGov parties:
-
 - `link` sets or replaces the Party Facts ID of that ParlGov party.
 - `drop` removes the party from the universe (listed in the drops file as `manual`).
-
 Each ParlGov ID may appear once. Save it from Excel as "CSV UTF-8". After a
 change, rerun `01_fetch.R` (it fetches colors for newly linked IDs) and then
 `02_build_review.R`. The first six rows (four links, and two drops of non-party
 aggregates, HRV 2191 and ROU 425) are confirmed. The first-pass apply step adds
 the link fixes of each country Mohamed OKs below them.
-
 ## Yearly update (spec 7)
-
 Each January:
-
 1. Add the past year's elections to `recent_elections.csv`.
 2. Set `refresh <- TRUE` in `01_fetch.R` and run it. Check the printed counts
    and the new `MANIFEST.csv` rows.
@@ -176,24 +184,31 @@ Each January:
    changed since the last release.
 4. Review, run `03_freeze.R`, update NEWS.md (each changed color, with the old
    and new value and the reason), release.
-
 ## License record
-
-Checked 2026-11-04.
-
+Checked 2026-11-04; inputs changed 2026-11-20.
 - Party Facts (2023 release, doi:10.7910/DVN/TJINLQ) and ParlGov (2024
-  release, doi:10.7910/DVN/2VZ5ZC) are CC0 1.0 on Dataverse. Wikidata is CC0.
-  The data can therefore be CC0.
-- `01_fetch.R` downloads the live Party Facts site and ParlGov's development
-  CSVs; the archived releases carry those DOIs.
+  release, doi:10.7910/DVN/2VZ5ZC, Doring and Manow) are CC0 1.0 on
+  Dataverse. Wikidata is CC0.
+- ParlGov: every build reads the 2024 Release, kept in
+  `sources/releases/` and checked by md5 (`read_parlgov()` in
+  `R/universe.R`). The development CSVs in `sources/2026-11-05/` are no
+  longer read. Switching to the release (2026-11-20) changed 47 left-right
+  scores from 8.8 to 8.7 (the Right-wing family value), added one unlinked
+  Hungarian minority list (deferred) and linked the New Welfare Party to the
+  old Welfare Party's ID (dropped in `manual_links.csv`). No family changed.
+- Party Facts: `01_fetch.R` downloads the live website, which states no
+  licence. `sources/releases/` also keeps the CC0 2023 release, used only to
+  check: 655 of the 660 parties are in it, with the same ParlGov links (491;
+  the other 41 are our own in `manual_links.csv`). Two short names (BGR V,
+  CZE STAN) and the years of seven parties differ (BGR V, CZE STAN, DEU CDU
+  and CSU, LVA 1296 and 7619, ITA 851); the table keeps the website's
+  values. Five parties (BGR MECh and Velichie, COL CJL, HRV Fokus, NLD NSC)
+  are on the website only.
 - Wikipedia colors are facts, recorded with their source links.
 - V-Party is only a guide during review (family and left-right in the six
   countries ParlGov does not cover). None of its values ship.
-
 ## Small tables
-
 Drafts built 2026-11-05. Mohamed checks every row and fills in `checked_on` and `checked_by` (both left blank). Files are UTF-8 with a byte-order mark so Excel shows accents correctly.
-
 - `family_colors.csv`: one color per ParlGov party family (family names as in ParlGov's `family_name`). The colors are chosen by a search that keeps each family's conventional hue and passes `color_problems()` at the default thresholds in normal, deuteranopia and protanopia vision. There is no source URL; the rationale column says which convention each color follows.
 - `ep_group_colors.csv`: European Parliament group colors, copied from the hidden results table on the home page of the European Parliament's 2024 election results site (https://results.elections.europa.eu/en/, read 2026-11-05; a saved copy is in `sources/2026-11-05/ep_results_home_en.html`). Group names and aliases are typed by hand.
 - `journal_specs.csv`: figure rules (widths, minimum dpi, file types, fonts, color notes) from journal author instructions, or from the publisher artwork guide the instructions link to. Cambridge journals were read 2026-11-05 at the URL in each row. Only rules a journal states are listed. AJPS (beyond a font note from its figure guide, https://ajps.org/guidelines-for-accepted-articles/), EJPR, CPS and JOP refused plain requests on 2026-11-05 and are not covered; WEP states no figure rules. AJPS's figure guide also asks for no background gridlines and for legends below or inside the figure, rules this table has no column for. `file_types` lists the publisher's preferred formats; others (for example JPEG) are accepted but not preferred. The Cambridge artwork guide asks for 1000 dpi for line art, 600 dpi for combination figures (lines, tone or color, and text) and 300 dpi for halftones; `min_dpi` for APSR, PA, IO and PSRM is 1000, because the guide counts graphs, charts and maps as line illustrations; its 600 dpi minimum is for combination figures such as a labelled photograph. BJPolS's own page says 300 dpi and links the same guide, so its row stays at 300.

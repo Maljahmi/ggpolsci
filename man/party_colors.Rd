@@ -25,7 +25,8 @@ A named character vector, the same length as \code{x}.
 \description{
 Looks up parties (see \code{\link[=party_lookup]{party_lookup()}} for the matching rules) and returns
 their colors as uppercase \verb{#RRGGBB} codes, named by the values of \code{x}.
-Values that match no party get gray (\verb{#999999}), and one message lists them.
+Values that match no party get gray (\verb{#999999}), and one message lists them
+(once per session).
 }
 \examples{
 \dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}

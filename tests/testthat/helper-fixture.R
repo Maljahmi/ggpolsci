@@ -20,3 +20,9 @@ fixture_table <- function() {
 local_party_table <- function(tbl = fixture_table(), env = parent.frame()) {
   testthat::local_mocked_bindings(pc_table = function() tbl, .env = env)
 }
+
+# vdiffr is only suggested, so skip the snapshot when it is not installed
+expect_doppelganger_skip <- function(title, fig, ...) {
+  testthat::skip_if_not_installed("vdiffr")
+  vdiffr::expect_doppelganger(title, fig, ...)
+}

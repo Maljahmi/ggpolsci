@@ -98,6 +98,17 @@ the TUV, which the party table does not cover. The figure compares the two
 parliaments on one scale. Families are ParlGov's, so they are a rough guide: they
 put parties from different countries together that differ in many ways.
 
+Take care with the families. For countries in ParlGov, the families are
+ParlGov's codes. Some are provisional, and they can disagree with a party's
+memberships. For example, GERB in Bulgaria is coded Right-wing though it
+belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
+Conservative though it belongs to ALDE; and Katter's Australian Party in
+Australia is coded Social democracy. The six countries that ParlGov does not
+cover (USA, MEX, CHL, COL, CRI, KOR) were coded by hand with stated rules
+(see `?party_table`), so a chart of families across countries mixes two
+schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input,
+so their `left_right` sits at the family mean.
+
 Seat shares also reflect the electoral system. Under first past the post, Labour
 turned `r round(elections_example$vote_share[elections_example$party == "Lab"], 1)`
 percent of the vote into

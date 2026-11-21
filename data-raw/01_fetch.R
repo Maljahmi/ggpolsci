@@ -34,10 +34,11 @@ if (pinned && !no_fetch) {
 
 sources <- c(
   partyfacts_core.csv = "https://partyfacts.herokuapp.com/download/core-parties-csv/",
-  partyfacts_external.csv = "https://partyfacts.herokuapp.com/download/external-parties-csv/",
-  parlgov_election.csv = "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_election.csv",
-  parlgov_party.csv = "https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv"
+  partyfacts_external.csv = "https://partyfacts.herokuapp.com/download/external-parties-csv/"
 )
+# ParlGov is not downloaded into the dated folder: every build reads the
+# ParlGov 2024 Release in data-raw/sources/releases/ (see read_parlgov() in
+# data-raw/R/universe.R). It is downloaded once, below, if it is missing.
 today <- as.character(Sys.Date())
 folder <- if (pinned) pin else today   # the dated folder this run reads and writes
 src_root <- "data-raw/sources"
@@ -88,6 +89,15 @@ for (f in names(sources)) {
   download_file(sources[[f]], path)
   update_manifest(file.path(folder, f), sources[[f]])
 }
+for (i in seq_len(nrow(parlgov_release))) {
+  rel <- file.path("releases", parlgov_release$file[i])
+  if (file.exists(file.path(src_root, rel))) next
+  if (pinned) stop("Missing ", file.path(src_root, rel), "; nothing was downloaded.", call. = FALSE)
+  dir.create(file.path(src_root, "releases"), showWarnings = FALSE)
+  cat("Downloading", parlgov_release$url[i], "\n")
+  download_file(parlgov_release$url[i], file.path(src_root, rel))
+  update_manifest(rel, parlgov_release$url[i])
+}
 
 # --- 2. recent elections file: header only, never overwritten ---
 recent_path <- "data-raw/recent_elections.csv"
@@ -98,8 +108,8 @@ if (!file.exists(recent_path)) {
 # --- 3. the universe ---
 core <- read_chr(file.path(src_dir, "partyfacts_core.csv"))
 external <- read_chr(file.path(src_dir, "partyfacts_external.csv"))
-election <- read_chr(file.path(src_dir, "parlgov_election.csv"))
-party <- read_chr(file.path(src_dir, "parlgov_party.csv"))
+election <- read_parlgov("election", src_root)
+party <- read_parlgov("party", src_root)
 recent <- read_recent(recent_path)
 
 links <- read_manual_links("data-raw/manual_links.csv", party)

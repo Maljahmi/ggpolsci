@@ -12,8 +12,24 @@
 #' Manifesto IDs, or for IDs stored as text, say so with `by`.
 #'
 #' If one value matches two or more parties, the function stops and names
-#' each party. Pass `country` or use IDs to settle it. Values that match no
-#' party get an `NA` row, and one message lists them.
+#' each party. Pass `country` or use IDs to settle it. Common English words
+#' such as "Democrats" or "Republicans" match the US parties unless `country`
+#' is given, so pass `country` for other countries' parties.
+#'
+#' Some aliases name an older party that ParlGov counts as the same party as
+#' a newer one, such as UMP for The Republicans (France) or PdL for Forza
+#' Italia. The lookup then returns the newer party's row and Party Facts ID;
+#' the notes on those rows give the older party's Party Facts ID.
+#'
+#' Values that match no party get an `NA` row, and one message lists them.
+#' When a name is close to names in the table (of the same countries, or of
+#' all countries without `country`), the message asks "Did you mean" and
+#' gives up to three. A name that holds the value as a whole word is
+#' suggested only when `country` is given. The same message is shown once
+#' per session. A message hidden with `suppressMessages()` or the knitr chunk
+#' option `message = FALSE` also counts as shown. To see the messages again,
+#' set `options(rlib_message_verbosity = "verbose")`, which shows each
+#' message every time.
 #'
 #' @param x Party names or IDs. A vector of text, a factor or numbers.
 #' @param country Optional ISO 3166 alpha-3 country codes (for example
@@ -32,11 +48,12 @@
 party_lookup <- function(x, country = NULL, by = "auto") {
   idx <- match_parties(x, country = country, by = by)
   inform_unmatched(unmatched_values(x, idx), "party_lookup",
-                   ids_hint = ids_hint(x, by))
+                   ids_hint = ids_hint(x, by),
+                   suggest = party_suggestions(x, idx, country, by))
   tbl <- pc_table()
   out <- tbl[idx, party_columns(), drop = FALSE]
   rownames(out) <- NULL
-  input <- if (is.factor(x)) as.character(x) else x
+  input <- if (is.null(x)) character() else if (is.factor(x)) as.character(x) else x
   data.frame(input = input, out, stringsAsFactors = FALSE)
 }
 
@@ -56,7 +73,8 @@ party_lookup <- function(x, country = NULL, by = "auto") {
 party_factor <- function(x, country = NULL, by = "auto") {
   idx <- match_parties(x, country = country, by = by)
   inform_unmatched(unmatched_values(x, idx), "party_factor",
-                   ids_hint = ids_hint(x, by))
+                   ids_hint = ids_hint(x, by),
+                   suggest = party_suggestions(x, idx, country, by))
   lv <- order_left_right(x, country, by)
   factor(as.character(x), levels = lv)
 }
@@ -94,15 +112,19 @@ ids_hint <- function(x, by) {
 
 #' Message once about values that matched no party
 #'
+#' The same message (same function and values) is shown once per session.
+#'
 #' @param values The unmatched values, as text.
 #' @param fn The exported function the user called.
 #' @param noun Singular and plural word for the count.
 #' @param ids_hint Whether to suggest `by = "partyfacts"` when every value is
 #'   all digits.
 #' @param hint A closing sentence that replaces the default one, or `NULL`.
+#' @param suggest A list from party_suggestions(): close names for some of
+#'   the values.
 #' @noRd
 inform_unmatched <- function(values, fn, noun = c("party", "parties"),
-                             ids_hint = TRUE, hint = NULL) {
+                             ids_hint = TRUE, hint = NULL, suggest = list()) {
   values <- unique(values)
   n <- length(values)
   if (n == 0) return(invisible(NULL))
@@ -115,12 +137,95 @@ inform_unmatched <- function(values, fn, noun = c("party", "parties"),
     "Check the spelling; ?party_table says which parties are included."
   }
   msg <- paste0(fn, "(): ", n, " ", word, " not found: ",
-                paste(values, collapse = ", "), ". ", end)
-  # no wrapping, so fixed phrases such as `by = "partyfacts"` stay on one line
-  old <- options(cli.width = max(80L, nchar(msg, type = "width") + 10L))
-  on.exit(options(old))
-  cli::cli_inform("{msg}", class = "ggpolsci_unmatched")
+                paste(values, collapse = ", "), ". ",
+                did_you_mean_text(values, suggest), end)
+  # once per session for each distinct message; one line, so fixed phrases
+  # such as `by = "partyfacts"` are not split
+  inform_once(msg, class = "ggpolsci_unmatched")
   invisible(NULL)
+}
+
+# "Did you mean "Labour"? " for one value, "For Labor, did you mean "Labour"? "
+# for each of several values; "" when there is nothing to suggest
+did_you_mean_text <- function(values, suggest) {
+  suggest <- suggest[intersect(values, names(suggest))]
+  if (length(suggest) == 0) return("")
+  quoted <- vapply(suggest, function(s) {
+    s <- paste0("\"", s, "\"")
+    if (length(s) == 1) s else paste(paste(s[-length(s)], collapse = ", "), "or", s[length(s)])
+  }, character(1))
+  if (length(values) == 1) return(paste0("Did you mean ", quoted, "? "))
+  paste0(paste0("For ", names(suggest), ", did you mean ", quoted, "?",
+                collapse = " "), " ")
+}
+
+#' Close names for values that matched no party
+#'
+#' Only for names (not IDs). Each value is compared with the names of the
+#' parties in its own countries, or of all countries when it has none. Gives
+#' up to `n` names per value, at most one per party. The whole-word rule of
+#' close_names() is used only for values with a country: without one, a
+#' generic word such as "Independent" or "Party" would bring up parties of
+#' other countries. ParlGov's catch-all rows (short names that start with
+#' "d-", such as France's "other left") are never suggested.
+#' @return A named list: for each value text with suggestions, the names.
+#' @noRd
+party_suggestions <- function(x, idx, country = NULL, by = "auto", n = 3) {
+  if (is.factor(x)) x <- as.character(x)
+  names_used <- identical(by, "name") || (identical(by, "auto") && !is.numeric(x))
+  if (!names_used) return(list())
+  miss <- which(is.na(idx) & !is.na(x) & nzchar(trimws(as.character(x))))
+  if (length(miss) == 0) return(list())
+  tbl <- pc_table()
+  cty <- country_per_row(country, length(x), tbl, "party_lookup")
+  keys <- name_keys(tbl)
+  keys <- keys[!catch_all_rows(tbl)[keys$row], , drop = FALSE]
+  key_country <- tbl$country[keys$row]
+  out <- list()
+  seen <- character()
+  for (i in miss) {
+    v <- as.character(x[i])
+    if (v %in% seen) next
+    seen <- c(seen, v)
+    set <- cty$sets[[cty$id[i]]]
+    ok <- if (is.null(set)) rep(TRUE, nrow(keys)) else key_country %in% set
+    s <- close_names(v, keys[ok, , drop = FALSE], n, words = !is.null(set))
+    if (length(s) > 0) out[[v]] <- s
+  }
+  out
+}
+
+# ParlGov's catch-all rows, such as "other left": short names that start
+# with "d-"
+catch_all_rows <- function(tbl) {
+  !is.na(tbl$name_short) & startsWith(tbl$name_short, "d-")
+}
+
+#' Names in `keys` (from name_keys()) close to `v`
+#'
+#' Close means an edit distance between the folded texts of at most one
+#' change per 4 letters of the value, and at most 3: none for values of up to
+#' 3 letters (short names are too close to many others), 1 for 4 to 7, 2 for 8
+#' to 11. A name that holds the whole value as words (a value of 4 or more
+#' letters) comes after those, when `words` is `TRUE`. Text of digits only
+#' gets no suggestions.
+#' @noRd
+close_names <- function(v, keys, n = 3, words = TRUE) {
+  f <- fold_text(v)
+  if (is.na(f) || nchar(f) < 4 || grepl("^[0-9 ]+$", f) || nrow(keys) == 0) {
+    return(character())
+  }
+  limit <- min(3, nchar(f) %/% 4)
+  d <- drop(utils::adist(f, keys$folded))
+  whole <- words & nchar(f) >= 4 &
+    grepl(paste0(" ", f, " "), paste0(" ", keys$folded, " "), fixed = TRUE)
+  score <- ifelse(d <= limit, d, ifelse(whole, limit + 1, NA))
+  keep <- which(!is.na(score) & d > 0)
+  if (length(keep) == 0) return(character())
+  keep <- keep[order(score[keep], nchar(keys$text[keep]), keys$text[keep],
+                     method = "radix")]
+  keep <- keep[!duplicated(keys$row[keep])]
+  utils::head(unique(keys$text[keep]), n)
 }
 
 #' Match names or IDs to rows of the party table

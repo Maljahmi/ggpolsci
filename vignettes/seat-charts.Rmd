@@ -68,10 +68,9 @@ ggplot(uk, aes(seats = seats, fill = party)) +
 Parties with no score, and values that match no party, come last, in alphabetical
 order. Here that is Independent, Speaker and TUV, so the grey seats sit at the
 right end. (`scale_fill_party(order = "left_right")` sorts the legend only. It
-does not move the seats.) The not-found message now comes twice, once from
-`party_factor()` and once from the scale. They say the same thing. Both look
-up the parties each time they run, so the message returns whenever you draw the
-plot again. Keep those rows: they are `r sum(uk$seats[is.na(uk$partyfacts_id)])`
+does not move the seats.) The not-found message now comes from
+`party_factor()`. The scale has the same message, but each message is shown
+once per session, and the scale's was shown above. Keep those rows: they are `r sum(uk$seats[is.na(uk$partyfacts_id)])`
 of the `r sum(uk$seats)` seats, and the majority line below needs them. The
 message is a reminder that those seats are grey.
 
@@ -84,8 +83,10 @@ the order is ParlGov's, not the package's.
 
 ## The majority line
 
-`majority = TRUE` draws a dashed line at the middle of the half circle. As many
-seats lie to the left of it as to the right.
+`majority = TRUE` marks where a majority is reached. A majority is more than
+half of the seats: here `r floor(sum(uk$seats) / 2) + 1` of
+`r sum(uk$seats)`. Count that many seats from the left end of the arc; the
+dashed line runs through the last of them, and the label gives the number.
 
 ```{r majority}
 ggplot(uk, aes(seats = seats, fill = party)) +
@@ -94,10 +95,27 @@ ggplot(uk, aes(seats = seats, fill = party)) +
   seat_theme
 ```
 
-Labour holds `r uk$seats[uk$party == "Lab"]` of `r sum(uk$seats)` seats. More
-than half is `r floor(sum(uk$seats) / 2) + 1`, so Labour has a majority on its
-own. In a chart with parties from the left edge, a group that ends on the line
-has a majority only if it holds more than half of all seats, so count them.
+Labour holds `r uk$seats[uk$party == "Lab"]` of `r sum(uk$seats)` seats,
+more than `r floor(sum(uk$seats) / 2) + 1`, so it has a majority on its own.
+Here the line is at the middle, because the seat that reaches the majority is
+one of the middle seats. Several seats sit on the line, so the eye cannot say
+where a group of parties ends. Parties seated together from the left edge have
+a majority when they hold at least the number in the label: count their
+seats.
+
+For another threshold, give a number of seats or a share. Some parliaments
+need two thirds to change the constitution:
+
+```{r two-thirds}
+ggplot(uk, aes(seats = seats, fill = party)) +
+  geom_parliament(majority = 2/3) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  seat_theme
+```
+
+Two thirds of `r sum(uk$seats)` is `r ceiling(sum(uk$seats) * 2 / 3)` seats
+(a share is rounded up to whole seats), so Labour alone falls short. With
+facets, each panel gets its own line and label.
 
 ## Two countries
 
@@ -120,8 +138,48 @@ ggplot(both, aes(seats = seats, fill = party)) +
   seat_theme
 ```
 
-The two not-found messages come again. Germany's one
+The not-found messages do not come again: they are the same as above, and each
+message is shown once per session (a message hidden with `suppressMessages()` or
+`message = FALSE` also counts as shown). Germany's one
 seat for the SSW, a party with no `left_right` score, sits at the right end of
 its half circle, where unscored parties go. Both countries share one legend, so
 the chart needs a color for each party of both. Lab and SPD are both red, but
 each sits in its own panel.
+
+## When not to use a seat chart
+
+A seat chart shows the make-up of one parliament: who holds the most seats,
+and how big the blocs are when the order from left to right means something.
+It is weak at other jobs. Angles and areas are hard to compare, so small
+parties are hard to tell apart, and two half circles side by side are hard to
+compare party by party.
+
+- To compare parties, and small ones above all, use a sorted dot or bar chart
+  of seat shares.
+- To compare two parliaments, put both on one axis: for each party, one dot
+  per parliament, or one dot for the change.
+- For a small body, such as a committee or a council of less than about 100
+  seats, a waffle chart (one square per seat in a grid) is easier to count.
+
+Here is the House of Commons as a dot chart of seat shares, in the same
+party colors:
+
+```{r dot-chart, fig.height = 3.5}
+shares <- subset(uk, !is.na(partyfacts_id))
+shares$share <- 100 * shares$seats / sum(uk$seats)
+shares$party <- reorder(as.character(shares$party), shares$share)
+
+ggplot(shares, aes(share, party, colour = party)) +
+  geom_point(size = 2.5, show.legend = FALSE) +
+  geom_text(aes(label = seats), nudge_x = 2.5, size = 3, colour = "grey20") +
+  scale_color_party(country = "GBR", check = FALSE) +
+  expand_limits(x = 0) +
+  labs(x = "Share of seats (%)", y = NULL) +
+  theme_polsci()
+```
+
+The shares are of all `r sum(uk$seats)` seats, so the independents, the
+Speaker and the TUV count in the total but get no dot. The numbers next to
+the dots are seats. The party names are on the axis, so the chart does not
+depend on its colors and reads in gray too. The small parties share a thin
+wedge of the half circle; here the sorted axis and the seat counts rank them.

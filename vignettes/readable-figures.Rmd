@@ -38,7 +38,10 @@ p
 ```{r numbers, include = FALSE}
 # The number a readability message prints, read from the message itself, so the
 # text below follows the data. `pattern` has one group around the number.
+# Messages come once per session, so ask for every message here.
 message_number <- function(plot, pattern) {
+  old <- options(rlib_message_verbosity = "verbose")
+  on.exit(options(old))
   msgs <- character()
   withCallingHandlers(
     invisible(ggplot_build(plot)),
@@ -54,7 +57,10 @@ de_distance <- message_number(
   p, "B90/Gr and SPD look alike with deuteranopia \\(distance ([0-9.]+)\\)")
 ```
 
-The scale prints a message every time it draws the plot. It says that the
+The scale prints a message when it draws the plot. Each message is shown once
+per session, so drawing the same plot again stays quiet. A message hidden with `suppressMessages()` or the chunk option
+`message = FALSE` also counts as shown; `options(rlib_message_verbosity =
+"verbose")` shows each message every time. The message says that the
 Greens (B90/Gr) and the SPD look alike with deuteranopia, a common kind of red-green
 color blindness. The number is their color distance, `r de_distance`.
 
@@ -94,16 +100,19 @@ a reader, and the message is only a reminder.
 
 ## See it with `check_colorblind()`
 
-`check_colorblind()` draws the plot four times: as is, and as seen with
-deuteranopia, protanopia and tritanopia.
+`check_colorblind()` draws the plot five times: as is, as seen with
+deuteranopia, protanopia and tritanopia, and in grayscale, as a black and white
+print shows it.
 
 ```{r colorblind, fig.height = 5}
 check_colorblind(p)
 ```
 
-It builds the plot once, so the readability message of the scale appears once
-more. Look at the green and red bars in the deuteranopia panel. Tritanopia is
+It builds the plot once more, but the readability message does not come again:
+it was shown above. Look at the green and red bars in the deuteranopia panel. Tritanopia is
 shown here, but it is not part of the message of the scales, because it is rare.
+In the grayscale panel, each color becomes the gray of the same lightness, so two
+colors of about the same lightness look alike there even when their hues differ.
 
 ## What you can do
 
@@ -117,8 +126,9 @@ shown here, but it is not part of the message of the scales, because it is rare.
   0 leaves it unchanged and 1 gives white. Pale colors get paler, and colors
   that look alike stay alike. It suits lighter fills, such as a background area
   under dark labels, not the readability check.
-* **Turn the check off** with `check = FALSE`, when you know the colors are fine.
-  That only hides the message.
+* **Turn the check off** with `check = FALSE`, when you know the colors are fine,
+  or for every scale with `options(ggpolsci.check = FALSE)`. That only hides the
+  message.
 
 ```{r manual}
 cols <- party_colors(levels(de$party), country = "DEU")
@@ -142,6 +152,9 @@ Say so in the figure note.
 * Transparency is ignored. A color drawn with `alpha = 0.5` is checked as if it
   were solid.
 * Tritanopia is shown by `check_colorblind()` but is not part of the message.
+* Grayscale is shown by `check_colorblind()` but is not part of the message,
+  because most sets of party colors would fail it. `save_figure()` checks it for
+  journals that ask for figures that read in grayscale.
 * The simulation shows one way of seeing, at full severity. It is not a test
   with color-blind readers.
 
@@ -159,8 +172,16 @@ unlink(f)
 The first message says where the rules come from: the journal's author
 guidelines, at the link in `journal_specs`, checked on that date. The package
 defaults it used (here the 3.5-inch width) are named, and so is the advice it
-does not apply. `save_figure()` builds the plot again, so the readability message
-comes once more. A file type that the journal does not prefer, such as a PNG for
+does not apply. `save_figure()` builds the plot again, but the readability
+message does not come again. APSR asks for figures that read in grayscale, so
+`save_figure()` also checks the party colors in grayscale: two colors whose
+lightness differs by less than 10 (on a scale from 0 for black to 100 for white)
+print as almost the same gray, and one message names those pairs. The fix is
+something other than color, such as direct labels, outlines or line types.
+Other grayscale conversions can give different grays, so treat a pair close to
+the cutoff with care. Manual scales are not checked. PSRM asks for grays only, so
+for PSRM `save_figure()` says that once even when no pair is close. A
+file type that the journal does not prefer, such as a PNG for
 APSR, is an error.
 
 `journal_specs` holds only some rules: resolution, preferred file types and short

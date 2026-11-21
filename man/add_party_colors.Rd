@@ -14,9 +14,11 @@ quotes).}
 
 \item{country}{Optional ISO 3166 alpha-3 country codes, written without
 quotes if it is a column of \code{data}. A single code applies to every row. A
-column with one value per row limits each row to its own country (an \code{NA}
-there searches all countries). Any other length is a set of countries
-used for every row.}
+column of \code{data}, given as a bare name (or as \code{.data$name} or
+\code{.data[["name"]]}), limits each row to its own country
+(an \code{NA} there searches all countries). Anything else, such as a vector
+written out or \code{data$iso}, is a set of countries used for every row,
+whatever its length.}
 
 \item{by}{What \code{x} holds: \code{"auto"}, \code{"partyfacts"}, \code{"parlgov"},
 \code{"manifesto"} or \code{"name"}.}
@@ -28,7 +30,7 @@ is replaced.
 \description{
 Adds a \code{party_color} column with the hex color of each row's party. See
 \code{\link[=party_lookup]{party_lookup()}} for the matching rules. Rows whose party is not found get
-gray (\verb{#999999}), and one message lists them.
+gray (\verb{#999999}), and one message lists them (once per session).
 }
 \examples{
 \dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}

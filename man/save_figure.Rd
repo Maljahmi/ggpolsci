@@ -46,7 +46,9 @@ and are compressed with LZW.
 \details{
 With a journal, only width, minimum resolution and preferred file types are
 applied. Font and color advice in \code{journal_specs} is not applied; the
-function tells you when a journal has some.
+function tells you when a journal has some. For journals that ask for
+figures that read in grayscale, the colors are checked; see the section on
+the grayscale check.
 }
 \section{Legends}{
 
@@ -54,6 +56,39 @@ function tells you when a journal has some.
 can run past the edge of a 3.5-inch figure. Use more rows, for example
 \code{+ ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))}, or move the
 legend with \code{+ ggplot2::theme(legend.position = "right")}.
+}
+
+\section{Grayscale check}{
+
+APSR asks for figures that are readable in grayscale, and PSRM asks for no
+colors other than grays. When \code{journal} is one of these, the function
+checks the colors of the plot's party, family and EP group scales after
+saving. Two colors whose CIELAB lightness (L*, from 0 for black to 100 for
+white) differs by less than 10 print as almost the same gray, and one
+message names those pairs. Labour red and Conservative blue are such a
+pair. The fix is something other than color: outlines, direct labels,
+line types or shapes, or colors that differ more in lightness. The file is
+saved either way. For PSRM, a message (once per session) also says that
+the journal asks for gray figures when no pair is close: passing the check
+does not make a color figure fine for PSRM.
+
+The cutoff comes from the option \code{ggpolsci.min_lightness} (default 10).
+L* is made so that equal steps look like equal steps of gray, and a step
+of 10 is a tenth of the range from black to white. Grays closer than that
+are hard to tell apart in a small legend key, or after printing, which
+shifts grays. Like the other cutoffs, 10 is a rule of thumb; raise it for
+small marks. Other grayscale conversions, such as those of printers or
+office software, can give different grays, so a pair close to the cutoff
+may pass here and still look alike in another conversion.
+
+For a patchwork figure, the colors of all its plots are checked together,
+since they print side by side; a part that is not a ggplot is not checked,
+and a message says so. Only the party, family and EP group
+scales are checked. Scales made with
+\code{check = FALSE} and manual scales, such as
+\code{scale_fill_manual(values = party_colors(...))}, are not checked, and
+\code{options(ggpolsci.check = FALSE)} turns the check off. \code{\link[=check_colorblind]{check_colorblind()}}
+shows the plot in grayscale.
 }
 
 \examples{

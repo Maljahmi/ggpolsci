@@ -2,7 +2,8 @@
 #'
 #' Looks up parties (see [party_lookup()] for the matching rules) and returns
 #' their colors as uppercase `#RRGGBB` codes, named by the values of `x`.
-#' Values that match no party get gray (`#999999`), and one message lists them.
+#' Values that match no party get gray (`#999999`), and one message lists them
+#' (once per session).
 #'
 #' @inheritParams party_lookup
 #' @param tint A number from 0 to 1 that mixes the colors with white: 0 leaves
@@ -17,7 +18,8 @@ party_colors <- function(x, country = NULL, by = "auto", tint = 0) {
   check_tint(tint, "party_colors")
   idx <- match_parties(x, country = country, by = by)
   inform_unmatched(unmatched_values(x, idx), "party_colors",
-                   ids_hint = ids_hint(x, by))
+                   ids_hint = ids_hint(x, by),
+                   suggest = party_suggestions(x, idx, country, by))
   out <- colors_from_rows(idx, tint)
   names(out) <- as.character(x)
   out
@@ -27,7 +29,7 @@ party_colors <- function(x, country = NULL, by = "auto", tint = 0) {
 #'
 #' Adds a `party_color` column with the hex color of each row's party. See
 #' [party_lookup()] for the matching rules. Rows whose party is not found get
-#' gray (`#999999`), and one message lists them.
+#' gray (`#999999`), and one message lists them (once per session).
 #'
 #' @inheritParams party_lookup
 #' @param data A data frame.
@@ -35,9 +37,11 @@ party_colors <- function(x, country = NULL, by = "auto", tint = 0) {
 #'   quotes).
 #' @param country Optional ISO 3166 alpha-3 country codes, written without
 #'   quotes if it is a column of `data`. A single code applies to every row. A
-#'   column with one value per row limits each row to its own country (an `NA`
-#'   there searches all countries). Any other length is a set of countries
-#'   used for every row.
+#'   column of `data`, given as a bare name (or as `.data$name` or
+#'   `.data[["name"]]`), limits each row to its own country
+#'   (an `NA` there searches all countries). Anything else, such as a vector
+#'   written out or `data$iso`, is a set of countries used for every row,
+#'   whatever its length.
 #' @return `data` with a `party_color` column. An existing `party_color` column
 #'   is replaced.
 #' @seealso [party_colors()], [party_lookup()]
@@ -63,16 +67,34 @@ add_party_colors <- function(data, party, country = NULL, by = "auto") {
                   n, "), not ", length(x), ".")
     cli::cli_abort("{msg}", call = NULL)
   }
-  cty <- rlang::eval_tidy(rlang::enquo(country), data)
+  country_quo <- rlang::enquo(country)
+  cty <- rlang::eval_tidy(country_quo, data)
   if (is.factor(cty)) cty <- as.character(cty)
-  if (!is.null(cty) && length(cty) == n && n != 1) {
+  # per row only for a column of data; any other vector is a set
+  is_column <- isTRUE(country_column(country_quo) %in% names(data))
+  if (is_column && !is.null(cty) && length(cty) == n && n != 1) {
     cty <- as.list(clean_codes(cty))
   }
   idx <- match_parties(x, country = cty, by = by)
   inform_unmatched(unmatched_values(x, idx), "add_party_colors",
-                   ids_hint = ids_hint(x, by))
+                   ids_hint = ids_hint(x, by),
+                   suggest = party_suggestions(x, idx, cty, by))
   data$party_color <- unname(colors_from_rows(idx, 0))
   data
+}
+
+# The column name a `country` quosure refers to: a bare name, `.data$name`
+# or `.data[["name"]]`. NA for anything else.
+country_column <- function(quo) {
+  expr <- rlang::quo_get_expr(quo)
+  if (rlang::is_symbol(expr)) return(rlang::as_string(expr))
+  if ((rlang::is_call(expr, "$") || rlang::is_call(expr, "[[")) &&
+      length(expr) == 3 && identical(expr[[2]], quote(.data))) {
+    v <- expr[[3]]
+    if (rlang::is_symbol(v)) return(rlang::as_string(v))
+    if (is.character(v) && length(v) == 1) return(v)
+  }
+  NA_character_
 }
 
 # Hex colors for table rows; gray for no match (or a row with no color)

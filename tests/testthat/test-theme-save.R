@@ -27,7 +27,7 @@ test_that("theme_polsci", {
   expect_equal(th$legend.position, "bottom")
   p <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) + ggplot2::geom_point() +
     ggplot2::labs(title = "Title", caption = "Source: mtcars")
-  vdiffr::expect_doppelganger("theme-polsci", p + th)
+  expect_doppelganger_skip("theme-polsci", p + th)
 })
 test_that("theme_polsci lets theme(panel.grid = element_blank()) remove the grid", {
   th <- theme_polsci() + ggplot2::theme(panel.grid = ggplot2::element_blank())
@@ -186,4 +186,40 @@ test_that("save_figure() sends type only with the device it picks", {
   expect_equal(seen$type, "Xlib")
   save_figure(ggplot2::ggplot(), "a.png")
   expect_false("type" %in% names(seen))
+})
+
+test_that("save_figure(\"fig.pdf\") says to pass the plot first", {
+  expect_error(save_figure("fig.pdf"),
+               "pass the plot first, then the file name", fixed = TRUE)
+  expect_error(save_figure("fig.pdf"), "file = \"fig.pdf\"", fixed = TRUE)
+})
+
+test_that("compression goes only with the TIFF device save_figure() chose", {
+  seen <- NULL
+  local_mocked_bindings(ggsave = function(...) { seen <<- list(...); invisible() },
+                        .package = "ggplot2")
+  local_mocked_bindings(has_cairo = function() TRUE)
+  save_figure(ggplot2::ggplot(), "a.tiff", device = "png")
+  expect_false("compression" %in% names(seen))
+  save_figure(ggplot2::ggplot(), "a.tiff", device = function(...) NULL)
+  expect_false("compression" %in% names(seen))
+  save_figure(ggplot2::ggplot(), "a.tiff", device = "tiff")
+  expect_equal(seen$compression, "lzw")
+  save_figure(ggplot2::ggplot(), "a.tiff")
+  expect_equal(seen$compression, "lzw")
+})
+
+test_that("save_figure() gives clear errors for a swapped or missing file", {
+  f <- withr::local_tempfile(fileext = ".png")
+  expect_error(save_figure(f, ggplot2::ggplot()), "save_figure(plot, file)", fixed = TRUE)
+  expect_error(save_figure(ggplot2::ggplot()), "`file` is missing", fixed = TRUE)
+  expect_error(save_figure(ggplot2::ggplot()), "save_figure(plot, file)", fixed = TRUE)
+})
+
+test_that("TIFFs keep LZW compression with a TIFF device function", {
+  f <- withr::local_tempfile(fileext = ".tiff")
+  save_figure(ggplot2::ggplot(), f, device = grDevices::tiff)
+  expect_lt(file.size(f), 1050 * 787 * 3 / 10)
+  g <- withr::local_tempfile(fileext = ".tiff")
+  expect_no_error(save_figure(ggplot2::ggplot(), g, device = grDevices::png))
 })

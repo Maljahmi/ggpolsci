@@ -34,19 +34,20 @@ will be used as the layer data. A \code{function} can be created
 from a \code{formula} (e.g. \code{~ head(.x, 10)}).}
 
 \item{...}{Other arguments passed on to the layer, such as \code{colour} (the dot
-outline) or \code{alpha}. The layer arguments \code{na.rm} (default \code{FALSE}),
+outline, white by default; \code{NA} for none), \code{linewidth} (the outline width,
+0.2 by default), \code{alpha} or \code{size} (the text size of the majority label,
+in mm as in \code{\link[ggplot2:geom_text]{ggplot2::geom_text()}}). The layer arguments \code{na.rm} (default \code{FALSE}),
 \code{show.legend} (default \code{NA}), \code{inherit.aes} (default \code{TRUE}) and
 \code{key_glyph} (default \code{NULL}) work as in other layers.}
 
 \item{rows}{The number of rows of dots: one whole number of 1 or more. The
 default depends on the total number of seats; see \code{\link[=parliament_layout]{parliament_layout()}}.}
 
-\item{majority}{If \code{TRUE}, draw a dashed vertical line at the middle of the
-half circle. The line marks the middle: as many seats lie left of it as
-right of it. In each row with an odd number of seats, one seat sits on the
-line; these are the middle seats. Parties seated together from the left
-edge have a majority only if they hold more than half of all seats, so a
-group that ends on the line may or may not have one. Count its seats.}
+\item{majority}{\code{TRUE} draws a dashed line where a majority (more than
+half of the seats) is reached, with a label such as "Majority: 326 of
+650". A number of seats, or a share between 0 and 1 (not 1) such as
+\code{2/3}, sets another threshold. \code{FALSE} (the default) draws no line. See the section
+"Majority line".}
 }
 \value{
 A list of a ggplot2 layer and a coord, which \code{+} adds to a plot.
@@ -78,7 +79,7 @@ ratio (as \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}} does). To use anothe
 about a coord already present. A coord without \code{ratio = 1} stretches the
 half circle; the dots stay round and do not overlap. The coord must be
 Cartesian, such as \code{\link[ggplot2:coord_cartesian]{ggplot2::coord_cartesian()}} or \code{\link[ggplot2:coord_fixed]{ggplot2::coord_fixed()}};
-\code{coord_polar()} is an error. With facets, keep the scales fixed: free scales
+\code{coord_polar()} and \code{coord_flip()} are errors. With facets, keep the scales fixed: free scales
 need a coord without a fixed ratio, which stretches the half circle.
 }
 
@@ -97,6 +98,47 @@ an error.
 
 Other mapped aesthetics, such as \code{colour}, \code{alpha} or \code{linewidth}, are
 taken from each party's first row in the panel.
+}
+
+\section{Majority line}{
+
+\code{majority = TRUE} marks where a majority is reached. A majority is more
+than half of the seats: \code{floor(seats / 2) + 1}, so 326 of 650. Count that
+many seats in seat order, from the left end of the arc; a dashed line
+across the rows runs through the last of them, and a label such as
+"Majority: 326 of 650" sits at the bottom of the half circle. Seats are
+ordered by angle, so the line is at the middle when a middle seat reaches
+the majority, and just right of it otherwise. Seats at the same angle count
+from the inner row out, so when several seats sit on the line, the label
+tells you how far to count: parties seated together from the left edge have
+a majority when they hold at least that many seats.
+
+A number sets another threshold, labeled the same way: a number of seats
+(\code{majority = 434}) or a share between 0 and 1 (not 1), rounded up to whole
+seats (\code{majority = 2/3} gives 434 of 650). A threshold of half the seats or
+fewer is not a majority, so its label says "Threshold", for example
+"Threshold: 325 of 650" for \code{majority = 0.5}. \code{majority = 1} is an error,
+because it would mean one seat, not all seats. With facets, each panel gets
+its own line and label. A threshold above a panel's seats is an error. The label is
+0.8 times the theme's text size; set \code{size} to change it.
+}
+
+\section{Same name in ggpol}{
+
+The ggpol package also has a function called \code{geom_parliament()}. If you
+load both packages, the one attached last hides the other. Call
+\code{ggpolsci::geom_parliament()} to be sure you get this one.
+}
+
+\section{Dot outline}{
+
+Each dot has a thin white outline (\code{colour = "white"}, \code{linewidth = 0.2}),
+and so has the legend key. It keeps neighboring dots apart where two
+parties meet, also when their colors look alike or print as the same gray,
+and it stays thin enough for a 650-seat chart 3.5 inches wide. On a white
+background the outline looks like a small gap. On a gray or dark
+background, set \code{colour} to the background color. Use \code{colour = NA} for no
+outline, or \code{colour = "grey25"} for a dark one around pale colors.
 }
 
 \examples{

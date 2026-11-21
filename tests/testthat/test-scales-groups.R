@@ -12,7 +12,7 @@ test_that("family and EP group scales match names, codes and aliases", {
   pe <- ggplot2::ggplot(d, ggplot2::aes(g, v, fill = g)) + ggplot2::geom_col() + scale_fill_epgroup()
   expect_equal(ggplot2::layer_data(pf)$fill, c("#E3000F", "#0087DC"))
   expect_equal(ggplot2::layer_data(pe)$fill, c("#3399FF", "#FF0000"))
-  vdiffr::expect_doppelganger("family-scale", pf)
+  expect_doppelganger_skip("family-scale", pf)
 })
 
 real_ep <- data.frame(

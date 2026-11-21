@@ -6,6 +6,11 @@
 docs/
 data-raw/sources/*
 !data-raw/sources/MANIFEST.csv
+# the CC0 ParlGov 2024 Release files every build reads (about 1.5 MB)
+!data-raw/sources/releases/
+data-raw/sources/releases/*
+!data-raw/sources/releases/parlgov2024_view_party.tab
+!data-raw/sources/releases/parlgov2024_view_election.tab
 data-raw/review/swatches.html
 data-raw/review/recent_elections_prefill.csv
 data-raw/review/party_colors_review_previous.csv

@@ -1,3 +1,5 @@
 * text=auto
 *.csv text eol=lf
 *.rda binary
+# keep the ParlGov release files byte for byte (read_parlgov() checks their md5)
+data-raw/sources/releases/*.tab -text

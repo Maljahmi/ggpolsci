@@ -38,3 +38,15 @@ test_that("color_problems skips NA colors", {
   expect_equal(nrow(color_problems(c(a = NA_character_, b = NA_character_))), 0)
   expect_equal(color_problems(c(x = "#E4003B", y = NA, z = "#0087DC")), color_problems(c(x = "#E4003B", z = "#0087DC")))
 })
+
+test_that("the color-check options must be one positive number", {
+  cols <- c(a = "#E4003B", b = "#E3000F")
+  for (nm in c("ggpolsci.min_distance", "ggpolsci.min_contrast", "ggpolsci.min_lightness")) {
+    for (bad in list("15", c(1, 2), NA_real_, -1, 0, Inf)) {
+      withr::with_options(structure(list(bad), names = nm),
+                          expect_error(color_problems(cols), nm, fixed = TRUE))
+    }
+  }
+  withr::local_options(ggpolsci.min_distance = 15)
+  expect_equal(nrow(color_problems(cols)), 1L)
+})

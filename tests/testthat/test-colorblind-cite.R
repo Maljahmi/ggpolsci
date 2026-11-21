@@ -24,19 +24,20 @@ test_that("cite_party_colors reports sources and dates", {
   v <- as.character(utils::packageVersion("ggpolsci"))
   expect_equal(cite_party_colors(lab_plot(c("Lab", "Con", "LD"))),
                paste0("Party colors from ggpolsci ", v, ": 3 parties; sources: Wikidata (1), ",
-                      "Wikipedia (1), manual (1); checked 2026-11-01 to 2026-11-20."))
+                      "Wikipedia (1), manual (1); checked 2026-11-01 to 2026-11-20. ",
+                      data_sources_text()))
   expect_error(cite_party_colors(ggplot2::ggplot()), "no ggpolsci party scale")
 })
 
-test_that("check_colorblind returns four named, titled panels", {
+test_that("check_colorblind returns five named, titled panels", {
   local_party_table()
   withr::local_pdf(NULL)
   out <- check_colorblind(lab_plot())
   expect_s3_class(out, "gTree")
-  expect_equal(names(out$children), c("as_is", "deutan", "protan", "tritan"))
+  expect_equal(names(out$children), c("as_is", "deutan", "protan", "tritan", "grayscale"))
   titles <- vapply(out$children, function(p) p$children$title$label, "")
   expect_equal(unname(titles),
-               c("As is", "Deuteranopia", "Protanopia", "Tritanopia"))
+               c("As is", "Deuteranopia", "Protanopia", "Tritanopia", "Grayscale"))
   expect_true("#8F8133" %in% grob_fills(out$children$deutan))
   expect_false("#E4003B" %in% grob_fills(out$children$protan))
   expect_false("#E4003B" %in% grob_fills(out$children$tritan))
@@ -117,7 +118,7 @@ test_that("cite_party_colors orders the sources and adds the DOI when there is o
   expect_equal(cite_party_colors(lab_plot(c("Lab", "Con", "LD"))),
                paste0("Party colors from ggpolsci ", v, " (doi:10.5281/zenodo.123): ",
                       "3 parties; sources: Wikidata (1), party websites (1), manual (1); ",
-                      "checked 2026-11-01."))
+                      "checked 2026-11-01. ", data_sources_text()))
 })
 
 test_that("the DOI is left out when the field is empty", {
@@ -136,7 +137,7 @@ test_that("cite_party_colors errors when no party matched", {
                "show no party from the party table")
 })
 
-# ---- fix round 1 ----
+# ---- simulated colors in the drawn figure ----
 
 grob_cols <- function(g) {
   out <- c(if (!is.null(g$gp$col)) as.character(g$gp$col),
@@ -300,4 +301,11 @@ test_that("a shown party with no recorded source is counted in the sources", {
   expect_match(out, "sources: manual (2), source not recorded (1);", fixed = TRUE)
   expect_equal(source_counts_text(c("wikidata", NA, NA)),
                "Wikidata (1), source not recorded (2)")
+})
+
+test_that("the cite string names the ParlGov authors Doering and Manow only", {
+  local_party_table()
+  out <- cite_party_colors(lab_plot(c("Lab", "Con", "LD")))
+  expect_match(out, "Döring and Manow 2024", fixed = TRUE)
+  expect_false(grepl("Huber", out, fixed = TRUE))
 })
