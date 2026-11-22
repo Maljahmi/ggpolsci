@@ -5,7 +5,7 @@ test_that("every row is complete and valid", {
   expect_equal(anyDuplicated(party_table$partyfacts_id), 0)
   expect_true(all(party_table$family %in% party_family_colors$family))
 })
-test_that("all 43 countries are present", {
+test_that("all 51 countries are present", {
   skip_if(isTRUE(attr(party_table, "draft")), "draft table")
   expect_setequal(unique(party_table$country), v1_countries())
 })

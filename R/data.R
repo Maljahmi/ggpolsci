@@ -3,7 +3,7 @@
 #' One row per party, keyed by its Party Facts ID. Every color has a source
 #' link and a check date.
 #'
-#' The table has 660 parties in 43 countries.
+#' The table has 801 parties in 51 countries.
 #'
 #' Which parties are in: for the countries in ParlGov, the parties that won a
 #' seat in a national parliament election since 2000, minus the ones Party
@@ -12,14 +12,22 @@
 #' inside one of them is missing. Only parties that have a Party Facts entry
 #' are included.
 #'
-#' For the United States, Mexico, Chile, Colombia, Costa Rica and South
-#' Korea, which ParlGov does not cover, the table holds Party Facts' core
-#' parties that were active in 2000 or later and won at least 1% of the
-#' vote. For these six countries the table stops at Party Facts core. There is
+#' For the 14 countries ParlGov does not cover, the table holds Party Facts'
+#' core parties that were active in 2000 or later and won at least 1% of the
+#' vote. These are the United States, Mexico, Chile, Colombia, Costa Rica and
+#' South Korea, and Brazil, Indonesia, South Africa, Taiwan, Uruguay, Ghana,
+#' India and the Philippines. For the last eight it also holds every Party
+#' Facts core party that won a seat in the latest lower-house election,
+#' whatever its share of the vote (this adds the Indian Union Muslim League
+#' and the Jammu and Kashmir National Conference). For the first six there is
 #' no recent-elections step. Large parties with no Party Facts entry are
 #' missing: the Republican Party of Chile, the Historic Pact (Colombia), the
 #' Social Democratic Progress Party and the New Republic Party (Costa Rica),
-#' and the Rebuilding Korea Party. The rule leaves out three more kinds of
+#' the Rebuilding Korea Party, Brazil Union, uMkhonto weSizwe (South Africa),
+#' the Taiwan People's Party, the Federal Party of the Philippines, and
+#' Lakas-CMD as re-founded in 2009 (its Party Facts entry is the 1991-2008
+#' party). Alliances that are not on the ballot (Taiwan's Pan-Green
+#' Coalition, India's Left Front) are left out. The rule leaves out three more kinds of
 #' rows: parties for which no published color was found, rows that are the
 #' same party as another row, and old parties that pass the activity test
 #' only because Party Facts leaves `year_last` empty (for example 19th- and
@@ -31,13 +39,10 @@
 #' Its columns are `country`, `name_short`, `name_english`, `partyfacts_id`
 #' and `reason`. It holds the rows set aside during the build, ParlGov seat
 #' winners that Party Facts lists only as technical entries, and the
-#' seat-winning parties named above that have no Party Facts entry. For the
-#' six countries outside ParlGov, no full search for such parties was made, so
-#' the list can miss some. It holds the rows set aside during the build, ParlGov seat
-#' winners that Party Facts lists only as technical entries, and the
-#' seat-winning parties named above that have no Party Facts entry. For the
-#' six countries outside ParlGov, no full search for such parties was made, so
-#' the list can miss some.
+#' seat-winning parties that have no Party Facts entry. For the first six
+#' countries outside ParlGov, no full search for such parties was made, so
+#' the list can miss some; for the other eight it lists every party with a
+#' seat in the latest election that has no Party Facts entry.
 #'
 #' The countries of version 1.0 are `r paste(v1_countries(), collapse = ", ")`.
 #'
@@ -53,14 +58,17 @@
 #' IDs come from the ParlGov 2024 Release (CC0 1.0; its last election is
 #' 2023-06-25). The Party Facts IDs, names and years were read from the Party
 #' Facts website on 2026-11-05, and checked against the CC0 Party Facts 2023
-#' release. 655 of the 660 parties are in that release, with the same links
+#' release. 794 of the 801 parties are in that release, with the same links
 #' to ParlGov. Two short names (BGR V, CZE STAN) and the years of seven
 #' parties differ (for example, CDU and CSU start in 1945 on the website and
-#' in 1949 in the release); the table keeps the website's values. The other
-#' five parties entered Party Facts later (BGR MECh and Velichie, COL CJL,
-#' HRV Fokus, NLD NSC). 41 of the 532 links to ParlGov are the package's own,
+#' in 1949 in the release); the table keeps the website's values. The package
+#' changed four short names itself (BRA PL1985, PHL NPC, TWN DPP, ZAF EFF) and
+#' left `year_last` empty for five parties that still exist though Party
+#' Facts ends them (IND SAD(M), PHL ACT-Teachers, NUP and Sen-Cit, ZAF UDM).
+#' The other seven parties entered Party Facts later (BGR MECh and Velichie,
+#' COL CJL, HRV Fokus, NLD NSC, URY PERI and PG). 41 of the 532 links to ParlGov are the package's own,
 #' made by hand in `data-raw/manual_links.csv`. `manifesto_id` (the Manifesto Project's party ID) and
-#' `wikidata_id` come through Party Facts' links. The parties of the six
+#' `wikidata_id` come through Party Facts' links. The parties of the 14
 #' countries ParlGov does not cover come from Party Facts alone and have no
 #' ParlGov score; their families were coded by hand (see `family`).
 #'
@@ -69,7 +77,7 @@
 #' party's memberships. Examples: GERB in Bulgaria is coded Right-wing though
 #' it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
 #' Conservative though it belongs to ALDE; Katter's Australian Party is coded
-#' Social democracy. The six hand-coded countries use stated rules instead
+#' Social democracy. The 14 hand-coded countries use stated rules instead
 #' (see the `family` item). A chart of families across countries therefore
 #' mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
 #' expert-survey input, so their `left_right` sits at the family mean.
@@ -110,18 +118,18 @@
 #'     "no family". "No family" means ParlGov gives the party no family, or the
 #'     party is not coded. In ParlGov countries, 24 rows have no ParlGov ID
 #'     (mostly parties and lists from elections after ParlGov's last update,
-#'     such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. In ParlGov countries, 24 rows have no ParlGov ID
-#'     (mostly parties and lists from elections after ParlGov's last update,
-#'     such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. For the six countries ParlGov does not cover, the
-#'     family was coded by hand from each party's Wikidata ideology, political
-#'     alignment and international memberships (read 2026-11-19); an alliance
-#'     led by one party takes that party's family. The evidence for each party
+#'     such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. For
+#'     the 14 countries ParlGov does not cover, the family was coded by hand
+#'     from each party's Wikidata ideology, political alignment and
+#'     international memberships (read 2026-11-19 for the first six, 2026-11-21
+#'     for the other eight); an alliance led by one party takes that party's
+#'     family. The evidence for each party
 #'     is in `inst/extdata/family_evidence.csv`, which has the same columns as
 #'     `data-raw/family_by_hand.csv`. Read it with
 #'     `read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))`.}
 #'   \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
 #'     10 (right); missing where ParlGov has none, which includes every party
-#'     in the six countries ParlGov does not cover. Used only to order parties
+#'     in the 14 countries ParlGov does not cover. Used only to order parties
 #'     within a country; parties without a score come last. Many parties
 #'     share their family's most common score (for example 57 parties at 6.0,
 #'     the Liberal value, and 51 at 8.7, the Right-wing value), which suggests
@@ -145,8 +153,9 @@
 #' @section License:
 #' CC0 1.0. The values are facts: families and scores from the CC0 ParlGov
 #' 2024 Release; IDs and years that the CC0 Party Facts 2023 release also
-#' publishes (except the five newer parties and the seven years named above,
-#' which come from the Party Facts website); names that start from Party
+#' publishes (except the seven newer parties and the seven years named above,
+#' which come from the Party Facts website, and the five end years the
+#' package left empty); names that start from Party
 #' Facts, some edited by hand; and colors, each with a source
 #' link (most from Wikidata, which is CC0).
 #' @seealso [party_colors()] for the colors as a vector.

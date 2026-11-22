@@ -1,7 +1,7 @@
 # Which parties are in the v1.0 table (spec 4.2).
 # Called from 01_fetch.R. Inputs are data frames read as character columns.
 
-six_countries <- c("USA", "MEX", "CHL", "COL", "CRI", "KOR")
+six_countries <- c("USA", "MEX", "CHL", "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL")
 
 recent_cols <- c("country", "election_date", "party", "partyfacts_id",
                  "seats", "source_url", "entered_on")
@@ -253,7 +253,7 @@ build_universe <- function(core, external, election, party, recent,
                      party = NA_character_,
                      stringsAsFactors = FALSE)
 
-  # --- the six other countries ---
+  # --- the 14 countries outside ParlGov (six_countries) ---
   six <- core[core$country %in% six_countries & !is_tech &
                 (is.na(core$year_last) | core$year_last >= 2000) &
                 !is.na(core$share) & core$share >= 1, ]

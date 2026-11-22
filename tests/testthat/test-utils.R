@@ -6,7 +6,7 @@ test_that("fold_text folds case, accents and punctuation", {
 })
 test_that("the fixture has the package's columns", {
   expect_equal(names(fixture_table()), party_columns())
-  expect_length(v1_countries(), 43)
+  expect_length(v1_countries(), 51)
 })
 
 test_that("fold_text covers the extra letters and keeps NA", {
@@ -54,7 +54,7 @@ test_that("fixture column types follow the package contract", {
 test_that("party_columns and v1_countries are fixed lists", {
   expect_length(party_columns(), 21)
   expect_equal(party_columns()[c(1, 10, 21)], c("partyfacts_id", "color", "notes"))
-  expect_equal(v1_countries()[c(1, 43)], c("AUS", "KOR"))
+  expect_equal(v1_countries()[c(1, 51)], c("AUS", "PHL"))
   expect_false(anyDuplicated(v1_countries()) > 0)
 })
 

@@ -1,8 +1,13 @@
 # ggpolsci 0.0.0.9000
 
-* A checked table of colors for 660 parties in 43 countries, keyed by Party
-  Facts IDs, with party families (coded by hand for the six countries outside
+* A checked table of colors for 801 parties in 51 countries, keyed by Party
+  Facts IDs, with party families (coded by hand for the 14 countries outside
   ParlGov; rows without a ParlGov ID have "no family").
+* Brazil, Indonesia, South Africa, Taiwan, Uruguay, Ghana, India and the
+  Philippines are in (141 parties). Besides Party Facts' core parties with at
+  least 1% of the vote, they include every Party Facts party that won a seat
+  in the latest lower-house election. Seat winners with no Party Facts entry
+  are listed in `inst/extdata/not_covered.csv`.
 * Common names now find their party, for example "Republican", "GOP",
   "Likud", "Forza Italia", "UMP" and "Tories". When a name is not found, the
   message suggests close names.
