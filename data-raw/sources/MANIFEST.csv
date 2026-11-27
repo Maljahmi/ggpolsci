@@ -12,6 +12,8 @@ file,url,downloaded_on,bytes,md5
 2026-11-05/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-05,50566,ae22cf84a7b3b15eef35b24d873ff347
 2026-11-20/wikidata_colors.csv,"https://www.wikidata.org/w/api.php (wbgetentities, property P465)",2026-11-20,73238,a2af8f9f34def7f824cdf179af6c128d
 2026-11-20/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-20,63912,c484dc76a6a1878aa0f9023d53890868
+2026-11-26/wikidata_colors.csv,"https://www.wikidata.org/w/api.php (wbgetentities, property P465)",2026-11-26,102060,5a64d97dcd2f341aad2d2da69764e298
+2026-11-26/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-26,89062,d6e2eb0ac710a612ac0ca456f3116d35
 releases/parlgov2024_view_election.tab,https://dataverse.harvard.edu/api/access/datafile/10437092,2026-11-20,1243626,a2d77d71d69b9e6a3adecc7dd700a5bc
 releases/parlgov2024_view_party.tab,https://dataverse.harvard.edu/api/access/datafile/10437089,2026-11-20,283618,ec07a5d77624ebe6e2415289ba65c315
 releases/partyfacts2023_core-parties.tab,https://dataverse.harvard.edu/api/access/datafile/7675615,2026-11-20,1639902,879d3fe33c37ea407f1429373adab5fe

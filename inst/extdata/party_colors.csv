@@ -1,4 +1,20 @@
 partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_english,name_native,aliases,color,color_source,source_url,checked_on,checked_by,family,left_right,year_first,year_last,valid_from,valid_to,notes
+674,,75721,Q3088514,ALB,BKS,Albanian National Front Party,Partia Balli Kombëtar Shqiptar,,#ED1C24,wikipedia,https://en.wikipedia.org/wiki/Albanian_National_Front_Party,2026-11-26,MA,no family,,1991,,,,
+717,,,Q3025840,ALB,BLD,Liberal Democratic Union,Bashkimi Liberal Demokrat,,#2EA5E9,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/L,2026-11-26,MA,Liberal,,1995,,,,
+3697,,,Q7006952,ALB,FRD,New Democratic Spirit,Fryma e Re Demokratike,,#003296,wikidata,https://www.wikidata.org/wiki/Q7006952,2026-11-26,MA,Conservative,,2012,,,,
+8491,,,Q28225030,ALB,LIBRA,Libra Party,Lista e Barabartë,,#F3C720,wikidata,https://www.wikidata.org/wiki/Q28225030,2026-11-26,MA,Liberal,,2016,,,,
+2297,,,Q1123814,ALB,LSI,Socialist Movement for Integration,Lëvizja Socialiste për Intigrim,,#E2403B,wikidata,https://www.wikidata.org/wiki/Q1123814,2026-11-26,MA,Social democracy,,2004,,,,Renamed Freedom Party (Partia e Lirisë) in 2022
+840,,75810,Q396033,ALB,PA,Agrarian Party,Partia Agrare,,#21B330,wikidata,https://www.wikidata.org/wiki/Q396033,2026-11-26,MA,Agrarian,,1991,,,,
+594,,75421,Q1186135,ALB,PAD,Democratic Alliance Party,Partia Aleanca Demokratike,,#1369B2,wikidata,https://www.wikidata.org/wiki/Q1186135,2026-11-26,MA,Liberal,,1992,,,,intentional: close blue to PDS; each uses its own blue
+1636,,75951,Q1788029,ALB,PBDN,Unity for Human Rights Party,Partia Bashkimi per te Drejtat e Njeriut,,#1D70B8,wikidata,https://www.wikidata.org/wiki/Q1788029,2026-11-26,MA,Special issue,,1991,,,,intentional: close blue to PAD and PDS; each uses its own blue
+3270,,,Q3301730,ALB,PDIU,"Party for Justice, Integration and Unity","Partia Drejtësi, Integrim dhe Unitet",,#0097F0,wikidata,https://www.wikidata.org/wiki/Q3301730,2026-11-26,MA,Conservative,,2011,,,,
+7013,,,Q1078268,ALB,PDK,Demochristian Party of Albania,Partia Demokristiane e Shqipërisë,,#FFA500,wikidata,https://www.wikidata.org/wiki/Q1078268,2026-11-26,MA,Christian democracy,,1991,,,,
+1558,,,Q3181716,ALB,PDR,New Democratic Party,Partia Demokrate e Re,,#000099,wikidata,https://www.wikidata.org/wiki/Q3181716,2026-11-26,MA,Conservative,,1999,2009,,,
+190,,75624,Q845743,ALB,PDS,Democratic Party of Albania,Partia Demokratike e Shqipërisë,PD | PDSh,#006DAB,wikidata,https://www.wikidata.org/wiki/Q845743,2026-11-26,MA,Conservative,,1990,,,,
+732,,75623,Q719839,ALB,PLL,Movement of Legality Party,Partia Lëvizja e Legalitetit,,#FFFF05,wikidata,https://www.wikidata.org/wiki/Q719839,2026-11-26,MA,Conservative,,1991,,,,
+819,,75722,Q1838820,ALB,PRS,Republican Party of Albania,Partia Republikane e Shqipërisë,,#022E4B,wikidata,https://www.wikidata.org/wiki/Q1838820,2026-11-26,MA,Conservative,,1991,,,,
+838,,75320,Q1533055,ALB,PSD,Social Democratic Party of Albania,Partia Socialdemokrate e Shqipërisë,,#0C5D34,wikidata,https://www.wikidata.org/wiki/Q1533055,2026-11-26,MA,Social democracy,,1991,,,,
+1729,,75220,Q642882,ALB,PSS,Socialist Party of Albania,Partia Socialiste e Shqipërisë,PS | PSSh,#830E73,wikidata,https://www.wikidata.org/wiki/Q642882,2026-11-26,MA,Social democracy,,1991,,,,
 1209,751,63110,Q781486,AUS,AG,Australian Greens,Australian Greens,Greens,#10C25B,wikidata,https://www.wikidata.org/wiki/Q781486,2026-11-12,MA,Green/Ecologist,1.5,1990,,,,
 424,1253,63320,Q216082,AUS,ALP,Australian Labor Party,Australian Labor Party,Labor,#F00011,wikidata,https://www.wikidata.org/wiki/Q216082,2026-11-12,MA,Social democracy,3.9,1901,,,,
 143,215,63622,Q2496080,AUS,CLP,Country Liberal Party,Country Liberal Party,,#F8981D,wikidata,https://www.wikidata.org/wiki/Q2496080,2026-11-12,MA,Liberal,6,1975,,,,
@@ -7,7 +23,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 486,1411,63620,Q241149,AUS,LPA,Liberal Party of Australia,Liberal Party of Australia,Liberal | Liberals | Liberal Party,#1C509C,wikipedia,https://en.wikipedia.org/wiki/Liberal_Party_of_Australia,2026-11-12,MA,Conservative,7.4,1910,,,,
 1743,184,63810,Q946040,AUS,NPA,National Party of Australia,National Party of Australia,ACP | ACP-NPA | Australian Country Party | Nationals | The Nationals,#006644,wikidata,https://www.wikidata.org/wiki/Q946040,2026-11-12,MA,Conservative,7.8,1913,,,,
 5453,2630,63901,Q19876280,AUS,NXT,Nick Xenophon Team,Nick Xenophon Team,Centre Alliance,#FF6300,wikidata,https://www.wikidata.org/wiki/Q19876280,2026-11-12,MA,Liberal,6,2013,,,,Renamed Centre Alliance in 2018; seats since then are Centre Alliance's
-1996,2259,63410,Q15130081,AUS,PUP,Palmer United Party,Palmer United Party,,#F8EF21,wikipedia,https://en.wikipedia.org/wiki/Palmer_United_Party,2026-11-12,MA,Liberal,6,2013,2017,,,
+1996,2259,63410,Q15130081,AUS,UAP,United Australia Party,United Australia Party,PUP | Palmer United Party,#F8EF21,wikipedia,https://en.wikipedia.org/wiki/Palmer_United_Party,2026-11-26,MA,Liberal,6,2013,2017,,,Founded in 2013 as the Palmer United Party; revived as the United Australia Party in 2018.
 599,1536,42710,Q653833,AUT,BZO,Alliance for the Future of Austria,Bündnis Zukunft Österreich,,#F29400,wikidata,https://www.wikidata.org/wiki/Q653833,2026-11-12,MA,Right-wing,8.8,2006,,,,
 463,50,42420,Q131692,AUT,FPO,Freedom Party of Austria,Freiheitliche Partei Österreichs,,#0056A2,wikidata,https://www.wikidata.org/wiki/Q131692,2026-11-12,MA,Right-wing,8.3,1949,,,,
 1659,1429,42110,Q193178,AUT,GRUENE,The Greens — The Green Alternative,Die Grünen — Die grüne Alternative,,#88B626,wikidata,https://www.wikidata.org/wiki/Q193178,2026-11-12,MA,Green/Ecologist,2.5,1986,,,,
@@ -16,7 +32,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 6137,2651,42120,Q34198369,AUT,PILZ,Peter Pilz List,Liste Peter Pilz,,#ADADAD,wikidata,https://www.wikidata.org/wiki/Q34198369,2026-11-12,MA,Green/Ecologist,2.5,2017,2017,,,Grey is the customary color; the official color was transparent.
 1384,973,42320,Q179111,AUT,SPO,Social Democratic Party of Austria,Sozialdemokratische Partei Österreichs,,#CE000C,wikidata,https://www.wikidata.org/wiki/Q179111,2026-11-12,MA,Social democracy,3.7,1888,,,,
 1971,2150,42951,Q103748,AUT,TS,Team Stronach,Team Stronach,,#E5CC00,wikidata,https://www.wikidata.org/wiki/Q103748,2026-11-12,MA,Liberal,6,2012,2017,,,
-49,1110,21421,Q1160192,BEL,Anders,Anders,Anders,Open VLD | OVLD | Open Flemish Liberals and Democrats | Open Vlaamse Liberalen en Democraten | VLD | PVV | Party of Liberty and Progress | Partij voor Vrijheid en Vooruitgang,#3D35FF,wikidata,https://www.wikidata.org/wiki/Q1160192,2026-11-12,MA,Liberal,7,1971,,,,Renamed Anders in 2025.
+49,1110,21421,Q1160192,BEL,Anders,Anders,Anders,Open VLD | OVLD | Open Flemish Liberals and Democrats | Open Vlaamse Liberalen en Democraten | VLD | PVV | Party of Liberty and Progress | Partij voor Vrijheid en Vooruitgang,#3D35FF,wikidata,https://www.wikidata.org/wiki/Q1160192,2026-11-26,MA,Liberal,7,1971,,,,"Renamed Anders (from Open Vld): announced November 2025, adopted 19 January 2026."
 604,723,21521,Q750673,BEL,CD&V,Christian Democrats and Flemish,Christen-Democratisch en Vlaams,,#FF6200,wikidata,https://www.wikidata.org/wiki/Q750673,2026-11-12,MA,Christian democracy,5.8,2001,,,,
 698,969,21912,Q1470087,BEL,DéFI,Democratic Federalist Independent,Démocrate Fédéraliste Indépendant,FDF | Democratic Front of Francophones | Front Démocratique des Francophones,#DE007B,wikidata,https://www.wikidata.org/wiki/Q1470087,2026-11-12,MA,Liberal,6.1,1964,,,,
 1563,161,21111,Q655611,BEL,Ecolo,Confederated ecologists for the organisation of original struggles,Écologistes Confédérés pour l'organisation de luttes originales,,#5AAD39,wikidata,https://www.wikidata.org/wiki/Q655611,2026-11-12,MA,Green/Ecologist,2.6,1979,,,,
@@ -58,8 +74,8 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 2489,,,Q2597196,BRA,PCB,Brazilian Communist Party,Partido Comunista Brasileiro,,#FF0000,wikidata,https://www.wikidata.org/wiki/Q2597196,2026-11-21,MA,Communist/Socialist,,1922,,,,
 565,,,Q504000,BRA,PCdoB,Communist Party of Brazil,Partido Comunista do Brasil,,#DA251C,wikidata,https://www.wikidata.org/wiki/Q504000,2026-11-21,MA,Communist/Socialist,,1962,,,,intentional: same red as PT; both use it
 1009,,180250,Q1414708,BRA,PDT,Democratic Labour Party,Partido Democrático Trabalhista,,#ED1C24,wikidata,https://www.wikidata.org/wiki/Q1414708,2026-11-21,MA,Social democracy,,1979,,,,
-1536,,,Q1185830,BRA,PFL,Liberal Front / Democrats,Partido da Frente Liberal / Democratas,DEM,#99FF33,wikidata,https://www.wikidata.org/wiki/Q1185830,2026-11-21,MA,Conservative,,1985,,,,merged into União Brasil in 2022
-7078,,,Q2453205,BRA,PHS,Humanist Party of Solidarity,Partido Humanista da Solidariedade,,#B87333,wikidata,https://www.wikidata.org/wiki/Q2453205,2026-11-21,MA,no family,,1995,2018,,,
+1536,,,Q1185830,BRA,PFL,Liberal Front / Democrats,Partido da Frente Liberal / Democratas,DEM,#8CC63E,wikipedia,https://pt.wikipedia.org/wiki/Predefini%C3%A7%C3%A3o:Democratas_(Brasil)/meta/cor,2026-11-26,MA,Conservative,,1985,,,,merged into União Brasil in 2022
+7078,,,Q2453205,BRA,PHS,Humanist Party of Solidarity,Partido Humanista da Solidariedade,,#8A191E,wikipedia,https://pt.wikipedia.org/wiki/Predefini%C3%A7%C3%A3o:Partido_Humanista_da_Solidariedade/meta/cor,2026-11-26,MA,no family,,1995,2018,,,
 1823,,,Q2653155,BRA,PL1985,Liberal Party,Partido Liberal,,#080074,wikipedia,"https://en.wikipedia.org/wiki/Liberal_Party_(Brazil,_1985)",2026-11-21,MA,Conservative,,1985,2006,,,"1985-2006 party; not today's PL (Bolsonaro's party since 2021), see PR/PL"
 654,,,Q1322751,BRA,PMDB,Brazilian Democratic Movement Party,Partido do Movimento Democrático Brasileiro,MDB,#2E8B57,wikidata,https://www.wikidata.org/wiki/Q1322751,2026-11-21,MA,Social democracy,,1980,,,,MDB since 2017
 781,,,Q732852,BRA,PPB,Progressive Party / Brazilian Progressive Party (PPB),Partido Progressista / Partido Progressista Brasileiro,PP,#3A5AA7,wikidata,https://www.wikidata.org/wiki/Q732852,2026-11-21,MA,Conservative,,1995,,,,now Progressistas (PP)
@@ -67,12 +83,12 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 4405,,,Q2731720,BRA,PR/PL,Party of the Republic / Liberal Party,Partido da República / Partido Liberal,PL | PR,#0F0073,wikidata,https://www.wikidata.org/wiki/Q2731720,2026-11-21,MA,Right-wing,,2006,,,,intentional: same navy blue as PL1985; PR/PL is the later party of the same lineage
 7079,,,Q926973,BRA,PRB,Brazilian Republican Party,Partido Republicano Brasileiro,Republicanos,#0070C5,wikipedia,https://en.wikipedia.org/wiki/Republicans_(Brazil),2026-11-21,MA,Christian democracy,,2005,,,,renamed Republicanos in 2019
 4410,,180410,Q2534868,BRA,PRN/PTC,National Reconstruction Party / Christian Labour Party,Partido da Reconstrução Nacional / Partido Trabalhista Cristão,AGIR,#0066BB,wikidata,https://www.wikidata.org/wiki/Q2534868,2026-11-21,MA,Christian democracy,,1985,,,,now Agir (2022)
-4404,,180710,Q1636064,BRA,PRONA,Party of the Reconstruction of the National Order,Partido de Reedificação da Ordem Nacional,,#121212,wikidata,https://www.wikidata.org/wiki/Q1636064,2026-11-21,MA,Conservative,,1990,2006,,,
+4404,,180710,Q1636064,BRA,PRONA,Party of the Reconstruction of the National Order,Partido de Reedificação da Ordem Nacional,,#34B233,wikipedia,https://pt.wikipedia.org/wiki/Predefini%C3%A7%C3%A3o:Partido_de_Reedifica%C3%A7%C3%A3o_da_Ordem_Nacional/meta/cor,2026-11-26,MA,Conservative,,1990,2006,,,intentional: close green to PRTB and PTN; each uses its own green
 6958,,,Q15564211,BRA,PROS,Republican Party of the Social Order,Partido Republicano da Ordem Social,,#F78907,wikidata,https://www.wikidata.org/wiki/Q15564211,2026-11-21,MA,no family,,2010,,,,merged into Solidariedade in 2023
 8290,,,Q2453861,BRA,PRTB,Brazilian Labour Renewal Party,Partido Renovador Trabalhista Brasileiro,,#2CB53F,wikidata,https://www.wikidata.org/wiki/Q2453861,2026-11-21,MA,Conservative,,1994,,,,
 723,,,Q2054789,BRA,PSB,Brazilian Socialist Party,Partido Socialista Brasileiro,,#FFBF00,wikidata,https://www.wikidata.org/wiki/Q2054789,2026-11-21,MA,Social democracy,,1947,,,,
 861,,,Q2626213,BRA,PSC,Social Christian Party,Partido Social Cristão,,#009038,wikidata,https://www.wikidata.org/wiki/Q2626213,2026-11-21,MA,Christian democracy,,1985,,,,merged into Podemos in 2023
-4613,,,Q2054750,BRA,PSD,Social Democratic Party,Partido Social Democrático,,#70C846,wikidata,https://www.wikidata.org/wiki/Q2054750,2026-11-21,MA,Liberal,,2011,,,,
+4613,,,Q2054750,BRA,PSD,Social Democratic Party,Partido Social Democrático,,#FFA400,wikipedia,https://pt.wikipedia.org/wiki/Predefini%C3%A7%C3%A3o:Partido_Social_Democr%C3%A1tico/meta/cor,2026-11-26,MA,Liberal,,2011,,,,
 225,,180309,Q1322897,BRA,PSDB,Brazilian Social Democracy Party,Partido da Social Democracia Brasileira,,#084B8A,wikidata,https://www.wikidata.org/wiki/Q1322897,2026-11-21,MA,Christian democracy,,1988,,,,
 6920,,,Q2366265,BRA,PSL,Social Liberal Party,Partido Social Liberal,,#008000,wikidata,https://www.wikidata.org/wiki/Q2366265,2026-11-21,MA,Right-wing,,1994,,,,merged into União Brasil in 2022
 501,,,Q1754827,BRA,PSOL,Socialism and Freedom Party,Partido Socialismo e Liberdade,,#650078,party,https://psol50.org.br,2026-11-21,MA,Communist/Socialist,,2004,,,,
@@ -105,29 +121,29 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 1819,628,43710,Q660046,CHE,SD,Swiss Democrats,Schweizer Demokraten,NA | NA-SD | National Action | Nationale Aktion,#CD5B45,wikidata,https://www.wikidata.org/wiki/Q660046,2026-11-12,MA,Right-wing,9.4,1961,,,,
 29,35,43320,Q303745,CHE,SP,Social Democratic Party of Switzerland,Sozialdemokratische Partei der Schweiz,,#E53136,wikidata,https://www.wikidata.org/wiki/Q303745,2026-11-12,MA,Social democracy,1.8,1919,,,,
 308,750,43810,Q385258,CHE,SVP,Swiss People's Party,Schweizerische Volkspartei,,#009F4F,wikidata,https://www.wikidata.org/wiki/Q385258,2026-11-12,MA,Agrarian,7.4,1971,,,,
-6061,,155061,Q1140651,CHL,A,Alliance,Alianza,,#4682B4,wikipedia,https://en.wikipedia.org/wiki/Alliance_(Chile),2026-11-12,MA,Conservative,,1989,2015,,,same name as Amplitude; a different party
-7020,,,Q16488420,CHL,A,Amplitude,Amplitude,,#FCE883,wikidata,https://www.wikidata.org/wiki/Q16488420,2026-11-12,MA,no family,,2014,2018,,,same name as Alliance; a different party
-4550,,155021,Q943126,CHL,C,Coalition of Parties for Democracy,Concertación de Partidos por la Democracia,,#FF7F00,wikidata,https://www.wikidata.org/wiki/Q943126,2026-11-12,MA,no family,,1988,2013,,,same name as Citizens; a different party; intentional: same orange as PH; both use it
-7022,,,Q15984941,CHL,C,Citizens,Ciudadanos,,#DB8F16,wikidata,https://www.wikidata.org/wiki/Q15984941,2026-11-12,MA,Liberal,,2013,,,,same name as Coalition of Parties for Democracy; a different party
-6911,,,Q6107151,CHL,DR,Democratic Revolution,Revolución Democrática,,#00A57D,wikidata,https://www.wikidata.org/wiki/Q6107151,2026-11-12,MA,Communist/Socialist,,2012,,,,
+7020,,,Q16488420,CHL,AMP,Amplitude,Amplitud,,#FCE883,wikidata,https://www.wikidata.org/wiki/Q16488420,2026-11-26,MA,no family,,2014,2018,,,
+6061,,155061,Q1140651,CHL,Alianza,Alliance,Alianza,,#4682B4,wikipedia,https://en.wikipedia.org/wiki/Alliance_(Chile),2026-11-26,MA,Conservative,,1989,2015,,,
+7022,,,Q15984941,CHL,CIU,Citizens,Ciudadanos,,#DB8F16,wikidata,https://www.wikidata.org/wiki/Q15984941,2026-11-26,MA,Liberal,,2013,,,,
+4550,,155021,Q943126,CHL,Concertación,Coalition of Parties for Democracy,Concertación de Partidos por la Democracia,,#FF7F00,wikidata,https://www.wikidata.org/wiki/Q943126,2026-11-26,MA,no family,,1988,2013,,,intentional: same orange as PH; both use it
+6911,,,Q6107151,CHL,DR,Democratic Revolution,Revolución Democrática,,#00A57D,wikidata,https://www.wikidata.org/wiki/Q6107151,2026-11-26,MA,Communist/Socialist,,2012,,,,Merged into the Frente Amplio party in July 2024.
 7021,,,Q16565533,CHL,EP,Political Evolution,Evolución Política,,#00BFFF,wikidata,https://www.wikidata.org/wiki/Q16565533,2026-11-12,MA,Liberal,,2012,,,,
 7023,,,Q28868044,CHL,FRVS,Social Green Regionalist Federation,Federación Regionalista Verde Social,,#83B926,wikipedia,https://en.wikipedia.org/wiki/Social_Green_Regionalist_Federation,2026-11-12,MA,Special issue,,2017,,,,
 7016,,,Q2354364,CHL,GEP,Green Ecologist Party,Partido Ecologista Verde,,#D3DC21,wikidata,https://www.wikidata.org/wiki/Q2354364,2026-11-12,MA,Green/Ecologist,,2008,,,,
 7074,,155024,Q15104641,CHL,IYWICC,"If You Want It, Chile Changes","Si tú quieres, Chile cambia",,#ADD8E6,wikipedia,"https://en.wikipedia.org/wiki/If_You_Want_It,_Chile_Changes",2026-11-12,MA,no family,,2013,2017,,,
 812,,,Q6025076,CHL,MAS,Broad Social Movement,Movimiento Amplio Social,,#F34723,wikidata,https://www.wikidata.org/wiki/Q6025076,2026-11-12,MA,Communist/Socialist,,2008,2018,,,
 6060,,,Q14539865,CHL,NM,New Majority,Nueva Mayoría,,#FFA500,wikipedia,https://en.wikipedia.org/wiki/Nueva_Mayor%C3%ADa,2026-11-12,MA,no family,,2013,2017,,,
-162,,,Q317952,CHL,PC,Communist Party of Chile,Partido Comunista de Chile,,#BF0000,wikidata,https://www.wikidata.org/wiki/Q317952,2026-11-12,MA,Communist/Socialist,,1922,,,,same name as Citizen Power; a different party
-7985,,,Q25934820,CHL,PC,Citizen Power,Poder Ciudadano,,#412560,wikipedia,https://en.wikipedia.org/wiki/Citizen_Power_(political_party),2026-11-12,MA,no family,,2015,2019,,,same name as Communist Party of Chile; a different party
+162,,,Q317952,CHL,PCCh,Communist Party of Chile,Partido Comunista de Chile,PC,#BF0000,wikidata,https://www.wikidata.org/wiki/Q317952,2026-11-26,MA,Communist/Socialist,,1922,,,,
 390,,155501,Q1395049,CHL,PDC,Christian Democratic Party,Partido Demócrata Cristiano,,#0261A5,wikidata,https://www.wikidata.org/wiki/Q1395049,2026-11-12,MA,Christian democracy,,1957,,,,
 9113,,155401,Q107012458,CHL,PDG,Party of the People,Partido de la Gente,,#00285E,wikidata,https://www.wikidata.org/wiki/Q107012458,2026-11-12,MA,no family,,2021,,,,
 209,,,Q1312539,CHL,PH,Humanist Party,Partido Humanista,,#FF8000,wikidata,https://www.wikidata.org/wiki/Q1312539,2026-11-12,MA,no family,,1984,,,,
 7018,,,Q6064078,CHL,PI,Equality Party,Partido Igualdad,,#000000,wikidata,https://www.wikidata.org/wiki/Q6064078,2026-11-12,MA,Communist/Socialist,,2009,,,,
 7019,,,Q3885147,CHL,PLC,Liberal Party of Chile,Partido Liberal de Chile,,#FF03B2,wikidata,https://www.wikidata.org/wiki/Q3885147,2026-11-12,MA,Liberal,,2013,,,,
 4549,,155025,Q2719886,CHL,PODEMOS,Together we can do more for Chile,Juntos Podemos Más por Chile,,#FF0000,wikipedia,https://en.wikipedia.org/wiki/Juntos_Podemos_M%C3%A1s,2026-11-12,MA,Communist/Socialist,,2003,,,,intentional: same red as PS
+7985,,,Q25934820,CHL,PODER,Citizen Power,Poder Ciudadano,,#412560,wikipedia,https://en.wikipedia.org/wiki/Citizen_Power_(political_party),2026-11-26,MA,no family,,2015,2019,,,
 54,,,Q1759292,CHL,PPD,Party for Democracy,Partido por la Democracia,,#FFFF00,wikidata,https://www.wikidata.org/wiki/Q1759292,2026-11-12,MA,Social democracy,,1987,,,,
 1748,,,Q3896804,CHL,PRI,Independent Regionalist Party,Partido Regionalista Independiente,,#D42D34,wikidata,https://www.wikidata.org/wiki/Q3896804,2026-11-12,MA,Special issue,,2006,2018,,,
 7017,,155201,Q6064239,CHL,PRO,Progressive Party,Partido Progresista,,#FF1493,wikipedia,https://en.wikipedia.org/wiki/Progressive_Party_(Chile),2026-11-12,MA,Communist/Socialist,,2010,2017,,,
-437,,,Q1549779,CHL,PRSD,Social Democrat Radical Party,Partido Radical Socialdemócrata,,#008080,wikidata,https://www.wikidata.org/wiki/Q1549779,2026-11-12,MA,Social democracy,,1994,,,,
+437,,,Q1549779,CHL,PRSD,Social Democrat Radical Party,Partido Radical Socialdemócrata,PR | Partido Radical de Chile | Radical Party of Chile,#CD5C5C,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/R,2026-11-26,MA,Social democracy,,1994,,,,Renamed Partido Radical de Chile in 2018.
 6,,155620,Q823648,CHL,PS,Socialist Party of Chile,Partido Socialista de Chile,,#FF0000,wikidata,https://www.wikidata.org/wiki/Q823648,2026-11-12,MA,Social democracy,,1933,,,,
 928,,155602,Q1422826,CHL,RN,National Renewal,Renovacion National,,#135BB8,wikidata,https://www.wikidata.org/wiki/Q1422826,2026-11-12,MA,Conservative,,1987,,,,
 6119,,,Q7248821,CHL,UCC,Union of the Centrist Center,Unión de Centro Centro,,#B22222,wikidata,https://www.wikidata.org/wiki/Q7248821,2026-11-12,MA,no family,,1989,2002,,,
@@ -145,10 +161,10 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 3817,,,Q3896853,COL,OC,Citizen Option,Opción Ciudadana,PIN | National Integration Party | Partido de Integración Nacional,#FED403,wikipedia,https://en.wikipedia.org/wiki/Citizen_Option,2026-11-12,MA,Right-wing,,2009,,,,
 759,,152952,Q973542,COL,P-U,Social Party of National Unity,Partido Social de Unidad Nacional,,#FF8C00,wikipedia,https://en.wikipedia.org/wiki/Social_Party_of_National_Unity,2026-11-12,MA,Liberal,,2005,,,,
 6363,,152622,Q1993239,COL,PC,Colombia First,Primero Colombia,,#800080,wikipedia,https://en.wikipedia.org/wiki/Colombia_First,2026-11-12,MA,no family,,2002,2006,,,
-1577,,152621,Q747333,COL,PCC,Colombian Conservative Party,Partido Conservador Colombiano,,#0061A9,wikipedia,https://en.wikipedia.org/wiki/Colombian_Conservative_Party,2026-11-12,MA,Conservative,,1849,,,,same name as Citizens' Convergence; a different party
-218,,152031,Q2251452,COL,PDA,Alternative Democratic Pole,Polo Democrático Alternativo,,#FEF71F,wikidata,https://www.wikidata.org/wiki/Q2251452,2026-11-12,MA,Social democracy,,2005,,,,
+1577,,152621,Q747333,COL,PCC,Colombian Conservative Party,Partido Conservador Colombiano,,#0061A9,wikipedia,https://en.wikipedia.org/wiki/Colombian_Conservative_Party,2026-11-26,MA,Conservative,,1849,,,,
+218,,152031,Q2251452,COL,PDA,Alternative Democratic Pole,Polo Democrático Alternativo,,#FEF71F,wikidata,https://www.wikidata.org/wiki/Q2251452,2026-11-26,MA,Social democracy,,2005,,,,Merged into the Pacto Histórico party in 2025.
 362,,152421,Q939021,COL,PLC,Colombian Liberal Party,Partido Liberal Colombiano,,#FF3333,wikidata,https://www.wikidata.org/wiki/Q939021,2026-11-12,MA,Social democracy,,1848,,,,
-3814,,,Q3088848,COL,PVO,Oxygen Green Party,Partido Verde Oxígeno,,#7A00D2,wikipedia,https://en.wikipedia.org/wiki/Oxygen_Party,2026-11-12,MA,Green/Ecologist,,2002,2005,,,
+3814,,,Q3088848,COL,PVO,Oxygen Party,Partido Oxígeno,Oxygen Green Party | Partido Verde Oxígeno,#7A00D2,wikipedia,https://en.wikipedia.org/wiki/Oxygen_Party,2026-11-26,MA,Green/Ecologist,,2002,2005,,,Founded in 1998 as Partido Verde Oxígeno; renamed Partido Oxígeno in 2025.
 1252,,153322,Q403054,CRI,FA,Broad Front,Frente Amplio,,#FFFF00,wikidata,https://www.wikidata.org/wiki/Q403054,2026-11-12,MA,Social democracy,,2004,,,,
 4230,,,Q958971,CRI,FD,Democratic Force,Fuerza Democratica,,#EB6109,wikidata,https://www.wikidata.org/wiki/Q958971,2026-11-12,MA,no family,,1992,2010,,,
 1247,,153331,Q2033977,CRI,PAC,Citizens' Action Party,Partido Acción Ciudadana,,#FFD700,wikidata,https://www.wikidata.org/wiki/Q2033977,2026-11-12,MA,Social democracy,,2000,,,,
@@ -174,17 +190,17 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 321,1523,55423,Q930328,CYP,ED,United Democrats,Enomeni Dimokrates,,#FFD700,wikidata,https://www.wikidata.org/wiki/Q930328,2026-11-12,MA,Liberal,7.1,1993,2006,,,
 1028,945,55322,Q259800,CYP,EDEK,Movement for Social Democracy EDEK,Kinima Sosialdimokraton EDEK,,#164F46,wikidata,https://www.wikidata.org/wiki/Q259800,2026-11-12,MA,Social democracy,3.3,1969,,,,
 1817,491,55430,Q927007,CYP,EK,European Party,Evropaiko Komma,,#00008B,wikidata,https://www.wikidata.org/wiki/Q927007,2026-11-12,MA,Liberal,6,2005,2016,,,
-1013,1768,55720,Q2748384,CYP,ELAM,National Popular Front,Ethniko Laiko Metopo,,#000000,wikidata,https://www.wikidata.org/wiki/Q2748384,2026-11-12,MA,Right-wing,8.7,2008,,,,
+1013,1768,55720,Q2748384,CYP,ELAM,National Popular Front,Ethniko Laiko Metopo,,#101B3B,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/E,2026-11-26,MA,Right-wing,8.7,2008,,,,
 4883,2626,55610,Q24045777,CYP,KINHMA,Solidarity Movement,Kinima Allileggiis,,#004B91,wikidata,https://www.wikidata.org/wiki/Q24045777,2026-11-12,MA,Right-wing,8.7,2016,,,,
-858,1621,55110,Q1650110,CYP,KOP,Ecological and Environmental Movement,Kinima Oikologoi Perivallontistoi,,#0A9748,wikidata,https://www.wikidata.org/wiki/Q1650110,2026-11-12,MA,Green/Ecologist,5.8,1996,,,,
+858,1621,55110,Q1650110,CYP,KOSP,Movement of Ecologists – Citizens' Cooperation,Kinima Oikologon – Synergasia Politon,KOP | Ecological and Environmental Movement | Kinima Oikologoi Perivallontistoi,#0A9748,wikidata,https://www.wikidata.org/wiki/Q1650110,2026-11-26,MA,Green/Ecologist,5.8,1996,,,,Renamed in 2016; formerly the Ecological and Environmental Movement (KOP).
 1191,6,,Q3345097,CYP,NO,New Horizons,Neoi Orizontes,,#222D65,wikipedia,https://en.wikipedia.org/wiki/New_Horizons_%28Cyprus%29,2026-11-12,MA,Right-wing,9.3,1996,2005,,,
 3117,2341,55340,Q20773826,CYP,SYM,Citizen's Alliance,Symmaxia,,#9AB973,wikidata,https://www.wikidata.org/wiki/Q20773826,2026-11-12,MA,Social democracy,3.3,2014,,,,
 2141,2263,82430,Q10728124,CZE,ANO,Action of Dissatisfied Citizens,Akce nespokojených občanů,,#261060,wikidata,https://www.wikidata.org/wiki/Q10728124,2026-11-12,MA,Liberal,6,2011,,,,
-177,789,82320,Q341148,CZE,CSSD,Czech Social Democratic Party,Česká strana sociálně demokratická,,#FF5F61,wikidata,https://www.wikidata.org/wiki/Q341148,2026-11-12,MA,Social democracy,3,1990,,,,
 676,1245,82523,Q1142687,CZE,KDU-ČSL,Christian and Democratic Union – Czechoslovak People's Party,Křesťanská a demokratická unie – Československá strana lidová,KDU | ČSL,#FFD700,wikidata,https://www.wikidata.org/wiki/Q1142687,2026-11-12,MA,Christian democracy,5.8,1992,,,,
 1728,1173,82220,Q913567,CZE,KSCM,Communist Party of Bohemia and Moravia,Komunistická strana Čech a Moravy,,#BF0202,wikidata,https://www.wikidata.org/wiki/Q913567,2026-11-12,MA,Communist/Socialist,0.7,1990,,,,
 466,829,82413,Q828099,CZE,ODS,Civic Democratic Party,Občanská demokratická strana,,#034EA2,wikidata,https://www.wikidata.org/wiki/Q828099,2026-11-12,MA,Conservative,7.4,1991,,,,
 2047,2261,82953,Q341085,CZE,Pi,Czech Pirate Party,Česká pirátská strana,,#000000,wikidata,https://www.wikidata.org/wiki/Q341085,2026-11-12,MA,Special issue,,2009,,,,
+177,789,82320,Q341148,CZE,SOCDEM,Social Democracy,Sociální demokracie,CSSD | Czech Social Democratic Party | Česká strana sociálně demokratická | ČSSD,#FF5F61,wikidata,https://www.wikidata.org/wiki/Q341148,2026-11-26,MA,Social democracy,3,1990,,,,Renamed from ČSSD on 10 June 2023.
 6125,2654,82721,Q20058756,CZE,SPD,Freedom and Direct Democracy,Svoboda a přímá demokracie,,#004C82,wikidata,https://www.wikidata.org/wiki/Q20058756,2026-11-12,MA,Right-wing,8.7,2015,,,,
 1707,2024,82610,Q1586610,CZE,STAN,Mayors and Independents,Starostové a nezávislí,,#CD0F69,wikidata,https://www.wikidata.org/wiki/Q1586610,2026-11-12,MA,Liberal,6,2004,,,,
 1554,196,82110,Q631218,CZE,SZ,Green Party,Strana zelených,,#00AD43,wikidata,https://www.wikidata.org/wiki/Q631218,2026-11-12,MA,Green/Ecologist,4.1,1989,,,,
@@ -214,6 +230,19 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 329,1644,13230,Q615603,DNK,SF,Socialist People's Party,Socialistisk Folkeparti,,#A20000,wikidata,https://www.wikidata.org/wiki/Q615603,2026-11-12,MA,Green/Ecologist,2.1,1959,,,,
 6651,74,,Q571175,DNK,Siumut,Forward,Siumut,,#FF0202,wikidata,https://www.wikidata.org/wiki/Q571175,2026-11-12,MA,Social democracy,3.3,1971,,,,
 1204,1605,13420,Q217321,DNK,V,Liberal Party,Venstre,,#01438E,wikidata,https://www.wikidata.org/wiki/Q217321,2026-11-12,MA,Liberal,7.3,1870,,,,
+6210,,,Q254009,EGY,EB,Egyptian Bloc,Al-kutla al-miṣrīya,,#F90700,wikidata,https://www.wikidata.org/wiki/Q254009,2026-11-26,MA,Liberal,,2011,2012,,,intentional: close red to FEP; both use red
+6289,,,Q286519,EGY,EP,Tomorrow Party,El-Ghad Party,,#F88017,wikipedia,https://en.wikipedia.org/wiki/El-Ghad_Party,2026-11-26,MA,Liberal,,2001,,,,
+5871,,,Q962942,EGY,FEP,Free Egyptians Party,Al Messreyoun Al Ahrar,,#DB1B24,wikipedia,https://en.wikipedia.org/wiki/Free_Egyptians_Party,2026-11-26,MA,Liberal,,2011,,,,
+5129,,,Q685715,EGY,FJP,Freedom and Justice Party,Ḥizb al-Ḥurriya wa al-’Adala,,#BCEE68,wikidata,https://www.wikidata.org/wiki/Q685715,2026-11-26,MA,no family,,2011,2014,,,
+7107,,,Q402650,EGY,HAI,Liberal Socialists Party,Ḥizb al-ʾAḥrār al-Ištirākiyyīn,,#00EE00,wikidata,https://www.wikidata.org/wiki/Q402650,2026-11-26,MA,Liberal,,1976,2011,,,
+2370,,,Q841133,EGY,HDW,National Democratic Party,Hizb al-Dimuqratiyah al-Wataniyah,,#11573B,wikipedia,https://en.wikipedia.org/wiki/National_Democratic_Party_(Egypt),2026-11-26,MA,Social democracy,,1978,2011,,,
+8038,,,Q253911,EGY,HMDI,Egyptian Social Democratic Party,al-Ḥizb al-Maṣrī al-Dimuqrāṭī al-Ijtmāʿī,,#C40C0A,wikipedia,https://en.wikipedia.org/wiki/Egyptian_Social_Democratic_Party,2026-11-26,MA,Social democracy,,2011,,,,
+5128,,,Q210461,EGY,HaN,Al-Nour Party,Ḥizb al-Nūr,,#0096DB,wikipedia,https://en.wikipedia.org/wiki/Al-Nour_Party,2026-11-26,MA,no family,,2011,,,,
+2371,,,Q133207,EGY,MB,Muslim Brotherhood,al-Ikhwān al-Muslimūn,,#009900,wikidata,https://www.wikidata.org/wiki/Q133207,2026-11-26,MA,Conservative,,1928,,,,
+6930,,,Q20982186,EGY,NFP,Nation's Future Party,Nation's Future Party,,#283279,wikipedia,https://en.wikipedia.org/wiki/Nation%27s_Future_Party,2026-11-26,MA,Liberal,,2014,,,,
+2372,,,Q1966909,EGY,NPUP,National Progressive Unionist Party,Tagammu,Tagammu,#F30502,wikipedia,https://en.wikipedia.org/wiki/National_Progressive_Unionist_Rally_Party,2026-11-26,MA,Communist/Socialist,,1977,,,,intentional: close red to EB and FEP; all three use red
+6209,,,Q253725,EGY,SLP,Socialist Labor Party,Ḥizb al-ʿamal al-islāmī al-Masri,,#00A550,wikidata,https://www.wikidata.org/wiki/Q253725,2026-11-26,MA,Communist/Socialist,,1979,,,,
+2303,,,Q767012,EGY,Wafd,New Wafd Party,Ḥizb Al-Wafd Al-Jadīd,,#1C6339,wikidata,https://www.wikidata.org/wiki/Q767012,2026-11-26,MA,Liberal,,1978,,,,
 1011,520,33908,Q885433,ESP,BNG,Galician Nationalist Block,Bloque Nacionalista Galego,,#A2C7E4,wikidata,https://www.wikidata.org/wiki/Q885433,2026-11-12,MA,Special issue,2.9,1982,,,,
 3217,2375,33420,Q1393123,ESP,C,Citizens — Party of the Citizenry,Ciudadanos — Partido de la Ciudadanía,Ciudadanos | Cs,#EB6109,wikidata,https://www.wikidata.org/wiki/Q1393123,2026-11-12,MA,Liberal,6,2005,,,,
 1564,1367,33909,Q1089640,ESP,CA,Aragonese Council,Chunta Aragonesista,,#AD0017,wikidata,https://www.wikidata.org/wiki/Q1089640,2026-11-12,MA,Special issue,2.8,1986,,,,
@@ -246,7 +275,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 821,113,83430,Q738947,EST,ER,Estonian Reform Party,Eesti Reformierakond,,#FBCF05,wikidata,https://www.wikidata.org/wiki/Q738947,2026-11-12,MA,Liberal,7.9,1994,,,,
 3271,2409,83440,Q19276353,EST,EV,Estonian Free Party,Eesti Vabaerakond,,#0086CF,wikidata,https://www.wikidata.org/wiki/Q19276353,2026-11-12,MA,Conservative,7.4,2014,2020,,,
 779,846,83709,Q1428217,EST,I,Pro Patria Union,Isamaaliit,,#014F9A,wikidata,https://www.wikidata.org/wiki/Q1428217,2026-11-12,MA,Conservative,7.6,1995,2006,,,
-685,1597,83611,Q163347,EST,IRL,Union of Pro Patria and Res Publica,Erakond Isamaa ja Res Publica Liit,,#009CE2,wikidata,https://www.wikidata.org/wiki/Q163347,2026-11-12,MA,Conservative,8.5,2006,,,,
+685,1597,83611,Q163347,EST,Isamaa,Isamaa,Isamaa Erakond,IRL | Union of Pro Patria and Res Publica | Erakond Isamaa ja Res Publica Liit | Fatherland,#009CE2,wikidata,https://www.wikidata.org/wiki/Q163347,2026-11-26,MA,Conservative,8.5,2006,,,,Renamed Isamaa in 2018.
 491,428,,Q1471814,EST,RP,Res Publica Party,Erakond Res Publica,UVE | UVE/RP | Union for the Republic | Ühendus Vabariigi Eest,#04427C,wikidata,https://www.wikidata.org/wiki/Q1471814,2026-11-12,MA,Conservative,8.5,2001,2006,,,
 1150,1448,83410,Q913551,EST,SDE — M,Social Democratic Party — Moderates,Sotsiaaldemokraatlik Erakond — Mõõdukad,,#E10600,wikidata,https://www.wikidata.org/wiki/Q913551,2026-11-12,MA,Social democracy,4.2,1992,,,,
 1062,66,,Q11903314,FIN,AS,Aland Coalition,Åländsk Samling,,#D7DB50,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/1,2026-11-12,MA,Special issue,,1948,,,,Alliance of Åland parties for the single Åland seat.
@@ -261,13 +290,13 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 479,1062,14110,Q196695,FIN,VIHR,Green League,Vihreä Liitto,,#006845,wikidata,https://www.wikidata.org/wiki/Q196695,2026-11-12,MA,Green/Ecologist,3.6,1983,,,,
 1177,2078,31631,Q762083,FRA,AC,Centrist Alliance,Alliance centriste,,#473B84,wikidata,https://www.wikidata.org/wiki/Q762083,2026-11-12,MA,Liberal,6,2009,,,,
 9132,,,Q43807777,FRA,Agir,"Act, the constructive right","Agir, la droite constructive",,#43519E,wikidata,https://www.wikidata.org/wiki/Q43807777,2026-11-12,MA,no family,,2017,,,,"year_last left empty: an associate party of Renaissance since 2022, still a party (seat in 2024)"
-4364,59,,,FRA,DL,Liberal Democracy,Démocratie Libérale,,#004B8C,wikipedia,https://en.wikipedia.org/wiki/Liberal_Democracy_(France),2026-11-12,MA,Conservative,7.1,1998,2002,,,intentional: close navy to RN; a defunct party from another era
+4364,59,,Q686372,FRA,DL,Liberal Democracy,Démocratie Libérale,,#004B8C,wikipedia,https://en.wikipedia.org/wiki/Liberal_Democracy_(France),2026-11-26,MA,Conservative,7.1,1998,2002,,,intentional: close navy to RN; a defunct party from another era
 3207,2399,,Q12962,FRA,DLF,France Arise,Debout la France,,#0087CD,wikidata,https://www.wikidata.org/wiki/Q12962,2026-11-12,MA,Conservative,7.4,2008,,,,
-5650,873,31110,Q613786,FRA,EELV,Europe Ecology — The Greens,Europe Écologie — Les Verts,,#4BB166,wikidata,https://www.wikidata.org/wiki/Q613786,2026-11-12,MA,Green/Ecologist,3.2,2010,,,,
-5858,2644,31240,Q27978402,FRA,FI,Unbowed France,La France Insoumise,LFI | France Insoumise,#56277E,wikidata,https://www.wikidata.org/wiki/Q27978402,2026-11-12,MA,Communist/Socialist,1.3,2017,,,,
+5858,2644,31240,Q27978402,FRA,FI,Unbowed France,La France Insoumise,LFI | France Insoumise,#56277E,wikidata,https://www.wikidata.org/wiki/Q27978402,2026-11-26,MA,Communist/Socialist,1.3,2017,,,,Also shown in red (#CC2443).
 7342,,,Q31400965,FRA,Gs,"Generation.s, the movement","Génération.s, le mouvement",,#CC1E54,wikidata,https://www.wikidata.org/wiki/Q31400965,2026-11-12,MA,no family,,2017,,,,
 9134,,,Q108846587,FRA,H,Horizons,Horizons,,#0000BA,wikidata,https://www.wikidata.org/wiki/Q108846587,2026-11-12,MA,no family,,2021,,,,
 8168,658,31626,Q20012759,FRA,LR,The Republicans,Les Républicains,UMP | Union pour un mouvement populaire | Union for a Popular Movement,#034EA2,wikidata,https://www.wikidata.org/wiki/Q20012759,2026-11-12,MA,Conservative,7.5,2015,,,,intentional: close blue to RN; The alias UMP names the older party that ParlGov counts as this one (ParlGov 658); the UMP 2002-2015 is Party Facts 1595
+5650,873,31110,Q613786,FRA,LÉ,The Ecologists,Les Écologistes,EELV | Europe Ecology — The Greens | Europe Écologie — Les Verts | LE | Les Ecologistes,#4BB166,wikidata,https://www.wikidata.org/wiki/Q613786,2026-11-26,MA,Green/Ecologist,3.2,2010,,,,Renamed Les Écologistes in October 2023.
 364,1101,,Q870654,FRA,MF,Movement for France,Mouvement pour la France,,#00008B,wikidata,https://www.wikidata.org/wiki/Q870654,2026-11-12,MA,Conservative,8.2,1994,2018,,,
 496,509,31624,Q587370,FRA,MoDem,Democratic Movement,Mouvement démocrate,UDF | Union pour la démocratie française | Union for French Democracy,#EF5327,wikidata,https://www.wikidata.org/wiki/Q587370,2026-11-12,MA,Conservative,6.1,2007,,,,The alias UDF names the older party that ParlGov counts as this one (ParlGov 509); the UDF 1978-2007 is Party Facts 213
 1255,1058,31630,Q853418,FRA,NC,New Centre,Nouveau centre,,#6F97CF,wikipedia,https://en.wikipedia.org/wiki/The_Centrists,2026-11-12,MA,Liberal,6,2007,,,,
@@ -285,7 +314,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 1567,773,51620,Q9626,GBR,Con,Conservatives,Conservatives,Conservative | Conservative Party | Conservative and Unionist Party | Tories | Tory,#0087DC,wikidata,https://www.wikidata.org/wiki/Q9626,2026-11-05,MA,Conservative,7.4,1834,,,,Close to UUP for protanopes.
 335,319,51903,Q215519,GBR,DUP,Democratic Unionist Party,Democratic Unionist Party,,#D46A4C,wikidata,https://www.wikidata.org/wiki/Q215519,2026-11-05,MA,Conservative,7.4,1974,,,,"Close to the Greens, SDLP and Labour for deuteranopes; the Wikipedia infobox shows #C93242."
 1794,467,51110,Q9669,GBR,GP,Green Party of England and Wales,Green Party of England and Wales,Green Party | Green | Greens,#02A95B,wikidata,https://www.wikidata.org/wiki/Q9669,2026-11-05,MA,Green/Ecologist,2.6,1990,,,,Close to DUP for deuteranopes.
-1388,659,51421,Q9624,GBR,LD,Liberal Democrats,Liberal Democrats,Liberal Democrat | Lib Dems | Lib Dem,#FAA61A,wikidata,https://www.wikidata.org/wiki/Q9624,2026-11-05,MA,Liberal,4.3,1988,,,,Close to Alliance (sister party) for deuteranopes; the Wikipedia infobox shows #FF6400.
+1388,659,51421,Q9624,GBR,LD,Liberal Democrats,Liberal Democrats,Liberal Democrat | Lib Dems | Lib Dem,#FAA61A,wikidata,https://www.wikidata.org/wiki/Q9624,2026-11-26,MA,Liberal,4.3,1988,,,,Close to Alliance (sister party) for deuteranopes; orange #FF6400 since its 2025 rebrand.
 1516,1556,51320,Q9630,GBR,Lab,Labour,Labour Party,,#DC241F,wikidata,https://www.wikidata.org/wiki/Q9630,2026-11-05,MA,Social democracy,4.4,1900,,,,"Intentionally close to the SDLP, its sister party in Northern Ireland."
 1002,311,51901,Q10691,GBR,Plaid,Plaid Cymru — the Party of Wales,Plaid Cymru,PC,#008672,wikipedia,https://en.wikipedia.org/wiki/Plaid_Cymru,2026-11-05,MA,Special issue,3.1,1925,,,,"Wikipedia's #008672 chosen over Wikidata's #0AA77D, which looks like the Greens' color. Close to Sinn Féin for deuteranopes."
 1082,1057,,Q287031,GBR,R,Respect — The Unity Coalition,Respect — The Unity Coalition,Respect | Respect Party,#46801C,wikidata,https://www.wikidata.org/wiki/Q287031,2026-11-05,MA,no family,,2004,2016,,,"Close to Labour, the SDLP and DUP for color-blind readers. ParlGov has not coded its family yet, so it shows as no family. Active 2004-2016; Party Facts core gives 2005 as the last year."
@@ -295,6 +324,26 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 986,1284,51902,Q10658,GBR,SNP,Scottish National Party,Scottish National Party,,#FFF95D,wikidata,https://www.wikidata.org/wiki/Q10658,2026-11-05,MA,Social democracy,3.6,1934,,,,Pale on white in every source; the party's own yellow. Close to Alliance for deuteranopes.
 601,1272,51951,Q10647,GBR,UKIP,United Kingdom Independence Party,United Kingdom Independence Party,UK Independence Party,#6D3177,wikipedia,https://en.wikipedia.org/wiki/UK_Independence_Party,2026-11-05,MA,Right-wing,7.8,1993,,,,Wikidata has no color; the Wikipedia infobox and Wikipedia's results tables both use #6D3177. Close to TUV (deferred) for protanopes; they never won seats in the same election.
 1366,1210,51621,Q841045,GBR,UUP,Ulster Unionist Party,Ulster Unionist Party,,#9999FF,wikidata,https://www.wikidata.org/wiki/Q841045,2026-11-05,MA,Conservative,8.3,1905,,,,Wikidata's #9999FF kept: Wikipedia's #48A5EE looks like the Conservatives' blue. Close to Reform and the Conservatives for color-blind readers.
+2162,,84431,Q3103162,GEO,AM,New Rights,Akhali Memarjveneebi,,#7FFF00,wikidata,https://www.wikidata.org/wiki/Q3103162,2026-11-26,MA,Conservative,,2001,,,,
+6114,,84730,Q22093572,GEO,APG,Alliance of Patriots of Georgia,Sak'art'velos Patriotta Aliansi,,#E7B031,wikipedia,https://en.wikipedia.org/wiki/Alliance_of_Patriots_of_Georgia,2026-11-26,MA,Conservative,,2012,,,,Gold; the party logo is red and gold.
+9114,,84460,Q24817923,GEO,APT Girchi,New Political Center - Girchi,Akhali P’olit’ik’uri Tsent’ri — Girchi,,#FB5233,wikipedia,https://en.wikipedia.org/wiki/Party_of_The_Free,2026-11-26,MA,no family,,2016,,,,Renamed Party of The Free; Girchi - More Freedom is a different party.
+2146,,84430,Q4998894,GEO,BDA,Burjanadze-Democratic Alliance,Burjanadze-Demokratiuli Aliansi,,#2442B4,wikipedia,https://en.wikipedia.org/wiki/Burjanadze-Democrats,2026-11-26,MA,no family,,2003,2004,,,
+2168,,84424,Q1367178,GEO,DAP,Union for the Democratic Revival,Demokratiuli Aghordzinebis Pavshiri,,#1F2563,wikipedia,https://en.wikipedia.org/wiki/Democratic_Union_for_Revival,2026-11-26,MA,no family,,1995,2004,,,
+2172,,84716,Q1057495,GEO,ENM,United National Movement,Ertiani Natsionaluri Modzraoba,UNM,#E4012E,wikipedia,https://en.wikipedia.org/wiki/United_National_Movement,2026-11-26,MA,Conservative,,2001,2012,,,
+9115,,84610,Q28408322,GEO,ES MT,European Georgia - Movement for Liberty,Evropuli Sakartvelo - Modzraoba Tavisuplebistvis,,#073451,wikipedia,https://en.wikipedia.org/wiki/European_Georgia_%E2%80%93_Movement_for_Liberty,2026-11-26,MA,Liberal,,2017,,,,
+2157,,84110,Q3489727,GEO,Greens,Green Party of Georgia,Sakartvelos Mtsvaneta Partia,,#26884A,wikipedia,https://en.wikipedia.org/wiki/Greens_Party_of_Georgia,2026-11-26,MA,Green/Ecologist,,1992,,,,
+2349,,84530,Q3651346,GEO,KDM,Christian Democratic Movement,k’ristianul-demokratiuli modzraoba,,#A52A2A,wikidata,https://www.wikidata.org/wiki/Q3651346,2026-11-26,MA,Christian democracy,,2008,,,,
+2988,,84042,Q46516,GEO,KODS,Georgian Dream — Democratic Georgia,K’art’uli ots’neba — demokratiuli Sak’art’velo,GD,#004A99,wikidata,https://www.wikidata.org/wiki/Q46516,2026-11-26,MA,Social democracy,,2012,,,,
+9116,,84445,Q84628662,GEO,L,Lelo for Georgia,Lelo Sakartvelostvis,,#FFD400,wikidata,https://www.wikidata.org/wiki/Q84628662,2026-11-26,MA,Conservative,,2020,,,,
+2159,,84428,Q13612721,GEO,MGS,Industry will save Georgia,Mretsvelopba Gadaarchens Sakartvelos,,#5E0B10,wikipedia,https://en.wikipedia.org/wiki/Industry_Will_Save_Georgia,2026-11-26,MA,Conservative,,1999,,,,
+7090,,,Q478606,GEO,MO,Rightist Opposition,Memarjvene Opozitsia,,#782038,wikipedia,https://en.wikipedia.org/wiki/Rightist_Opposition,2026-11-26,MA,no family,,2003,2008,,,
+2161,,84711,Q2331103,GEO,NDPG,National Democratic Party of Georgia,Sakartvelos Erovnul Demokratiuli Partia,,#B5011E,wikipedia,https://en.wikipedia.org/wiki/National_Democratic_Party_(Georgia),2026-11-26,MA,Christian democracy,,1988,,,,
+9117,,84435,Q48988210,GEO,SA,Strategy Aghmashenebeli,St’rat’egia Aghmashenebeli,,#FF0000,wikipedia,https://en.wikipedia.org/wiki/Strategy_Aghmashenebeli,2026-11-26,MA,Liberal,,2016,,,,
+2153,,84429,Q1509468,GEO,SLP,Georgian Labour Party,Sakartvelos Leiboristuli Partia,,#E1073B,wikipedia,https://en.wikipedia.org/wiki/Georgian_Labour_Party,2026-11-26,MA,Social democracy,,1995,,,,
+2148,,84323,Q639395,GEO,SMK,Citizens’ Union of Georgia,Sakartvelos Mokalaketa Kavshiri,,#231577,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/U,2026-11-26,MA,Social democracy,,1995,2003,,,
+4554,,84440,Q1429418,GEO,SRP,Republican Party of Georgia,Sak’art’velos Respublikuri Partia,,#F6741E,wikipedia,https://en.wikipedia.org/wiki/Republican_Party_of_Georgia,2026-11-26,MA,Liberal,,1978,,,,
+5885,,,Q183331,GEO,TD,Free Democrats,Tavisupali Demokratebi,,#003083,wikipedia,https://en.wikipedia.org/wiki/Free_Democrats_(Georgia),2026-11-26,MA,Liberal,,2009,,,,
+7089,,,Q2621209,GEO,UA,United Abkhazia,United Abkhazia,,#C92D25,wikipedia,https://en.wikipedia.org/wiki/United_Abkhazia,2026-11-26,MA,Conservative,,2004,,,,
 3660,,,Q1129392,GHA,CPP,Convention People's Party,Convention People's Party,,#C80815,wikidata,https://www.wikidata.org/wiki/Q1129392,2026-11-21,MA,Communist/Socialist,,1949,,,,
 4052,,,Q1544243,GHA,GCPP,Great Consolidated Popular Party,Great Consolidated Popular Party,,#FF0000,wikipedia,https://en.wikipedia.org/wiki/Great_Consolidated_Popular_Party,2026-11-21,MA,no family,,1992,,,,
 2311,,,Q200875,GHA,NDC,National Democratic Congress,National Democratic Congress,,#2E8B57,wikidata,https://www.wikidata.org/wiki/Q200875,2026-11-21,MA,Social democracy,,1992,,,,
@@ -324,13 +373,13 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 2029,2198,,Q1251816,HRV,HDSS,Croatian Democratic Peasant Party,Hrvatska demokratska seljačka stranka,,#007A3E,wikipedia,https://en.wikipedia.org/wiki/Croatian_Democratic_Peasants_Party,2026-11-12,MA,Agrarian,5.3,1994,,,,
 2347,2135,81952,Q1262429,HRV,HDSSB,Croatian Democratic Alliance of Slavonia and Baranja,Hrvatski demokratski savez Slavonije i Baranje,,#990000,wikipedia,https://en.wikipedia.org/wiki/Croatian_Democratic_Assembly_of_Slavonija_and_Baranja,2026-11-12,MA,Right-wing,8.7,2006,,,,
 1431,276,81711,Q738439,HRV,HDZ,Croatian Democratic Union,Hrvatska demokratska zajednica,,#025EB1,wikidata,https://www.wikidata.org/wiki/Q738439,2026-11-12,MA,Christian democracy,7.1,1989,,,,year_first 1989 (founded 17 June 1989); Party Facts starts Croatia in 2000
-6620,2193,,,HRV,HGS,Croatian Civic Party,Hrvatska građanska stranka,,#1F75FE,wikipedia,https://en.wikipedia.org/wiki/Croatian_Civic_Party,2026-11-12,MA,Right-wing,8.7,2009,,,,
+6620,2193,,Q1563417,HRV,HGS,Croatian Civic Party,Hrvatska građanska stranka,,#1F75FE,wikipedia,https://en.wikipedia.org/wiki/Croatian_Civic_Party,2026-11-26,MA,Right-wing,8.7,2009,,,,
 5458,,,Q1055317,HRV,HKDS,Croatian Christian Democratic Party,Hrvatska kršćanska demokratska stranka,,#1974D2,wikidata,https://www.wikidata.org/wiki/Q1055317,2026-11-12,MA,no family,,2009,,,,
 799,1384,81712,Q1255803,HRV,HNS,Croatian People's Party – Liberal Democrats,Hrvatska narodna stranka – liberalni demokrati,HNS-LD,#FF931E,wikidata,https://www.wikidata.org/wiki/Q1255803,2026-11-12,MA,Liberal,1.8,1990,,,,
 9086,,,Q97289787,HRV,HS,Croatian Souverainists,Hrvatski suverenisti,,#033E7C,wikidata,https://www.wikidata.org/wiki/Q97289787,2026-11-12,MA,no family,,2019,,,,
 214,1102,81042,Q1249448,HRV,HSLS,Croatian Social Liberal Party,Hrvatska socijalno liberalna stranka,,#FEDE00,wikidata,https://www.wikidata.org/wiki/Q1249448,2026-11-12,MA,Liberal,7.2,1989,,,,
 253,1044,81713,Q1257515,HRV,HSP,Croatian Party of Rights,Hrvatska stranka prava,,#000000,wikipedia,https://en.wikipedia.org/wiki/Croatian_Party_of_Rights,2026-11-12,MA,Right-wing,8.8,1990,,,,
-3706,2181,,,HRV,HSP-AS,Croatian Party of Rights Dr. Ante Starčević,Hrvatska stranka prava dr. Ante Starčević,,#00A9EE,wikipedia,https://hr.wikipedia.org/wiki/Hrvatska_stranka_prava_dr._Ante_Star%C4%8Devi%C4%87,2026-11-12,MA,Right-wing,8.7,2009,,,,
+3706,2181,,Q1290995,HRV,HSP-AS,Croatian Party of Rights Dr. Ante Starčević,Hrvatska stranka prava dr. Ante Starčević,,#00A9EE,wikipedia,https://hr.wikipedia.org/wiki/Hrvatska_stranka_prava_dr._Ante_Star%C4%8Devi%C4%87,2026-11-26,MA,Right-wing,8.7,2009,,,,
 72,1465,81810,Q638194,HRV,HSS,Croatian Peasant Party,Hrvatska seljačka stranka,,#04B431,wikidata,https://www.wikidata.org/wiki/Q638194,2026-11-12,MA,Agrarian,6.2,1904,,,,
 2062,2134,81957,Q1244748,HRV,HSU,Croatian Party of Pensioners,Hrvatska stranka umirovljenika,,#004B88,wikidata,https://www.wikidata.org/wiki/Q1244748,2026-11-12,MA,Special issue,,1996,,,,
 3138,2185,,Q5187124,HRV,Hrast,Croatian Growth,Hrvatski rast,,#5299E1,wikidata,https://www.wikidata.org/wiki/Q5187124,2026-11-12,MA,Christian democracy,6.2,2011,2021,,,
@@ -339,9 +388,9 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 8980,2810,81240,Q96099072,HRV,M!,We Can! – Political Platform,Možemo! – politička platforma,,#C3D746,wikidata,https://www.wikidata.org/wiki/Q96099072,2026-11-12,MA,Green/Ecologist,2.5,2019,,,,
 4865,2615,81460,Q16116415,HRV,Most,Bridge of Independent Lists,Most nezavisnih lista,,#E85726,wikidata,https://www.wikidata.org/wiki/Q16116415,2026-11-12,MA,Conservative,7.4,2015,,,,
 4866,2614,81450,Q18166661,HRV,NS — R,People's Party — Reformists,Narodna stranka — Reformisti,,#692783,wikidata,https://www.wikidata.org/wiki/Q18166661,2026-11-12,MA,Liberal,6,2014,,,,
-7336,2772,,Q30324660,HRV,P,Intelligently,Pametno,Centar,#2D7AB0,wikidata,https://www.wikidata.org/wiki/Q30324660,2026-11-12,MA,Liberal,6,2015,,,,
+7336,2772,,Q30324660,HRV,P,Intelligently,Pametno,Centar | Centre,#2D7AB0,wikidata,https://www.wikidata.org/wiki/Q30324660,2026-11-26,MA,Liberal,6,2015,,,,Renamed Centre (Centar) in November 2020 after merging with the Party with a First and Last Name.
 3133,2196,81955,Q1277134,HRV,PGS,Alliance of Primorje-Gorski Kotar,Primorsko-goranski savez,RiDS | RiDS-PGS | Rijeka Democratic Alliance | Riječki demokratski savez,#1D428A,wikipedia,https://en.wikipedia.org/wiki/Alliance_of_Primorje-Gorski_Kotar,2026-11-12,MA,Special issue,,1990,,,,
-2502,2270,,,HRV,SDA,Party of Democratic Action of Croatia,Stranka demokratske akcije Hrvatske,,#00A859,wikipedia,https://hr.wikipedia.org/wiki/Stranka_demokratske_akcije_Hrvatske,2026-11-12,MA,Conservative,7.4,1990,,,,
+2502,2270,,Q1276894,HRV,SDA,Party of Democratic Action of Croatia,Stranka demokratske akcije Hrvatske,,#00A859,wikipedia,https://hr.wikipedia.org/wiki/Stranka_demokratske_akcije_Hrvatske,2026-11-26,MA,Conservative,7.4,1990,,,,
 1475,1493,81220,Q830323,HRV,SDP,Social Democratic Party of Croatia,Socijaldemokratska partija Hrvatske,,#ED1C24,wikidata,https://www.wikidata.org/wiki/Q830323,2026-11-12,MA,Social democracy,3.2,1990,,,,
 2348,2133,81910,Q1261401,HRV,SDSS,Independent Democratic Serb Party,Samostalna demokratska srpska stranka,,#C50200,wikipedia,https://en.wikipedia.org/wiki/Independent_Democratic_Serb_Party,2026-11-12,MA,Social democracy,3.3,1997,,,,
 4867,2612,81960,Q16117007,HRV,ZiZi,Human Shield,Živi zid,,#E4BC42,wikipedia,https://en.wikipedia.org/wiki/Human_Shield_%28political_party%29,2026-11-12,MA,Right-wing,8.7,2011,,,,
@@ -408,11 +457,41 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 1775,1573,53110,Q831015,IRL,Greens,Green Party,Green Party-Comhaontas Glas,,#22AC6F,wikidata,https://www.wikidata.org/wiki/Q831015,2026-11-12,MA,Green/Ecologist,2.4,1989,,,,
 8181,2621,,Q17100320,IRL,I4C,Independents 4 Change,Neamhspleáigh ar son an Athraithe,,#FFC0CB,wikidata,https://www.wikidata.org/wiki/Q17100320,2026-11-12,MA,Communist/Socialist,1.3,2014,,,,
 562,318,53320,Q503614,IRL,Lab,Labour Party,Páirti Lucht Oibre,,#CC0000,wikidata,https://www.wikidata.org/wiki/Q503614,2026-11-12,MA,Social democracy,3.6,1912,,,,
-242,1804,53231,Q3545406,IRL,PBPA,People Before Profit Alliance,People Before Profit Alliance,,#E91D50,wikidata,https://www.wikidata.org/wiki/Q3545406,2026-11-12,MA,Communist/Socialist,1.3,2005,,,,
+242,1804,53231,Q3545406,IRL,PBP,People Before Profit,People Before Profit,PBPA | People Before Profit Alliance,#E91D50,wikidata,https://www.wikidata.org/wiki/Q3545406,2026-11-26,MA,Communist/Socialist,1.3,2005,,,,
 924,651,53420,Q661973,IRL,PD,Progressive Democrats,An Pairti Daonlathach,,#3333CC,wikidata,https://www.wikidata.org/wiki/Q661973,2026-11-12,MA,Liberal,8,1987,2009,,,
 4,2217,53951,Q76382,IRL,SF,Sinn Féin,Sinn Féin,,#326760,wikidata,https://www.wikidata.org/wiki/Q76382,2026-11-12,MA,Communist/Socialist,2.8,1970,,,,
-1448,1014,53230,Q1549074,IRL,SP,Socialist Party,Páirtí Sóisialach,,#DD3300,wikidata,https://www.wikidata.org/wiki/Q1549074,2026-11-12,MA,Communist/Socialist,1.3,1996,,,,
-8242,,53240,Q16000050,IRL,Sol,Solidarity,Solidarity,AAA | Anti-Austerity Alliance,#BF2D2E,wikidata,https://www.wikidata.org/wiki/Q16000050,2026-11-12,MA,no family,,2014,,,,
+1448,1014,53230,Q1549074,IRL,SP,Socialist Party,Páirtí Sóisialach,,#DD3300,wikidata,https://www.wikidata.org/wiki/Q1549074,2026-11-26,MA,Communist/Socialist,1.3,1996,,,,Merged into Solidarity in March 2026.
+8242,,53240,Q16000050,IRL,Sol,Solidarity,Solidarity,AAA | Anti-Austerity Alliance,#BF2D2E,wikidata,https://www.wikidata.org/wiki/Q16000050,2026-11-26,MA,no family,,2014,,,,The Socialist Party merged into it in March 2026.
+7845,,,Q4702437,IRQ,AH,Al-Hadba,Al-Hadba,,#00009F,wikidata,https://www.wikidata.org/wiki/Q4702437,2026-11-26,MA,Special issue,,2009,,,,intentional: same blue as INM and Hiwar
+7696,,,Q48815784,IRQ,ATR,Alliance Towards Reforms,Saairun,,#2EDBEB,wikidata,https://www.wikidata.org/wiki/Q48815784,2026-11-26,MA,no family,,2018,,,,
+7123,,,Q17003538,IRQ,AW,National Coalition,Al-Wataniya,,#B5CA7F,wikidata,https://www.wikidata.org/wiki/Q17003538,2026-11-26,MA,no family,,2012,,,,
+3661,,,Q852347,IRQ,BG,Movement for Change,Bizûtinewey Gorran,,#1F1C50,wikipedia,https://en.wikipedia.org/wiki/Movement_for_Change,2026-11-26,MA,Liberal,,2009,,,,
+7827,,,Q2994636,IRQ,BO,Badr Organization,Munaẓẓama Badr,,#250F1B,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/B,2026-11-26,MA,no family,,1982,,,,
+7584,,,Q53847112,IRQ,CDJ,Coalition for Democracy and Justice,Coalition for Democracy and Justice,,#009999,wikidata,https://www.wikidata.org/wiki/Q53847112,2026-11-26,MA,no family,,2018,,,,
+7589,,,Q47005760,IRQ,EM,Eradaa Movement,Eradaa Movement,,#008000,wikidata,https://www.wikidata.org/wiki/Q47005760,2026-11-26,MA,no family,,2015,,,,intentional: same green as NIA/UIA
+7585,,,Q47487535,IRQ,FA,Fatah Alliance,iʾtilāf al-fatḥ,,#3C5E37,wikidata,https://www.wikidata.org/wiki/Q47487535,2026-11-26,MA,no family,,2018,,,,
+5361,,,Q1878844,IRQ,HAB,Arab Socialist Ba'ath Party — Iraq Region,Hizb Al-Baath Al-'Arabi Al-Ishtiraki fi Al-'Iraq,,#017B48,wikidata,https://www.wikidata.org/wiki/Q1878844,2026-11-26,MA,no family,,1951,2003,,,
+7471,,,Q3088531,IRQ,Hiwar,Iraqi National Dialogue Front,al-Jabha al-Iraqia li al-Hiwar al-Watani,,#00009F,wikidata,https://www.wikidata.org/wiki/Q3088531,2026-11-26,MA,no family,,2005,,,,intentional: same blue as INM
+5924,,,Q6067949,IRQ,IAF,Iraqi Accord Front - Tawafuq,Iraqi Accordance Front,,#F47C20,wikidata,https://www.wikidata.org/wiki/Q6067949,2026-11-26,MA,no family,,2005,2010,,,
+5615,,,Q1048242,IRQ,IDP,Islamic Dawa Party,Ḥizb Al-Daʿwa Al-Islāmiyya,,#009900,wikidata,https://www.wikidata.org/wiki/Q1048242,2026-11-26,MA,no family,,1958,,,,
+5618,,,Q2618800,IRQ,IIP,Iraqi Islamic Party,Hizb al-Islami al-Iraqi,,#0066CC,wikipedia,https://en.wikipedia.org/wiki/Iraqi_Islamic_Party,2026-11-26,MA,no family,,1960,,,,
+8821,,,Q1572765,IRQ,INM,Iraqi National Movement,al-Ḥaraka al-Waṭaniya al-Iraqiyya,,#00009F,wikidata,https://www.wikidata.org/wiki/Q1572765,2026-11-26,MA,no family,,2009,2012,,,
+5619,,,Q718723,IRQ,ISCI,Islamic Supreme Council of Iraq,Al-Majlis Al-A'ala Al-Islami Al-'Iraqi,,#03C03C,wikidata,https://www.wikidata.org/wiki/Q718723,2026-11-26,MA,no family,,1982,,,,
+7595,,,Q1424473,IRQ,ITF,Iraqi Turkmen Front,Irak Türkmen Cephesi,,#00CCFF,wikidata,https://www.wikidata.org/wiki/Q1424473,2026-11-26,MA,no family,,1995,,,,
+8985,,,Q3408639,IRQ,IVP,Islamic Virtue Party,Hizb al-Fadhila al-Islami,,#2929FD,wikidata,https://www.wikidata.org/wiki/Q3408639,2026-11-26,MA,no family,,2003,,,,
+5917,,,Q1419636,IRQ,KA/DPAK,Kurdistan Alliance/Democratic Patriotic Alliance of Kurdistan,Kurdistan Alliance/Democratic Patriotic Alliance of Kurdistan,,#CCFF33,wikidata,https://www.wikidata.org/wiki/Q1419636,2026-11-26,MA,no family,,2005,2009,,,
+5617,,,Q781221,IRQ,KDP,Kurdistan Democratic Party,Partiya Demokrat a Kurdistanê,,#FFDB00,wikidata,https://www.wikidata.org/wiki/Q781221,2026-11-26,MA,Conservative,,1946,,,,
+3662,,,Q1644886,IRQ,KIK,Kurdistan Islamic Group,Komelî Îslamî le Kurdistan / 'Êraq,,#FE5615,wikidata,https://www.wikidata.org/wiki/Q1644886,2026-11-26,MA,no family,,2001,,,,
+7592,,,Q55075157,IRQ,NCM,New Generation Movement,New Generation Movement,,#FF681F,wikidata,https://www.wikidata.org/wiki/Q55075157,2026-11-26,MA,Liberal,,2018,,,,
+5897,,,Q1377438,IRQ,NIA/UIA,National Iraqi Alliance / United Iraqi Alliance / Watani List,al-Itilaf al-Watani al-Iraqi / al-I'tilāf al-`Irāqī al-Muwaḥḥad,,#008000,wikidata,https://www.wikidata.org/wiki/Q1377438,2026-11-26,MA,no family,,2005,,,,
+7690,,,Q12186321,IRQ,NMDR,National Movement for Development and Reform,National Movement for Development and Reform,,#A01D16,wikidata,https://www.wikidata.org/wiki/Q12186321,2026-11-26,MA,Liberal,,2009,,,,
+5616,,,Q677505,IRQ,PUK,Patriotic Union of Kurdistan,Yekêtiy Nîştimaniy Kurdistan,,#00A550,wikidata,https://www.wikidata.org/wiki/Q677505,2026-11-26,MA,Social democracy,,1975,,,,
+7594,,,Q1971776,IRQ,SLC,State of Law Coalition,I'tilāf Dawlat al-Qānūn,,#538727,wikipedia,https://en.wikipedia.org/wiki/State_of_Law_Coalition,2026-11-26,MA,no family,,2009,,,,
+7828,,,Q18161820,IRQ,Sad,Speakers of the Truth,Al-Sadiqoun,Sadiqoun,#B5CA7F,wikipedia,https://en.wikipedia.org/wiki/Al-Sadiqoun_Bloc,2026-11-26,MA,no family,,2004,,,,intentional: same light green as AW. Sadiqoun list; not the Sadrist Movement.
+8881,,,Q7313133,IRQ,T,Renewal List,Tajdeed,,#DF8418,wikidata,https://www.wikidata.org/wiki/Q7313133,2026-11-26,MA,no family,,2009,,,,
+7122,,,Q17068727,IRQ,URC,Uniters for Reform Coalition,I'tilāf Muttaḥidūn lil-Iṣlāḥ,,#0D4E76,wikidata,https://www.wikidata.org/wiki/Q17068727,2026-11-26,MA,no family,,2012,,,,
+7597,,,Q47487622,IRQ,VA,Victory Alliance,iʾtilāf al-naṣr,,#0472B3,wikidata,https://www.wikidata.org/wiki/Q47487622,2026-11-26,MA,no family,,2017,,,,
+3767,,,Q3666358,IRQ,Yekgirtû,Kurdish Islamic Union,Yekgirtûy islâmî Kurdistân,,#663300,wikidata,https://www.wikidata.org/wiki/Q3666358,2026-11-26,MA,no family,,2010,,,,Still active.
 224,587,15430,Q747640,ISL,B,Citizens' Movement,Borgarahreyfingin,,#FF8C00,wikidata,https://www.wikidata.org/wiki/Q747640,2026-11-12,MA,Liberal,6,2009,2012,,,
 2517,2204,15440,Q5019160,ISL,BF,Bright Future,Björt framtíð,,#92278F,wikidata,https://www.wikidata.org/wiki/Q5019160,2026-11-12,MA,Liberal,6,2012,,,,
 7565,2655,15630,Q41280154,ISL,CP,Centre Party,Miðflokkurinn,,#002169,wikidata,https://www.wikidata.org/wiki/Q41280154,2026-11-12,MA,Liberal,6,2017,,,,
@@ -431,21 +510,21 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 953,1357,72624,Q2665610,ISR,HH — T,National Union — Tkuma,HaIchud HaLeumi — Tkuma,RZP,#044595,wikidata,https://www.wikidata.org/wiki/Q2665610,2026-11-12,MA,Right-wing,9.6,1998,,,,Last seats won as the Religious Zionist Party (2022); intentional: dark blue close to Hat
 421,732,72225,Q339706,ISR,Hadash,Democratic Front for Peace and Equality,HaHazit HaDemokratit LeShalom uLeShivion,Hadash,#D61922,wikipedia,https://en.wikipedia.org/wiki/Hadash,2026-11-12,MA,Communist/Socialist,1.3,1977,,,,"Hadash (Democratic Front for Peace and Equality), which grew out of Rakah"
 3127,2320,72431,Q195956,ISR,Hat,The Movement,Hatnuah,,#004191,wikipedia,https://en.wikipedia.org/wiki/Hatnua,2026-11-12,MA,Liberal,6,2012,2019,,,
-7912,,72091,,ISR,JL,Joint List,al-Qa'imah al-Mushtarakah,,#01B2AC,wikipedia,https://en.wikipedia.org/wiki/Joint_List,2026-11-12,MA,no family,,2015,,,,"Joint list; the 2026 list was Hadash, Ta'al and Balad"
+7912,,72091,Q18913555,ISR,JL,Joint List,al-Qa'imah al-Mushtarakah,,#01B2AC,wikipedia,https://en.wikipedia.org/wiki/Joint_List,2026-11-26,MA,no family,,2015,,,,"Joint list; the 2026 list was Hadash, Ta'al and Balad"
 7599,2725,72041,Q61788155,ISR,KL,Blue and White,Kahol Lavan,,#0DAAFF,wikipedia,https://en.wikipedia.org/wiki/Blue_and_White_(political_alliance),2026-11-12,MA,Liberal,6,2019,,,,
 484,1870,72430,Q39655,ISR,Kadima,Forward,Kadima,,#013068,wikidata,https://www.wikidata.org/wiki/Q39655,2026-11-12,MA,Liberal,6,2006,2015,,,intentional: navy close to YH
 3273,2410,72450,Q18618867,ISR,Kulanu,All of Us,Kulanu,,#00AFEF,wikidata,https://www.wikidata.org/wiki/Q18618867,2026-11-12,MA,Liberal,6,2014,,,,
 1036,678,72622,Q187009,ISR,L,Likud-National Liberal Movement,HaLikud,Likud,#1F5AA5,wikipedia,https://en.wikipedia.org/wiki/Likud,2026-11-12,MA,Conservative,6.7,1973,,,,
-1436,244,72323,Q210703,ISR,Labor,Israeli Labor Party,Mifleget HaAvoda HaYisrelit,Labor,#C61318,wikidata,https://www.wikidata.org/wiki/Q210703,2026-11-12,MA,Social democracy,3.3,1968,,,,Israeli Labor Party; the Alignment (to 1991) was its predecessor alliance
-3131,1419,72326,Q239951,ISR,Meretz,Energy,Meretz,,#009F3C,wikidata,https://www.wikidata.org/wiki/Q239951,2026-11-12,MA,Social democracy,1.8,1992,,,,
+1436,244,72323,Q210703,ISR,Labor,Israeli Labor Party,Mifleget HaAvoda HaYisrelit,,#C61318,wikidata,https://www.wikidata.org/wiki/Q210703,2026-11-26,MA,Social democracy,3.3,1968,,,,Israeli Labor Party; the Alignment (to 1991) was its predecessor alliance; merged with Meretz in 2024 to form The Democrats
+3131,1419,72326,Q239951,ISR,Meretz,Energy,Meretz,,#009F3C,wikidata,https://www.wikidata.org/wiki/Q239951,2026-11-26,MA,Social democracy,1.8,1992,,,,Merged with Labor in 2024 to form The Democrats.
 9005,2835,,Q104073895,ISR,NH,New Hope,Tikva Hadasha,,#235298,wikipedia,https://en.wikipedia.org/wiki/New_Hope_(Israel),2026-11-12,MA,Right-wing,8.7,2020,2021,,,
-3146,,,,ISR,OL,Strength to Israel,Otzma Leyisrael,Otzma Yehudit | Jewish Power,#FF4500,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/O,2026-11-12,MA,no family,,2012,,,,"Otzma Yehudit (Jewish Power); intentional: close to One Nation (AE), which ended in 2005"
+3146,,,Q46559,ISR,OL,Strength to Israel,Otzma Leyisrael,Otzma Yehudit | Jewish Power,#FF4500,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/O,2026-11-26,MA,no family,,2012,,,,"Otzma Yehudit (Jewish Power); intentional: close to One Nation (AE), which ended in 2005"
 1337,1846,,Q249078,ISR,Raam,United Arab List,Reshima Aravit Me'uhedet,,#009900,wikidata,https://www.wikidata.org/wiki/Q249078,2026-11-12,MA,Special issue,,1996,,,,
-455,788,72533,Q904635,ISR,SHAS,Sephardi Torah Guardians,Shomrei Torah Sephardim,,#00A2E3,wikidata,https://www.wikidata.org/wiki/Q904635,2026-11-12,MA,Special issue,7,1984,,,,
+455,788,72533,Q904635,ISR,SHAS,Sephardi Torah Guardians,Shomrei Torah Sephardim,,#000000,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/S,2026-11-26,MA,Special issue,7,1984,,,,Black is its usual chart color; azure (#00A2E3) was its earlier color.
 557,1850,72413,Q1500739,ISR,Shinui,Change,Shinui,,#3081C0,wikipedia,https://en.wikipedia.org/wiki/Shinui,2026-11-12,MA,Liberal,5.5,1974,,,,
 9095,2726,,Q65967237,ISR,Y,Yamina,Yamina,,#19A3BD,wikipedia,https://en.wikipedia.org/wiki/Yamina,2026-11-12,MA,Right-wing,8.7,2019,2022,,,
 235,1816,72625,Q514442,ISR,YB,Israel is Our Home,Yisrael Beiteinu,,#23C2EB,wikipedia,https://en.wikipedia.org/wiki/Yisrael_Beiteinu,2026-11-12,MA,Right-wing,8.7,1999,,,,same name as Israel for Immigration; a different party
-1053,277,72428,Q2453578,ISR,YB,Israel for Immigration,Yisrael BaAliya,,#0C2C84,wikidata,https://www.wikidata.org/wiki/Q2453578,2026-11-12,MA,Liberal,6,1996,2003,,,same name as Israel is Our Home; a different party
+1053,277,72428,Q2453578,ISR,YBA,Israel for Immigration,Yisrael BaAliya,,#0C2C84,wikidata,https://www.wikidata.org/wiki/Q2453578,2026-11-26,MA,Liberal,6,1996,2003,,,
 1075,1303,72535,Q1466053,ISR,YH,United Torah Judaism,Yahadut HaTorah,,#003366,wikipedia,https://en.wikipedia.org/wiki/United_Torah_Judaism,2026-11-12,MA,Conservative,6.9,1992,,,,
 3128,2321,72440,Q622716,ISR,Yesh,There is a Future,Yesh Atid,,#2038F0,wikipedia,https://en.wikipedia.org/wiki/Yesh_Atid,2026-11-12,MA,Liberal,6,2012,,,,
 6155,2737,32451,Q47090559,ITA,+E,More Europe,Più Europa,,#FFC317,wikidata,https://www.wikidata.org/wiki/Q47090559,2026-11-12,MA,Liberal,6,2017,,,,
@@ -458,8 +537,8 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 2280,2154,32630,Q1757843,ITA,FdI,Brothers of Italy,Fratelli d'Italia,,#003366,wikidata,https://www.wikidata.org/wiki/Q1757843,2026-11-12,MA,Right-wing,8.7,2013,,,,
 851,910,32110,Q662502,ITA,FdV,Federation of the Greens,Federazione dei Verdi,,#6CC417,wikipedia,https://en.wikipedia.org/wiki/Federation_of_the_Greens,2026-11-12,MA,Green/Ecologist,2.4,1987,2021,,,
 8641,2794,,Q67785862,ITA,IV,Italy Alive,Italia Viva,,#D42894,wikidata,https://www.wikidata.org/wiki/Q67785862,2026-11-12,MA,Liberal,6,2019,,,,
-768,693,32902,Q47768,ITA,IdV,Italy of Values,Italia dei Valori,List Di Pietro | Lista Di Pietro,#7FFFD4,wikidata,https://www.wikidata.org/wiki/Q47768,2026-11-12,MA,Liberal,4.9,2001,,,,
-1221,1436,32720,Q47750,ITA,LN,North League,Lega Nord,Lega | League | Lega per Salvini Premier,#00A651,wikidata,https://www.wikidata.org/wiki/Q47750,2026-11-12,MA,Right-wing,7.8,1989,,,,
+768,693,32902,Q47768,ITA,IdV,Italy of Values,Italia dei Valori,List Di Pietro | Lista Di Pietro,#FFA500,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/I,2026-11-26,MA,Liberal,4.9,2001,,,,
+1221,1436,32720,Q47750,ITA,LN,North League,Lega Nord,Lega | League | Lega per Salvini Premier,#00A651,wikidata,https://www.wikidata.org/wiki/Q47750,2026-11-26,MA,Right-wing,7.8,1989,,,,Blue (#203087) has been its official color since 2018; charts still use green.
 1372,1246,32955,Q1138768,ITA,LU,The Union,L'Unione,,#F37272,wikidata,https://www.wikidata.org/wiki/Q1138768,2026-11-12,MA,Social democracy,2.6,2004,2008,,,
 2046,2155,32956,Q47817,ITA,M5S,Five Star Movement,Movimento 5 Stelle,,#FFEB3B,wikidata,https://www.wikidata.org/wiki/Q47817,2026-11-12,MA,no family,,2009,,,,
 888,1287,32611,Q1631143,ITA,NPSI,New PSI,Nuovo Partito Socialisti Italiani,,#DF1410,wikipedia,https://en.wikipedia.org/wiki/Socialist_Party_New_PSI,2026-11-12,MA,Social democracy,5.4,2001,2006,,,
@@ -474,6 +553,10 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 115,399,32953,Q1546314,ITA,UDEUR,Union of Democrats for Europe,Unione Democratici per l'Europa,,#FF7F00,wikidata,https://www.wikidata.org/wiki/Q1546314,2026-11-12,MA,Christian democracy,5.3,1999,2006,,,
 548,974,,Q370936,ITA,UV,Valdotanian Union,Union Valdôtaine,,#4A9FD5,wikidata,https://www.wikidata.org/wiki/Q370936,2026-11-12,MA,Special issue,,1945,,,,
 1737,1048,32329,Q1134161,ITA,Ulivo,The Olive Tree,L'Ulivo,,#01987F,wikipedia,https://en.wikipedia.org/wiki/The_Olive_Tree_(Italy),2026-11-12,MA,Social democracy,3.3,1995,2007,,,
+4537,,,Q1674114,JOR,IAF,Islamic Action Front,Islamic Action Front [Muslim Brotherhood],,#41984F,wikipedia,https://en.wikipedia.org/wiki/Umma_Party_(Jordan),2026-11-26,MA,no family,,1992,,,,Renamed Umma Party in 2026; not the older Umma party of the 1950s.
+9678,,,Q2664987,JOR,JCP,Jordanian Communist Party,Hizb al Shuyu’i al-Urduni,,#CB0124,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/J,2026-11-26,MA,Communist/Socialist,,1951,,,,
+6368,,,Q493302,JOR,LP,Party of Liberation,Hizb ut-Tahrir,,#000000,wikidata,https://www.wikidata.org/wiki/Q493302,2026-11-26,MA,no family,,1953,,,,
+4609,,,Q6942878,JOR,Wasat,Islamic Centre Party,Hizb Al-Wasat Al-Islamiy,Islamic Centrist Party,#58B524,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/I,2026-11-26,MA,no family,,2001,,,,
 1804,439,71624,Q200314,JPN,DPJ,Democratic Party of Japan,Minshutō,,#CE2029,wikipedia,https://en.wikipedia.org/wiki/Democratic_Party_of_Japan,2026-11-12,MA,Conservative,5.6,1996,2016,,,
 9006,2827,,Q99527550,JPN,DPP,Democratic Party for the People,Kokumin Minshu-tō,DPFP | Kokumin,#FFD700,wikidata,https://www.wikidata.org/wiki/Q99527550,2026-11-12,MA,Conservative,7.4,2018,,,,
 736,1540,71220,Q641600,JPN,JCP,Japan Communist Party,Nihon Kyōsan-tō,,#FF0000,wikidata,https://www.wikidata.org/wiki/Q641600,2026-11-12,MA,Communist/Socialist,1.1,1922,,,,
@@ -491,7 +574,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 352,4,71630,Q241325,JPN,PNP,People's New Party,Kokumin Shinto,,#FFA500,wikidata,https://www.wikidata.org/wiki/Q241325,2026-11-12,MA,Conservative,7.4,2005,2013,,,
 1100,2069,71111,Q1372123,JPN,PPLF,Putting People's Lives First,Kokumin no Seikatsu ga Daiichi,,#00A550,wikidata,https://www.wikidata.org/wiki/Q1372123,2026-11-12,MA,Conservative,7.4,2012,2012,,,"intentional: same green as TPJ; year_last 2012 kept: ParlGov 2069 also counts the successor People's Life Party (seats in 2014), which Party Facts does not list on its own"
 9009,2828,,Q64405573,JPN,ReiShin,Reiwa Shinsengumi,Reiwa Shinsengumi,Reiwa,#ED008C,wikidata,https://www.wikidata.org/wiki/Q64405573,2026-11-12,MA,Communist/Socialist,1.3,2019,,,,Renamed Party of Life (Inochi no To) in August 2026
-3,940,71320,Q1144146,JPN,SDP,Social Democratic Party,Shakai Minshu-tō,JSP | Japan Socialist Party | Nihon Shakai-tō,#000080,wikidata,https://www.wikidata.org/wiki/Q1144146,2026-11-12,MA,Social democracy,2.6,1945,,,,"Covers the Japan Socialist Party (to 1996) and its successor, the Social Democratic Party; the color is the JSP's; year_last left empty: the Social Democratic Party still exists"
+3,940,71320,Q1144146,JPN,SDP,Social Democratic Party,Shakai Minshu-tō,JSP | Japan Socialist Party | Nihon Shakai-tō,#3D9BE7,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/S,2026-11-26,MA,Social democracy,2.6,1945,,,,"Covers the Japan Socialist Party (to 1996) and its successor, the Social Democratic Party; the color is the Social Democratic Party's; year_last left empty: the Social Democratic Party still exists"
 2079,2785,71110,Q194683,JPN,TPJ,Tomorrow Party of Japan,Nippon Mirai no Tō,Japan Future Party,#00A550,wikidata,https://www.wikidata.org/wiki/Q194683,2026-11-12,MA,Green/Ecologist,2.5,2012,2013,,,
 1777,1124,71410,Q1355093,JPN,YP,Your Party,Minna no Tō,,#FF004C,wikidata,https://www.wikidata.org/wiki/Q1355093,2026-11-12,MA,Liberal,6,2009,2014,,,
 2306,,113651,Q485704,KOR,AUP,Advancement Unification Party,Seonjin Tongil-dang,LFP | Liberty Forward Party | Jayu Seonjin-dang,#0067A5,wikipedia,https://en.wikipedia.org/wiki/Advancement_Unification_Party,2026-11-12,MA,Conservative,,2008,2012,,,intentional: similar blue to FHA; both use a blue
@@ -508,12 +591,29 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 2019,,113421,Q11249759,KOR,NCNP,National Congress for New Politics,Saejeongchi Gungminhoeu,,#009A44,wikidata,https://www.wikidata.org/wiki/Q11249759,2026-11-12,MA,Liberal,,1995,2000,,,
 4450,,,Q483462,KOR,NPP,New Progressive Party,Jinbo Shin-dang,,#DC143C,wikidata,https://www.wikidata.org/wiki/Q483462,2026-11-12,MA,Social democracy,,2008,2012,,,
 9120,,113443,Q87273917,KOR,ODP,Open Democratic Party,Yeollin-minju-dang,,#003E98,wikidata,https://www.wikidata.org/wiki/Q87273917,2026-11-12,MA,Liberal,,2020,2022,,,
-7654,,,Q22262466,KOR,PP,People Party (2016),Gungminuidang (2016),,#006542,wikidata,https://www.wikidata.org/wiki/Q22262466,2026-11-12,MA,no family,,2016,2018,,,same name as People Party (2020); a different party
-9118,,113450,Q86021688,KOR,PP,People Party (2020),Gungminuidang (2020),,#EA5504,wikipedia,https://en.wikipedia.org/wiki/People_Party_%28South_Korea%2C_2020%29,2026-11-12,MA,Liberal,,2020,2022,,,same name as People Party (2016); a different party
+7654,,,Q22262466,KOR,PP16,People's Party (2016),Gungminuidang (2016),,#006542,wikidata,https://www.wikidata.org/wiki/Q22262466,2026-11-26,MA,no family,,2016,2018,,,
+9118,,113450,Q86021688,KOR,PP20,People Party (2020),Gungminuidang (2020),,#EA5504,wikipedia,https://en.wikipedia.org/wiki/People_Party_%28South_Korea%2C_2020%29,2026-11-26,MA,Liberal,,2020,2022,,,
 9119,,113631,Q85412437,KOR,PPP,People Power Party,Gungminui-him,,#E61E2B,wikidata,https://www.wikidata.org/wiki/Q85412437,2026-11-12,MA,Conservative,,2020,,,,
 2545,,113650,Q482723,KOR,ULD,United Liberal Party,Jayu Minju Yonmaeng,,#339900,wikidata,https://www.wikidata.org/wiki/Q482723,2026-11-12,MA,Conservative,,1995,2006,,,
 2543,,113321,Q483365,KOR,UPP,United Progressive Party,Tonghap Jinbo Dang,,#663399,wikidata,https://www.wikidata.org/wiki/Q483365,2026-11-12,MA,Social democracy,,2011,2014,,,
 2452,,113422,Q489124,KOR,Uri,Our Party,Uri Dang,,#FFD700,wikipedia,https://en.wikipedia.org/wiki/Uri_Party,2026-11-12,MA,Liberal,,2003,2007,,,
+5508,,,,LBN,AK,Dignity,al-Karamah,,#458241,wikipedia,https://en.wikipedia.org/wiki/Dignity_Movement,2026-11-26,MA,no family,,2001,,,,Still active.
+7992,,,Q55604591,LBN,AM,Azm Movement,Azm Movement,,#93308F,wikipedia,https://en.wikipedia.org/wiki/Azm_Movement,2026-11-26,MA,no family,,2004,,,,
+8940,,,Q4783242,LBN,ASBP-L,Arab Socialist Ba'ath Party in Lebanon,Ḥizb al-Ba‘th al-‘Arabī al-Ishtirākī fī Lubnān,National Banner Party,#111D71,wikipedia,https://en.wikipedia.org/wiki/Arab_Socialist_Ba%27ath_Party_%E2%80%93_Lebanon_Region,2026-11-26,MA,no family,,1966,2005,,,
+3165,,,Q452670,LBN,Amal,Amal Movement,Harakat Amal,,#008000,wikidata,https://www.wikidata.org/wiki/Q452670,2026-11-26,MA,Conservative,,1974,,,,
+2562,,,Q228720,LBN,FM,Future Movement,Tayyar Al-Mustaqbal,,#3682D8,wikipedia,https://en.wikipedia.org/wiki/Future_Movement,2026-11-26,MA,Liberal,,1992,,,,
+2564,,,Q1454007,LBN,FPM,Free Patriotic Movement,at-Tayyār al-Waṭanī al-Horr,,#FFA621,wikidata,https://www.wikidata.org/wiki/Q1454007,2026-11-26,MA,no family,,2005,,,,
+3238,,,Q41053,LBN,Hizb,Hezbollah,Ḥizbu 'llāh,,#F7DF19,wikidata,https://www.wikidata.org/wiki/Q41053,2026-11-26,MA,no family,,1985,,,,
+2566,,,Q502276,LBN,Kateab,Lebanese Phalanges Party,Hizb Al-Kata’eb Al-Lubnaniyah,Kataeb,#009A00,wikipedia,https://en.wikipedia.org/wiki/Kataeb_Party,2026-11-26,MA,Conservative,,1936,,,,
+2317,,,Q1822803,LBN,LDP,Lebanese Democratic Party,Hizb al-democraty al-lubnany,,#FF4100,wikipedia,https://en.wikipedia.org/wiki/Lebanese_Democratic_Party,2026-11-26,MA,no family,,2001,,,,
+3235,,,Q1146346,LBN,LF,Lebanese Forces,al-Quwwāt al-Libnānīyah,,#ED2027,wikipedia,https://en.wikipedia.org/wiki/Lebanese_Forces,2026-11-26,MA,Conservative,,1976,,,,intentional: red like PSP; both use red
+5844,,,Q1475084,LBN,M14A,The March 14 Alliance,The March 14 Alliance,,#D61A21,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/M,2026-11-26,MA,no family,,2005,,,,"intentional: red like PSP, a member of the alliance"
+5845,,,Q636310,LBN,M8A,The March 8 Alliance,The March 8 Alliance,,#FF6000,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/M,2026-11-26,MA,no family,,2005,,,,
+3166,,,Q1892248,LBN,MM,Marada Movement,Tayyār Al-Marada,,#0066CB,wikipedia,https://en.wikipedia.org/wiki/Marada_Movement,2026-11-26,MA,no family,,1967,,,,
+4741,,,Q2906773,LBN,NB,National Bloc,Al-Kutlah Al-Wataniyyah,,#3E9BAE,wikipedia,https://en.wikipedia.org/wiki/National_Bloc_%28Lebanon%29,2026-11-26,MA,Conservative,,1943,,,,
+6391,,,Q1851961,LBN,NLP,National Liberal Party,Ḥizb Al-Waṭaniyyīn Al-Aḥrār,,#C89E00,wikipedia,https://en.wikipedia.org/wiki/National_Liberal_Party_(Lebanon),2026-11-26,MA,Liberal,,1958,,,,
+2565,,,Q113104,LBN,PSP,Progressive Socialist Party,al-hizb al-taqadummi al-ishtiraki,,#E31F25,wikidata,https://www.wikidata.org/wiki/Q113104,2026-11-26,MA,Social democracy,,1949,,,,
+3236,,,Q767681,LBN,SSNP,Syrian Social Nationalist Party,Al-Ḥizb Al-Sūrī Al-Qawmī Al-'Ijtimā'ī,,#000000,wikidata,https://www.wikidata.org/wiki/Q767681,2026-11-26,MA,no family,,1932,,,,
 74,2121,88952,Q1261824,LTU,DK,The Way of Courage,Drąsos Kelias,,#4D226A,wikipedia,https://en.wikipedia.org/wiki/The_Way_of_Courage,2026-11-12,MA,Special issue,,2012,,,,
 102,581,88440,Q1142007,LTU,DP,Labour Party,Darbo Partija,,#001978,wikidata,https://www.wikidata.org/wiki/Q1142007,2026-11-12,MA,Liberal,3.9,2003,,,,
 9073,,,Q110966457,LTU,DSVL,"Union of Democrats ""For Lithuania""",Demokratų sąjunga „Vardan Lietuvos“,,#0A1172,wikidata,https://www.wikidata.org/wiki/Q110966457,2026-11-12,MA,no family,,2022,,,,intentional: close to DP; both use dark blue
@@ -537,8 +637,8 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 1407,21,,Q15977776,LTU,LZP,Lithuanian Green Party,Lietuvos žalioji partija,,#00B183,wikipedia,https://en.wikipedia.org/wiki/Lithuanian_Green_Party,2026-11-12,MA,Green/Ecologist,2.5,2011,,,,
 1193,983,88430,Q1357261,LTU,LiCS,Liberal and Centre Union,Liberalų ir centro sąjunga,,#FFD126,wikidata,https://www.wikidata.org/wiki/Q1357261,2026-11-12,MA,Liberal,7.8,2003,2014,,,
 1747,1261,,Q736398,LTU,NDP,New Democracy Party,Naujosios demokratijos partija,LMP | Lithuanian Women's Party | Lietuvos moterų partija,#210083,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/N,2026-11-12,MA,Social democracy,3.2,1995,2001,,,
-1800,856,88410,Q794255,LTU,NS,New Union (Social Liberals),Naujoji sąjunga (socialliberalai),,#FFCC66,wikidata,https://www.wikidata.org/wiki/Q794255,2026-11-12,MA,Liberal,4.3,1998,2011,,,same name as National Alliance; a different party
 9096,,,Q97216079,LTU,NS,National Alliance,Nacionalinis susivienijimas,,#B81E23,wikidata,https://www.wikidata.org/wiki/Q97216079,2026-11-12,MA,no family,,2020,,,,same name as New Union (Social Liberals); a different party
+1800,856,88410,Q794255,LTU,NS-SL,New Union (Social Liberals),Naujoji sąjunga (socialliberalai),,#FFCC66,wikidata,https://www.wikidata.org/wiki/Q794255,2026-11-26,MA,Liberal,4.3,1998,2011,,,"Not the same party as the National Alliance (Nacionalinis susivienijimas), also abbreviated NS."
 347,1502,88630,Q1465363,LTU,TPP,National Resurrection Party,Tautos prisikėlimo partija,,#EB7C11,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/N,2026-11-12,MA,Liberal,6,2007,2011,,,
 193,1045,88620,Q81556,LTU,TS-LKD,Homeland Union – Lithuanian Christian Democrats,Tėvynės sąjunga – Lietuvos krikščionys demokratai,Homeland Union,#00A59B,wikidata,https://www.wikidata.org/wiki/Q81556,2026-11-12,MA,Conservative,7.4,1993,,,,
 237,1421,88041,Q81517,LTU,TT,Order and Justice,Tvarka ir teisingumas,LDP | Liberal Democratic Party | Liberalų demokratų partija,#FFF500,wikidata,https://www.wikidata.org/wiki/Q81517,2026-11-12,MA,Conservative,5.3,2002,2020,,,
@@ -570,9 +670,43 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 852,1666,87062,Q992046,LVA,V,Unity,Vienotība,,#99CC33,wikidata,https://www.wikidata.org/wiki/Q992046,2026-11-12,MA,Conservative,7.4,2010,,,,
 1476,1942,87620,Q384826,LVA,ZRP,Zatlers' Reform Party,Zatlera Reformu partija,,#10A5DF,wikidata,https://www.wikidata.org/wiki/Q384826,2026-11-12,MA,Conservative,7.4,2011,2015,,,
 701,466,87110,Q167928,LVA,ZZS,Green and Farmers' Union,Zaļo un Zemnieku savienība,,#02723A,wikidata,https://www.wikidata.org/wiki/Q167928,2026-11-12,MA,Agrarian,5.3,2002,,,,
-8832,,,,MEX,AC,Alliance for Change,Alianza por el Cambio,,#0957A4,wikipedia,https://en.wikipedia.org/wiki/Alliance_for_Change_(Mexico),2026-11-12,MA,Christian democracy,,2000,2000,,,intentional: same blue as PAN; the alliance used PAN's color
-1988,,171031,,MEX,AM,Alliance for Mexico 2000,Alianza por México 2000,,#FFD700,wikipedia,https://es.wikipedia.org/wiki/Alianza_por_M%C3%A9xico_(2000),2026-11-12,MA,Social democracy,,2000,2000,,,same name as Alliance for Mexico 2006; a different party
-8833,,,Q4732384,MEX,AM,Alliance for Mexico 2006,Alianza por México 2006,,#009150,wikipedia,https://es.wikipedia.org/wiki/Alianza_por_M%C3%A9xico_(2006),2026-11-12,MA,Social democracy,,2006,2006,,,same name as Alliance for Mexico 2000; a different party
+7889,,,Q3366141,MAR,AA,Covenant Party,Al Ahd,,#915701,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/A,2026-11-26,MA,no family,,2002,2009,,,
+5325,,,Q784586,MAR,AMP,Authenticity and Modernity Party,Authenticity and Modernity Party,PAM,#0331A1,wikidata,https://www.wikidata.org/wiki/Q784586,2026-11-26,MA,Liberal,,2008,,,,
+8618,,,Q2838048,MAR,FDL,Federation of the Democratic Left,Federation of the Democratic Left,,#FAD841,wikidata,https://www.wikidata.org/wiki/Q2838048,2026-11-26,MA,Communist/Socialist,,2016,,,,
+8714,,,Q3088478,MAR,FFD,Front of Democratic Forces,Front des Forces Démocratiques,,#40681C,wikidata,https://www.wikidata.org/wiki/Q3088478,2026-11-26,MA,no family,,1997,,,,
+2482,,,Q477273,MAR,I,Istiqlal / Independence Party,Istiqlal / Independence Party,PI,#F19CC3,wikidata,https://www.wikidata.org/wiki/Q477273,2026-11-26,MA,Conservative,,1937,,,,
+5705,,,Q3326668,MAR,MDS,Democratic and Social Movement,Mouvement Démocratique et Social,,#9AAD35,wikipedia,https://en.wikipedia.org/wiki/Democratic_and_Social_Movement_(Morocco),2026-11-26,MA,no family,,1996,,,,
+6203,,,Q3326741,MAR,MNP,National Popular Movement,Mouvement National Populaire,,#FB0242,wikipedia,https://en.wikipedia.org/wiki/2002_Moroccan_general_election,2026-11-26,MA,Liberal,,1991,,,,
+2481,,,Q1471276,MAR,MP,Popular Movement,Mouvement Populaire,,#FCCA50,wikidata,https://www.wikidata.org/wiki/Q1471276,2026-11-26,MA,Liberal,,1957,,,,
+2479,,,Q1255232,MAR,PJD,Justice and Development Party,Parti de la Justice et du Développement,,#022E5F,wikidata,https://www.wikidata.org/wiki/Q1255232,2026-11-26,MA,Conservative,,1998,,,,
+5706,,,Q3366434,MAR,PND,National Democratic Party,Parti National-Démocrate,,#00FF00,wikidata,https://www.wikidata.org/wiki/Q3366434,2026-11-26,MA,Liberal,,1981,,,,
+6220,,,Q1888857,MAR,PPS,Progress and Socialism,Parti du Progrès et du Socialisme,,#009BDF,wikidata,https://www.wikidata.org/wiki/Q1888857,2026-11-26,MA,Communist/Socialist,,1974,,,,Still active.
+2480,,,Q1630297,MAR,RNI,National Rally of Independents,Rassemblement National des Indépendants,,#24A9E3,wikidata,https://www.wikidata.org/wiki/Q1630297,2026-11-26,MA,Liberal,,1977,,,,
+5323,,,Q3550065,MAR,UC,Constitutional Union,Union constitutionnelle,,#F29400,wikidata,https://www.wikidata.org/wiki/Q3550065,2026-11-26,MA,Liberal,,1983,,,,
+5322,,,Q692325,MAR,UNFP,National Union of Popular Forces,Union Nationale des Forces Populaires,,#EC1B24,wikipedia,https://en.wikipedia.org/wiki/National_Union_of_Popular_Forces,2026-11-26,MA,Communist/Socialist,,1959,2005,,,
+2324,,,Q2297130,MAR,USFP,Socialist Union of Popular Forces,Socialiste des Forces Populaires — Al-Ittihad Al-Ishtirakiy Lilqawat Al-Sha'abiyah — الاتحاد الاشتراكي للقوات الشعبية,,#E15691,wikipedia,https://en.wikipedia.org/wiki/Socialist_Union_of_Popular_Forces,2026-11-26,MA,Social democracy,,1975,,,,
+7622,,90040,Q61086544,MDA,ACUM,NOW Platform DA and PAS,ACUM Platforma DA și PAS,,#E6C300,wikipedia,https://en.wikipedia.org/wiki/NOW_Platform_DA_and_PAS,2026-11-26,MA,Liberal,,2018,,,,intentional: same yellow as PAS; ACUM was the joint list of PAS and PPDA
+2269,,90952,Q17470301,MDA,BEAB,Electoral Block 'Braghis Alliance',"Blocul Electoral ""Alianta Braghis""",,#00AD4A,wikipedia,https://en.wikipedia.org/wiki/Braghi%C8%99_Alliance,2026-11-26,MA,no family,,2001,2001,,,
+2264,,90520,Q1811403,MDA,CDPP,Christian Democratic People's Party,Partidul Popular Creştin Democrat,,#FFA70F,wikidata,https://www.wikidata.org/wiki/Q1811403,2026-11-26,MA,Christian democracy,,1989,,,,
+2259,,90321,Q542010,MDA,PAMN,Our Moldova Alliance,Partidul Alianţă Moldova Noastră,,#FFE400,wikipedia,https://en.wikipedia.org/wiki/Our_Moldova_Alliance,2026-11-26,MA,Liberal,,2003,2011,,,intentional: same yellow as PNL; both parties used yellow
+7904,,,Q24909066,MDA,PAS,Party of Action and Solidarity,Partidul Acțiune și Solidaritate,,#E6C300,wikidata,https://www.wikidata.org/wiki/Q24909066,2026-11-26,MA,Conservative,,2016,,,,
+2260,,90221,Q750116,MDA,PCRM,Party of Communists of the Republic of Moldova,Partidul Comunistilor din Republica Moldova,,#C00302,wikipedia,https://en.wikipedia.org/wiki/Party_of_Communists_of_the_Republic_of_Moldova,2026-11-26,MA,Communist/Socialist,,1993,,,,
+2265,,90330,Q1186294,MDA,PDM,Democratic Party of Moldova,Partidul Democrat din Moldova,PSDE,#0000C0,wikidata,https://www.wikidata.org/wiki/Q1186294,2026-11-26,MA,Social democracy,,1997,,,,Renamed European Social Democratic Party (PSDE) in 2022
+2272,,90620,Q1822918,MDA,PL,Liberal Party,Partidul Liberal,,#73C2FB,wikidata,https://www.wikidata.org/wiki/Q1822918,2026-11-26,MA,Liberal,,1993,,,,
+2271,,90430,Q663461,MDA,PLDM,Liberal Democratic Party of Moldova,Partidul Liberal Democrat din Moldova,,#026C02,wikidata,https://www.wikidata.org/wiki/Q663461,2026-11-26,MA,Conservative,,2009,2016,,,
+5989,,,Q4345985,MDA,PLJ,Party of Law and Justice,Partidul Legii și Dreptății,,#FF9900,wikipedia,https://en.wikipedia.org/wiki/Party_of_Law_and_Justice,2026-11-26,MA,Christian democracy,,1998,2005,,,
+3650,,,Q6974099,MDA,PNL,National Liberal Party of Moldova,Partidul Național Liberal,,#FFE600,wikidata,https://www.wikidata.org/wiki/Q6974099,2026-11-26,MA,Liberal,,1993,,,,
+7905,,,Q22079647,MDA,PPDA,Dignity and Truth Platform Party,Partidul Platforma Demnitate și Adevăr,,#409FD9,wikipedia,https://en.wikipedia.org/wiki/Dignity_and_Truth_Platform,2026-11-26,MA,Conservative,,2015,,,,Color is light blue since 2022; it was maroon (#5E0C06) until then
+4119,,,Q18210808,MDA,PRCM,Party of Rebirth and Conciliation of Moldova,Partidul Renașterii și Concilierii din Moldova,,#15803C,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/P,2026-11-26,MA,Liberal,,1995,2002,,,
+2555,,,Q2054893,MDA,PSD,Social Democratic Party,Partidul Social Democrat,,#FF4040,wikidata,https://www.wikidata.org/wiki/Q2054893,2026-11-26,MA,Social democracy,,1990,,,,
+2551,,,Q4430210,MDA,PSM,Socialist Party of Moldova,Partidul Socialist din Moldova,,#D8271F,wikipedia,https://en.wikipedia.org/wiki/Socialist_Party_of_Moldova,2026-11-26,MA,Communist/Socialist,,1992,,,,
+2553,,90231,Q2603304,MDA,PSRM,Party of Socialists of the Republic of Moldova,Partidul Socialiştilor din Republica Moldova,,#CA333D,wikipedia,https://en.wikipedia.org/wiki/Party_of_Socialists_of_the_Republic_of_Moldova,2026-11-26,MA,Social democracy,,1997,,,,
+8763,,,Q7314695,MDA,PTCD/PN,Peasants' Christian Democratic Party of Moldova / Our Party,Partidul Țărănesc Creștin Democrat din Moldova / Partidul Nostru,PN | Partidul Nostru,#2680FA,wikipedia,https://en.wikipedia.org/wiki/Our_Party_(Moldova),2026-11-26,MA,Conservative,,1999,,,,"One party: the Peasants' Christian Democratic Party, renamed, is now Our Party (Partidul Nostru). Its color is Our Party blue since 2025; it was dark blue (#003366) before."
+3180,,90630,Q3624010,MDA,Rav/SOR,"Republican Socio-Political Movement ""Equality"" / Sor Party","Mişcare Social-Politică Republicană ""Ravnopravie"" / Partidul „ȘOR”",,#5CBB72,wikidata,https://www.wikidata.org/wiki/Q3624010,2026-11-26,MA,Conservative,,1998,,,,Declared unconstitutional and banned in June 2023.
+3649,,,Q3027506,MDA,UCM,Centrist Union of Moldova,Uniunea Centristă din Moldova,,#062A78,wikipedia,https://en.wikipedia.org/wiki/Centrist_Union_of_Moldova,2026-11-26,MA,Social democracy,,2000,,,,
+8832,,,Q4732347,MEX,AC,Alliance for Change,Alianza por el Cambio,,#0957A4,wikipedia,https://en.wikipedia.org/wiki/Alliance_for_Change_(Mexico),2026-11-26,MA,Christian democracy,,2000,2000,,,intentional: same blue as PAN; the alliance used PAN's color
+1988,,171031,,MEX,AM2000,Alliance for Mexico 2000,Alianza por México 2000,,#FFD700,wikipedia,https://es.wikipedia.org/wiki/Alianza_por_M%C3%A9xico_(2000),2026-11-26,MA,Social democracy,,2000,2000,,,
+8833,,,Q4732384,MEX,AM2006,Alliance for Mexico 2006,Alianza por México 2006,,#009150,wikipedia,https://es.wikipedia.org/wiki/Alianza_por_M%C3%A9xico_(2006),2026-11-26,MA,Social democracy,,2006,2006,,,
 8834,,171033,Q495025,MEX,CBT,Coalition for the Good of All,Coalición por el Bien de Todos,,#FFCB01,wikipedia,https://en.wikipedia.org/wiki/Coalition_for_the_Good_of_All,2026-11-12,MA,Social democracy,,2006,2006,,,intentional: same yellow as PRD; PRD led the coalition
 1331,,171311,Q10920094,MEX,MC,Citizens' Movement,Movimiento Ciudadano,C | Convergence | Convergencia,#FF8C00,wikidata,https://www.wikidata.org/wiki/Q10920094,2026-11-12,MA,Social democracy,,1998,,,,
 6110,,171210,Q15717618,MEX,MORENA,National Regeneration Movement,Movimiento Regeneración Nacional,,#B62118,wikidata,https://www.wikidata.org/wiki/Q15717618,2026-11-12,MA,Social democracy,,2011,,,,
@@ -581,13 +715,59 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 6113,,171611,Q6064040,MEX,PES,Social Encounter Party,Partido Encuentro Social,,#6E2F7D,wikidata,https://www.wikidata.org/wiki/Q6064040,2026-11-12,MA,Conservative,,2014,2018,,,
 7007,,,Q17624582,MEX,PH,Humanist Party,Partido Humanista,,#9F3B77,wikipedia,https://en.wikipedia.org/wiki/Humanist_Party_(Mexico),2026-11-12,MA,no family,,2014,2018,,,
 1345,,171309,Q2080372,MEX,PNA,New Alliance Party,Partido Nueva Alianza,,#00AAAA,wikidata,https://www.wikidata.org/wiki/Q2080372,2026-11-12,MA,Liberal,,2005,2018,,,
-216,,171305,Q767010,MEX,PRD,Party of the Democratic Revolution,Partido de la Revolución Democrática,,#FFCD00,wikidata,https://www.wikidata.org/wiki/Q767010,2026-11-12,MA,Social democracy,,1989,,,,
+216,,171305,Q767010,MEX,PRD,Party of the Democratic Revolution,Partido de la Revolución Democrática,,#FFCD00,wikidata,https://www.wikidata.org/wiki/Q767010,2026-11-26,MA,Social democracy,,1989,,,,Lost its national registration in 2024; kept local registration in 13 federal entities.
 1474,,171301,Q682969,MEX,PRI,Institutional Revolutionary Party,Partido Revolucionario Institucional,PNR | National Revolutionary Party | Partido Nacional Revolucionario | PRM | Party of the Mexican Revolution | Partido de la Revolución Mexicana,#4DA663,wikidata,https://www.wikidata.org/wiki/Q682969,2026-11-12,MA,Social democracy,,1929,,,,
 810,,171310,Q1803295,MEX,PSD,Social Democratic Party,Partido Socialdemócrata,PASC | Social Democratic and Peasant Alternative Party | Partido Alternativa Socialdemócrata y Campesina,#E02128,wikipedia,https://en.wikipedia.org/wiki/Social_Democratic_Party_(Mexico),2026-11-12,MA,Social democracy,,2005,2009,,,
 1241,,171306,Q540320,MEX,PT,Labor Party,Partido del Trabajo,,#DB2017,wikidata,https://www.wikidata.org/wiki/Q540320,2026-11-12,MA,Communist/Socialist,,1990,,,,
 446,,171101,Q383718,MEX,PVEM,Ecologist Green Party of Mexico,Partido Verde Ecologista de México,,#9AC95E,wikipedia,https://en.wikipedia.org/wiki/Ecologist_Green_Party_of_Mexico,2026-11-12,MA,Green/Ecologist,,1993,,,,
-808,1003,54320,Q684886,MLT,MLP,Malta Labour Party,Partit Laburista,PL,#EE3224,wikidata,https://www.wikidata.org/wiki/Q684886,2026-11-12,MA,Social democracy,4.2,1945,,,,
+8756,,89912,Q31360446,MKD,AS,Alliance of Albanians,Aleanca për Shqiptarët,,#8A0199,wikidata,https://www.wikidata.org/wiki/Q31360446,2026-11-26,MA,no family,,2015,,,,
+5585,,89916,Q19604442,MKD,BESA,Besa Movement,Dviženje Besa,,#EB3237,wikipedia,https://en.wikipedia.org/wiki/Besa_Movement,2026-11-26,MA,no family,,2014,,,,intentional: close red to VMRO — NP; each party uses its own red
+4544,,89330,Q2705789,MKD,DOM,Democratic Renewal of Macedonia,Demokratska Obnova na Makedonija,,#8DC73F,wikipedia,https://en.wikipedia.org/wiki/Democratic_Renewal_of_Macedonia,2026-11-26,MA,Green/Ecologist,,2006,,,,
+6395,,,Q18351105,MKD,DP,Democratic Party,Democratic Party,,#3016C8,wikipedia,https://mk.wikipedia.org/wiki/%D0%94%D0%B5%D0%BC%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B0_%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%98%D0%B0_(%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0),2026-11-26,MA,no family,,1994,,,,
+431,,89910,Q1785240,MKD,DPA,Democratic Party of Albanians,Demokratska Partija na Albancite,,#C0A97F,wikipedia,https://en.wikipedia.org/wiki/Democratic_Party_of_Albanians,2026-11-26,MA,Special issue,,1990,,,,
+5660,,89920,Q3393359,MKD,DPTM/TDP,Democratic Party of Turks in Macedonia,Demokratska Partija na Turcite na Makedonija,,#E30A18,wikipedia,https://en.wikipedia.org/wiki/Democratic_Party_of_Turks_of_Macedonia,2026-11-26,MA,Special issue,,1990,,,,
+3260,,,Q2642915,MKD,DS,Democratic Union,Demokratski sojuz,,#14215A,wikipedia,https://mk.wikipedia.org/wiki/%D0%94%D0%B5%D0%BC%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B8_%D1%81%D0%BE%D1%98%D1%83%D0%B7,2026-11-26,MA,no family,,2000,,,,
+1220,,89940,Q1186346,MKD,DUI,Democratic Union for Integrations,Demokratska unija za integracija,,#344B9B,wikidata,https://www.wikidata.org/wiki/Q1186346,2026-11-26,MA,Special issue,,2001,,,,
+5760,,,Q16738440,MKD,GROM,Citizen Option for Macedonia,Građanska opcija za Makedonija,,#21B7CE,wikipedia,https://en.wikipedia.org/wiki/Citizen_Option_for_Macedonia,2026-11-26,MA,Liberal,,2013,,,,
+9098,,,Q25553804,MKD,L,The Left,Levica,,#FF0000,wikipedia,https://en.wikipedia.org/wiki/The_Left_(North_Macedonia),2026-11-26,MA,Communist/Socialist,,2015,,,,
+171,,89224,Q683845,MKD,LDP,Liberal Democratic Party,Liberalno Demokratska Partija,,#2B2F7D,wikipedia,https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(North_Macedonia),2026-11-26,MA,Liberal,,1997,,,,
+2449,,89222,Q614163,MKD,LP,Liberal Party of Macedonia,Liberalna partija na Makedonija,,#1D0B55,wikidata,https://www.wikidata.org/wiki/Q614163,2026-11-26,MA,Liberal,,1993,,,,
+3179,,89930,Q1717980,MKD,NDP,National Democratic Revival,Nacionalna demokratska prerodba,,#D71D29,wikipedia,https://en.wikipedia.org/wiki/National_Democratic_Revival,2026-11-26,MA,no family,,2011,,,,same name as National Democratic Party; a different party
+2447,,89230,Q2705468,MKD,NSDP,New Social Democratic Party,Nova socijaldemokratska partija,,#004F94,wikipedia,https://en.wikipedia.org/wiki/New_Social_Democratic_Party,2026-11-26,MA,Social democracy,,2005,,,,
+4545,,89810,Q3111716,MKD,PEI,Party for European Future,Partija za Evropska Idnina,,#003474,wikipedia,https://en.wikipedia.org/wiki/Party_for_a_European_Future,2026-11-26,MA,Agrarian,,2006,,,,
+1508,,89221,Q160188,MKD,SDSM,Social Democratic Union of Macedonia,Socijaldemokratski sojuz na Makedonija,,#C0181F,wikidata,https://www.wikidata.org/wiki/Q160188,2026-11-26,MA,Social democracy,,1991,,,,
+724,,89320,Q2491139,MKD,SPM,Socialist Party of Macedonia,Socijalistička Partija na Makedonija,,#C40000,wikipedia,https://en.wikipedia.org/wiki/Socialist_Party_of_Macedonia,2026-11-26,MA,Communist/Socialist,,1990,,,,intentional: close red to VMRO — DPMNE; both use red
+5759,,,Q31361524,MKD,UNITETI,Unity,Uniteti,,#223DB2,wikipedia,https://mk.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%BE_(%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%BA%D0%B0%20%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%98%D0%B0),2026-11-26,MA,no family,,2015,,,,
+1674,,89710,Q945717,MKD,VMRO — DPMNE,IMRO — Democratic Party for Macedonian National Unity,VMRO — Demokratska partija za makedonsko nacionalno edinstvo,,#CC0000,wikidata,https://www.wikidata.org/wiki/Q945717,2026-11-26,MA,Conservative,,1893,,,,
+4258,,89511,Q539282,MKD,VMRO — NP,IMRO — People’s Party,VMRO — Narodna Partija,,#E63A30,wikipedia,https://en.wikipedia.org/wiki/VMRO_%E2%80%93_People%27s_Party,2026-11-26,MA,Conservative,,2004,,,,
+808,1003,54320,Q684886,MLT,PL,Labour Party,Partit Laburista,MLP | Malta Labour Party,#EE3224,wikidata,https://www.wikidata.org/wiki/Q684886,2026-11-26,MA,Social democracy,4.2,1945,,,,Known as the Malta Labour Party (MLP) before taking the name Partit Laburista (PL).
 699,984,54620,Q594056,MLT,PN,Nationalist Party,Partit Nazzjonalista,,#5087B2,wikidata,https://www.wikidata.org/wiki/Q594056,2026-11-12,MA,Conservative,5.7,1926,,,,
+5661,,,Q4709066,MNE,AA,Albanian Alternative,Albanska alternativa / Alternativa Shqiptare,,#000B45,wikipedia,https://sq.wikipedia.org/wiki/Alternativa_Shqiptare,2026-11-26,MA,no family,,2006,,,,
+8617,,,Q27949962,MNE,AO,Albanians Decisively,Albanci odlučno,,#B1CF70,wikidata,https://www.wikidata.org/wiki/Q27949962,2026-11-26,MA,no family,,2016,2020,,,
+3255,,91920,Q4947380,MNE,BS,Bosniak Party,Bošnjačka stranka,,#0B9444,wikidata,https://www.wikidata.org/wiki/Q4947380,2026-11-26,MA,no family,,2006,,,,
+5469,,91440,Q23641777,MNE,DCG,Democratic Montenegro,Demokratska Crna Gora,,#FF4000,wikidata,https://www.wikidata.org/wiki/Q23641777,2026-11-26,MA,Liberal,,2015,,,,
+5467,,91610,Q23014499,MNE,DEMOS,Democratic Alliance,Demokratski savez,,#89CFF0,wikidata,https://www.wikidata.org/wiki/Q23014499,2026-11-26,MA,Conservative,,2015,,,,
+6087,,91060,Q347411,MNE,DF,Democratic Front,Demokratiski Front,,#23238E,wikidata,https://www.wikidata.org/wiki/Q347411,2026-11-26,MA,Conservative,,2012,,,,
+6624,,,Q24007621,MNE,DNP,Democratic People's Party of Montenegro,Demokratska narodna partija Crne Gore,,#005DA3,wikipedia,https://en.wikipedia.org/wiki/Democratic_People%27s_Party_(Montenegro),2026-11-26,MA,Social democracy,,2012,,,,
+3162,,91220,Q648211,MNE,DPS,Democratic Party of Socialists of Montenegro,Demokratska Partija Socijalista Crne Gore,,#504F9D,wikidata,https://www.wikidata.org/wiki/Q648211,2026-11-26,MA,Social democracy,,1991,,,,
+5487,,,Q2021687,MNE,DSS,Democratic Serb Party,Demokratska srpska stranka,,#00008B,wikipedia,https://en.wikipedia.org/wiki/Democratic_Serb_Party_(Montenegro),2026-11-26,MA,Conservative,,2003,,,,
+3250,,,Q5255844,MNE,DUA,Democratic Union of Albanians,Demokratska unija Albanaca,,#E65532,wikipedia,https://en.wikipedia.org/wiki/Democratic_Union_of_Albanians,2026-11-26,MA,no family,,1993,,,,
+3163,,91020,Q3323223,MNE,DZB-PCG-KECG,So that we live better — Victory is Montenegro's — (Democratic) List for European Montenegro — Coalition for European Montenegro,Da živimo bolje — Pobjeda je Crne Gore — Koalicija za Evropsku Crnu Goru,,#FF0000,wikipedia,https://en.wikipedia.org/wiki/European_Montenegro,2026-11-26,MA,no family,,1998,2016,,,
+3251,,,Q4800,MNE,FORCA,New Democratic Force,Nova demokratska snaga,,#40407E,wikidata,https://www.wikidata.org/wiki/Q4800,2026-11-26,MA,no family,,2005,,,,
+3253,,,Q5187103,MNE,HGI,Croatian Civic Initiative,Hrvatska građanska inicijativa,,#D9271D,wikidata,https://www.wikidata.org/wiki/Q5187103,2026-11-26,MA,no family,,2002,,,,
+7624,,91030,Q28129639,MNE,KC,Key Coalition,Koalicija Ključ,,#8B0000,wikipedia,https://en.wikipedia.org/wiki/Key_Coalition,2026-11-26,MA,no family,,2016,2016,,,
+4768,,91421,Q1266892,MNE,LPCG,Liberal Party of Montenegro,Liberalna Partija Crne Gore,,#007FFF,wikipedia,https://sh.wikipedia.org/wiki/Liberalna_partija_Crne_Gore,2026-11-26,MA,Liberal,,2004,,,,
+3164,,91420,Q1279026,MNE,LSCG,Liberal Alliance of Montenegro,Liberalni Savez Crne Gore,,#007F00,wikidata,https://www.wikidata.org/wiki/Q1279026,2026-11-26,MA,Liberal,,1990,2005,,,
+3252,,91910,Q1984843,MNE,NOVA,New Serbian Democracy,Nova srpska demokratija,,#0067A5,wikidata,https://www.wikidata.org/wiki/Q1984843,2026-11-26,MA,Conservative,,2009,,,,
+3645,,91710,Q1264535,MNE,NS,People’s Party,Narodna Stranka,,#153E7E,wikidata,https://www.wikidata.org/wiki/Q1264535,2026-11-26,MA,Conservative,,1990,,,,
+4767,,91330,Q3862307,MNE,PCG,Positive Montenegro,Pozitivna Crna Gora,,#F39C12,wikidata,https://www.wikidata.org/wiki/Q3862307,2026-11-26,MA,Liberal,,2012,2019,,,
+9104,,,Q96398473,MNE,PPIR,Party of United Pensioners and the Disabled,"Partija penzionera, invalida i restitucije",,#FFD700,wikipedia,https://en.wikipedia.org/wiki/Party_of_United_Pensioners_and_the_Disabled,2026-11-26,MA,Special issue,,2009,,,,
+4766,,91430,Q2007833,MNE,PzP,Movement for Changes,Pokret za Promjene,,#3BB9FF,wikidata,https://www.wikidata.org/wiki/Q2007833,2026-11-26,MA,Conservative,,2006,,,,
+5470,,91324,Q24908528,MNE,SDCG,Social Democrats of Montenegro,Socijaldemokrate Crne Gore,,#F04949,wikipedia,https://en.wikipedia.org/wiki/Social_Democrats_of_Montenegro,2026-11-26,MA,Social democracy,,2015,,,,
+3104,,91224,Q2711827,MNE,SNP-CG,Socialist People’s Party of Montenegro,Socijalisticka narodna partija Crne Gore,,#00A2E4,wikipedia,https://en.wikipedia.org/wiki/Socialist_People%27s_Party_of_Montenegro,2026-11-26,MA,Social democracy,,1997,,,,
+5486,,91712,Q1264408,MNE,SNS,Serbian People's Party,Srpska narodna stranka,,#E6E600,wikipedia,https://en.wikipedia.org/wiki/Serb_People%27s_Party_(Montenegro),2026-11-26,MA,Conservative,,1997,2009,,,
+3161,,91711,Q7141113,MNE,SSR,Party of Serb Radicals,Stranka srpskih radikala,,#002366,wikipedia,https://en.wikipedia.org/wiki/Party_of_Serb_Radicals,2026-11-26,MA,no family,,1980,,,,
+5468,,91322,Q21029989,MNE,URA,United Reformist Action,Ujedinjena reformska akcija,,#274B75,wikidata,https://www.wikidata.org/wiki/Q21029989,2026-11-26,MA,Liberal,,2015,,,,
 714,2109,22953,Q59574,NLD,50+,50PLUS,50PLUS,,#92107D,wikidata,https://www.wikidata.org/wiki/Q59574,2026-11-12,MA,Special issue,,2009,,,,
 9010,2824,22820,Q101083924,NLD,BBB,Farmer-Citizen Movement,BoerBurgerBeweging,,#95C11F,wikidata,https://www.wikidata.org/wiki/Q101083924,2026-11-12,MA,Agrarian,5.3,2019,,,,
 1157,235,22521,Q273749,NLD,CDA,Christian Democratic Appeal,Christen Democratisch Appèl,,#1F9359,wikidata,https://www.wikidata.org/wiki/Q273749,2026-11-12,MA,Christian democracy,5.9,1980,,,,
@@ -595,19 +775,19 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 45,345,22330,Q747910,NLD,D66,Democrats 66,Democraten 66,,#00AE41,wikidata,https://www.wikidata.org/wiki/Q747910,2026-11-12,MA,Liberal,4.5,1966,,,,
 5856,2641,22321,Q28147283,NLD,DENK,Think,Beweging DENK,,#00B7B2,wikidata,https://www.wikidata.org/wiki/Q28147283,2026-11-12,MA,Social democracy,3.3,2017,,,,
 5855,2642,22730,Q28163962,NLD,FvD,Forum for Democracy,Forum voor Democratie,,#A71C20,wikidata,https://www.wikidata.org/wiki/Q28163962,2026-11-12,MA,Right-wing,8.7,2017,,,,
-1537,756,22110,Q667680,NLD,GL,GreenLeft,GroenLinks,,#32CD32,wikidata,https://www.wikidata.org/wiki/Q667680,2026-11-12,MA,Green/Ecologist,2,1989,,,,
+1537,756,22110,Q667680,NLD,GL,GreenLeft,GroenLinks,,#32CD32,wikidata,https://www.wikidata.org/wiki/Q667680,2026-11-26,MA,Green/Ecologist,2,1989,,,,Merged with PvdA into Progressief Nederland on 1 July 2026.
 9011,2823,22731,Q104244010,NLD,JA21,Right Answer 2021,Juiste Antwoord21,,#242B57,wikidata,https://www.wikidata.org/wiki/Q104244010,2026-11-12,MA,Right-wing,8.7,2020,,,,
 1420,744,22430,Q1416031,NLD,LN,Livable Netherlands,Leefbaar Nederland,,#FF4400,wikidata,https://www.wikidata.org/wiki/Q1416031,2026-11-12,MA,Right-wing,8.7,1999,2002,,,
 1528,456,22720,Q1573190,NLD,LPF,Fortuyn List,Lijst Pim Fortuyn,,#FCE11F,wikidata,https://www.wikidata.org/wiki/Q1573190,2026-11-12,MA,Right-wing,8.6,2002,2004,,,
 9348,,,Q121705847,NLD,NSC,New Social Contract,Nieuw Sociaal Contract,,#F0C400,wikidata,https://www.wikidata.org/wiki/Q121705847,2026-11-12,MA,no family,,2023,,,,
 298,1501,22722,Q332739,NLD,PVV,Party for Freedom,Partij voor de Vrijheid,,#244674,wikidata,https://www.wikidata.org/wiki/Q332739,2026-11-12,MA,Right-wing,8.8,2006,,,,
-1234,742,22320,Q275441,NLD,PvdA,Labour,Partij van de Arbeid,,#DF111A,wikidata,https://www.wikidata.org/wiki/Q275441,2026-11-12,MA,Social democracy,3.6,1946,,,,
+1234,742,22320,Q275441,NLD,PvdA,Labour,Partij van de Arbeid,,#DF111A,wikidata,https://www.wikidata.org/wiki/Q275441,2026-11-26,MA,Social democracy,3.6,1946,,,,Merged with GroenLinks into Progressief Nederland on 1 July 2026.
 1467,990,22951,Q663535,NLD,PvdD,Party for the Animals,Partij voor de Dieren,,#00743C,wikidata,https://www.wikidata.org/wiki/Q663535,2026-11-12,MA,Special issue,,2002,,,,
 1178,1251,22952,Q60172,NLD,SGP,Reformed Political Party,Staatkundig Gereformeerde Partij,,#EA5D06,wikidata,https://www.wikidata.org/wiki/Q60172,2026-11-12,MA,Conservative,8.8,1918,,,,
 1363,357,22220,Q849580,NLD,SP,Socialist Party,Socialistiese Partij,,#FF0000,wikidata,https://www.wikidata.org/wiki/Q849580,2026-11-12,MA,Communist/Socialist,1.4,1971,,,,
 7355,2735,22235,Q105412880,NLD,VN,Volt Netherlands,Volt Nederland,,#582C83,wikidata,https://www.wikidata.org/wiki/Q105412880,2026-11-12,MA,Special issue,,2018,,,,
 828,1409,22420,Q239333,NLD,VVD,People's Party for Freedom and Democracy,Volkspartij voor Vrijheid en Democratie,,#0328CB,wikidata,https://www.wikidata.org/wiki/Q239333,2026-11-12,MA,Liberal,7.3,1948,,,,
-448,104,12320,Q190219,NOR,DNA,Norwegian Labour Party,Det norske Arbeiderparti,,#E31836,wikidata,https://www.wikidata.org/wiki/Q190219,2026-11-12,MA,Social democracy,3.4,1887,,,,
+448,104,12320,Q190219,NOR,Ap,Norwegian Labour Party,Arbeiderpartiet,DNA | Det norske Arbeiderparti,#E31836,wikidata,https://www.wikidata.org/wiki/Q190219,2026-11-26,MA,Social democracy,3.4,1887,,,,Named Det norske Arbeiderparti (DNA) until 2011.
 101,351,12951,Q485665,NOR,FrP,Progress Party,Fremskrittspartiet,,#024C93,wikidata,https://www.wikidata.org/wiki/Q485665,2026-11-12,MA,Right-wing,8.8,1973,,,,
 503,1435,12620,Q586364,NOR,H,Conservative Party,Høyre,,#0065F1,wikidata,https://www.wikidata.org/wiki/Q586364,2026-11-12,MA,Conservative,7.9,1884,,,,
 677,780,,Q1580985,NOR,Kp,Coastal Party,Kystpartiet,,#00AD8E,wikidata,https://www.wikidata.org/wiki/Q1580985,2026-11-12,MA,Conservative,7.4,1999,,,,
@@ -621,7 +801,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 1099,1171,64110,Q1327761,NZL,Greens,Green Party,Green Party,,#00B235,wikidata,https://www.wikidata.org/wiki/Q1327761,2026-11-12,MA,Green/Ecologist,1.8,1990,,,,
 150,354,64422,Q1071444,NZL,JAPP,Jim Anderton's Progressive Party,Jim Anderton's Progressive Party,,#9E9E9E,wikidata,https://www.wikidata.org/wiki/Q1071444,2026-11-12,MA,Social democracy,3,2002,2012,,,
 1049,878,64320,Q1048192,NZL,LP,Labour Party,Labour Party,,#D82A20,wikidata,https://www.wikidata.org/wiki/Q1048192,2026-11-12,MA,Social democracy,4.5,1916,,,,
-1716,114,64901,Q1375170,NZL,MP,Maori Party,Māori Party,,#EF4A42,wikidata,https://www.wikidata.org/wiki/Q1375170,2026-11-12,MA,Special issue,,2004,,,,
+1716,114,64901,Q1375170,NZL,MP,Te Pāti Māori,Te Pāti Māori,Maori Party | Māori Party | TPM,#EF4A42,wikidata,https://www.wikidata.org/wiki/Q1375170,2026-11-26,MA,Special issue,,2004,,,,Founded as the Māori Party in 2004; renamed Te Pāti Māori in 2023.
 1427,1972,64902,Q1888545,NZL,Mana,Mana Party,Mana Party,,#770808,wikidata,https://www.wikidata.org/wiki/Q1888545,2026-11-12,MA,Special issue,,2011,2021,,,
 1824,997,64620,Q204716,NZL,NP,National Party,National Party,,#00529F,wikidata,https://www.wikidata.org/wiki/Q204716,2026-11-12,MA,Conservative,6.7,1936,,,,
 591,891,64621,Q180059,NZL,NZFP,New Zealand First Party,New Zealand First Party,,#000000,wikidata,https://www.wikidata.org/wiki/Q180059,2026-11-12,MA,Conservative,6,1993,,,,
@@ -660,7 +840,7 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 5171,,,Q7888308,PHL,UNA,United Nationalist Alliance,United Nationalist Alliance,,#FE4D00,wikipedia,https://en.wikipedia.org/wiki/United_Nationalist_Alliance,2026-11-21,MA,no family,,2013,,,,
 4251,,,Q7889009,PHL,UNO,United Opposition,Nagkakaisang Oposisyon,,#0000FF,wikidata,https://www.wikidata.org/wiki/Q7889009,2026-11-21,MA,no family,,2007,2010,,,
 4631,2600,92720,Q20740347,POL,K,Kukiz'15,Kukiz'15,,#000000,wikidata,https://www.wikidata.org/wiki/Q20740347,2026-11-12,MA,Right-wing,8.7,2015,,,,
-9122,,92040,,POL,KO,Civic Coalition,Koalicja Obywatelska,,#F68F2D,wikipedia,https://en.wikipedia.org/wiki/Civic_Coalition_(political_alliance),2026-11-12,MA,no family,,2019,,,,year_last left empty: the coalition still exists (157 seats in 2023)
+9122,,92040,Q1021144,POL,KO,Civic Coalition,Koalicja Obywatelska,,#F68F2D,wikipedia,https://en.wikipedia.org/wiki/Civic_Coalition_(political_alliance),2026-11-26,MA,no family,,2019,,,,"year_last left empty: the coalition still exists (157 seats in 2023); Civic Platform, Modern and Polish Initiative merged into it as a single party on 25 October 2025."
 4629,2602,,Q19600733,POL,KORWIN,Coalition for the Renewal of the Republic — Liberty and Hope,Koalicja Odnowy Rzeczypospolitej Wolność i Nadzieja KORWiN,,#E8B909,wikidata,https://www.wikidata.org/wiki/Q19600733,2026-11-12,MA,Conservative,7.4,2015,,,,
 9026,,92070,Q61568052,POL,Konf,Confederation Freedom and Independence,Konfederacja Wolność i Niepodległość,Konfederacja,#091F92,wikidata,https://www.wikidata.org/wiki/Q61568052,2026-11-12,MA,no family,,2018,,,,
 1768,987,92713,Q687574,POL,LPR,League of Polish Families,Liga Polskich Rodzin,,#104E8B,wikidata,https://www.wikidata.org/wiki/Q687574,2026-11-12,MA,Conservative,8.9,2001,2007,,,
@@ -704,7 +884,56 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 120,1120,93322,Q752435,ROU,PSD,Social Democratic Party,Partidul Social Democrat,,#EF3340,wikidata,https://www.wikidata.org/wiki/Q752435,2026-11-12,MA,Social democracy,3.2,1996,,,,
 1105,948,93951,Q266582,ROU,UDMR,Democratic Union of Hungarians in Romania,Uniunea Democrată Maghiară din România,UDMR/RMDSZ | RMDSZ | Romániai Magyar Demokrata Szövetség,#296633,wikidata,https://www.wikidata.org/wiki/Q266582,2026-11-12,MA,Conservative,6,1989,,,,
 1541,2002,,Q962976,ROU,UNPR,National Union for the Progress of Romania,Uniunea Naţională pentru Progresul României,,#AD2B07,wikipedia,https://en.wikipedia.org/wiki/Party_for_the_Homeland%2C_Military_and_Police,2026-11-12,MA,Social democracy,3.3,2010,,,,
-5969,2646,93440,Q27108508,ROU,USR,Save Romania Union,Uniunea Salvați România,,#002B57,wikidata,https://www.wikidata.org/wiki/Q27108508,2026-11-12,MA,Liberal,6,2015,,,,
+5969,2646,93440,Q27108508,ROU,USR,Save Romania Union,Uniunea Salvați România,,#002B57,wikidata,https://www.wikidata.org/wiki/Q27108508,2026-11-26,MA,Liberal,6,2015,,,,Cyan (#00AAE7) was its color before 2022.
+3173,,95903,Q24084648,SRB,BDZS / SPP,Bosniak Democratic Union of Sandžak / Justice and Reconciliation Party,Bošnjačka demokratska zajednica Sandžaka / Stranka pravde i pomirenja,,#16321B,wikidata,https://www.wikidata.org/wiki/Q24084648,2026-11-26,MA,no family,,2010,,,,
+4135,,,Q2840416,SRB,DA,Democratic Alternative,Demokratska alternativa,,#FA8383,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/D,2026-11-26,MA,no family,,1997,2005,,,
+7968,,,Q5255571,SRB,DC,Democratic Centre,Demokratski centar,,#FFFF99,wikipedia,https://en.wikipedia.org/wiki/Democratic_Centre_(Serbia),2026-11-26,MA,no family,,1996,2003,,,
+7966,,,Q1278390,SRB,DHSS,Christian Democratic Party of Serbia,Demohrišćanska Stranka Srbije,,#964B00,wikipedia,https://en.wikipedia.org/wiki/Christian_Democratic_Party_of_Serbia,2026-11-26,MA,Christian democracy,,1997,2017,,,
+5379,,95440,Q20434676,SRB,DJB,It's Enough,Dosta je bilo,,#FF8200,wikipedia,https://en.wikipedia.org/wiki/Enough_is_Enough_(party),2026-11-26,MA,Conservative,,2014,,,,
+8571,,,Q648211,SRB,DPS,Democratic Party of Socialists of Montenegro,Demokratska partija socijalista Crne Gore,,#504F9D,wikidata,https://www.wikidata.org/wiki/Q648211,2026-11-26,MA,Social democracy,,1991,,,,"Montenegrin party, included for the federal Yugoslav elections."
+2189,,95430,Q281986,SRB,DS,Democratic Party,Demokratska Stranka,,#FFE000,wikidata,https://www.wikidata.org/wiki/Q281986,2026-11-26,MA,Social democracy,,1990,,,,
+3174,,,Q1283630,SRB,DSHV,Democratic Alliance of Croats in Vojvodina,Demokratski savez Hrvata u Vojvodini,,#EE1C25,wikipedia,https://en.wikipedia.org/wiki/Democratic_Alliance_of_Croats_in_Vojvodina,2026-11-26,MA,no family,,2011,2011,,,intentional: red like JUL and PS; all use red
+2190,,95065,Q640380,SRB,DSS,Democratic Party of Serbia,Demokratska Stranka Srbije,,#126180,wikidata,https://www.wikidata.org/wiki/Q640380,2026-11-26,MA,Conservative,,1993,,,,
+5665,,,Q4155724,SRB,Dveri,Serbian Movement Dveri,Srpski pokret Dveri,,#E32636,wikidata,https://www.wikidata.org/wiki/Q4155724,2026-11-26,MA,Right-wing,,1990,,,,
+2193,,95450,Q913179,SRB,G17+,G17 Plus,G17 Plus,,#545AA7,wikidata,https://www.wikidata.org/wiki/Q913179,2026-11-26,MA,Conservative,,2002,2013,,,
+6625,,,Q1559559,SRB,JS,United Serbia,Jedinstvena Srbija,,#800000,wikidata,https://www.wikidata.org/wiki/Q1559559,2026-11-26,MA,Conservative,,2004,,,,"Not the 2026 list Aleksandar Vucic - United Serbia, which is led by SNS."
+6626,,,Q3961877,SRB,JUL,Yugoslav Left,Jugoslovenska levica,,#E62020,wikidata,https://www.wikidata.org/wiki/Q3961877,2026-11-26,MA,Communist/Socialist,,1994,2010,,,"intentional: red like PS, NADA, PUPS and SSP; all use red"
+2196,,95431,Q1077031,SRB,LDP,Liberal Democratic Party,Liberalno-Demokratska Partija,,#6901D4,wikidata,https://www.wikidata.org/wiki/Q1077031,2026-11-26,MA,Liberal,,2005,,,,
+4769,,,Q261528,SRB,LSV,League of Social Democrats of Vojvodina,Liga socijaldemokrata Vojvodine,,#03C03C,wikidata,https://www.wikidata.org/wiki/Q261528,2026-11-26,MA,Special issue,,1990,,,,
+9447,,,Q123908356,SRB,MI–GIN,We – Voice from the People,Mi — Glas iz naroda,,#47493B,wikipedia,https://en.wikipedia.org/wiki/We_%E2%80%93_Voice_from_the_People,2026-11-26,MA,no family,,2023,,,,
+2194,,95901,Q290031,SRB,MK,Hungarian Coalition,Madjarska Koalicija,,#007F00,wikipedia,https://en.wikipedia.org/wiki/Hungarian_Coalition,2026-11-26,MA,no family,,2008,2008,,,intentional: same green as ZZS; both use green
+9121,,95067,Q110046100,SRB,NADA,National Democratic Alternative,Nacionalno demokratska alternativa,,#DC1A21,wikipedia,https://en.wikipedia.org/wiki/National_Democratic_Alternative_(Serbia),2026-11-26,MA,Conservative,,2021,,,,intentional: red like PS and SSP; all use red
+7874,,,Q17098387,SRB,NP,New Party,Nova stranka,,#FFDF00,wikipedia,https://en.wikipedia.org/wiki/New_Party_(Serbia),2026-11-26,MA,no family,,2013,,,,intentional: same yellow as DS; both use it
+9414,,,Q48739652,SRB,NPS,People's Movement of Serbia,Narodni pokret Srbije,,#235FCF,wikipedia,https://en.wikipedia.org/wiki/People%27s_Movement_of_Serbia,2026-11-26,MA,no family,,2014,,,,
+2346,,,Q2002853,SRB,NS,New Serbia,Nova Srbija,,#162243,wikidata,https://www.wikidata.org/wiki/Q2002853,2026-11-26,MA,Conservative,,1998,,,,
+6627,,,Q1265313,SRB,NSS,People's Peasant Party,Narodna seljačka stranka,,#2E3192,wikipedia,https://en.wikipedia.org/wiki/People%27s_Peasant_Party,2026-11-26,MA,Agrarian,,1990,,,,
+9111,,,Q28531167,SRB,Narodna,People's Party,Narodna stranka,,#1E90FF,wikidata,https://www.wikidata.org/wiki/Q28531167,2026-11-26,MA,Conservative,,2017,,,,
+9100,,,Q48837949,SRB,POKS,Movement for the Restoration of the Kingdom of Serbia,Pokret obnove Kraljevine Srbije,,#4169E1,wikipedia,https://en.wikipedia.org/wiki/Movement_for_the_Restoration_of_the_Kingdom_of_Serbia,2026-11-26,MA,Conservative,,2017,,,,
+6558,,,Q11155601,SRB,PS,Movement of Socialists,Pokret socijalista,,#E62020,wikidata,https://www.wikidata.org/wiki/Q11155601,2026-11-26,MA,Social democracy,,2008,,,,intentional: red like PUPS and SSP; all use red
+5483,,,Q389698,SRB,PSS — BK,Strength of Serbia Movement — BK,Pokret Snaga Srbije — BK,,#002F66,wikipedia,https://en.wikipedia.org/wiki/Strength_of_Serbia_Movement,2026-11-26,MA,Conservative,,2004,,,,
+2179,,,Q1276996,SRB,PUPS,Party of United Pensioners of Serbia,Partija ujedinjenih penzionera Srbije,,#E8000D,wikidata,https://www.wikidata.org/wiki/Q1276996,2026-11-26,MA,Conservative,,2005,,,,
+2174,,95222,Q3454797,SRB,RDSV,Reformist Democratic Party of Vojvodina,Reformska demokartska stranka Vojvodine,,#E46713,wikipedia,https://en.wikipedia.org/wiki/Reformists_of_Vojvodina,2026-11-26,MA,no family,,1990,2000,,,
+7965,,,Q3487389,SRB,SD,Social Democracy,Social Democracy,,#061BA8,wikipedia,https://en.wikipedia.org/wiki/Social_Democracy_(Serbia),2026-11-26,MA,Social democracy,,2000,2007,,,
+3176,,95952,Q1264885,SRB,SDAS,Party of Democratic Action of Sandžak,Stranka demokratske akcije Sandžaka,,#069443,wikipedia,https://en.wikipedia.org/wiki/Party_of_Democratic_Action_of_Sand%C5%BEak,2026-11-26,MA,no family,,1990,,,,
+4771,,,Q1273056,SRB,SDPS,Social Democratic Party of Serbia,Socijaldemokratska partija Srbije,,#FF355E,wikidata,https://www.wikidata.org/wiki/Q1273056,2026-11-26,MA,Conservative,,2008,,,,
+4770,,,Q15732720,SRB,SDS,Social Democratic Party,Socijaldemokratska stranka,,#FF004F,wikipedia,https://en.wikipedia.org/wiki/Social_Democratic_Party_(Serbia),2026-11-26,MA,Social democracy,,2014,,,,same name as Social Democratic Party; a different party
+8880,,,Q18976059,SRB,SNP,Serbian People's Party,Srpska narodna partija,,#0A377B,wikidata,https://www.wikidata.org/wiki/Q18976059,2026-11-26,MA,Conservative,,2014,,,,
+3177,,,Q253586,SRB,SNS,Serbian Progressive Party,Srpska napredna stranka,,#242970,wikidata,https://www.wikidata.org/wiki/Q253586,2026-11-26,MA,Conservative,,2008,,,,
+9101,,95730,Q56292346,SRB,SPAS,Serbian Patriotic Alliance,Srpski patriotski savez,,#1F305E,wikipedia,https://en.wikipedia.org/wiki/Serbian_Patriotic_Alliance,2026-11-26,MA,Conservative,,2018,2021,,,
+2176,,95060,Q645681,SRB,SPO,Serbian Renewal Movement,Srpski Pokret Obnove,,#4B9CD3,wikidata,https://www.wikidata.org/wiki/Q645681,2026-11-26,MA,Liberal,,1990,,,,intentional: light blue like TS; both use it
+2178,,95221,Q752521,SRB,SPS,Socialist Party of Serbia,Socijalisticka Partija Srbije,,#A60C19,wikidata,https://www.wikidata.org/wiki/Q752521,2026-11-26,MA,Social democracy,,1990,,,,
+9001,,95021,Q111583863,SRB,SPS/PUPS/JS,Ivica Dačić — Prime Minister of Serbia,Ivica Dačić — Premijer Srbije,,#A60C19,wikipedia,https://en.wikipedia.org/wiki/Ivica_Da%C4%8Di%C4%87_%E2%80%94_Prime_Minister_of_Serbia,2026-11-26,MA,Social democracy,,2008,,,,intentional: same red as SPS; the list used the SPS color
+9381,,,Q113511499,SRB,SRCE,Serbia Centre,Srbija centar,,#364FA3,wikipedia,https://en.wikipedia.org/wiki/Serbia_Centre,2026-11-26,MA,no family,,2022,,,,
+2175,,95711,Q334410,SRB,SRS,Serbian Radical Party,Srpska Radikalna Stranka,,#00008B,wikidata,https://www.wikidata.org/wiki/Q334410,2026-11-26,MA,Right-wing,,1991,,,,
+5399,,,Q1278959,SRB,SSJ,Party of Serbian Unity,Stranka Srpskog jedinstva,,#36454F,wikipedia,https://en.wikipedia.org/wiki/Party_of_Serbian_Unity,2026-11-26,MA,no family,,1993,2007,,,
+9112,,,Q65061085,SRB,SSP,Party of Freedom and Justice,Stranka slobode i pravde,,#DB2927,wikidata,https://www.wikidata.org/wiki/Q65061085,2026-11-26,MA,Social democracy,,2019,,,,
+9102,,95735,Q61360236,SRB,SSZ,Serbian Party Oathkeepers,Srpska stranka Zavetnici,,#174B84,wikipedia,https://en.wikipedia.org/wiki/Serbian_Party_Oathkeepers,2026-11-26,MA,Right-wing,,2012,,,,
+2203,,95902,Q1076922,SRB,SVM,Alliance of Vojvodina Hungarians,Vajdasági Magyar Szövetség,,#00BB00,wikidata,https://www.wikidata.org/wiki/Q1076922,2026-11-26,MA,Special issue,,1994,,,,
+7873,,,Q2477383,SRB,TS,Together for Šumadija,Zajedno za Šumadiju,,#439BDA,wikidata,https://www.wikidata.org/wiki/Q2477383,2026-11-26,MA,Conservative,,2009,2020,,,intentional: light blue like SPO; both use it
+2181,,95451,Q3931958,SRB,URS,United Regions of Serbia,Ujedinjeni regioni Srbije,,#3BB9FF,wikidata,https://www.wikidata.org/wiki/Q3931958,2026-11-26,MA,Special issue,,2010,2015,,,
+9415,,,Q112341481,SRB,Z,Together,Zajedno,,#0CAE4B,wikipedia,https://en.wikipedia.org/wiki/Together_(Serbia),2026-11-26,MA,Green/Ecologist,,2022,2024,,,
+2192,,95040,Q162866,SRB,ZES,For a European Serbia Alliance,Za Evropsku Srbiju,,#FAD703,wikipedia,https://en.wikipedia.org/wiki/For_a_European_Serbia,2026-11-26,MA,no family,,2008,2008,,,intentional: yellow like DS and NP; all use yellow
+7175,,,Q15733561,SRB,ZZS,Together for Serbia,Zajedno za Srbiju,,#008000,wikipedia,https://en.wikipedia.org/wiki/Together_for_Serbia,2026-11-26,MA,no family,,2012,,,,
 217,1200,96424,Q1552951,SVK,ANO,Alliance of the New Citizen,Aliancia Nového Občana,,#FFB200,wikidata,https://www.wikidata.org/wiki/Q1552951,2026-11-12,MA,Liberal,7.2,2001,2011,,,
 9071,,,Q96754424,SVK,HLAS-SD,Voice – Social Democracy,HLAS – sociálna demokracia,,#830F38,wikidata,https://www.wikidata.org/wiki/Q96754424,2026-11-12,MA,no family,,2020,,,,
 63,1432,96521,Q904070,SVK,KDH,Christian Democratic Movement,Kresťanskodemokratické hnutie,,#173A70,wikidata,https://www.wikidata.org/wiki/Q904070,2026-11-12,MA,Christian democracy,7.1,1990,,,,
@@ -712,13 +941,13 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 656,586,96720,Q2532168,SVK,LsNS,People's Party Our Slovakia,Ľudová strana Naše Slovensko,,#005222,wikidata,https://www.wikidata.org/wiki/Q2532168,2026-11-12,MA,Right-wing,8.7,2010,,,,Now Kotlebists - People's Party Our Slovakia.
 258,1620,96955,Q1068853,SVK,MH,Most-Hid,MOST-HID,,#FF5300,wikidata,https://www.wikidata.org/wiki/Q1068853,2026-11-12,MA,Conservative,7.4,2009,2021,,,
 665,1645,96610,Q3182266,SVK,OKS,Civic Conservative Party,Obcianska konzervatívna strana,,#990000,wikidata,https://www.wikidata.org/wiki/Q3182266,2026-11-12,MA,Conservative,8.4,2004,,,,
-2130,1759,96620,Q372043,SVK,OLaNO,Ordinary People and Independents,Obyčajní Ľudia a Nezávislé Osobnosti,,#42B5C2,wikidata,https://www.wikidata.org/wiki/Q372043,2026-11-12,MA,Conservative,7.4,2011,,,,Renamed Slovakia Movement (Hnutie Slovensko) in October 2023.
 7361,,,Q48844389,SVK,PS,Progressive Slovakia,Progresívne Slovensko,,#00BFFF,wikidata,https://www.wikidata.org/wiki/Q48844389,2026-11-12,MA,no family,,2017,,,,
 1617,131,96523,Q837296,SVK,SDKÚ-DS,Slovak Democratic and Christian Union – Democratic Party,Slovenská demokratická a kresťanská únia – Demokratická strana,SDKÚ,#134B9E,wikidata,https://www.wikidata.org/wiki/Q837296,2026-11-12,MA,Christian democracy,7.4,2000,,,,
 349,559,96952,Q904585,SVK,SMK-MKP,Party of the Hungarian Community,Strana maďarskej komunity,Party of the Hungarian Coalition | Strana maďarskej koalície,#009910,wikidata,https://www.wikidata.org/wiki/Q904585,2026-11-12,MA,Conservative,6.5,1998,2021,,,
 730,1072,96710,Q221480,SVK,SNS,Slovak National Party,Slovenská národná strana,,#253A79,wikidata,https://www.wikidata.org/wiki/Q221480,2026-11-12,MA,Right-wing,7,1990,,,,intentional: dark blue close to KDH; both use it
 4873,2623,96725,Q23025082,SVK,SR,We are family — Boris Kollar,Sme Rodina — Boris Kollár,,#104E8B,wikidata,https://www.wikidata.org/wiki/Q23025082,2026-11-12,MA,Right-wing,8.7,2015,,,,
 1386,1460,96440,Q220847,SVK,SaS,Freedom and Solidarity,Sloboda a Solidarita,,#9BC31C,wikidata,https://www.wikidata.org/wiki/Q220847,2026-11-12,MA,Liberal,6,2009,,,,
+2130,1759,96620,Q372043,SVK,Slovensko,Slovakia Movement,Hnutie Slovensko,OLaNO | Ordinary People and Independents | Obyčajní Ľudia a Nezávislé Osobnosti | OĽaNO,#42B5C2,wikidata,https://www.wikidata.org/wiki/Q372043,2026-11-26,MA,Conservative,7.4,2011,,,,Renamed Slovakia Movement (Hnutie Slovensko) in October 2023.
 311,220,96423,Q821929,SVK,Smer — SD,Direction — Social Democracy,Smer — sociálna demokracia,,#D82222,wikidata,https://www.wikidata.org/wiki/Q821929,2026-11-12,MA,Social democracy,3.4,1999,,,,
 4872,2624,96630,Q17115560,SVK,S—SKS,Network — Slovak Conservative Party,Sieť — Slovenská konzervatívna strana,,#0F75BC,wikidata,https://www.wikidata.org/wiki/Q17115560,2026-11-12,MA,Conservative,7.4,2016,2016,,,
 8394,2796,,Q64729826,SVK,Za,For the People,Za ľudí,,#FDBB12,wikipedia,https://en.wikipedia.org/wiki/For_the_People_(Slovakia),2026-11-12,MA,Liberal,6,2019,,,,
@@ -749,16 +978,34 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 487,904,11320,Q105112,SWE,S,Swedish Social Democratic Party,Socialdemokraterna,SAP | Social Democrats | Social Democratic Workers' Party of Sweden | Sveriges socialdemokratiska arbetareparti,#ED1B34,wikidata,https://www.wikidata.org/wiki/Q105112,2026-11-12,MA,Social democracy,3.4,1889,,,,
 409,1546,11710,Q504069,SWE,SD,Sweden Democrats,Sverigedemokraterna,,#FEDF09,wikidata,https://www.wikidata.org/wiki/Q504069,2026-11-12,MA,Right-wing,8.7,1988,,,,
 830,882,11220,Q110837,SWE,V,Left Party,Vänsterpartiet,SKP | VPK | Communist Party | Sveriges Kommunistiska Parti | Left Party – Communists,#B00000,wikidata,https://www.wikidata.org/wiki/Q110837,2026-11-12,MA,Communist/Socialist,1.5,1917,,,,
+8622,,,Q382146,TUN,AT,Horizons of Tunisia,Afek Tounes,,#936C6C,wikidata,https://www.wikidata.org/wiki/Q382146,2026-11-26,MA,Liberal,,2011,,,,
+4534,,,Q1969819,TUN,COL,Current of Love,"Current of Love / Tayar el-Mahaba / Popular Petition for Freedom, Justice and Development",,#C49A6C,wikipedia,https://en.wikipedia.org/wiki/Current_of_Love,2026-11-26,MA,no family,,2011,,,,
+4532,,,Q1460650,TUN,CPR,Congress for the Republic,Congrès pour la République,,#77B32A,wikipedia,https://en.wikipedia.org/wiki/Congress_for_the_Republic,2026-11-26,MA,Communist/Socialist,,2001,2017,,,
+7082,,,Q1371734,TUN,Ettajdid,Movement for Renewal / Ettajdid Movement,Ḥarakat et-Tajdīd,,#0557BA,wikidata,https://www.wikidata.org/wiki/Q1371734,2026-11-26,MA,Social democracy,,1993,2012,,,
+6074,,,Q1371752,TUN,FTDL,Democratic Forum for Labour and Liberties,Forum démocratique pour le travail et les libertés,,#660000,wikipedia,https://en.wikipedia.org/wiki/Democratic_Forum_for_Labour_and_Liberties,2026-11-26,MA,Social democracy,,2002,,,,
+7918,,,Q18205783,TUN,HDH,Free Destourian Party,al-Ḥizb ad-Dustūrī al-Hor,,#CC6668,wikipedia,https://en.wikipedia.org/wiki/Free_Destourian_Party,2026-11-26,MA,no family,,2013,,,,
+7919,,,Q3326655,TUN,MP,People's Movement,Mouvement du peuple,,#FF363A,wikipedia,https://en.wikipedia.org/wiki/People%27s_Movement_(Tunisia),2026-11-26,MA,no family,,2013,,,,
+4530,,,Q929717,TUN,NT,Nidaa Tounes,Nidaa Tounes,,#ED1C24,wikipedia,https://en.wikipedia.org/wiki/Nidaa_Tounes,2026-11-26,MA,no family,,2012,,,,
+5832,,,Q692022,TUN,Nahdah,Ennahdha Party / Renaissance Party,Mouvement Ennahdha / Hizbu Ḥarakatu n-Nahḍah,,#0066CC,wikidata,https://www.wikidata.org/wiki/Q692022,2026-11-26,MA,Conservative,,1981,,,,
+4533,,,Q1186170,TUN,PDP,Progressive Democratic Party,Progressive Democratic Party,,#CF171F,wikipedia,https://en.wikipedia.org/wiki/Progressive_Democratic_Party_(Tunisia),2026-11-26,MA,Liberal,,1983,2012,,,
+5586,,,Q3088551,TUN,PF,Popular Front,ej-Jabha,,#C90133,wikipedia,https://en.wikipedia.org/wiki/Popular_Front_(Tunisia),2026-11-26,MA,Communist/Socialist,,2012,,,,
+7083,,,Q1340886,TUN,PSL,Social Liberal Party,Parti social-libéral,,#FFA500,wikipedia,https://en.wikipedia.org/wiki/Social_Liberal_Party_(Tunisia),2026-11-26,MA,Liberal,,1988,,,,
+7916,,,Q67263863,TUN,QT,Heart of Tunisia,Qalb Tounes,,#E10A1A,wikidata,https://www.wikidata.org/wiki/Q67263863,2026-11-26,MA,Social democracy,,2019,,,,intentional: same red as RCD; both use it
+4757,,,Q1137248,TUN,RCD,Democratic Constitutional Rally,Rassemblement Constitutionnel Démocratique,,#E70013,wikidata,https://www.wikidata.org/wiki/Q1137248,2026-11-26,MA,no family,,1988,2011,,,intentional: same red as QT and NT; all use it
+7917,,,Q17197994,TUN,TD,Democratic Current,at-Tayyār ad-Dīmuqrāṭī,,#FE6500,wikidata,https://www.wikidata.org/wiki/Q17197994,2026-11-26,MA,Social democracy,,2013,,,,
+7920,,,Q64245468,TUN,TT,Long Live Tunisia,Tahya Tounes,,#A91101,wikidata,https://www.wikidata.org/wiki/Q64245468,2026-11-26,MA,Liberal,,2019,,,,
+6073,,,Q1328991,TUN,UPL,Free Patriotic Union,Union patriotique libre,,#8B0000,wikipedia,https://en.wikipedia.org/wiki/Free_Patriotic_Union,2026-11-26,MA,Liberal,,2011,2018,,,
+8125,,,Q65227809,TUN,al-Karama,Dignity Coalition,al-Karama,,#3D7254,wikipedia,https://en.wikipedia.org/wiki/Dignity_Coalition,2026-11-26,MA,no family,,2019,,,,
 306,901,74628,Q19077,TUR,AKP,Justice and Development Party,Adalet ve Kalkınma Partisi,,#FDA000,wikipedia,https://en.wikipedia.org/wiki/Justice_and_Development_Party_(Turkey),2026-11-12,MA,Conservative,7,2001,,,,
 1330,240,74626,Q1021872,TUR,BBP,Great Union Party,Büyük Birlik Partisi,,#ED1C24,wikipedia,https://en.wikipedia.org/wiki/Great_Union_Party,2026-11-12,MA,Right-wing,8.7,1983,,,,
 2503,2305,74325,Q809719,TUR,BDP,Peace and Democracy Party,Baris ve Demokrasi Partisi,,#008800,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/P,2026-11-12,MA,Communist/Socialist,2.2,2008,2014,,,Color is that of the Peace and Democracy Party (BDP)
 1060,507,74321,Q19079,TUR,CHP,Republican People's Party,Cumhuriyet Halk Partisi,,#D40000,wikidata,https://www.wikidata.org/wiki/Q19079,2026-11-12,MA,Social democracy,3.3,1923,,,,
+9137,2895,,Q725173,TUR,DEM,Peoples' Equality and Democracy Party,Halkların Eşitlik ve Demokrasi Partisi,YSPG | Party of Greens and the Left Future | Yeşiller ve Sol Gelecek Partisi | YSP | Green Left Party | Yeşil Sol Parti | HEDEP | DEM Party,#734B9C,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/P,2026-11-26,MA,Green/Ecologist,2.5,2012,,,,"Founded in 2012 as the Party of Greens and the Left Future; the HDP ran its 2023 lists under it as the Green Left Party (YSP); renamed in October 2023, now the DEM Party. Not the new party founded in 2023 under the old name."
 1740,329,74324,Q942515,TUR,DSP,Democratic Left Party,Demokratik Sol Parti,,#02CDFF,wikipedia,https://en.wikipedia.org/wiki/Democratic_Left_Party_(Turkey),2026-11-12,MA,Social democracy,3.8,1983,,,,
 6042,2572,74210,Q15123187,TUR,HDP,Peoples' Democratic Party,Halkların Demokratik Partisi,,#951B81,wikidata,https://www.wikidata.org/wiki/Q15123187,2026-11-12,MA,Communist/Socialist,1.3,2012,,,,
 6236,2702,74640,Q42313794,TUR,IYI,Good Party,İyi Parti,,#40B4E5,wikidata,https://www.wikidata.org/wiki/Q42313794,2026-11-12,MA,Right-wing,8.7,2017,,,,
 1610,408,74712,Q251077,TUR,MHP,Nationalist Movement Party,Milliyetçi Hareket Partisi,Nationalist Action Party,#D20001,wikidata,https://www.wikidata.org/wiki/Q251077,2026-11-12,MA,Right-wing,8.7,1969,,,,intentional: same red as CHP; both use it
 9135,2896,,Q59519227,TUR,TIP,Worker's Party of Turkey,Türkiye İşçi Partisi,,#B61918,wikidata,https://www.wikidata.org/wiki/Q59519227,2026-11-12,MA,Communist/Socialist,1.3,2017,,,,
-9137,2895,,Q124785366,TUR,YSPG,Party of Greens and the Left Future,Yeşiller ve Sol Gelecek Partisi,,#388537,wikipedia,https://en.wikipedia.org/wiki/Party_of_Greens_and_the_Left_Future,2026-11-12,MA,Green/Ecologist,2.5,2012,,,,
 3666,,,Q2284361,TWN,C/NP,Chinese / New Party,Xin dang,NP,#FFD700,wikidata,https://www.wikidata.org/wiki/Q2284361,2026-11-21,MA,Conservative,,1993,,,,
 1596,,,Q903822,TWN,DPP,Democratic Progressive Party,Minjin Dang,,#1B9431,wikidata,https://www.wikidata.org/wiki/Q903822,2026-11-21,MA,Liberal,,1986,,,,
 6998,,,Q713302,TWN,GPT,Green Party Taiwan,Tâi-ôan Le̍k Tóng,,#3AB483,wikipedia,https://en.wikipedia.org/wiki/Green_Party_Taiwan,2026-11-21,MA,Green/Ecologist,,1996,,,,
@@ -767,6 +1014,41 @@ partyfacts_id,parlgov_id,manifesto_id,wikidata_id,country,name_short,name_englis
 5936,,,Q718487,TWN,NPSU,Non-Partisan Solidarity Union,Wúdǎng Tuánjié Liánméng,,#C20F51,wikidata,https://www.wikidata.org/wiki/Q718487,2026-11-21,MA,no family,,2004,2016,,,
 3665,,,Q1442482,TWN,PFP,People First Party,Qinmin dang,,#FF6310,wikidata,https://www.wikidata.org/wiki/Q1442482,2026-11-21,MA,Conservative,,2000,,,,
 3664,,,Q706834,TWN,TSU,Taiwan Solidarity Union,Taiwan tuanjie lianmeng,Taiwan Solidarity Party,#C69E6A,wikidata,https://www.wikidata.org/wiki/Q706834,2026-11-21,MA,Conservative,,2001,,,,Renamed Taiwan Solidarity Party in June 2025.
+2231,,98615,Q788180,UKR,BNU — NS,Our Ukraine — People's Self-Defense Bloc,Blok Nasha Ukrayina — Narodna Samooborona,,#FFB000,wikidata,https://www.wikidata.org/wiki/Q788180,2026-11-26,MA,Conservative,,2001,2012,,,
+4778,,98631,Q4349891,UKR,BPP,European Solidarity / Petro Poroshenko Bloc,European Solidarity / Blok Petra Poroshenka,ES,#1B3892,wikidata,https://www.wikidata.org/wiki/Q4349891,2026-11-26,MA,Conservative,,2014,,,,intentional: blue like PR; both use blue
+2228,,98616,Q383371,UKR,BYuT,Yulia Tymoshenko Bloc,Blok Yuliyi Tymoshenko,,#FF3030,wikidata,https://www.wikidata.org/wiki/Q383371,2026-11-26,MA,Conservative,,2001,2013,,,
+2222,,98613,Q4157651,UKR,DPU,Democratic Party of Ukraine,Demokratychna Partiya Ukrainy,,#025BAB,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/D,2026-11-26,MA,no family,,1990,,,,intentional: same blue as OPFL; both use blue
+3266,,98617,Q45376,UKR,Fath,"All Ukrainian Union ""Fatherland""",Vseukrayins'ke Obyednannya Bat'kivshchyna,Batkivshchyna,#ED1C24,wikidata,https://www.wikidata.org/wiki/Q45376,2026-11-26,MA,Conservative,,1999,,,,
+3267,,98720,Q4396,UKR,Fre,"All Ukrainian Union ""Freedom"" / Svoboda","Vseukrayinske obyednannia ""Svoboda""",,#0E294D,wikidata,https://www.wikidata.org/wiki/Q4396,2026-11-26,MA,Right-wing,,1991,,,,
+4780,,,Q4147532,UKR,GP,Civic Position (Anatolii Grytsenko),Hromadianska pozytsiia (Anatolii Grytsenko),,#FFD700,wikidata,https://www.wikidata.org/wiki/Q4147532,2026-11-26,MA,Liberal,,2005,,,,
+3554,,,Q1984877,UKR,H,Hromada,Hromada,,#FD8401,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/H,2026-11-26,MA,Social democracy,,1994,,,,same name as Voice; a different party
+7923,,98450,Q63869413,UKR,H,Voice,Holos,,#FA4616,wikidata,https://www.wikidata.org/wiki/Q63869413,2026-11-26,MA,Liberal,,2019,,,,same name as Hromada; a different party
+2220,,98221,Q1122797,UKR,KPU,Communist Party of Ukraine,Komunistychna Partiya Ukrayiny,,#B70100,wikipedia,https://en.wikipedia.org/wiki/Communist_Party_of_Ukraine,2026-11-26,MA,Communist/Socialist,,1993,,,,Banned in 2015 (ban upheld by a court in July 2022).
+2230,,98081,Q884932,UKR,LB,Lytvyn Bloc,Blok Lytvyna,,#01B8A4,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/L,2026-11-26,MA,no family,,2006,2012,,,
+2206,,98426,Q2636074,UKR,NDPU,People’s Democratic Party of Ukraine,Narodno-Demokratychna Partiya Ukrainy,,#008000,wikidata,https://www.wikidata.org/wiki/Q2636074,2026-11-26,MA,Liberal,,1996,,,,
+4773,,98618,Q18015490,UKR,NF,People's Front,Narodnyy Front,,#E4B122,wikidata,https://www.wikidata.org/wiki/Q18015490,2026-11-26,MA,Conservative,,2014,,,,
+4779,,98350,Q18121206,UKR,OB,Opposition Bloc,Opozytsiynyy Blok,,#034EA1,wikidata,https://www.wikidata.org/wiki/Q18121206,2026-11-26,MA,Liberal,,2010,2019,,,Banned in 2022 by court ruling (activity suspended by the National Security and Defense Council in March 2022).
+7922,,98340,Q4127627,UKR,OPFL,Opposition Platform — For Life,Opposition Platform — For Life,,#1B62B0,wikidata,https://www.wikidata.org/wiki/Q4127627,2026-11-26,MA,Special issue,,2018,,,,"Banned in 2022 by court ruling (Eighth Administrative Court of Appeal, June 2022; Supreme Court appeal dismissed, September 2022)."
+8366,,,Q2299546,UKR,OU,Our Ukraine,Our Ukraine,,#FFA914,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/O,2026-11-26,MA,Conservative,,2005,,,,intentional: same orange as BNU — NS; the bloc was built around this party
+6072,,,Q7141088,UKR,PP,Party of Labor,Partiya Pratsi,,#D1A82D,wikipedia,https://en.wikipedia.org/wiki/Party_of_Labor_(Ukraine),2026-11-26,MA,no family,,1992,2000,,,
+2234,,98952,Q4266,UKR,PR,Party of Regions,Partiya Rehioniv,,#27408B,wikidata,https://www.wikidata.org/wiki/Q4266,2026-11-26,MA,Special issue,,1997,,,,
+5548,,,Q1629755,UKR,PRP,Party Reform and Order,Partiya Reformy i Poriadok,,#2581CC,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/R,2026-11-26,MA,Liberal,,1997,2013,,,
+4775,,,Q15361249,UKR,PS,Right Sector,Pravyy sektor,,#110C17,wikipedia,https://en.wikipedia.org/wiki/Right_Sector,2026-11-26,MA,Right-wing,,2014,,,,
+2208,,98322,Q947126,UKR,PSPU,Progressive Socialist Party of the Ukraine,Prohresyvna Sotsialistychna Partiya Ukrainy,,#EF1635,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/P,2026-11-26,MA,Communist/Socialist,,1996,,,,Banned in 2022 (activity suspended in March; court ban upheld in September 2022).
+2226,,98111,Q2415479,UKR,PZU,Party of Greens of Ukraine,Partija Zelenykh Ukrainy,,#00AB4F,wikidata,https://www.wikidata.org/wiki/Q2415479,2026-11-26,MA,Green/Ecologist,,1990,,,,
+4774,,98730,Q2355317,UKR,RP,Radical Party of Oleh Lyashko,Radikalna Partiya Oleha Lyashka,,#F3534D,wikidata,https://www.wikidata.org/wiki/Q2355317,2026-11-26,MA,no family,,2010,,,,
+2207,,98611,Q2351483,UKR,Rukh,People's Movement of Ukraine,Narodnyi Rukh Ukrajiny,,#007ABD,wikidata,https://www.wikidata.org/wiki/Q2351483,2026-11-26,MA,Conservative,,1990,,,,
+2210,,98325,Q1499300,UKR,SDPU(O),Social Democratic Party of Ukraine (United),Sotsial-Demokratychna Partiya Ukrainy (Obyednana),,#FF007F,wikidata,https://www.wikidata.org/wiki/Q1499300,2026-11-26,MA,Social democracy,,1990,,,,
+7921,,98440,Q52292915,UKR,SN,Servant of the People,Sluha Narodu,,#38B34A,wikidata,https://www.wikidata.org/wiki/Q52292915,2026-11-26,MA,Liberal,,2017,,,,
+4776,,98620,Q12139013,UKR,SP,Self Reliance Party,Samopomich,,#007229,wikidata,https://www.wikidata.org/wiki/Q12139013,2026-11-26,MA,Conservative,,2012,,,,
+2211,,98321,Q922724,UKR,SPU,Socialist Party of the Ukraine,Sotsialistychna Partiya Ukrainy,,#640000,wikipedia,https://en.wikipedia.org/wiki/Socialist_Party_of_Ukraine,2026-11-26,MA,Social democracy,,1991,,,,Banned by a court on 15 June 2022 (activity suspended in March 2022).
+3178,,,Q2065158,UKR,SU,Strong Ukraine,Sylna Ukraina,,#0080FF,wikipedia,https://en.wikipedia.org/wiki/Strong_Ukraine,2026-11-26,MA,Liberal,,1999,2012,,,
+2205,,98810,Q4415027,UKR,SelPU,Peasant Party of Ukraine,Selyans’ka Partiya Ukrainy,,#FFD438,wikipedia,https://en.wikipedia.org/wiki/Module:Political_party/P,2026-11-26,MA,Agrarian,,1992,,,,intentional: same yellow as GP; both use yellow
+5825,,98630,Q290441,UKR,UDAR-VK,Ukrainian Democratic Alliance for Reform,Ukraїns’kij demokratičnij al’jans za reformi Vіtalіja Klička,,#D42427,wikidata,https://www.wikidata.org/wiki/Q290441,2026-11-26,MA,Liberal,,2010,2015,,,
+2535,,,Q4110165,UKR,Viche,Constitutional Democratic Party — Viche Party,Konstytutsijno-Demokratychna Partija — Viche,,#008EA3,wikidata,https://www.wikidata.org/wiki/Q4110165,2026-11-26,MA,no family,,2007,,,,Now called Aktsent.
+8252,,,Q1984161,UKR,Y,Apple / Party of Free Democrats,Yabluko,,#46B82F,wikipedia,https://en.wikipedia.org/wiki/Party_of_Free_Democrats,2026-11-26,MA,no family,,1999,,,,
+4772,,,Q18346923,UKR,ZASTUP,Zastup,Vseukrayins’ke ahrarne ob’yednannya “ZASTUP”,,#508050,wikidata,https://www.wikidata.org/wiki/Q18346923,2026-11-26,MA,Agrarian,,2011,,,,
+2224,,98429,Q974724,UKR,ZYU,For a United Ukraine!,Za Yedinu Ukrainu!,,#026CAA,wikipedia,https://en.wikipedia.org/wiki/For_United_Ukraine!,2026-11-26,MA,no family,,2001,,,,
 8123,,,Q63495952,URY,CA,Open Cabildo,Cabildo Abierto,,#FBC22B,wikidata,https://www.wikidata.org/wiki/Q63495952,2026-11-21,MA,Right-wing,,2019,,,,
 1658,,162310,Q1066799,URY,FA/EP,Broad Front / Progressive Encounter,Frente Amplio / Encuentro Progresista,FA,#084B8A,wikidata,https://www.wikidata.org/wiki/Q1066799,2026-11-21,MA,Social democracy,,1971,,,,
 3671,,,Q1851370,URY,NE,New Space,Nuevo Espacio,,#F34723,wikidata,https://www.wikidata.org/wiki/Q1851370,2026-11-21,MA,Social democracy,,1994,,,,

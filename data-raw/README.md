@@ -43,7 +43,13 @@ fetched on 2026-11-20 for 194 parties (134 rows of the eight countries and 56
 rows of the other 43 that the older folder lacked; 24 parties of the older
 folder, none in the table, are not in it). Seven rows (IND IUML, JKNC and
 TMC(M), PHL AL, Aambis-Owa, PBA and Sen-Cit) were entered by hand with their
-source links. The pinned folder is now `2026-11-20`; where both folders have a
+source links. The 13 countries added on 2026-11-26 (TUN, LBN, IRQ, MAR, JOR,
+EGY, UKR, SRB, MKD, MNE, ALB, MDA, GEO) were checked and applied the same way
+against `sources/2026-11-26`, which holds the same Party Facts and ParlGov
+files as `2026-11-20` plus colors fetched on 2026-11-26 for 318 more parties
+(the 812 parties of the older folder have the same colors in both). Kuwait was
+looked at and left out: it has no legal parties, and only two of its blocs had
+a published color. The pinned folder is now `2026-11-26`; where two folders have a
 party, its colors are the same.
 The count printouts compare with the first build (2026-11-05). They only
 print; a count more than 10% away is flagged for a look at the rules.
@@ -113,10 +119,14 @@ party table (spec 4.1), then helper columns `flags`, `wikidata_color`,
 `guide_left_right`. The freeze drops the helper columns. The proposed color is
 the Wikidata color, else the Wikipedia color. `aliases` start empty; add them in
 review. `guide_*` stay empty until V-Party is wired in (not yet).
-## Families for the 14 countries outside ParlGov
+## Families for the 27 countries outside ParlGov
 ParlGov does not cover the United States, Mexico, Chile, Colombia, Costa Rica
 and South Korea, so their 104 parties were coded by hand (2026-11-19) into
-ParlGov's families. The 141 parties of Brazil, Indonesia, South Africa,
+ParlGov's families. The 282 parties of Tunisia, Lebanon, Iraq, Morocco,
+Jordan, Egypt, Ukraine, Serbia, North Macedonia, Montenegro, Albania, Moldova
+and Georgia were coded with the same rules (Wikidata read 2026-11-26; 115 of
+the 282 are marked `judgment`); sectarian, ethnic and regional parties get no
+route of their own, and a pro-EU or pro-Russian alignment is not a family. The 141 parties of Brazil, Indonesia, South Africa,
 Taiwan, Uruguay, Ghana, India and the Philippines were coded the same way
 (Wikidata read 2026-11-21), with three applications of the rules written
 down: no rule maps Islamism or Islamic democracy, so a party whose listed
@@ -127,8 +137,8 @@ thin may take its family from the party it split from, overriding the listed
 ideologies (India's AITMC, AIADMK and RJD from the INC, the DMK and the Janata
 Dal). 67 of the 141 are marked `judgment`. The evidence is each party's Wikidata ideology (P1142),
 political alignment (P1387) and memberships (P463), read with the project's
-user agent (2026-11-19 for the first six countries, 2026-11-21 for the other
-eight). Membership of the International Democracy Union means
+user agent (2026-11-19 for the first six countries, 2026-11-21 for the next
+eight, 2026-11-26 for the last 13). Membership of the International Democracy Union means
 Conservative; of the Socialist International or the Progressive Alliance,
 Social democracy (unless the first-listed ideology is liberalism); of the Liberal
 International, Liberal; of the Global Greens, Green/Ecologist; of the
@@ -222,17 +232,20 @@ Checked 2026-11-04; inputs changed 2026-11-20.
   old Welfare Party's ID (dropped in `manual_links.csv`). No family changed.
 - Party Facts: `01_fetch.R` downloads the live website, which states no
   licence. `sources/releases/` also keeps the CC0 2023 release, used only to
-  check: 794 of the 801 parties are in it, with the same ParlGov links (491;
+  check: 1071 of the 1083 parties are in it, with the same ParlGov links (491;
   the other 41 are our own in `manual_links.csv`). Two short names (BGR V,
   CZE STAN) and the years of seven parties differ (BGR V, CZE STAN, DEU CDU
   and CSU, LVA 1296 and 7619, ITA 851); the table keeps the website's
   values. The package changed four short names (BRA PL1985, PHL NPC, TWN DPP,
-  ZAF EFF) and left `year_last` empty for five parties that still exist (IND
-  SAD(M), PHL ACT-Teachers, NUP and Sen-Cit, ZAF UDM). Seven parties (BGR MECh
-  and Velichie, COL CJL, HRV Fokus, NLD NSC, URY PERI and PG) are on the
+  ZAF EFF), gave 22 parties their current or a distinct short name (Mohamed's
+  check of 2026-11-26; for example CZE SOCDEM, FRA LÉ, NOR Ap, CHL PCCh; a
+  renamed party keeps its old name as an alias) and left `year_last` empty for eight parties that still exist (IND
+  SAD(M), IRQ Yekgirtû, LBN AK, MAR PPS, PHL ACT-Teachers, NUP and Sen-Cit,
+  ZAF UDM). Twelve parties (BGR MECh and Velichie, COL CJL, HRV Fokus, JOR
+  JCP, NLD NSC, SRB MI–GIN, NPS, SRCE and Z, URY PERI and PG) are on the
   website only.
 - Wikipedia colors are facts, recorded with their source links.
-- V-Party is only a guide during review (family and left-right in the 14
+- V-Party is only a guide during review (family and left-right in the 27
   countries ParlGov does not cover). None of its values ship.
 ## Small tables
 Drafts built 2026-11-05. Mohamed checks every row and fills in `checked_on` and `checked_by` (both left blank). Files are UTF-8 with a byte-order mark so Excel shows accents correctly.

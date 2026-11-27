@@ -1,3 +1,22 @@
+## Submission
+
+This is a new submission.
+
+## Test environments
+
+* Local: Windows 11, R 4.5.2, `R CMD check --as-cran`.
+* To do before submitting: GitHub Actions (Windows, macOS and Ubuntu; R
+  release and oldrel-1) and win-builder (R-devel).
+
+## R CMD check results
+
+Expected: 0 errors | 0 warnings | 1 note
+
+* The note is "New submission", with the URL note below.
+* The local check also gave a warning (qpdf missing) and notes for pandoc
+  and HTML Tidy. These are tools missing on the test machine, not package
+  problems. Confirm on win-builder.
+
 ## URL notes
 
 R CMD check reports HTTP 403 for

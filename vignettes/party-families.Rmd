@@ -103,8 +103,9 @@ ParlGov's codes. Some are provisional, and they can disagree with a party's
 memberships. For example, GERB in Bulgaria is coded Right-wing though it
 belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
 Conservative though it belongs to ALDE; and Katter's Australian Party in
-Australia is coded Social democracy. The 14 countries that ParlGov does not
-cover (USA, MEX, CHL, COL, CRI, KOR, BRA, IDN, ZAF, TWN, URY, GHA, IND, PHL)
+Australia is coded Social democracy. The 27 countries that ParlGov does not
+cover (USA, MEX, CHL, COL, CRI, KOR, BRA, IDN, ZAF, TWN, URY, GHA, IND, PHL,
+TUN, LBN, IRQ, MAR, JOR, EGY, UKR, SRB, MKD, MNE, ALB, MDA, GEO)
 were coded by hand with stated rules
 (see `?party_table`), so a chart of families across countries mixes two
 schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input,

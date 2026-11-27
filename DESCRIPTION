@@ -1,6 +1,6 @@
 Package: ggpolsci
 Title: Party Colors, Seat Charts and Figure Tools for Political Science
-Version: 0.0.0.9000
+Version: 1.0.0
 Authors@R:
     person("Mohamed", "Aljahmi", , "maljahmi00@gmail.com", role = c("aut", "cre", "cph"))
 Description: A checked table of party colors keyed by Party Facts IDs, color

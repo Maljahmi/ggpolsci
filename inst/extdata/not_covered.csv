@@ -1,4 +1,9 @@
 country,name_short,name_english,partyfacts_id,reason
+ALB,LB,,,no Party Facts entry; 1 seat in the 2025 parliamentary election
+ALB,NSHB,,,joint list with no Party Facts entry; 1 seat in the 2025 parliamentary election
+ALB,PKDSH,Christian Democratic Party of Albania,4715,no published color found
+ALB,PM,,,no Party Facts entry; 2 seats in the 2025 parliamentary election
+ALB,UVC,Union for Victory Coalition,7075,no published color found
 BEL,CD&V/N-VA,Christian-Democrat and Flemish / New Flemish Alliance,756,no published color found
 BEL,SPA/Spirit,Socialist Party Different / Social Liberal Party / Spirit,1586,no published color found
 BGR,APS,,,no Party Facts entry; won seats in Oct 2024
@@ -47,12 +52,28 @@ DNK,Naleraq,,,"Party Facts lists it under Greenland (GRL 5536), not Denmark"
 DNK,Sbf,Union Party (Faroe Islands),,"Party Facts lists it under the Faroe Islands (FRO 5529), not Denmark"
 DNK,Sbf,,,"Party Facts lists it under the Faroe Islands (FRO 5529), not Denmark"
 DNK,T,Republic (Faroe Islands),,"Party Facts lists it under the Faroe Islands (FRO 5523), not Denmark"
+EGY,ConsvP,,,no Party Facts entry; 1 seat in the 2025 House of Representatives election
+EGY,ECP,,,no Party Facts entry; 4 seats in the 2025 House of Representatives election
+EGY,EFP,,,no Party Facts entry; 2 seats in the 2025 House of Representatives election
+EGY,Eradet,,,no Party Facts entry; 1 seat in the 2025 House of Representatives election
+EGY,HDP,,,no Party Facts entry; 86 seats in the 2025 House of Representatives election
+EGY,JP,,,no Party Facts entry; 11 seats in the 2025 House of Representatives election
+EGY,NatFront,,,no Party Facts entry; 65 seats in the 2025 House of Representatives election
+EGY,RDP,,,no Party Facts entry; 9 seats in the 2025 House of Representatives election
+EGY,RPP,,,no Party Facts entry; 25 seats in the 2025 House of Representatives election
+EGY,Wayy,,,no Party Facts entry; 1 seat in the 2025 House of Representatives election
 ESP,NA+,Sum Navarre,,"no Party Facts entry (2019 joint list of UPN, PP and Cs)"
 ESP,Sumar,,,joint list with no Party Facts entry; waits for version 2
 FRA,MIM,Martinican Independence Movement,,no Party Facts entry
 FRA,RPF,Rally for France,,no Party Facts entry
 FRA,exd,other far-right,452,no published color found
 GBR,TUV,Traditional Unionist Voice,,"no Party Facts entry (only under its technical '1 percent' entry, 2966). Close to UKIP for protanopes; they never won seats in the same election."
+GEO,AS,Election Bloc ’For a New Georgia’,2150,no published color found
+GEO,CfC,,,joint list with no Party Facts entry; 19 seats in the 2024 parliamentary election
+GEO,FG,,,no Party Facts entry; 12 seats in the 2024 parliamentary election
+GEO,SEKP,Unified Communist Party of Georgia,7088,no published color found
+GEO,SG,,,joint list with no Party Facts entry; 14 seats in the 2024 parliamentary election
+GEO,U-NM,,,joint list with no Party Facts entry; 16 seats in the 2024 parliamentary election
 GHA,NRP,National Reform Party,3659,only a placeholder color (purple) published
 HRV,BM 365,Milan Bandic 365 — The Party of Labour and Solidarity,5452,no color of its own found; the Wikipedia infobox reuses the HDZ and SDP colors
 HRV,DO i SIP,,,no Party Facts entry; waits for one
@@ -90,6 +111,45 @@ IND,ZPM,,,no Party Facts entry; 1 seat in the 2024 Lok Sabha election
 IRL,100R,,,no Party Facts entry
 IRL,IA,Independent Alliance,8179,no published color found
 IRL,II,,,no Party Facts entry
+IRQ,AAK,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Abshir,,,no Party Facts entry; 4 seats in the 2025 Council of Representatives election
+IRQ,Anbar,,,joint list with no Party Facts entry; 3 seats in the 2025 Council of Representatives election
+IRQ,ArabProject,,,no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Asas,,,joint list with no Party Facts entry; 8 seats in the 2025 Council of Representatives election
+IRQ,Azem,,,joint list with no Party Facts entry; 15 seats in the 2025 Council of Representatives election
+IRQ,DFC,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,FaoZakho,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Huquq,,,no Party Facts entry; 6 seats in the 2025 Council of Representatives election
+IRQ,I,The Iraqis,8820,same party as Iraqis (Party Facts 9684)
+IRQ,INA,Iraqi National Accord,5614,no published color found
+IRQ,INC,Iraqi National Congress,7121,no published color found
+IRQ,Idraak,,,no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Iraqis,The Iraqis,9684,no published color found
+IRQ,Ishraqat,,,no Party Facts entry; 8 seats in the 2025 Council of Representatives election
+IRQ,KA,Kurdistan List / Kurdistan Alliance / Brotherhood List,5919,no published color found
+IRQ,KJG,,,no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Khadamat,,,joint list with no Party Facts entry; 5 seats in the 2025 Council of Representatives election
+IRQ,ND,,,joint list with no Party Facts entry; 5 seats in the 2025 Council of Representatives election
+IRQ,NFIP,,,no Party Facts entry; 3 seats in the 2025 Council of Representatives election
+IRQ,NI,,,no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,NPM,,,no Party Facts entry; 3 seats in the 2025 Council of Representatives election
+IRQ,NPU,,,no Party Facts entry; 2 seats in the 2025 Council of Representatives election
+IRQ,NSF,,,joint list with no Party Facts entry; 18 seats in the 2025 Council of Representatives election
+IRQ,NSM,,,no Party Facts entry; 5 seats in the 2025 Council of Representatives election
+IRQ,Qimam,,,joint list with no Party Facts entry; 3 seats in the 2025 Council of Representatives election
+IRQ,RDC,,,joint list with no Party Facts entry; 46 seats in the 2025 Council of Representatives election
+IRQ,SM,Sadrist Movement,5927,no published color found
+IRQ,SPA,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Saladin,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Sovereignty,,,joint list with no Party Facts entry; 9 seats in the 2025 Council of Representatives election
+IRQ,StateSupport,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,Sumerian,,,no Party Facts entry; 2 seats in the 2025 Council of Representatives election
+IRQ,Tafawq,,,joint list with no Party Facts entry; 2 seats in the 2025 Council of Representatives election
+IRQ,Taqaddum,,,no Party Facts entry; 27 seats in the 2025 Council of Representatives election
+IRQ,Tasmim,,,joint list with no Party Facts entry; 6 seats in the 2025 Council of Representatives election
+IRQ,Thabitun,,,no Party Facts entry; 1 seat in the 2025 Council of Representatives election
+IRQ,WasitAjmal,,,joint list with no Party Facts entry; 4 seats in the 2025 Council of Representatives election
+IRQ,YCA,,,joint list with no Party Facts entry; 1 seat in the 2025 Council of Representatives election
 ISR,Democrats,,,no Party Facts entry
 ISR,RZP-Zehut,,,joint list with no Party Facts entry; waits for version 2
 ISR,Together,,,joint list with no Party Facts entry; waits for version 2
@@ -100,6 +160,26 @@ ITA,CCD/CDU,Christian Democratic Center / United Christian Democrats (White Flow
 ITA,MpA,Movement for Autonomy,1045,no published color found
 ITA,SDI,Italian Democrat Socialists,750,no Party Facts entry for the 2022 joint list
 ITA,USEI,South American Union Italian Emigrants,,no Party Facts entry
+JOR,ABP,Arab Ba'th Party,6372,no published color found
+JOR,ACP,Arab Constitutional Party,6371,no published color found
+JOR,Azem,,,no Party Facts entry; 5 seats in the 2024 House of Representatives election
+JOR,BLP,,,no Party Facts entry; 2 seats in the 2024 House of Representatives election
+JOR,Eradah,,,no Party Facts entry; 19 seats in the 2024 House of Representatives election
+JOR,Home,The Homeland,4611,no published color found
+JOR,ICP,Islamic Centrist Party,5588,same party as Wasat (Party Facts 4609)
+JOR,JCDP,,,no Party Facts entry; 1 seat in the 2024 House of Representatives election
+JOR,JUFP,Jordanian United Front Party,8920,no published color found
+JOR,Labour,,,no Party Facts entry; 2 seats in the 2024 House of Representatives election
+JOR,NCP,,,no Party Facts entry; 21 seats in the 2024 House of Representatives election
+JOR,NF,National Front,6373,no published color found
+JOR,NIP,,,no Party Facts entry; 7 seats in the 2024 House of Representatives election
+JOR,NUM,,,no Party Facts entry; 5 seats in the 2024 House of Representatives election
+JOR,NUP,National Union Party,4612,no published color found
+JOR,Namaa-Labour,,,joint list with no Party Facts entry; 2 seats in the 2024 House of Representatives election
+JOR,Progress,,,no Party Facts entry; 8 seats in the 2024 House of Representatives election
+JOR,SJ,Stronger Jordan,4610,no published color found
+JOR,U,Community,6370,"no published color found; the sheet's Wikipedia link is the article on the renamed Islamic Action Front, a different party"
+JOR,Youth,,,no Party Facts entry; 1 seat in the 2024 House of Representatives election
 JPN,CPJ,,,no Party Facts entry
 JPN,CRA,,,joint list with no Party Facts entry; waits for version 2
 JPN,Genyu,,,joint list with no Party Facts entry; waits for version 2
@@ -108,9 +188,56 @@ JPN,NPD,New Party Daichi,2750,ParlGov seat winner that Party Facts lists only as
 JPN,Sanseito,,,no Party Facts entry
 KOR,HD-SD,New World Party — The Grand National Party,2307,same party as GNP/NFP/LKP (Party Facts 7655)
 KOR,RKP,Rebuilding Korea Party,,no Party Facts entry; 12 of 300 seats in 2024
+LBN,AICP,,,no Party Facts entry; 2 seats in the 2022 parliamentary election
+LBN,ARF,,,no Party Facts entry; 3 seats in the 2022 parliamentary election
+LBN,GC,Greek Catholics,7473,"not a party (a label for a religious community's seats, not an organization); no party color"
+LBN,GO,Greek Orthodox,5510,"not a party (a label for a religious community's seats, not an organization); no party color"
+LBN,IM,,,no Party Facts entry; 1 seat in the 2022 parliamentary election
+LBN,JI,,,no Party Facts entry; 1 seat in the 2022 parliamentary election
+LBN,LCP,,,no Party Facts entry; 1 seat in the 2022 parliamentary election
+LBN,NDP,,,no Party Facts entry; 1 seat in the 2022 parliamentary election
+LBN,PNO,,,no Party Facts entry; 1 seat in the 2022 parliamentary election
+LBN,RD,Resistance and Development,5846,not a party (joint Amal and Hezbollah electoral list of the 2000s); no published color found
+LBN,SM,Shia Moslem,5512,"not a party (a label for a religious community's seats, not an organization); no party color"
+LBN,SUM,Sunni Moslem,5511,"not a party (a label for a religious community's seats, not an organization); no party color"
+LBN,TP,Tadamun Party,7993,no published color found; entry cannot be matched with certainty to the Solidarity Party (Lebanon)
+LBN,Taqaddom,,,no Party Facts entry; 2 seats in the 2022 parliamentary election
+LBN,UP,,,no Party Facts entry; 1 seat in the 2022 parliamentary election
 LTU,NA,,,no Party Facts entry
 LVA,AS,,,joint list with no Party Facts entry; waits for version 2
 LVA,SV/AJ,,,joint list with no Party Facts entry; waits for version 2
+MAR,AG,,,joint list with no Party Facts entry; 8 seats in the 2026 House of Representatives election
+MAR,NewDem,,,no Party Facts entry; 1 seat in the 2026 House of Representatives election
+MAR,PE,,,no Party Facts entry; 2 seats in the 2026 House of Representatives election
+MAR,PUD,,,no Party Facts entry; 1 seat in the 2026 House of Representatives election
+MDA,BA,,,joint list with no Party Facts entry; 8 seats in the 2025 parliamentary election
+MDA,BEP,,,joint list with no Party Facts entry; 26 seats in the 2025 parliamentary election
+MDA,BMD,"Electoral Bloc ""Democratic Moldova""",2267,no published color found
+MDA,DA Acasa,,,no Party Facts entry; 6 seats in the 2025 parliamentary election
+MDA,PSL,Social Liberal Party,2552,no published color found
+MKD,AAA,,,no Party Facts entry; 2 seats in the 2024 Assembly election
+MKD,BM,For a Better Macedonia,8840,"no published color found; election list (2014), not a single party"
+MKD,DA,Democratic Alternative,354,no published color found; infobox says rainbow colours
+MKD,DPSM,,,no Party Facts entry; 1 seat in the 2024 Assembly election
+MKD,EM,Integra – Macedonian Conservative Party,9099,no published color found
+MKD,LD,,,no Party Facts entry; 3 seats in the 2024 Assembly election
+MKD,LPop,,,no Party Facts entry; 1 seat in the 2024 Assembly election
+MKD,MAAK,Movement for All-Macedonian Action,7311,no published color found
+MKD,ND,New Democracy,5462,no published color found
+MKD,NDP,National Democratic Party,4257,no published color found; same name as National Democratic Revival; a different party
+MKD,PDP,Party for Democratic Prosperity,1033,no published color found; infobox black is a stand-in
+MKD,PPD,Party for Democratic Prosperity,8762,same party as PDP (Party Facts 1033)
+MKD,SDAM,Party for Democratic Action of Macedonia,5658,no published color found
+MKD,THDH,,,no Party Facts entry; 1 seat in the 2024 Assembly election
+MKD,TM,Together for Macedonia,8841,"no published color found; election list (2002), not a single party"
+MKD,ZNAM,,,no Party Facts entry; 6 seats in the 2024 Assembly election
+MNE,AF,,,"joint list with no Party Facts entry (ASh, LDSh, UNSh); 2 seats in the 2023 parliamentary election"
+MNE,AS,,,"joint list with no Party Facts entry (FORCA, PD, LSMZ); 1 seat in the 2023 parliamentary election"
+MNE,AiD,,,"joint list with no Party Facts entry (Democrats, URA); 11 seats in the 2023 parliamentary election"
+MNE,PES,,,no Party Facts entry; 24 seats in the 2023 parliamentary election
+MNE,SNP-DEMOS,,,joint list with no Party Facts entry; 2 seats in the 2023 parliamentary election
+MNE,Together,,,"joint list with no Party Facts entry (DPS, SD, LP, UDSh); 21 seats in the 2023 parliamentary election"
+MNE,ZBCG,,,"joint list with no Party Facts entry (NSD, DNP, RP); 13 seats in the 2023 parliamentary election"
 NLD,GL-PvdA,,,joint list of GL and PvdA with no Party Facts entry; waits for version 2
 PHL,1-Rider,,,no Party Facts entry; 1 seat in the 2025 House election
 PHL,1Tahanan,,,no Party Facts entry; 1 seat in the 2025 House election
@@ -182,14 +309,40 @@ PRT,AD,,,"joint list (PSD, CDS-PP, PPM) with no Party Facts entry; waits for ver
 PRT,JPP,,,no Party Facts entry
 ROU,POT,,,no Party Facts entry; won seats in 2024
 ROU,SOS RO,,,no Party Facts entry; won seats in 2024
+SRB,ABS,Alliance for a Better Serbia,8626,no published color found
+SRB,AV-US,,,joint list with no Party Facts entry; 103 seats in the 2026 National Assembly election
+SRB,DJB,Enough is Enough - Restart,7648,same party as DJB (Party Facts 5379)
+SRB,DOS,Democratic Opposition of Serbia,2188,no published color found
+SRB,DSS-Dveri,Democratic Party of Serbia-Serbian Movement Dveri,8627,no published color found
+SRB,IBZ,Choice for a Better Life,8830,no published color found
+SRB,KShLP,,,joint list with no Party Facts entry; 2 seats in the 2026 National Assembly election
+SRB,KV,Vojvodina Coalition,2182,no published color found
+SRB,Ljudski,,,joint list with no Party Facts entry; 1 seat in the 2026 National Assembly election
+SRB,MDS,Movement for Democratic Serbia,7967,no published color found
+SRB,P — CJ,Turnover — Cedomir Jovanovic,2180,no published color found
+SRB,PG,Pro-government [no-party],7736,not a party (a group of candidates without a party); no party color
+SRB,SDP,Social Democratic Party,5357,no published color found; same name as Social Democratic Party; a different party
+SRB,SDU,Social Democratic Union,5400,no published color found
+SRB,SL,,,no Party Facts entry; 140 seats in the 2026 National Assembly election
+SRB,ZMS,Together We Can Do Everything,8999,no published color found
+SRB,ZpS,For a just Serbia,9000,no published color found
 SVK,OLaNO and Friends,,,joint list with no Party Facts entry; waits for version 2
 SVN,Dem,,,no Party Facts entry; Anže Logar's Democrats (founded 2023); waits for Party Facts
 SVN,FOKUS,,,no Party Facts entry; member of the NSi joint list; waits for Party Facts
 SVN,Ita,Italian national community,,no Party Facts entry; seat reserved for the Italian minority; not a party
 SVN,Mad,Hungarian national community,,no Party Facts entry; seat reserved for the Hungarian minority; not a party
+TUN,MSD,Movement of Socialist Democrat,5326,no published color found
+TUN,NU,National Union,7319,"1956 electoral list; its Wikidata item is the election, not the list; no published color found"
+TUN,PUP,Popular Unity Party,6222,no published color found
+TUN,UDU,Unionist Democratic Union,7084,no published color found
 TUR,YRP,New Welfare Party,,no Party Facts entry
 TWN,PGC,Pan-Green Coalition,7789,"an alliance of parties, not on the ballot; waits for version 2"
 TWN,TPP,,,no Party Facts entry; 8 seats in the 2024 Legislative Yuan election
+UKR,Bila Tserkva Together,,,no Party Facts entry; 1 seat in the 2019 Verkhovna Rada election
+UKR,KPUo,Communist Party of Ukraine (renewed),8250,no published color found
+UKR,LCSYU,"Komsomol of Ukraine, / Lenin's Communist Society of Youth of Ukraine",6986,"no published color found; a Soviet-era youth league, not an election party"
+UKR,LPU,Liberal Party of Ukraine,8253,no published color found
+UKR,United Centre,,,no Party Facts entry; 1 seat in the 2019 Verkhovna Rada election
 URY,IS,,,no Party Facts entry; 2 seats in the 2024 Chamber of Representatives election
 USA,PP,Prohibition Party,2426,no published color found
 ZAF,AJ,,,no Party Facts entry; 2 seats in the 2024 National Assembly election

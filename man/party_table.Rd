@@ -12,7 +12,7 @@ A data frame with one row per party and 21 columns:
 \item{manifesto_id}{Integer. The Manifesto Project party ID, through Party
 Facts' links. Seven rows linked by hand to a ParlGov party carry the
 Manifesto ID of the predecessor that Party Facts links (BEL CD&V, CHE
-FDP, CZE US-DEU, FRA EELV, FRA LR, FRA MoDem, ITA FI).}
+FDP, CZE US-DEU, FRA LÉ, FRA LR, FRA MoDem, ITA FI).}
 \item{wikidata_id}{Character. The Wikidata item, such as "Q49766".}
 \item{country}{Character. Three-letter ISO country code, such as "GBR".}
 \item{name_short}{Character. The usual abbreviation, such as "Lab".}
@@ -38,17 +38,17 @@ the notes on those rows give the older party's Party Facts ID.}
 party is not coded. In ParlGov countries, 24 rows have no ParlGov ID
 (mostly parties and lists from elections after ParlGov's last update,
 such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. For
-the 14 countries ParlGov does not cover, the family was coded by hand
+the 27 countries ParlGov does not cover, the family was coded by hand
 from each party's Wikidata ideology, political alignment and
 international memberships (read 2026-11-19 for the first six, 2026-11-21
-for the other eight); an alliance led by one party takes that party's
+for the next eight, 2026-11-26 for the last 13); an alliance led by one party takes that party's
 family. The evidence for each party
 is in \code{inst/extdata/family_evidence.csv}, which has the same columns as
 \code{data-raw/family_by_hand.csv}. Read it with
 \code{read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))}.}
 \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
 10 (right); missing where ParlGov has none, which includes every party
-in the 14 countries ParlGov does not cover. Used only to order parties
+in the 27 countries ParlGov does not cover. Used only to order parties
 within a country; parties without a score come last. Many parties
 share their family's most common score (for example 57 parties at 6.0,
 the Liberal value, and 51 at 8.7, the Right-wing value), which suggests
@@ -80,7 +80,7 @@ One row per party, keyed by its Party Facts ID. Every color has a source
 link and a check date.
 }
 \details{
-The table has 801 parties in 51 countries.
+The table has 1083 parties in 64 countries.
 
 Which parties are in: for the countries in ParlGov, the parties that won a
 seat in a national parliament election since 2000, minus the ones Party
@@ -89,22 +89,37 @@ Facts marks as technical. ParlGov's catch-all rows, such as "others" and
 inside one of them is missing. Only parties that have a Party Facts entry
 are included.
 
-For the 14 countries ParlGov does not cover, the table holds Party Facts'
+For the 27 countries ParlGov does not cover, the table holds Party Facts'
 core parties that were active in 2000 or later and won at least 1\% of the
 vote. These are the United States, Mexico, Chile, Colombia, Costa Rica and
-South Korea, and Brazil, Indonesia, South Africa, Taiwan, Uruguay, Ghana,
-India and the Philippines. For the last eight it also holds every Party
-Facts core party that won a seat in the latest lower-house election,
-whatever its share of the vote (this adds the Indian Union Muslim League
-and the Jammu and Kashmir National Conference). For the first six there is
-no recent-elections step. Large parties with no Party Facts entry are
+South Korea; Brazil, Indonesia, South Africa, Taiwan, Uruguay, Ghana,
+India and the Philippines; and Tunisia, Lebanon, Iraq, Morocco, Jordan,
+Egypt, Ukraine, Serbia, North Macedonia, Montenegro, Albania, Moldova and
+Georgia. For the last 21 it also holds every Party Facts core party that
+won a seat in the latest lower-house election, whatever its share of the
+vote (this adds, for example, the Indian Union Muslim League and the Jammu
+and Kashmir National Conference). Tunisia's 2022-23 assembly was elected
+without party lists, so it adds no party there. For the first six there is
+no recent-elections step. Kuwait, which has no legal parties, is not
+covered. Large parties with no Party Facts entry are
 missing: the Republican Party of Chile, the Historic Pact (Colombia), the
 Social Democratic Progress Party and the New Republic Party (Costa Rica),
 the Rebuilding Korea Party, Brazil Union, uMkhonto weSizwe (South Africa),
-the Taiwan People's Party, the Federal Party of the Philippines, and
+the Taiwan People's Party, the Federal Party of the Philippines,
 Lakas-CMD as re-founded in 2009 (its Party Facts entry is the 1991-2008
-party). Alliances that are not on the ballot (Taiwan's Pan-Green
-Coalition, India's Left Front) are left out. The rule leaves out three more kinds of
+party), Egypt's Homeland Defenders Party and National Front Party, Iraq's
+Reconstruction and Development Coalition (the largest list in 2025) and
+Taqaddum, Jordan's National Charter Party and Eradah, Europe Now!
+(Montenegro) and ZNAM (North Macedonia). Alliances that are not on the ballot (Taiwan's Pan-Green
+Coalition, India's Left Front) are left out. So are lists whose results
+give seats only per list, such as Serbia's Student List and the SNS-led
+United Serbia list (2026) and Georgia's opposition lists (2024). Some seats
+have no row at all: Egypt's independents (105 seats in 2025), Jordan's
+local-list seats (34 in 2024) and Iraq's nine minority quota seats (2025)
+were not entered, and Lebanon's 2022 seats count each party's own members,
+not the independents allied with it (for example 14 for the Lebanese
+Forces, whose bloc is often given as 19). A chart of these elections shows
+only part of the chamber. The rule leaves out three more kinds of
 rows: parties for which no published color was found, rows that are the
 same party as another row, and old parties that pass the activity test
 only because Party Facts leaves \code{year_last} empty (for example 19th- and
@@ -118,10 +133,10 @@ and \code{reason}. It holds the rows set aside during the build, ParlGov seat
 winners that Party Facts lists only as technical entries, and the
 seat-winning parties that have no Party Facts entry. For the first six
 countries outside ParlGov, no full search for such parties was made, so
-the list can miss some; for the other eight it lists every party with a
+the list can miss some; for the other 21 it lists every party with a
 seat in the latest election that has no Party Facts entry.
 
-The countries of version 1.0 are AUS, AUT, BEL, BGR, CAN, CHE, CYP, CZE, DEU, DNK, ESP, EST, FIN, FRA, GBR, GRC, HRV, HUN, IRL, ISL, ISR, ITA, JPN, LTU, LUX, LVA, MLT, NLD, NOR, NZL, POL, PRT, ROU, SVK, SVN, SWE, TUR, USA, MEX, CHL, COL, CRI, KOR, BRA, IDN, ZAF, TWN, URY, GHA, IND, PHL.
+The countries of version 1.0 are AUS, AUT, BEL, BGR, CAN, CHE, CYP, CZE, DEU, DNK, ESP, EST, FIN, FRA, GBR, GRC, HRV, HUN, IRL, ISL, ISR, ITA, JPN, LTU, LUX, LVA, MLT, NLD, NOR, NZL, POL, PRT, ROU, SVK, SVN, SWE, TUR, USA, MEX, CHL, COL, CRI, KOR, BRA, IDN, ZAF, TWN, URY, GHA, IND, PHL, TUN, LBN, IRQ, MAR, JOR, EGY, UKR, SRB, MKD, MNE, ALB, MDA, GEO.
 
 The same table is in a CSV file, found with
 \code{system.file("extdata", "party_colors.csv", package = "ggpolsci")}. The file
@@ -135,17 +150,20 @@ What the build read: the families, the left-right scores and the ParlGov
 IDs come from the ParlGov 2024 Release (CC0 1.0; its last election is
 2023-06-25). The Party Facts IDs, names and years were read from the Party
 Facts website on 2026-11-05, and checked against the CC0 Party Facts 2023
-release. 794 of the 801 parties are in that release, with the same links
+release. 1071 of the 1083 parties are in that release, with the same links
 to ParlGov. Two short names (BGR V, CZE STAN) and the years of seven
 parties differ (for example, CDU and CSU start in 1945 on the website and
 in 1949 in the release); the table keeps the website's values. The package
-changed four short names itself (BRA PL1985, PHL NPC, TWN DPP, ZAF EFF) and
-left \code{year_last} empty for five parties that still exist though Party
-Facts ends them (IND SAD(M), PHL ACT-Teachers, NUP and Sen-Cit, ZAF UDM).
-The other seven parties entered Party Facts later (BGR MECh and Velichie,
-COL CJL, HRV Fokus, NLD NSC, URY PERI and PG). 41 of the 532 links to ParlGov are the package's own,
+changed four short names itself (BRA PL1985, PHL NPC, TWN DPP, ZAF EFF),
+gave 22 parties their current or a distinct short name (for example CZE
+SOCDEM, FRA LÉ, NOR Ap, CHL PCCh; a renamed party keeps its old name as
+an alias) and left \code{year_last} empty for eight parties that still exist though Party
+Facts ends them (IND SAD(M), IRQ Yekgirtû, LBN AK, MAR PPS, PHL
+ACT-Teachers, NUP and Sen-Cit, ZAF UDM). The other 12 parties entered
+Party Facts later (BGR MECh and Velichie, COL CJL, HRV Fokus, JOR JCP, NLD
+NSC, SRB MI–GIN, NPS, SRCE and Z, URY PERI and PG). 41 of the 532 links to ParlGov are the package's own,
 made by hand in \code{data-raw/manual_links.csv}. \code{manifesto_id} (the Manifesto Project's party ID) and
-\code{wikidata_id} come through Party Facts' links. The parties of the 14
+\code{wikidata_id} come through Party Facts' links. The parties of the 27
 countries ParlGov does not cover come from Party Facts alone and have no
 ParlGov score; their families were coded by hand (see \code{family}).
 
@@ -154,21 +172,23 @@ code. Some of these codes are provisional, and they can disagree with a
 party's memberships. Examples: GERB in Bulgaria is coded Right-wing though
 it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
 Conservative though it belongs to ALDE; Katter's Australian Party is coded
-Social democracy. The 14 hand-coded countries use stated rules instead
+Social democracy. The 27 hand-coded countries use stated rules instead
 (see the \code{family} item). A chart of families across countries therefore
 mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
 expert-survey input, so their \code{left_right} sits at the family mean.
 
 An empty value (\code{NA}) means missing. Names are in Latin letters, because
 Party Facts romanizes names written in other scripts (Greek, Hebrew,
-Japanese, Korean); type the romanized name when you look a party up.
+Japanese, Korean, Arabic, Cyrillic, Georgian); type the romanized name
+when you look a party up. Two native names keep a few letters of the
+original script, as Party Facts gives them (MAR USFP, UKR UDAR-VK).
 }
 \section{License}{
 
 CC0 1.0. The values are facts: families and scores from the CC0 ParlGov
 2024 Release; IDs and years that the CC0 Party Facts 2023 release also
-publishes (except the seven newer parties and the seven years named above,
-which come from the Party Facts website, and the five end years the
+publishes (except the 12 newer parties and the seven years named above,
+which come from the Party Facts website, and the eight end years the
 package left empty); names that start from Party
 Facts, some edited by hand; and colors, each with a source
 link (most from Wikidata, which is CC0).

@@ -64,14 +64,16 @@ ep_table <- function() ggpolsci::ep_group_colors
 #' @noRd
 js_table <- function() ggpolsci::journal_specs
 
-#' The 51 country codes covered in version 1.0
+#' The 64 country codes covered
 #' @noRd
 v1_countries <- function() {
   c("AUS", "AUT", "BEL", "BGR", "CAN", "CHE", "CYP", "CZE", "DEU", "DNK",
     "ESP", "EST", "FIN", "FRA", "GBR", "GRC", "HRV", "HUN", "IRL", "ISL",
     "ISR", "ITA", "JPN", "LTU", "LUX", "LVA", "MLT", "NLD", "NOR", "NZL",
     "POL", "PRT", "ROU", "SVK", "SVN", "SWE", "TUR", "USA", "MEX", "CHL",
-    "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL")
+    "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL",
+    "TUN", "LBN", "IRQ", "MAR", "JOR", "EGY",
+    "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO")
 }
 
 #' The 21 columns of the party table, in order

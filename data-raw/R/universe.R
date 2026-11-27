@@ -1,7 +1,9 @@
 # Which parties are in the v1.0 table (spec 4.2).
 # Called from 01_fetch.R. Inputs are data frames read as character columns.
 
-six_countries <- c("USA", "MEX", "CHL", "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL")
+six_countries <- c("USA", "MEX", "CHL", "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL",
+                   "TUN", "LBN", "IRQ", "MAR", "JOR", "EGY",
+                   "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO")
 
 recent_cols <- c("country", "election_date", "party", "partyfacts_id",
                  "seats", "source_url", "entered_on")
