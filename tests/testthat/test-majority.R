@@ -64,13 +64,13 @@ test_that("the seat number counts from the left end of the arc", {
   expect_equal(d$seat, seq_len(100))
 })
 
-test_that("another threshold is labeled the same way", {
+test_that("another threshold is labeled Threshold, even above half", {
   m <- panel_specs(seat_plot(c(Lab = 411, Con = 121, LD = 118), majority = 2 / 3),
                    majority = 2 / 3)[[1]]
-  expect_equal(m$label, "Majority: 434 of 650")
+  expect_equal(m$label, "Threshold: 434 of 650")
   expect_lt(m$angle, pi / 2)
   kids <- majority_children(seat_plot(c(Lab = 411, Con = 121, LD = 118), majority = 400))
-  expect_equal(kids[[1]][[3]]$text, "Majority: 400 of 650")
+  expect_equal(kids[[1]][[3]]$text, "Threshold: 400 of 650")
 })
 
 test_that("each panel gets its own line and label", {
@@ -83,7 +83,7 @@ test_that("each panel gets its own line and label", {
   p2 <- ggplot2::ggplot(d, ggplot2::aes(seats = n, fill = party)) +
     geom_parliament(majority = 2 / 3) + ggplot2::facet_wrap(~year)
   labels2 <- vapply(majority_children(p2), function(k) k[[3]]$text, "")
-  expect_equal(unname(labels2), c("Majority: 34 of 50", "Majority: 6 of 9"))
+  expect_equal(unname(labels2), c("Threshold: 34 of 50", "Threshold: 6 of 9"))
 })
 
 test_that("a threshold above a panel's seats is an error", {
@@ -147,16 +147,16 @@ test_that("majority = 1 is an error with a hint, not one seat", {
   expect_no_error(geom_parliament(majority = 2))
 })
 
-test_that("a threshold of half the seats or fewer is labeled Threshold", {
+test_that("only majority = TRUE is labeled Majority", {
   m <- panel_specs(seat_plot(c(Lab = 411, Con = 121, LD = 118), majority = 0.5),
                    majority = 0.5)[[1]]
   expect_equal(m$need, 325)
   expect_equal(m$label, "Threshold: 325 of 650")
   kids <- majority_children(seat_plot(c(Lab = 411, Con = 121, LD = 118), majority = 200))
   expect_equal(kids[[1]][[3]]$text, "Threshold: 200 of 650")
-  # one seat more than half is a majority
+  # a number is a threshold, even one seat more than half
   odd <- panel_specs(seat_plot(c(A = 3, B = 2), majority = 3), majority = 3)[[1]]
-  expect_equal(odd$label, "Majority: 3 of 5")
+  expect_equal(odd$label, "Threshold: 3 of 5")
   even <- panel_specs(seat_plot(c(A = 3, B = 3), majority = 3), majority = 3)[[1]]
   expect_equal(even$label, "Threshold: 3 of 6")
   # TRUE is always a majority

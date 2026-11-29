@@ -35,7 +35,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::., any::modelsummary, any::marginaleffects, any::fixest, any::ggfixest, any::rdrobust, any::projoint, any::cobalt
+          extra-packages: any::pkgdown, local::., any::sf, any::modelsummary, any::marginaleffects, any::fixest, any::ggfixest, any::rdrobust, any::projoint, any::cobalt
           needs: website
 
       - name: Build site

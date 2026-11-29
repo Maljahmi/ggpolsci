@@ -103,3 +103,59 @@ test_that("the shipped table passes the whole validator", {
     validate_party_table(party_table, draft = isTRUE(attr(party_table, "draft"))),
     character())
 })
+test_that("districts_example has one row per UK seat, in the documented columns", {
+  d <- districts_example
+  expect_equal(nrow(d), 650)
+  expect_identical(names(d), c("country", "election_date", "nation", "region",
+                               "constituency", "ons_code", "winner", "runner_up",
+                               "winner_share", "runner_up_share", "margin",
+                               "source_url", "license"))
+  expect_equal(anyDuplicated(d$ons_code), 0)
+  expect_s3_class(d$election_date, "Date")
+  expect_true(all(d$margin >= 0))
+  expect_false(anyNA(d[c("winner", "runner_up", "margin")]))
+  expect_setequal(unique(d$nation), c("England", "Scotland", "Wales", "Northern Ireland"))
+  expect_true(all(d$margin <= d$winner_share))
+})
+test_that("districts_example winners match the seats in elections_example", {
+  uk <- subset(elections_example, country == "GBR")
+  won <- table(districts_example$winner)
+  expect_setequal(names(won), uk$party)
+  expect_equal(as.vector(won[uk$party]), uk$seats)
+})
+test_that("districts_example makes a margin map with only the expected messages", {
+  d <- districts_example
+  d$result <- party_margin(d$winner, d$margin)
+  p <- ggplot2::ggplot(d, ggplot2::aes(margin, winner_share, fill = result)) +
+    ggplot2::geom_tile(show.legend = TRUE) +
+    scale_fill_party_margin(country = "GBR")
+  got <- list()
+  ld <- withCallingHandlers(ggplot2::layer_data(p), message = function(m) {
+    got[[length(got) + 1]] <<- m
+    invokeRestart("muffleMessage")
+  })
+  expect_false(anyNA(ld$fill))
+  classes <- vapply(got, function(m) {
+    hit <- intersect(class(m), c("ggpolsci_unmatched", "ggpolsci_many_winners",
+                                 "ggpolsci_readability", "ggpolsci_margin_legend_hint"))
+    if (length(hit)) hit[1] else "other"
+  }, character(1))
+  expect_false("other" %in% classes)
+  # the parties not in the table: the independents, the Speaker and the TUV
+  unmatched <- conditionMessage(got[[match("ggpolsci_unmatched", classes)]])
+  expect_match(unmatched, "3 parties not found: Independent, Speaker, TUV", fixed = TRUE)
+  # 15 winning parties make a long legend
+  expect_true("ggpolsci_many_winners" %in% classes)
+})
+test_that("districts_example keeps two decimals, so seats near a break keep their true bin", {
+  d <- districts_example
+  bin <- function(seat) as.character(party_margin(d$winner, d$margin))[d$constituency == seat]
+  expect_true(endsWith(bin("Boston and Skegness"), "|under 5"))      # 4.968 points
+  expect_true(endsWith(bin("Burton and Uttoxeter"), "|under 5"))     # 4.966
+  expect_true(endsWith(bin("East Wiltshire"), "|5 to 10"))           # 9.993
+  expect_true(endsWith(bin("Stafford"), "|5 to 10"))                 # 9.987
+  for (v in c("margin", "winner_share", "runner_up_share")) {
+    expect_equal(d[[v]], round(d[[v]], 2))
+    expect_false(isTRUE(all.equal(d[[v]], round(d[[v]], 1))))
+  }
+})

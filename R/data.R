@@ -98,7 +98,8 @@
 #' Social democracy. The 27 hand-coded countries use stated rules instead
 #' (see the `family` item). A chart of families across countries therefore
 #' mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
-#' expert-survey input, so their `left_right` sits at the family mean.
+#' expert-survey input, so 186 of them sit at the family value and 22 have
+#' no score.
 #'
 #' An empty value (`NA`) means missing. Names are in Latin letters, because
 #' Party Facts romanizes names written in other scripts (Greek, Hebrew,
@@ -149,13 +150,17 @@
 #'     `read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))`.}
 #'   \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
 #'     10 (right); missing where ParlGov has none, which includes every party
-#'     in the 27 countries ParlGov does not cover. Used only to order parties
-#'     within a country; parties without a score come last. Many parties
-#'     share their family's most common score (for example 57 parties at 6.0,
-#'     the Liberal value, and 51 at 8.7, the Right-wing value), which suggests
-#'     ParlGov filled in parties without expert data with a family value.
-#'     Treat the scores as rough, good for ordering parties, not for measuring
-#'     distances between them.}
+#'     in the 27 countries ParlGov does not cover. One long-run average per
+#'     party, not a score for an election year, and comparable only within a
+#'     country. Used to order parties within a country (parties without a
+#'     score come last), and by [coalition_options()] for neighbors and
+#'     `range`. ParlGov gives parties without expert-survey data their
+#'     family's value: 186 parties carry such a value (for example 47 at
+#'     6.0, the Liberal value, and 41 at 8.7, the Right-wing value, among
+#'     them both Reform UK and the AfD); 22 more have no expert data and no
+#'     score. Treat the scores as rough: for such
+#'     parties, an order or a distance says more about the family than the
+#'     party.}
 #'   \item{year_first, year_last}{Integer. The years the party was active:
 #'     from Party Facts' core table, corrected by hand where another source
 #'     shows otherwise (see `notes`). `year_last` is missing for a party that
@@ -351,3 +356,72 @@
 #' @examples
 #' subset(elections_example, country == "GBR")[, c("party", "vote_share", "seats")]
 "elections_example"
+
+#' Winners and winning margins of the 650 UK seats, 2024
+#'
+#' The winner, the runner-up and the winning margin of each of the 650
+#' constituencies at the United Kingdom general election of 2024-07-04, one
+#' row per constituency. It is meant for margin maps with [party_margin()]
+#' and [scale_fill_party_margin()], and for examples and tests, not for
+#' research.
+#'
+#' The party codes are those of [elections_example]: a party that won a seat
+#' has the `party` code used there (for example "Lab", "GP" for the Green
+#' Party and "Reform" for Reform UK). A runner-up party that won no seat keeps
+#' the abbreviation of the source: "WPB" (Workers Party of Britain), "INet"
+#' (Independent Network), "NIP" (Newham Independents Party) and "PBPA"
+#' (People Before Profit Alliance). Independent candidates are "Independent"
+#' and the Speaker is "Speaker". Labour and Co-operative candidates are coded
+#' "Lab", by their main party, as in the source. So the winners add up, party
+#' by party, to the seats in [elections_example].
+#'
+#' `ons_code` is the ONS code of the constituency. It joins to the `PCON24CD`
+#' column of the ONS "Westminster Parliamentary Constituencies (July 2024)"
+#' boundaries for a real map. The package ships no boundaries.
+#'
+#' @format A data frame with 650 rows and 13 columns:
+#' \describe{
+#'   \item{country}{Character. "GBR".}
+#'   \item{election_date}{Date. The day of the election, 2024-07-04.}
+#'   \item{nation}{Character. England, Scotland, Wales or Northern Ireland.}
+#'   \item{region}{Character. The English region for seats in England (for
+#'     example "London"), and the nation for the other seats.}
+#'   \item{constituency}{Character. The name of the constituency.}
+#'   \item{ons_code}{Character. The ONS code of the constituency, such as
+#'     "E14001063". Unique. It matches `PCON24CD` in the ONS "Westminster
+#'     Parliamentary Constituencies (July 2024)" boundaries.}
+#'   \item{winner}{Character. The party of the candidate who came first.}
+#'   \item{runner_up}{Character. The party of the candidate who came second.}
+#'   \item{winner_share, runner_up_share}{Numeric. Percent of the valid votes
+#'     of the constituency, rounded to two decimals.}
+#'   \item{margin}{Numeric. The winner's votes minus the runner-up's, as
+#'     percentage points of the valid votes, rounded to two decimals, so that
+#'     no seat changes bin at the default breaks of [party_margin()] (5 and
+#'     10) or at any whole number of points from 1 to 20; the build script
+#'     checks this. It is computed from the votes, so it can differ by up to
+#'     0.01 from `winner_share - runner_up_share`. Hendon and Poole were won
+#'     by 0.04 points and Basildon and Billericay by 0.05 (15 to 20 votes).}
+#'   \item{source_url}{Character. The source link.}
+#'   \item{license}{Character. The license of the source (see below).}
+#' }
+#' @source The House of Commons Library's election results
+#'   (<https://electionresults.parliament.uk/general-elections/6/candidacies.csv>,
+#'   read 2026-11-05).
+#' @section License:
+#' This dataset is not CC0. It keeps the license of its source, the Open
+#' Parliament Licence v3.0. Credit the source when you reuse the data:
+#'
+#' - Contains Parliamentary information licensed under the Open Parliament
+#'   Licence v3.0
+#'   (<https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/>).
+#' - Changes: only the first two candidates of each seat are kept, and the
+#'   vote shares and margins were computed from the votes and rounded.
+#' @seealso [party_margin()] and [scale_fill_party_margin()] for margin maps,
+#'   [elections_example] for the seats.
+#' @examples
+#' head(districts_example[, c("constituency", "winner", "runner_up", "margin")])
+#'
+#' # The closest seats
+#' head(districts_example[order(districts_example$margin),
+#'                        c("constituency", "winner", "runner_up", "margin")])
+"districts_example"

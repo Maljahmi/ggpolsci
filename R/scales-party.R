@@ -236,14 +236,17 @@ scale_front <- function(args, .aesthetics, fn, unknown, check, country = NULL,
 #' @param hint Closing sentence of the not-found message, or `NULL` for the
 #'   default of the party scales.
 #' @param .call The user's call, shown in ggplot2's own errors.
+#' @param scale_class The ggproto class of the scale: `ScaleLookup` or a
+#'   subclass of it. Named so that nothing in `...` can clash with it.
 #' @noRd
 lookup_scale <- function(.aesthetics, ..., lookup, unknown, check, fn_name,
                          kind, country = NULL, by = "auto",
                          noun = c("party", "parties"), hint = NULL,
-                         .call = rlang::caller_call()) {
+                         .call = rlang::caller_call(),
+                         scale_class = ScaleLookup) {
   scale <- ggplot2::discrete_scale(
     .aesthetics, palette = function(n) rep(unknown, n), na.value = unknown,
-    ..., call = .call, super = ScaleLookup
+    ..., call = .call, super = scale_class
   )
   scale$lookup <- lookup
   scale$unknown <- unknown

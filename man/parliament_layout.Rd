@@ -2,28 +2,34 @@
 % Please edit documentation in R/geom-parliament.R
 \name{parliament_layout}
 \alias{parliament_layout}
-\title{Seat positions for a half-circle seat chart}
+\title{Seat positions for a half-circle or grid seat chart}
 \usage{
-parliament_layout(seats, rows = NULL)
+parliament_layout(seats, rows = NULL, type = c("arc", "grid"))
 }
 \arguments{
 \item{seats}{A vector of whole numbers of 0 or more, one per party, in
 the order the parties should sit from left to right. The total must be at
 least 1.}
 
-\item{rows}{The number of rows: one whole number of 1 or more. The default
-depends on the total number of seats.}
+\item{rows}{The number of rows of dots or squares: one whole number of 1 or
+more. The default depends on the total number of seats.}
+
+\item{type}{\code{"arc"} (the default) for a half circle, or \code{"grid"} for a grid
+of squares. See the section "Grid".}
 }
 \value{
 A data frame with one row per seat and columns \code{party} (the names of
 \code{seats}, or the position of the party if \code{seats} has no names), \code{x}, \code{y}
 and \code{row} (1 is the inner row). The half circle has a radius of 1 and its
-center is at (0, 0).
+center is at (0, 0). For the grid, \code{x} is the column (1 is the left
+column), \code{y} counts up from 1 at the bottom row, and \code{row} counts down
+from 1 at the top row.
 }
 \description{
 Places one dot per seat on rows of a half circle, from the left end of the
-arc to the right end. Seats go to parties in the order of \code{seats}, so the
-first party sits on the far left.
+arc to the right end, or one square per seat in a grid (see the section
+Grid). Seats go to parties in the order of \code{seats}, so the first party sits
+on the far left.
 }
 \details{
 The number of rows grows with the number of seats (5 rows for 100 seats, 10
@@ -33,8 +39,18 @@ length. Seats that do not divide evenly go to the rows with the largest
 remainders, outer rows first. Seats are then sorted by angle, so a party
 fills a wedge from the inner row to the outer row.
 }
+\section{Grid}{
+
+With \code{type = "grid"}, the seats sit in a grid of squares instead of a half
+circle. The grid has \code{rows} rows (by default \code{ceiling(sqrt(seats / 2))},
+which makes it about twice as wide as it is tall). Seats are placed column
+by column from the left, each column from the top down, so a party fills
+whole columns and then part of one.
+}
+
 \examples{
 parliament_layout(c(Left = 40, Center = 20, Right = 40))
+parliament_layout(c(Left = 40, Center = 20, Right = 40), type = "grid")
 }
 \seealso{
 \code{\link[=geom_parliament]{geom_parliament()}}

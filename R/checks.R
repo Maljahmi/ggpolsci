@@ -143,8 +143,8 @@ tint_color <- function(col, tint) {
   rgba_to_hex(mixed[1, ], mixed[2, ], mixed[3, ], m[4, ])
 }
 
-# A numeric option that must be one positive finite number
-option_number <- function(name, default) {
+# A numeric option that must be one positive finite number, at most `max`
+option_number <- function(name, default, max = Inf, why = NULL) {
   value <- getOption(name, default)
   if (!positive_number(value)) {
     msg <- paste0("`options(", name, ")` must be one positive, finite number, ",
@@ -153,7 +153,19 @@ option_number <- function(name, default) {
                   "default.")
     cli::cli_abort("{msg}", call = NULL)
   }
+  if (value > max) {
+    msg <- paste0("`options(", name, ")` must be at most ", format(max), why,
+                  ", not ", format(value), ". Use options(", name, " = ",
+                  format(default), ") for the default.")
+    cli::cli_abort("{msg}", call = NULL)
+  }
   value
+}
+
+# The contrast threshold: no color has a contrast above 21 (black on white)
+option_min_contrast <- function() {
+  option_number("ggpolsci.min_contrast", 1.5, max = 21,
+                why = " (the contrast of black on white)")
 }
 
 #' Find look-alike and pale colors in a named color vector
@@ -169,7 +181,7 @@ option_number <- function(name, default) {
 #' @noRd
 color_problems <- function(colors,
                            min_distance = option_number("ggpolsci.min_distance", 10),
-                           min_contrast = option_number("ggpolsci.min_contrast", 1.5),
+                           min_contrast = option_min_contrast(),
                            vision = c("normal", "deutan", "protan"),
                            min_lightness = option_number("ggpolsci.min_lightness", 10)) {
   # read the options now, so a bad value is an error even when unused

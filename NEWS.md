@@ -1,3 +1,47 @@
+# ggpolsci 1.1.0
+
+## New functions
+
+* `party_margin()` joins each district's winner and winning margin into one
+  value, such as "Lab|under 5", for margin maps. The default bins are under
+  5, 5 to 10 and 10 or more percentage points.
+* `scale_fill_party_margin()` shades each winner's party color by margin bin:
+  the closer the race, the lighter the shade. Neighboring shades are far
+  enough apart for the readability check, and the legend has one row per
+  party.
+* `geom_seatbar()` draws seats as one stacked bar per parliament or
+  coalition, with an optional majority tick, and with `share = TRUE` compares
+  chambers of different sizes.
+* `coalition_options()` lists the coalitions that reach a majority: minimal
+  winning, minimal connected winning, or all winning coalitions. It takes
+  blocs (such as the CDU/CSU) and excluded parties, and its result plots with
+  `geom_seatbar()`.
+
+## Seat charts
+
+* `geom_parliament(type = "grid")` and `parliament_layout(type = "grid")` seat
+  a small body in a grid of squares instead of a half circle, with a stepped
+  majority line.
+* Changed from 1.0.0: the majority label says "Majority" only for
+  `majority = TRUE`. Any other threshold, such as `majority = 2/3`, is now
+  labeled "Threshold" (for example "Threshold: 434 of 650", where 1.0.0 said
+  "Majority: 434 of 650"), on the half circle, the grid and the seat bar.
+  Captions or tests that match the old label need updating.
+
+## Options
+
+* Changed from 1.0.0: `options(ggpolsci.min_contrast = )` above 21, the
+  contrast of black on white, is now an error. In 1.0.0 such a value marked
+  every color as pale.
+
+## Data and guides
+
+* `districts_example`: the winner, the runner-up and the winning margin of
+  each of the 650 UK constituencies in 2024, from the House of Commons
+  Library (Open Parliament Licence v3.0).
+* The seat charts guide has new sections on the grid, seat bars and coalition
+  options, and a new article shows margin maps.
+
 # ggpolsci 1.0.0
 
 First release.

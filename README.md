@@ -2,7 +2,10 @@
 
 ggpolsci gives political scientists a checked table of party colors, ggplot2 color scales, seat charts and a figure theme. Every color is keyed to a Party Facts ID and has a source link and a check date.
 
-This is version 1.0.0. The color table has 1083 parties in 64 countries, and every row has been checked. Parties that are not in the table plot in gray with a "not found" message.
+- New in 1.1.0: seat charts on a grid (`geom_parliament(type = "grid")`), seat bars (`geom_seatbar()`), coalition options (`coalition_options()`) and margin maps (`party_margin()` and `scale_fill_party_margin()`).
+- `districts_example` holds the real winner, runner-up and winning margin of every UK seat in 2024, ready for a margin map.
+
+This is version 1.1.0. The color table has 1083 parties in 64 countries, and every row has been checked. Parties that are not in the table plot in gray with a "not found" message.
 
 ## Installation
 
@@ -40,13 +43,13 @@ Only parties that have a Party Facts entry are included. The table is not a full
 
 A list of parties that are not covered ships with the package. Read it with `read.csv(system.file("extdata", "not_covered.csv", package = "ggpolsci"))`. Its columns are `country`, `name_short`, `name_english`, `partyfacts_id` and `reason`. It holds the rows set aside during the build, ParlGov seat winners that Party Facts lists only as technical entries, and seat winners with no Party Facts entry. For USA, MEX, CHL, COL, CRI and KOR no full search for such parties was made, so the list can miss some; for the other 21 countries outside ParlGov it lists every seat winner in the latest election that has no Party Facts entry.
 
-Families for the countries in ParlGov are ParlGov's codes; the 24 rows there without a ParlGov ID (mostly lists from elections after ParlGov's last update, such as Fidesz-KDNP and KO) have "no family". Some are provisional and can disagree with a party's memberships (GERB in Bulgaria is coded Right-wing though it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded Conservative though it belongs to ALDE; Katter's Australian Party in Australia is coded Social democracy). The 27 hand-coded countries use stated rules instead, so a chart of families across countries mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input, so their `left_right` sits at the family mean. The evidence for the hand-coded families ships as `inst/extdata/family_evidence.csv`; read it with `read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))`.
+Families for the countries in ParlGov are ParlGov's codes; the 24 rows there without a ParlGov ID (mostly lists from elections after ParlGov's last update, such as Fidesz-KDNP and KO) have "no family". Some are provisional and can disagree with a party's memberships (GERB in Bulgaria is coded Right-wing though it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded Conservative though it belongs to ALDE; Katter's Australian Party in Australia is coded Social democracy). The 27 hand-coded countries use stated rules instead, so a chart of families across countries mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input, so 186 of them sit at the family value and 22 have no score. The evidence for the hand-coded families ships as `inst/extdata/family_evidence.csv`; read it with `read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))`.
 
 ## Citing the colors
 
 `cite_party_colors()` writes one sentence for a figure note. For the plot above it prints:
 
-> Party colors from ggpolsci 1.0.0: 6 parties; sources: Wikidata (6); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024).
+> Party colors from ggpolsci 1.1.0: 6 parties; sources: Wikidata (6); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024).
 
 ## A wrong color
 
@@ -54,7 +57,7 @@ If a color looks wrong or a party is missing, please fill in the form at <https:
 
 ## Data and licenses
 
-The package has five datasets: `party_table`, `party_family_colors`, `ep_group_colors`, `journal_specs` and `elections_example`. Each is described in its help page, for example `?party_table`.
+The package has six datasets: `party_table`, `party_family_colors`, `ep_group_colors`, `journal_specs`, `elections_example` and `districts_example`. Each is described in its help page, for example `?party_table`.
 
 The party table is also a CSV file, at `system.file("extdata", "party_colors.csv", package = "ggpolsci")`. The file is UTF-8. Read it with `read.csv(path, na.strings = "", encoding = "UTF-8")`. In Excel, open it with Data > From Text/CSV and choose UTF-8.
 
@@ -65,4 +68,5 @@ What the build read: the families, left-right scores and ParlGov IDs in `party_t
   - United Kingdom rows: Contains Parliamentary information licensed under the Open Parliament Licence v3.0 (<https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/>).
   - German rows: (c) Die Bundeswahlleiterin, Wiesbaden 2025; Data licence Germany - attribution - version 2.0 (dl-de/by-2-0, <https://www.govdata.de/dl-de/by-2-0>); the dataset links are in `source_url`.
   - Changes: only parties that won seats are kept (plus the UK's Independent and Speaker rows), and vote shares were computed from the votes and rounded.
+- `districts_example` is not CC0. It keeps the license of its source, the House of Commons Library's election results: Contains Parliamentary information licensed under the Open Parliament Licence v3.0. Changes: only the first two candidates of each seat are kept, and the vote shares and margins were computed from the votes and rounded.
 - The package code is under the MIT license. The file `LICENSE.note` in the package root lists each dataset's license and the attribution it needs.

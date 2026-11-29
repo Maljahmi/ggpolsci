@@ -202,3 +202,74 @@ test_that("1 or 2 seats get a dot that stays inside the half circle", {
     geom_parliament()
   expect_lte(ggplot2::layer_data(p)$radius[1], 0.5)
 })
+
+test_that("the grid fills column by column from the top", {
+  g <- parliament_layout(c(A = 5, B = 3), rows = 3, type = "grid")
+  expect_equal(g$x, c(1, 1, 1, 2, 2, 2, 3, 3))
+  expect_equal(g$y, c(3, 2, 1, 3, 2, 1, 3, 2))
+  expect_equal(g$row, c(1, 2, 3, 1, 2, 3, 1, 2))
+  expect_equal(g$party, rep(c("A", "B"), c(5, 3)))
+  expect_equal(max(parliament_layout(100, type = "grid")$row), 8)   # ceiling(sqrt(50))
+  expect_equal(names(g), names(parliament_layout(c(A = 5, B = 3))))
+  expect_error(parliament_layout(5, type = "waffle"), "arc")
+})
+test_that("the grid majority line steps after the seat that reaches it", {
+  expect_equal(grid_majority_path(100, 8, 51),
+               data.frame(x = c(7.5, 7.5, 6.5, 6.5), y = c(8.5, 5.5, 5.5, 0.5)))
+  expect_equal(grid_majority_path(100, 8, 48),
+               data.frame(x = c(6.5, 6.5), y = c(8.5, 0.5)))
+})
+test_that("geom_parliament(type = 'grid') draws squares with square keys", {
+  s <- data.frame(party = c("A", "B", "C"), n = c(30, 15, 6))
+  p <- ggplot2::ggplot(s, ggplot2::aes(seats = n, fill = party)) +
+    geom_parliament(type = "grid", majority = TRUE)
+  ld <- ggplot2::layer_data(p)
+  expect_equal(nrow(ld), 51)
+  expect_equal(ld$x[1:5], rep(1, 5))                 # 51 seats -> 6 rows
+  expect_lt(min(ld$ymin), min(ld$y) - 0.5)           # room for the label under the grid
+  expect_doppelganger_skip("parliament-grid", p + ggplot2::theme_void())
+})
+test_that("faceted grids are laid out per panel", {
+  two <- data.frame(party = c("A", "B", "A", "B"), n = c(6, 2, 3, 3), yr = c(1, 1, 2, 2))
+  lf <- ggplot2::layer_data(ggplot2::ggplot(two, ggplot2::aes(seats = n, fill = party)) +
+                              geom_parliament(type = "grid", majority = TRUE) + ggplot2::facet_wrap(~yr))
+  expect_equal(as.vector(table(lf$PANEL)), c(8, 6))
+  expect_equal(max(lf$row[lf$PANEL == 1]), 2)        # ceiling(sqrt(8 / 2))
+  expect_equal(max(lf$row[lf$PANEL == 2]), 2)        # ceiling(sqrt(6 / 2))
+  # drawing with a line in each panel runs; the per-panel need is checked below
+  pf <- ggplot2::ggplot(two, ggplot2::aes(seats = n, fill = party)) +
+    geom_parliament(type = "grid", majority = TRUE) + ggplot2::facet_wrap(~yr)
+  expect_no_error(build_plot(pf))
+  # a threshold above one panel's seats (6) is an error at draw time
+  pe <- ggplot2::ggplot(two, ggplot2::aes(seats = n, fill = party)) +
+    geom_parliament(type = "grid", majority = 7) + ggplot2::facet_wrap(~yr)
+  expect_error(build_plot(pe), "^geom_parliament[(][)]")
+})
+test_that("majority errors name the calling function", {
+  expect_error(check_majority("yes", fn = "geom_seatbar"), "geom_seatbar[(][)]")
+})
+
+# Final fix wave
+test_that("a grid with more rows than seats: the line stops at the lowest seat, the label has room", {
+  path <- grid_majority_path(9, 12, 5)
+  expect_equal(min(path$y), 12 - 9 + 0.5)                   # the lowest occupied row
+  expect_equal(min(grid_majority_path(100, 8, 51)$y), 0.5)
+  s <- data.frame(party = c("A", "B"), n = c(5, 4))
+  p <- ggplot2::ggplot(s, ggplot2::aes(seats = n, fill = party)) +
+    geom_parliament(type = "grid", rows = 12, majority = TRUE)
+  ld <- ggplot2::layer_data(p)
+  expect_gte(max(ld$xmax) - min(ld$xmin), 5)                # room for the label across the panel
+  withr::local_pdf(NULL)
+  lab <- ggplot2::layer_grob(p)[[1]]$children[[2]]$children[[3]]
+  expect_s3_class(lab, "ggpolsci_majority_label")           # breaks onto two lines when narrow
+  expect_equal(lab$text, "Majority: 5 of 9")
+})
+test_that("the grid labels a threshold as Threshold, and a bad type names geom_parliament", {
+  s <- data.frame(party = c("A", "B"), n = c(30, 21))
+  p <- ggplot2::ggplot(s, ggplot2::aes(seats = n, fill = party)) +
+    geom_parliament(type = "grid", majority = 2 / 3)
+  withr::local_pdf(NULL)
+  lab <- ggplot2::layer_grob(p)[[1]]$children[[2]]$children[[3]]
+  expect_equal(lab$text, "Threshold: 34 of 51")
+  expect_error(geom_parliament(type = "waffle"), "geom_parliament[(][)]: `type` must be \"arc\" or \"grid\"")
+})

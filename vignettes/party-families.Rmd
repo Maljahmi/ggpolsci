@@ -109,7 +109,7 @@ TUN, LBN, IRQ, MAR, JOR, EGY, UKR, SRB, MKD, MNE, ALB, MDA, GEO)
 were coded by hand with stated rules
 (see `?party_table`), so a chart of families across countries mixes two
 schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input,
-so their `left_right` sits at the family mean.
+so 186 of them sit at the family value and 22 have no score.
 
 Seat shares also reflect the electoral system. Under first past the post, Labour
 turned `r round(elections_example$vote_share[elections_example$party == "Lab"], 1)`

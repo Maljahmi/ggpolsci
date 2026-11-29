@@ -3,7 +3,7 @@ Licenses of the data in ggpolsci
 
 The package code is under the MIT license (see the file LICENSE).
 
-The package ships five datasets. They are not all under the same license.
+The package ships six datasets. They are not all under the same license.
 Each dataset is described in its help page, for example ?party_table.
 
 CC0 1.0 (public domain dedication)
@@ -45,3 +45,17 @@ applies. Credit the sources when you reuse the data.
 
 - Changes: only parties that won seats are kept (plus the UK's Independent
   and Speaker rows), and vote shares were computed from the votes and rounded.
+
+districts_example (not CC0)
+---------------------------
+
+The winner, the runner-up and the winning margin of each UK constituency at
+the general election of 2024-07-04, from the House of Commons Library's
+election results (https://electionresults.parliament.uk/).
+License: Open Parliament Licence v3.0
+(https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+Attribution statement: Contains Parliamentary information licensed under the
+Open Parliament Licence v3.0.
+
+- Changes: only the first two candidates of each seat are kept, and the vote
+  shares and margins were computed from the votes and rounded.

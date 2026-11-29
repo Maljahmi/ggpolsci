@@ -2,14 +2,15 @@
 % Please edit documentation in R/geom-parliament.R
 \name{geom_parliament}
 \alias{geom_parliament}
-\title{Seat charts: one dot per seat on a half circle}
+\title{Seat charts: one mark per seat on a half circle or a grid}
 \usage{
 geom_parliament(
   mapping = NULL,
   data = NULL,
   ...,
   rows = NULL,
-  majority = FALSE
+  majority = FALSE,
+  type = c("arc", "grid")
 )
 }
 \arguments{
@@ -40,21 +41,26 @@ in mm as in \code{\link[ggplot2:geom_text]{ggplot2::geom_text()}}). The layer ar
 \code{show.legend} (default \code{NA}), \code{inherit.aes} (default \code{TRUE}) and
 \code{key_glyph} (default \code{NULL}) work as in other layers.}
 
-\item{rows}{The number of rows of dots: one whole number of 1 or more. The
-default depends on the total number of seats; see \code{\link[=parliament_layout]{parliament_layout()}}.}
+\item{rows}{The number of rows of dots or squares: one whole number of 1
+or more. The default depends on the total number of seats; see
+\code{\link[=parliament_layout]{parliament_layout()}}.}
 
 \item{majority}{\code{TRUE} draws a dashed line where a majority (more than
 half of the seats) is reached, with a label such as "Majority: 326 of
 650". A number of seats, or a share between 0 and 1 (not 1) such as
-\code{2/3}, sets another threshold. \code{FALSE} (the default) draws no line. See the section
-"Majority line".}
+\code{2/3}, sets another threshold, labeled "Threshold". \code{FALSE} (the default)
+draws no line. See the section "Majority line".}
+
+\item{type}{\code{"arc"} (the default) draws dots on a half circle; \code{"grid"}
+draws squares in a grid. See the section "Grid".}
 }
 \value{
 A list of a ggplot2 layer and a coord, which \code{+} adds to a plot.
 }
 \description{
 A ggplot2 layer that draws one dot for each seat of a parliament, on rows of
-a half circle. Map \code{seats} to the number of seats and \code{fill} to the party;
+a half circle, or one square per seat in a grid (\code{type = "grid"}). Map
+\code{seats} to the number of seats and \code{fill} to the party;
 both are required. (ggplot2's own messages call the layer
 \code{stat_parliament()}.) Rows with a missing party or missing seats are dropped
 with ggplot2's "Removed n rows" warning.
@@ -113,14 +119,25 @@ from the inner row out, so when several seats sit on the line, the label
 tells you how far to count: parties seated together from the left edge have
 a majority when they hold at least that many seats.
 
-A number sets another threshold, labeled the same way: a number of seats
-(\code{majority = 434}) or a share between 0 and 1 (not 1), rounded up to whole
-seats (\code{majority = 2/3} gives 434 of 650). A threshold of half the seats or
-fewer is not a majority, so its label says "Threshold", for example
-"Threshold: 325 of 650" for \code{majority = 0.5}. \code{majority = 1} is an error,
+A number sets another threshold: a number of seats (\code{majority = 434}) or a
+share between 0 and 1 (not 1), rounded up to whole seats (\code{majority = 2/3}
+gives 434 of 650). Its label says "Threshold", for example
+"Threshold: 434 of 650", so that a two-thirds line is not read as a simple
+majority; only \code{majority = TRUE} is labeled "Majority". \code{majority = 1} is an error,
 because it would mean one seat, not all seats. With facets, each panel gets
 its own line and label. A threshold above a panel's seats is an error. The label is
 0.8 times the theme's text size; set \code{size} to change it.
+}
+
+\section{Grid}{
+
+\code{type = "grid"} draws the seats as squares in a grid instead of dots on a
+half circle. The grid has \code{ceiling(sqrt(seats / 2))} rows by default, and
+seats fill it column by column from the left, each column from the top down.
+The legend keys are squares too. With \code{majority}, a dashed line steps between
+the seat that reaches the majority and the next one, and the label sits
+centered under the grid, on two lines when one is too wide. Each panel of a
+faceted chart gets its own grid.
 }
 
 \section{Same name in ggpol}{
@@ -145,6 +162,11 @@ outline, or \code{colour = "grey25"} for a dark one around pale colors.
 seats <- data.frame(party = c("A", "B", "C"), n = c(40, 20, 40))
 ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
   geom_parliament(majority = TRUE) +
+  ggplot2::theme_void()
+
+# the same seats on a grid
+ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
+  geom_parliament(type = "grid", majority = TRUE) +
   ggplot2::theme_void()
 \dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 # United Kingdom, 2024 (selected parties)

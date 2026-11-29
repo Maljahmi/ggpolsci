@@ -24,5 +24,7 @@ local_party_table <- function(tbl = fixture_table(), env = parent.frame()) {
 # vdiffr is only suggested, so skip the snapshot when it is not installed
 expect_doppelganger_skip <- function(title, fig, ...) {
   testthat::skip_if_not_installed("vdiffr")
+  testthat::skip_if_not(utils::packageVersion("ggplot2") == "4.0.3",
+                        "snapshots are made with ggplot2 4.0.3")
   vdiffr::expect_doppelganger(title, fig, ...)
 }

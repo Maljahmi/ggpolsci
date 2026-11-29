@@ -238,7 +238,7 @@ close_names <- function(v, keys, n = 3, words = TRUE) {
 #' @return Integer row numbers in `pc_table()`, `NA` for no match.
 #' @noRd
 match_parties <- function(x, country = NULL, by = "auto",
-                          call = rlang::caller_env(), fn = NULL) {
+                          call = rlang::caller_env(), fn = NULL, hint = NULL) {
   if (is.null(fn)) fn <- call_fn_name(call)
   by <- check_by(by, fn)
   tbl <- pc_table()
@@ -278,7 +278,7 @@ match_parties <- function(x, country = NULL, by = "auto",
       ambiguous[[length(ambiguous) + 1]] <- list(value = as.character(x)[i], rows = hits)
     }
   }
-  if (length(ambiguous) > 0) abort_ambiguous(ambiguous, tbl, fn)
+  if (length(ambiguous) > 0) abort_ambiguous(ambiguous, tbl, fn, hint = hint)
 
   res <- vapply(found, function(h) if (is.null(h)) NA_integer_ else h, 1L)
   out <- res[match(key, key[first])]
@@ -404,7 +404,7 @@ id_values <- function(x) {
   out
 }
 
-abort_ambiguous <- function(ambiguous, tbl, fn) {
+abort_ambiguous <- function(ambiguous, tbl, fn, hint = NULL) {
   # braces in names must not be read as glue
   esc <- function(s) gsub("}", "}}", gsub("{", "{{", s, fixed = TRUE), fixed = TRUE)
   # "PC: Communist Party of Chile (Partido Comunista de Chile), CHL, Party Facts ID 162"
@@ -439,7 +439,10 @@ abort_ambiguous <- function(ambiguous, tbl, fn) {
     lines <- c(stats::setNames(esc(top), ""), lines)
   }
   same <- all(vapply(ambiguous, function(a) length(unique(tbl$country[a$rows])) == 1, NA))
-  hint <- if (same) {
+  # a caller can give its own hint, as a function of `same`
+  hint <- if (is.function(hint)) {
+    hint(same)
+  } else if (same) {
     "Use IDs with `by = \"partyfacts\"`."
   } else {
     "Pass `country =`, or use IDs with `by = \"partyfacts\"`."

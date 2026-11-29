@@ -48,13 +48,17 @@ is in \code{inst/extdata/family_evidence.csv}, which has the same columns as
 \code{read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))}.}
 \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
 10 (right); missing where ParlGov has none, which includes every party
-in the 27 countries ParlGov does not cover. Used only to order parties
-within a country; parties without a score come last. Many parties
-share their family's most common score (for example 57 parties at 6.0,
-the Liberal value, and 51 at 8.7, the Right-wing value), which suggests
-ParlGov filled in parties without expert data with a family value.
-Treat the scores as rough, good for ordering parties, not for measuring
-distances between them.}
+in the 27 countries ParlGov does not cover. One long-run average per
+party, not a score for an election year, and comparable only within a
+country. Used to order parties within a country (parties without a
+score come last), and by \code{\link[=coalition_options]{coalition_options()}} for neighbors and
+\code{range}. ParlGov gives parties without expert-survey data their
+family's value: 186 parties carry such a value (for example 47 at
+6.0, the Liberal value, and 41 at 8.7, the Right-wing value, among
+them both Reform UK and the AfD); 22 more have no expert data and no
+score. Treat the scores as rough: for such
+parties, an order or a distance says more about the family than the
+party.}
 \item{year_first, year_last}{Integer. The years the party was active:
 from Party Facts' core table, corrected by hand where another source
 shows otherwise (see \code{notes}). \code{year_last} is missing for a party that
@@ -175,7 +179,8 @@ Conservative though it belongs to ALDE; Katter's Australian Party is coded
 Social democracy. The 27 hand-coded countries use stated rules instead
 (see the \code{family} item). A chart of families across countries therefore
 mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
-expert-survey input, so their \code{left_right} sits at the family mean.
+expert-survey input, so 186 of them sit at the family value and 22 have
+no score.
 
 An empty value (\code{NA}) means missing. Names are in Latin letters, because
 Party Facts romanizes names written in other scripts (Greek, Hebrew,

@@ -14,10 +14,16 @@ reference:
     desc: "Color scales for ggplot2."
     contents:
       - starts_with("scale_")
+      - party_margin
   - title: "Seat charts"
     contents:
       - geom_parliament
+      - geom_seatbar
       - parliament_layout
+  - title: "Coalitions"
+    desc: "Coalitions that could form a majority, ready for seat bars."
+    contents:
+      - coalition_options
   - title: "Figures"
     desc: "Theme, saving, readability checks and citation text."
     contents:
@@ -32,6 +38,7 @@ reference:
       - ep_group_colors
       - journal_specs
       - elections_example
+      - districts_example
 
 articles:
   - title: "Guides"
@@ -46,3 +53,4 @@ articles:
     contents:
       - articles/color-gallery
       - articles/recipes
+      - articles/margin-maps

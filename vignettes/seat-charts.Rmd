@@ -14,7 +14,9 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
 
 A seat chart draws one dot for each seat of a parliament, on rows of a half
 circle. `geom_parliament()` makes it. This guide draws the House of Commons
-after the 2024 election, and then Germany next to it.
+after the 2024 election, and then Germany next to it. Later sections draw a
+small council as a grid, parliaments as bars, and the coalitions that could
+form a majority.
 
 ## A first chart
 
@@ -114,8 +116,10 @@ ggplot(uk, aes(seats = seats, fill = party)) +
 ```
 
 Two thirds of `r sum(uk$seats)` is `r ceiling(sum(uk$seats) * 2 / 3)` seats
-(a share is rounded up to whole seats), so Labour alone falls short. With
-facets, each panel gets its own line and label.
+(a share is rounded up to whole seats), so Labour alone falls short. The label
+says "Threshold", not "Majority", so the line is not read as a simple
+majority: only `majority = TRUE` is labeled "Majority". With facets, each
+panel gets its own line and label.
 
 ## Two countries
 
@@ -146,6 +150,137 @@ its half circle, where unscored parties go. Both countries share one legend, so
 the chart needs a color for each party of both. Lab and SPD are both red, but
 each sits in its own panel.
 
+## A grid for a small body
+
+A half circle suits a big chamber. In a small body, such as a committee or a
+council of less than about 100 seats, readers want to count the seats, and
+squares in a grid are easier to count. `type = "grid"` draws them. Here is a
+made-up council of 51 seats.
+
+```{r grid, fig.height = 3.5, fig.alt = "A grid of 51 squares in 6 rows, filled column by column with GP, LD, Lab, Con and Reform seats from left to right. A dashed line steps through Labour's columns after seat 26, labeled 'Majority: 26 of 51'."}
+council <- data.frame(party = c("Lab", "Con", "LD", "GP", "Reform"),
+                      seats = c(20, 14, 11, 4, 2))
+council$party <- party_factor(council$party, country = "GBR")
+
+ggplot(council, aes(seats = seats, fill = party)) +
+  geom_parliament(type = "grid", majority = TRUE) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  seat_theme
+```
+
+```{r grid-numbers, include = FALSE}
+# the parties, from the left, whose seats reach the majority
+need <- floor(sum(council$seats) / 2) + 1
+seated <- council[order(council$party), ]
+reach <- as.character(seated$party[seq_len(which(cumsum(seated$seats) >= need)[1])])
+reach <- paste(paste(reach[-length(reach)], collapse = ", "), "and", reach[length(reach)])
+```
+
+The grid has `r ceiling(sqrt(sum(council$seats) / 2))` rows. Seats fill it
+column by column from the left, each column from the top down, so a party
+fills whole columns and then part of one. The parties sit in the same
+left-right order as on the arc. A majority is `r need` of
+`r sum(council$seats)` seats, and the dashed line steps between the seat that
+reaches it and the next one. No party has a majority alone. Counted from the
+left, the seats of `r reach` reach it.
+
+## One bar per parliament
+
+A seat bar stacks the seats of each party in one bar, from left to right in
+the order of the parties. Bars side by side share one axis, so they compare
+parliaments better than two half circles do. `geom_seatbar()` draws them; map
+`y` to the parliament. Here are the two elections of `both`, from above.
+
+```{r seatbar, fig.height = 4.5, fig.alt = "Two stacked bars of seat shares, the United Kingdom above Germany, each running from 0 to 100 percent in party colors. A dashed tick near 50 percent crosses both bars, and each bar has its own label: 'Majority: 326 of 650' and 'Majority: 316 of 630'."}
+both$total <- ave(both$seats, both$country, FUN = sum)
+
+ggplot(both, aes(seats = seats, fill = party, y = country, total = total)) +
+  geom_seatbar(majority = TRUE, share = TRUE) +
+  scale_y_discrete(labels = c(GBR = "United Kingdom", DEU = "Germany")) +
+  # the labels need room past 100; keep the ticks at 0-100
+  scale_x_continuous(breaks = seq(0, 100, by = 25)) +
+  scale_fill_party(country = c("GBR", "DEU"), name = "Party", check = FALSE) +
+  labs(x = "Share of seats (%)", y = NULL) +
+  theme_polsci() +
+  theme(legend.position = "bottom")
+```
+
+`share = TRUE` draws each bar as a percent of its chamber, so the
+`r sum(uk$seats)` seats of the Commons and the
+`r sum(both$seats[both$country == "DEU"])` of the Bundestag both run to 100.
+`total` gives each bar the size of its chamber. Here each bar is a whole
+chamber, so `ave()` adds up the seats of each country.
+
+The chambers differ in size, so each bar has its own majority and gets its
+own label at its right end: `r floor(sum(uk$seats) / 2) + 1` of
+`r sum(uk$seats)` for the Commons, and
+`r floor(sum(both$seats[both$country == "DEU"]) / 2) + 1` of
+`r sum(both$seats[both$country == "DEU"])` for the Bundestag. On the share
+axis both majorities sit just above 50%.
+
+## Coalition options
+
+Which parties could form a majority together? `coalition_options()` lists the
+coalitions that coalition theory picks out, one row per coalition and party,
+ready for seat bars. Take Germany in 2025. The CDU and the CSU sit together in
+the Bundestag, so `blocs` makes them one member, the CDU/CSU. The other parties
+ruled out governing with the AfD, a cordon sanitaire, so `exclude` leaves it
+out. Its seats still count in the chamber.
+
+```{r coalitions}
+de <- subset(elections_example, country == "DEU")
+co <- coalition_options(de, party, seats, country = "DEU", exclude = "AfD",
+                        blocs = list("CDU/CSU" = c("CDU", "CSU")))
+unique(co[, c("label", "total_seats", "need")])
+```
+
+The default type is `"minimal"`: minimal winning coalitions, in which every
+member is needed. If any one party leaves, the coalition loses its majority.
+There are `r length(unique(co$label))`:
+`r paste(unique(co$label), collapse = " and ")`.
+
+`type = "connected"` asks for something else: the members must be
+neighbors on the left-right line, with no party skipped between them, and
+losing either end party loses the majority. A party in the middle need not
+be needed.
+
+```{r connected, message = TRUE}
+cn <- coalition_options(de, party, seats, country = "DEU", exclude = "AfD",
+                        blocs = list("CDU/CSU" = c("CDU", "CSU")),
+                        type = "connected")
+unique(cn$label)
+```
+
+Linke + B90/Gr + CDU/CSU skips the SPD, which sits between the Greens and the
+CDU/CSU, so only `r paste(unique(cn$label), collapse = " and ")` is left. The
+message names the SSW. It has `r de$seats[de$party == "SSW"]` seat and no
+left-right score, so it cannot be put on the line and is left out of connected
+coalitions. Its seat still counts in the chamber. To place it, give the order
+of the parties yourself with `order =`.
+
+The result plots with `geom_seatbar()`, one bar per coalition:
+
+```{r coalition-bars, fig.height = 2.8, fig.alt = "Two stacked seat bars for German coalitions: Linke + B90/Gr + CDU/CSU with 357 seats on top, SPD + CDU/CSU with 328 seats below. A dashed tick at 316 seats crosses both bars, labeled 'Majority: 316 of 630'."}
+ggplot(co, aes(seats = seats, fill = party, y = coalition,
+               total = chamber_seats)) +
+  geom_seatbar(majority = TRUE) +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
+  # two rows of keys, so the legend fits a narrow column
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(x = "Seats", y = NULL) +
+  theme_polsci()
+```
+
+`total = chamber_seats` sets the majority to more than half of all
+`r co$chamber_seats[1]` seats, the AfD's too, not half of the bar. The
+largest coalition is on top. The CDU and the CSU keep their own colors.
+
+These are the sets that coalition theory picks out, not a forecast of the
+next government. Minority governments and oversized coalitions are common,
+investiture and confidence rules differ from country to country, and the
+left-right line uses one score, ParlGov's, while parties compete on more than
+one dimension.
+
 ## When not to use a seat chart
 
 A seat chart shows the make-up of one parliament: who holds the most seats,
@@ -159,7 +294,8 @@ compare party by party.
 - To compare two parliaments, put both on one axis: for each party, one dot
   per parliament, or one dot for the change.
 - For a small body, such as a committee or a council of less than about 100
-  seats, a waffle chart (one square per seat in a grid) is easier to count.
+  seats, use the grid of [A grid for a small body](#a-grid-for-a-small-body):
+  squares are easier to count.
 
 Here is the House of Commons as a dot chart of seat shares, in the same
 party colors:
