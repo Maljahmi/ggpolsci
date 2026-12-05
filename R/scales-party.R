@@ -77,25 +77,46 @@
 #'   `unknown` for the color of `NA`.
 #' @param country Optional ISO 3166 alpha-3 country codes (for example
 #'   `"GBR"`). One or more codes limit the search to those countries for every
-#'   party in the plot.
+#'   party in the plot: in a scale, a vector of codes is a set of countries
+#'   (unlike in [party_lookup()], where a vector with one code per value
+#'   applies each code to its own value).
 #' @param by What the plotted values hold: `"auto"`, `"partyfacts"`,
 #'   `"parlgov"`, `"manifesto"` or `"name"`. With `"auto"`, text (including
 #'   factors and digit strings such as `"9001"`) is read as names. For IDs,
 #'   say so with `by`.
 #' @param order `"data"` keeps the order of the data (the factor levels, or
-#'   sorted values for text). `"left_right"` sorts the legend by the
+#'   sorted values for text; seat charts keep text in data order). `"left_right"` sorts the legend by the
 #'   `left_right` score from lowest to highest, with parties that have no
-#'   score last in alphabetical order. It does not change the order of
-#'   stacked bars (or, later, seats); for that, make the party column with
+#'   score last in alphabetical order. A party whose score is its family's
+#'   value, not an expert score, gets a message once per session for each set of parties (see
+#'   `left_right_source` in [party_table]). It does not change the order of
+#'   stacked bars or the seats of [geom_parliament()]; for that, make the party column with
 #'   [party_factor()]. Ignored if you pass `limits`.
 #' @param tint A number from 0 to 1 that mixes the party colors with white: 0
 #'   leaves them unchanged and 1 gives white. The `unknown` color is not
 #'   tinted.
 #' @param unknown The color for `NA` and for values that match no party.
+#' @param extra Colors for parties that are not in the party table: a named
+#'   character vector such as `c("My party" = "#336699")`. The names are matched
+#'   like the plotted values (see [party_colors()]). They are used only for
+#'   values with no match in the table, they count as found (not in the
+#'   not-found message), the readability check covers them, and
+#'   [cite_party_colors()] counts them as user-supplied. A name that matches
+#'   a party of the table (within `country`) is an error of class
+#'   `ggpolsci_error_extra_conflict`; a color that R cannot read is an error of
+#'   class `ggpolsci_error_extra_color`. `tint` and `role` apply to them too.
+#' @param role Only in `scale_color_party()` and `scale_colour_party()`: what
+#'   the colors are for. `"fill"` (the default) leaves them as they are.
+#'   `"line"` and `"text"` darken a color that is too pale against `bg` until
+#'   its contrast reaches 3 to 1 (lines) or 4.5 to 1 (text), in OKLCH at the
+#'   same hue (see [party_colors()]). Yellows turn olive. The `unknown` color
+#'   is darkened too.
+#' @param bg The background color for `role`, such as `"white"`.
 #' @param check `TRUE` to check that the colors can be told apart, or `FALSE`
 #'   for no check. The default is `getOption("ggpolsci.check", TRUE)`. See the
 #'   section on the readability check.
 #' @return A ggplot2 discrete scale.
+#' @family party tools
 #' @seealso [party_colors()] for the colors as a vector, [party_lookup()] for
 #'   the matching rules, [party_factor()] for a party column ordered from left
 #'   to right.
@@ -103,7 +124,7 @@
 #'   A physiologically-based model for simulation of color vision deficiency.
 #'   *IEEE Transactions on Visualization and Computer Graphics* 15(6),
 #'   1291-1298.
-#' @examplesIf exists("party_table")
+#' @examples
 #' library(ggplot2)
 #' # United Kingdom, 2024 general election (vote share, percent)
 #' uk <- data.frame(party = c("Lab", "Con", "LD", "GP", "SNP"),
@@ -135,12 +156,13 @@
 #' @export
 scale_color_party <- function(..., country = NULL, by = "auto",
                               order = c("data", "left_right"), tint = 0,
-                              unknown = "grey60",
+                              unknown = "grey60", extra = NULL,
+                              role = c("fill", "line", "text"), bg = "white",
                               check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   party_scale("colour", "scale_color_party", call, ..., country = country,
               by = by, order = order, tint = tint, unknown = unknown,
-              check = check)
+              check = check, extra = extra, role = role, bg = bg)
 }
 
 #' @rdname scale_color_party
@@ -151,18 +173,18 @@ scale_colour_party <- scale_color_party
 #' @export
 scale_fill_party <- function(..., country = NULL, by = "auto",
                              order = c("data", "left_right"), tint = 0,
-                             unknown = "grey60",
+                             unknown = "grey60", extra = NULL,
                              check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   party_scale("fill", "scale_fill_party", call, ..., country = country,
               by = by, order = order, tint = tint, unknown = unknown,
-              check = check)
+              check = check, extra = extra)
 }
 
 # Shared body of the party scales. The first three arguments start with a dot
 # so that nothing in `...` can clash with them.
 party_scale <- function(.aesthetics, .fn, .call, ..., country, by, order, tint,
-                        unknown, check) {
+                        unknown, check, extra = NULL, role = "fill", bg = "white") {
   fn <- .fn
   by <- check_by(by, fn)
   order <- check_order(order, fn)
@@ -176,13 +198,19 @@ party_scale <- function(.aesthetics, .fn, .call, ..., country, by, order, tint,
   country <- front$country
   args <- front$args
   aesthetics <- front$aesthetics
+  extra <- check_extra(extra, fn)
+  role <- check_role(role, fn)
+  bg <- check_bg(bg, fn)
+  check_extra_conflict(extra, country, by, fn)
+  if (role != "fill") unknown <- role_colors(unknown_hex(unknown), role, bg)
 
   lookup <- function(values) {
     idx <- match_parties(values, country = country, by = by, fn = fn)
     col <- pc_table()$color[idx]
+    col <- fill_extra(col, values, extra, by)
     known <- !is.na(col)
     if (any(known) && tint != 0) col[known] <- tint_color(col[known], tint)
-    col
+    role_colors(col, role, bg)
   }
   if (order == "left_right" && is.null(args$limits)) {
     args$limits <- function(x) {
@@ -193,8 +221,11 @@ party_scale <- function(.aesthetics, .fn, .call, ..., country, by, order, tint,
   rlang::exec(lookup_scale, aesthetics, !!!args, lookup = lookup,
               unknown = unknown, check = check, fn_name = fn, kind = "party",
               country = country, by = by, noun = c("party", "parties"),
-              .call = .call)
+              extra = extra, .call = .call)
 }
+
+# `unknown` as #RRGGBB (it was checked as a color already)
+unknown_hex <- function(unknown) as_hex_or_na(unknown)
 
 # Front end shared by the party, family and EP group scales: checks `unknown`
 # and `check`, cleans `country` (party scales only), refuses `na.value` and
@@ -236,14 +267,14 @@ scale_front <- function(args, .aesthetics, fn, unknown, check, country = NULL,
 #' @param hint Closing sentence of the not-found message, or `NULL` for the
 #'   default of the party scales.
 #' @param .call The user's call, shown in ggplot2's own errors.
-#' @param scale_class The ggproto class of the scale: `ScaleLookup` or a
+#' @param scale_class The ggproto class of the scale: `ScaleGgpolsciLookup` or a
 #'   subclass of it. Named so that nothing in `...` can clash with it.
 #' @noRd
 lookup_scale <- function(.aesthetics, ..., lookup, unknown, check, fn_name,
                          kind, country = NULL, by = "auto",
                          noun = c("party", "parties"), hint = NULL,
-                         .call = rlang::caller_call(),
-                         scale_class = ScaleLookup) {
+                         extra = NULL, .call = rlang::caller_call(),
+                         scale_class = ScaleGgpolsciLookup) {
   scale <- ggplot2::discrete_scale(
     .aesthetics, palette = function(n) rep(unknown, n), na.value = unknown,
     ..., call = .call, super = scale_class
@@ -257,13 +288,14 @@ lookup_scale <- function(.aesthetics, ..., lookup, unknown, check, fn_name,
   scale$by <- by
   scale$noun <- noun
   scale$hint <- hint
+  scale$extra <- extra
   scale
 }
 
 # ggplot2 clones a scale for every build. `clone()` resets `done`, so the
 # messages come once per build, however the clone was made.
-ScaleLookup <- ggplot2::ggproto(
-  "ScaleLookup", ggplot2::ScaleDiscrete,
+ScaleGgpolsciLookup <- ggplot2::ggproto(
+  "ScaleGgpolsciLookup", ggplot2::ScaleDiscrete,
   lookup = NULL,
   unknown = "grey60",
   check = TRUE,
@@ -273,6 +305,7 @@ ScaleLookup <- ggplot2::ggproto(
   by = "auto",
   noun = c("party", "parties"),
   hint = NULL,
+  extra = NULL,
   done = FALSE,
 
   clone = function(self) {
@@ -339,9 +372,24 @@ inform_problems <- function(labels, cols, fn, unknown = NULL) {
   msg <- paste0(fn, "(): some colors may be hard to tell apart: ",
                 paste(text, collapse = "; "), ". Add direct labels, set colors by ",
                 "hand with a manual scale, or use `check = FALSE`.")
-  # once per session for each distinct message
-  inform_once(msg, class = "ggpolsci_readability")
+  # once per session for each distinct set of problems, whichever function
+  # gave the message
+  inform_once(msg, class = "ggpolsci_readability", key = readability_key(probs))
   invisible(NULL)
+}
+
+# The content of a readability message: its problems as sorted pairs of
+# (type, vision, the two color labels in sorted order). The text of the
+# message names the function, so the text is not used to tell messages apart.
+readability_key <- function(probs) {
+  a <- as.character(probs$a)
+  b <- as.character(probs$b)
+  b[is.na(b)] <- ""
+  lo <- ifelse(a <= b | !nzchar(b), a, b)
+  hi <- ifelse(a <= b | !nzchar(b), b, a)
+  vision <- as.character(probs$vision)
+  vision[is.na(vision)] <- ""
+  sort(paste(probs$type, vision, lo, hi, sep = " | "), method = "radix")
 }
 
 # " (P pairs, Q pale colors)" when pale colors are among the hidden problems

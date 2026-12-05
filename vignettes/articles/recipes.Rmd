@@ -651,7 +651,7 @@ Use `geom_parliament()` to draw one dot for each seat of a parliament. The
 [seat charts guide](seat-charts.html) covers the options.
 
 ```{r seats, fig.alt = "Seat chart of the House of Commons after the 2024 election, from left to right. Labour holds most seats, Conservatives are on the right, and independents and others are gray."}
-uk <- subset(elections_example, country == "GBR")
+uk <- subset(elections_example, country == "GBR" & seats > 0)
 uk$party <- party_factor(uk$party, country = "GBR")
 
 ggplot(uk, aes(seats = seats, fill = party)) +
@@ -675,7 +675,7 @@ Use bars of vote share when you want to compare parties in one election.
 `label_party()` swaps the short names for the English names.
 
 ```{r results, fig.alt = "Horizontal bar chart of vote shares in Germany in 2025, each bar in its party's color, from the CDU and the AfD down to the SSW."}
-de <- subset(elections_example, country == "DEU")
+de <- subset(elections_example, country == "DEU" & seats > 0)
 de$party <- reorder(de$party, de$vote_share)
 
 ggplot(de, aes(vote_share, party, fill = party)) +
@@ -689,7 +689,7 @@ ggplot(de, aes(vote_share, party, fill = party)) +
 
 Here the scale looks for the parties in Germany only, so a short name that two
 countries share cannot be mixed up. The shares are second votes, the votes for
-party lists. `elections_example` holds only the parties that won seats, so the
+party lists. The chart keeps the parties of `elections_example` that won seats, so the
 bars do not add up to 100 percent. The readability check is off with
 `check = FALSE` because the bars are labeled with party names, so color is not
 the only cue. With the check on, the scale says that the Greens and the SPD look
@@ -703,7 +703,7 @@ within one country. Each party is put in one of ParlGov's families, and each
 family has one color.
 
 ```{r families, fig.alt = "Bar charts of seat shares by party family, one panel for Germany and one for the United Kingdom, with families on the vertical axis. Social democracy has most UK seats; German seats are split among Christian democracy, right-wing, social democracy, green and left families."}
-e <- elections_example
+e <- subset(elections_example, seats > 0)
 e$family <- party_lookup(e$partyfacts_id)$family
 
 fam <- aggregate(seats ~ country + family, data = e, FUN = sum)

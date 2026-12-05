@@ -4,27 +4,55 @@
 \alias{theme_polsci}
 \title{A plain figure theme for political science}
 \usage{
-theme_polsci(base_size = 9, base_family = "")
+theme_polsci(
+  base_size = 9,
+  base_family = "",
+  header_family = NULL,
+  base_line_size = base_size/22,
+  base_rect_size = base_size/22,
+  ink = "black",
+  paper = "white",
+  accent = "#3366FF"
+)
 }
 \arguments{
 \item{base_size}{Base font size in points.}
 
 \item{base_family}{Base font family. The default uses the device's font.}
+
+\item{header_family}{Font family of the titles and headers. \code{NULL} (the
+default) uses \code{base_family}.}
+
+\item{base_line_size, base_rect_size}{Base sizes of line and rectangle
+elements, as in \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}.}
+
+\item{ink, paper}{The foreground and background colors (black and white by
+default), passed on to \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}.}
+
+\item{accent}{The accent color of geoms that use one, such as the line of
+\code{\link[ggplot2:geom_smooth]{ggplot2::geom_smooth()}}.}
 }
 \value{
 A ggplot2 theme.
 }
 \description{
 A light theme built on \code{\link[ggplot2:theme_minimal]{ggplot2::theme_minimal()}}. It has a pale major
-grid, no minor grid, black axis text, a bold title and a gray caption, both
-aligned to the left edge of the plot, a legend at the bottom and bold
-facet labels. The theme itself uses only black and grays, so its text,
-grid and axes print well in black and white. That says nothing about the
-colors of the data: two party colors can print as the same gray. See
-\code{\link[=check_colorblind]{check_colorblind()}} for a grayscale preview, and the grayscale check of
-\code{\link[=save_figure]{save_figure()}}.
+grid, no minor grid, axis text in the ink color, a bold title and a gray
+caption, both aligned to the left edge of the plot, a legend at the bottom
+and bold facet labels. With the default ink and paper the theme itself
+uses only black and grays, so its text, grid and axes print well in black
+and white. That says nothing about the colors of the data: two party
+colors can print as the same gray. See \code{\link[=check_colorblind]{check_colorblind()}} for a
+grayscale preview, and the grayscale check of \code{\link[=save_figure]{save_figure()}}.
 }
 \details{
+The grays of the grid, the axis ticks and the caption are mixes of \code{ink}
+and \code{paper}, so the theme also works on a tinted or dark paper, for example
+\code{theme_polsci(paper = "#FAF7F2")} or
+\code{theme_polsci(ink = "grey90", paper = "grey10")}. The seat charts of
+\code{\link[=geom_parliament]{geom_parliament()}} and \code{\link[=geom_seatbar]{geom_seatbar()}} take their outline, majority line
+and label colors from the same \code{ink} and \code{paper}.
+
 With many parties the bottom legend can run past the figure edge. Use
 \code{+ ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))} or
 \code{+ ggplot2::theme(legend.position = "right")}. AJPS wants the legend below
@@ -39,4 +67,9 @@ ggplot(mtcars, aes(wt, mpg)) +
   geom_point() +
   labs(title = "Fuel economy falls with weight", caption = "Source: mtcars") +
   theme_polsci()
+
+# a dark version
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point() +
+  theme_polsci(ink = "grey90", paper = "grey10")
 }

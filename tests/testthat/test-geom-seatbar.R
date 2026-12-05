@@ -64,12 +64,12 @@ test_that("a need above the total is an error", {
   expect_error(ggplot2::layer_data(sb(small, majority = 400)), "400 seats, more than the 330 seats in a bar")
 })
 test_that("Threshold is the label word for any majority but TRUE", {
-  expect_equal(majority_label(316, 630, TRUE), "Majority: 316 of 630")
-  expect_equal(majority_label(315, 630, 0.5), "Threshold: 315 of 630")
-  expect_equal(majority_label(1, 5, 1), "Threshold: 1 of 5")
+  expect_equal(majority_text(316, 630, TRUE), "Majority: 316 of 630")
+  expect_equal(majority_text(315, 630, 0.5), "Threshold: 315 of 630")
+  expect_equal(majority_text(1, 5, 1), "Threshold: 1 of 5")
   ld <- ggplot2::layer_data(sb(de, majority = 0.3))
   expect_equal(unique(ld$need), 189)
-  expect_equal(majority_label(unique(ld$need), unique(ld$total), 0.3), "Threshold: 189 of 630")
+  expect_equal(majority_text(unique(ld$need), unique(ld$total), 0.3), "Threshold: 189 of 630")
 })
 test_that("a party repeated within one bar gives the message with map y advice", {
   co <- data.frame(party = c("A", "A", "B"), seats = c(5, 3, 2))
@@ -106,16 +106,17 @@ test_that("a Date y gets bars sized to the gap between them", {
   expect_gt(min(ld$ymax - ld$ymin), 0.8 * gap)
   expect_gte(max(ld$yend), max(ld$ymax) + 0.7 * gap)       # room for the label, in the same units
 })
-test_that("the tick is two-tone dashes with no wide band", {
+test_that("the tick is the two-tone line of the arc: ink dashes on a paper band", {
   withr::local_pdf(NULL)
   p <- ggplot2::ggplot(de, ggplot2::aes(seats = seats, fill = party, total = chamber)) +
     geom_seatbar(majority = TRUE)
   kids <- ggplot2::layer_grob(p)[[1]]$children
-  segs <- Filter(function(k) inherits(k, "segments"), kids)
-  expect_length(segs, 2)
-  lwd <- vapply(segs, function(k) k$gp$lwd, numeric(1))
-  expect_true(all(lwd <= 1.5))                             # no 3.5 band
-  expect_equal(unname(vapply(segs, function(k) k$gp$col, "")), c("white", "grey20"))
+  line <- Filter(function(k) inherits(k, "ggpolsci_majority_line"), kids)
+  expect_length(line, 1)
+  segs <- line[[1]]$children
+  expect_true(all(vapply(segs, function(k) inherits(k, "segments"), TRUE)))
+  expect_equal(unname(vapply(segs, function(k) k$gp$lwd, numeric(1))), c(3.5, 1.2))
+  expect_equal(unname(vapply(segs, function(k) k$gp$col, "")), c("white", "black"))
   expect_equal(segs[[2]]$gp$lty, 2)
 })
 test_that("total must be whole numbers of 1 or more, and a low total names its bar", {
@@ -130,9 +131,9 @@ test_that("total must be whole numbers of 1 or more, and a low total names its b
                "below the 328 seats of bar 2 (counted from the bottom)", fixed = TRUE)
 })
 test_that("only majority = TRUE is labeled Majority", {
-  expect_equal(majority_label(316, 630, TRUE), "Majority: 316 of 630")
-  expect_equal(majority_label(420, 630, 2 / 3), "Threshold: 420 of 630")
-  expect_equal(majority_label(316, 630, 316), "Threshold: 316 of 630")
+  expect_equal(majority_text(316, 630, TRUE), "Majority: 316 of 630")
+  expect_equal(majority_text(420, 630, 2 / 3), "Threshold: 420 of 630")
+  expect_equal(majority_text(316, 630, 316), "Threshold: 316 of 630")
   withr::local_pdf(NULL)
   g <- ggplot2::layer_grob(sb(de, majority = 2 / 3))[[1]]
   texts <- Filter(function(k) inherits(k, "text"), g$children)

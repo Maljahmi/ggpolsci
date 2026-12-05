@@ -13,10 +13,14 @@ panel_specs <- function(p, majority = TRUE) {
   lapply(split(ld, ld$PANEL, drop = TRUE), majority_spec, majority = majority)
 }
 
-# The children of the drawn majority layer in each panel
+# The parts of the drawn majority line in each panel: the band, the dashes
+# and the label
 majority_children <- function(p) {
   withr::local_pdf(NULL)
-  lapply(ggplot2::layer_grob(p), function(g) g$children[[2]]$children)
+  lapply(ggplot2::layer_grob(p), function(g) {
+    m <- g$children[[2]]$children
+    c(m[[1]]$children, m[-1])
+  })
 }
 
 test_that("the majority is more than half of the seats", {

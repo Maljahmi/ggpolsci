@@ -9,6 +9,7 @@ scale_fill_party_margin(
   country = NULL,
   by = "auto",
   unknown = "grey60",
+  extra = NULL,
   check = getOption("ggpolsci.check", TRUE)
 )
 }
@@ -20,7 +21,9 @@ the legend title. \code{palette} and \code{na.value} are not allowed; the shade 
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
 \code{"GBR"}). One or more codes limit the search to those countries for every
-party in the plot.}
+party in the plot: in a scale, a vector of codes is a set of countries
+(unlike in \code{\link[=party_lookup]{party_lookup()}}, where a vector with one code per value
+applies each code to its own value).}
 
 \item{by}{What the plotted values hold: \code{"auto"}, \code{"partyfacts"},
 \code{"parlgov"}, \code{"manifesto"} or \code{"name"}. With \code{"auto"}, text (including
@@ -34,6 +37,10 @@ lighter than the lightest (#EEEEEE for the default gray and three bins)
 when that is not near white, else one step darker than the darkest, else
 (for black) a gray between them. The legend title names it ("pale gray",
 "dark gray" or "mid gray": no margin).}
+
+\item{extra}{Colors for winners that are not in the party table: a named
+character vector, as in \code{\link[=scale_fill_party]{scale_fill_party()}}. Their shades are made like
+those of a table color.}
 
 \item{check}{\code{TRUE} to check that the colors can be told apart, or \code{FALSE}
 for no check. The default is \code{getOption("ggpolsci.check", TRUE)}. See the
@@ -106,11 +113,9 @@ width, put the legend at the bottom with
 \code{theme(legend.position = "bottom", legend.title.position = "top")}.
 
 In ggplot2 4.0 a layer draws legend keys only for the values in its data,
-so a bin that no district has would get an empty key. Use
-\code{show.legend = TRUE} on the map layer (for example
-\code{geom_sf(show.legend = TRUE)}) so that every row is full. The first time
-in a session that the scale builds a legend, one message (whatever \code{check}
-says) gives this hint.
+so a bin that no district has would get an empty key. The scale's own
+legend draws every key, so every row is full. With your own \verb{guide =} (or
+\code{\link[ggplot2:guides]{ggplot2::guides()}}), ggplot2's own rule applies.
 
 Set the legend title with \verb{name =}. The scale sets its own title, and a
 scale's title beats one given with \code{\link[ggplot2:labs]{ggplot2::labs()}}.
@@ -140,7 +145,6 @@ that suggests grouping the small parties as "Other" before calling
 }
 
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 # A tile map of made-up districts; the parties are in left-right order
 d <- expand.grid(x = 1:5, y = 1:4)
@@ -150,7 +154,7 @@ d$margin <- c(2, 8, 14, 4, 11, 6, 1, 20, 9, 3,
               16, 7, 12, 25, 0.5, 5, 18, 3, 13, 9)
 d$result <- party_margin(d$winner, d$margin)
 ggplot(d, aes(x, y, fill = result)) +
-  geom_tile(colour = "white", show.legend = TRUE) +
+  geom_tile(colour = "white") +
   scale_fill_party_margin(country = "GBR", check = FALSE) +
   coord_equal() +
   theme_void()
@@ -167,13 +171,12 @@ uk$seat <- stats::ave(seq_len(nrow(uk)), uk$region, FUN = seq_along)
 uk$region <- factor(uk$region,
                     levels = rev(sort(unique(uk$region), method = "radix")))
 ggplot(uk, aes(seat, region, fill = party_margin(winner, margin))) +
-  geom_tile(height = 0.8, show.legend = TRUE) +
+  geom_tile(height = 0.8) +
   scale_fill_party_margin(country = "GBR", check = FALSE) +
   labs(x = "Seats", y = NULL) +
   theme_minimal() +
   theme(legend.key.size = unit(9, "pt"), legend.text = element_text(size = 7),
         legend.title = element_text(size = 8), panel.grid = element_blank())
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=party_margin]{party_margin()}} to make the values, \code{\link[=scale_fill_party]{scale_fill_party()}} for

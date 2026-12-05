@@ -108,6 +108,37 @@ validate_party_table <- function(tbl, countries = v1_countries(), draft = FALSE,
   bad_lr <- which(!is.na(lr) & (lr < 0 | lr > 10))
   add(sprintf("%s: left_right %s is outside 0 to 10", label[bad_lr], lr[bad_lr]))
 
+  # the fields added by the freeze (checked only when the table has them)
+  if ("left_right_source" %in% names(tbl)) {
+    src <- tbl$left_right_source
+    ns <- tbl$left_right_n_surveys
+    bad_s <- which(!is.na(src) & !src %in% c("parlgov_expert", "parlgov_family", "family_by_hand"))
+    add(sprintf("%s: left_right_source '%s' is not parlgov_expert, parlgov_family or family_by_hand",
+                label[bad_s], src[bad_s]))
+    no_src <- which(!is.na(lr) & is.na(src))
+    add(sprintf("%s: has a left_right score but no left_right_source", label[no_src]))
+    no_lr <- which(is.na(lr) & !is.na(src))
+    add(sprintf("%s: has a left_right_source but no left_right score", label[no_lr]))
+    bad_n <- which(!is.na(ns) & (ns < 0 | ns > 5 | ns != round(ns)))
+    add(sprintf("%s: left_right_n_surveys %s is not a whole number from 0 to 5", label[bad_n],
+                ns[bad_n]))
+    ex0 <- which(src %in% "parlgov_expert" & (is.na(ns) | ns < 1))
+    add(sprintf("%s: parlgov_expert needs left_right_n_surveys of 1 or more", label[ex0]))
+    fam0 <- which(src %in% "parlgov_family" & !(ns %in% 0))
+    add(sprintf("%s: parlgov_family needs left_right_n_surveys of 0", label[fam0]))
+  }
+  for (v in intersect(c("ches_id", "vparty_id"), names(tbl))) {
+    id <- suppressWarnings(as.numeric(tbl[[v]]))
+    bad <- which(!is.na(id) & (id <= 0 | id != round(id)))
+    add(sprintf("%s: %s %s is not a whole number above 0", label[bad], v, id[bad]))
+  }
+  if ("name_common" %in% names(tbl)) {
+    nc <- which(!is.na(tbl$name_common) & !tbl$country %in% c("GBR", "DEU"))
+    add(sprintf("%s: name_common is only set for GBR and DEU", label[nc]))
+    nb <- which(!is.na(tbl$name_common) & blank(tbl$name_common))
+    add(sprintf("%s: name_common is empty text; use NA", label[nb]))
+  }
+
   outside <- which(!blank(tbl$country) & !tbl$country %in% countries)
   add(sprintf("%s: country %s is not in the list of countries", label[outside],
               tbl$country[outside]))

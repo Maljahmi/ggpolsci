@@ -34,19 +34,25 @@ allowed.}
 \code{file}, invisibly.
 }
 \description{
-Saves a plot with the width, resolution and file type a journal asks for.
-Without \code{journal}, \code{"single"} is 3.5 inches wide, \code{"double"} is 7 inches,
-and raster files get 300 dpi. With \code{journal}, the rules come from
-\code{\link{journal_specs}}, and the function says where each rule it used comes from
-and which values are package defaults. The file type comes from the
+Saves a plot at the package's default size (\code{"single"} is 3.5 inches wide,
+\code{"double"} is 7 inches) and, for raster files, 300 dpi. With \code{journal}, it
+also applies the journal's file type and dpi rules from \code{\link{journal_specs}}
+(the table holds no width rules yet, so the default widths are used), and
+the function says where each rule it used comes from and which values are
+package defaults. The file type comes from the
 extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
 files use R's Cairo TIFF device where R has Cairo (standard R builds do)
 and are compressed with LZW.
 }
 \details{
-With a journal, only width, minimum resolution and preferred file types are
-applied. Font and color advice in \code{journal_specs} is not applied; the
-function tells you when a journal has some. For journals that ask for
+The message about a journal's rules comes once per journal in a session, so
+a later save to the same journal with another width or file type does not
+repeat the sources or the package defaults it used.
+
+With a journal, only the minimum resolution and the preferred file types are
+applied (and a width, if the journal's rows give one). Font and color advice
+in \code{journal_specs} is not applied; the function tells you when a journal has
+some. For journals that ask for
 figures that read in grayscale, the colors are checked; see the section on
 the grayscale check.
 }

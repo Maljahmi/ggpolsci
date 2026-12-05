@@ -24,7 +24,7 @@ We start with the seats of the German parties in 2025.
 library(ggpolsci)
 library(ggplot2)
 
-de <- subset(elections_example, country == "DEU")
+de <- subset(elections_example, country == "DEU" & seats > 0)
 de$party <- reorder(de$party, de$seats)
 
 p <- ggplot(de, aes(seats, party, fill = party)) +

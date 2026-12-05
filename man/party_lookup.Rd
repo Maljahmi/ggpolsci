@@ -10,8 +10,16 @@ party_lookup(x, country = NULL, by = "auto")
 \item{x}{Party names or IDs. A vector of text, a factor or numbers.}
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
-\code{"GBR"}). One or more codes limit the search to those countries for every
-value in \code{x}.}
+\code{"GBR"}) that limit the search. One code applies to every value of \code{x}.
+A vector with one code per value applies each code to its own value (\code{NA}
+searches all countries), so a bare data frame column and \code{df$col} behave
+the same. To search a set of countries, give a \code{list()}: a list of length
+1 holds one set for every value, and a list with one entry per value
+holds one set per value, such as \code{list("GBR", c("DEU", "AUT"))}. Any other
+length is an error of class \code{ggpolsci_error_country_length}. The party
+scales (\code{\link[=scale_fill_party]{scale_fill_party()}} and \code{\link[=scale_color_party]{scale_color_party()}}) and the labeller of
+\code{\link[=label_party]{label_party()}} work
+differently: there a vector of codes is a set for the whole plot.}
 
 \item{by}{What \code{x} holds: \code{"auto"}, \code{"partyfacts"}, \code{"parlgov"},
 \code{"manifesto"} or \code{"name"}.}
@@ -55,10 +63,8 @@ set \code{options(rlib_message_verbosity = "verbose")}, which shows each
 message every time.
 }
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 party_lookup(c("Lab", "Con"), country = "GBR")
 party_lookup(c("CDU", "SPD"), country = "DEU")$name_english
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=party_colors]{party_colors()}}, \code{\link[=add_party_colors]{add_party_colors()}}, \code{\link[=party_factor]{party_factor()}}

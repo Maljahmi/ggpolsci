@@ -34,9 +34,9 @@
 <rect x='105.92' y='220.62' width='212.40' height='259.68' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #F8766D;' />
 <rect x='318.32' y='220.62' width='290.28' height='259.68' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #00BA38;' />
 <rect x='608.61' y='220.62' width='77.88' height='259.68' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #619CFF;' />
-<line x1='664.36' y1='509.15' x2='664.36' y2='191.76' style='stroke-width: 0.90; stroke: #FFFFFF;' />
-<line x1='664.36' y1='509.15' x2='664.36' y2='191.76' style='stroke-width: 0.90; stroke: #333333; stroke-dasharray: 4.80,4.80;' />
-<text x='660.38' y='190.77' text-anchor='end' style='font-size: 7.20px; fill: #333333; font-family: sans;' textLength='63.24px' lengthAdjust='spacingAndGlyphs'>Majority: 316 of 630</text>
+<line x1='664.36' y1='509.15' x2='664.36' y2='191.76' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='664.36' y1='509.15' x2='664.36' y2='191.76' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
+<text x='660.38' y='190.77' text-anchor='end' style='font-size: 7.20px; font-family: sans;' textLength='63.24px' lengthAdjust='spacingAndGlyphs'>Majority: 316 of 630</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='70.61' y='352.93' text-anchor='end' style='font-size: 7.20px; font-family: sans;' textLength='55.83px' lengthAdjust='spacingAndGlyphs'>SPD + CDU/CSU</text>

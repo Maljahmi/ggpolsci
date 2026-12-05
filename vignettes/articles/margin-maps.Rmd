@@ -80,7 +80,7 @@ uk$region <- factor(uk$region,
                     levels = rev(sort(unique(uk$region), method = "radix")))
 
 ggplot(uk, aes(seat, region, fill = result)) +
-  geom_tile(height = 0.8, show.legend = TRUE) +
+  geom_tile(height = 0.8) +
   scale_fill_party_margin(country = "GBR") +
   labs(x = "Seats", y = NULL) +
   theme_minimal() +
@@ -103,8 +103,6 @@ ld <- table(uk$result[uk$winner == "LD"])
   winners times 3 bins, some do, and several pairs look alike with color
   blindness. Shades cannot fix that. Direct labels or fewer parties can, and
   `check = FALSE` turns the message off.
-- The last message is a hint about `show.legend = TRUE` (see "The legend"
-  below). It comes once per session.
 
 ### The legend
 
@@ -124,11 +122,10 @@ their "5 to 10" seats (`r ld[["LD|5 to 10"]]` of them), and their
 `r ld[["LD|10 or more"]]` safe seats are a darker orange-brown. So the full
 party color does not always mean "safe".
 
-In ggplot2 4.0 a layer draws legend keys only for values in its own data. A
-party with no seat in a bin would have an empty key there without
-`show.legend = TRUE` on the layer. Set the title with `name =` in the scale:
-the scale sets its own title, and a scale's title beats one given with
-`labs()`.
+The scale's legend draws every key, also for a bin in which a party won no
+seat (ggplot2 4.0 would otherwise leave that key empty). Set the title with
+`name =` in the scale: the scale sets its own title, and a scale's title beats
+one given with `labs()`.
 
 ### A real map
 
@@ -156,8 +153,7 @@ table(nc$result)
 
 ```{r nc-map, fig.height = 4, eval = has_sf, fig.alt = "A map of North Carolina's 100 counties with made-up results, each county in one of three blue shades for Democratic or three red shades for Republican wins, lighter for closer made-up margins. The legend at the bottom has a row for each party."}
 ggplot(nc) +
-  geom_sf(aes(fill = result), colour = "white", linewidth = 0.2,
-          show.legend = TRUE) +
+  geom_sf(aes(fill = result), colour = "white", linewidth = 0.2) +
   scale_fill_party_margin(country = "USA") +
   theme_void() +
   theme(legend.position = "bottom", legend.title.position = "top")

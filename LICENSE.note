@@ -3,7 +3,7 @@ Licenses of the data in ggpolsci
 
 The package code is under the MIT license (see the file LICENSE).
 
-The package ships six datasets. They are not all under the same license.
+The package ships eleven datasets. They are not all under the same license.
 Each dataset is described in its help page, for example ?party_table.
 
 CC0 1.0 (public domain dedication)
@@ -18,8 +18,18 @@ CC0 1.0 (public domain dedication)
 - ep_group_colors: group colors read from the European Parliament's results
   site (https://results.elections.europa.eu/en/).
 - journal_specs: figure rules read from journals' author guidelines.
+- parlgov_elections: the parliamentary elections of the ParlGov 2024 Release
+  (Döring and Manow 2024, doi:10.7910/DVN/2VZ5ZC; CC0 1.0), with
+  Party Facts IDs. Coverage ends in mid-2023.
+- us_president_2024: the 2024 presidential result by state, from the MIT
+  Election Data and Science Lab, "U.S. President 1976-2020" (version 10, with
+  2024 added; MIT Election Data and Science Lab 2017,
+  doi:10.7910/DVN/42MVDX; CC0 1.0). Electoral votes: National Archives.
+- us_house_2024: the 2024 House result by district, from the MIT Election Data
+  and Science Lab, "U.S. House of Representatives elections 1976-2024" (MIT
+  Election Data and Science Lab 2017, doi:10.7910/DVN/IG0UN2; CC0 1.0).
 
-No attribution is required for these four datasets. Please cite the package
+No attribution is required for these datasets. Please cite the package
 and the data sources (see cite_party_colors() and citation("ggpolsci")).
 
 elections_example (not CC0)
@@ -43,8 +53,25 @@ applies. Credit the sources when you reuse the data.
   licence Germany - attribution - version 2.0 (dl-de/by-2-0). The dataset
   links are in the "source_url" column.
 
-- Changes: only parties that won seats are kept (plus the UK's Independent
-  and Speaker rows), and vote shares were computed from the votes and rounded.
+- Changes: parties with at least 0.1% of the valid votes (and every party that
+  won a seat) are kept, the rest is one "Others" row, and vote shares were
+  computed from the votes and rounded. The previous seats (seats_prev) are
+  from the ParlGov 2024 Release (CC0 1.0, doi:10.7910/DVN/2VZ5ZC).
+
+districts_votes (not CC0)
+-------------------------
+
+The votes of every candidate in each UK constituency at the general election
+of 2024-07-04, from the House of Commons Library's election results
+(https://electionresults.parliament.uk/).
+License: Open Parliament Licence v3.0
+(https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+Attribution statement: Contains Parliamentary information licensed under the
+Open Parliament Licence v3.0.
+
+- Changes: party names were replaced by the codes of elections_example for 16
+  parties, and the shares were computed from the votes and rounded.
+
 
 districts_example (not CC0)
 ---------------------------
@@ -59,3 +86,11 @@ Open Parliament Licence v3.0.
 
 - Changes: only the first two candidates of each seat are kept, and the vote
   shares and margins were computed from the votes and rounded.
+
+chamber_thresholds (public-domain text, MIT with the package)
+-------------------------------------------------------------
+
+The vote thresholds of the US House and Senate. The text of the Constitution
+and of the Standing Rules of the Senate that the table cites is in the public
+domain; the table itself is released with the package under the MIT license
+(see the file LICENSE).

@@ -9,4 +9,6 @@
 ^cran-comments\.md$
 ^.*\.Rproj$
 ^\.Rproj\.user$
-^Rplots\.pdf$
+Rplots\.pdf$
+^README\.Rmd$
+^README\.html$

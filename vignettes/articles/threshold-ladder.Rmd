@@ -1,0 +1,130 @@
+---
+title: "A threshold ladder: how far a party is from each vote that matters"
+description: "A seat bar for the US House and Senate with a line at every threshold of the Constitution and the Senate rules, and the distance of the largest party to each, from chamber_thresholds and threshold_gaps()."
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4, out.width = "100%", message = FALSE)
+library(ggpolsci)
+library(ggplot2)
+```
+
+A majority is not the only number that counts in the US Congress. Cloture needs
+three-fifths of the Senate, and a veto override, a constitutional amendment,
+a conviction and an expulsion need two-thirds. `chamber_thresholds` lists
+each rule with the clause of the Constitution or the Senate rule that sets it,
+and `threshold_gaps()` gives each party's distance to each number.
+
+```{r table}
+chamber_thresholds[, c("chamber", "rule", "seats_at_full_membership", "source")]
+```
+
+## The distance to each number
+
+The seat counts below are an illustration, a 53-47 Senate and a 220-215 House.
+Replace them with the counts of the day. Put a caucus together first, for
+example the independents who sit with a party.
+
+```{r gaps}
+seats <- list(
+  Senate = c(Republican = 53, Democratic = 47),
+  House = c(Republican = 220, Democratic = 215))
+gaps <- do.call(rbind, lapply(names(seats), function(ch) threshold_gaps(seats[[ch]], ch)))
+gaps[gaps$party == "Republican", c("chamber", "rule", "need", "gap", "has")]
+```
+
+A positive `gap` is the number of seats still needed; 0 or less means the
+party has the rule alone.
+
+## The ladder
+
+A seat bar with the largest party first and a line through the seat that
+reaches each number. Rules that need the same number share one line. The labels
+sit above the bar, each at its own height so that close lines (51, 60 and 67 in
+the Senate) do not collide, and the text under each bar says how far each party
+is from each number. The parties are named on the bars, and the lines are
+dashed and labelled with their numbers, so the chart needs no color to be read:
+the party names, the seat counts and the numbers on the lines carry the meaning.
+
+```{r ladder, fig.height = 4.6, fig.alt = "Two seat bars, the Senate above and the House below, each with the Republican seats in red on the left and the Democratic seats in blue on the right, named on the bars. In the Senate, dashed vertical lines mark 51 (majority), 60 (cloture) and 67 (two-thirds), each labelled above the bar at its own height; the red bar passes 51 and stops short of 60. In the House, lines mark 218 (majority) and 290 (two-thirds); the red bar passes 218 and stops short of 290. Text under each bar gives each party's gap to each number."}
+bars <- do.call(rbind, lapply(names(seats), function(ch) {
+  data.frame(chamber = ch, party = names(seats[[ch]]), seats = unname(seats[[ch]]),
+             total = sum(seats[[ch]]))
+}))
+bars$party <- factor(bars$party, levels = c("Republican", "Democratic"))
+bars$chamber <- factor(bars$chamber, levels = c("Senate", "House"))
+# the name and the seats on each bar, centered on the party's block
+bars$start <- ave(bars$seats, bars$chamber, FUN = function(v) cumsum(v) - v)
+bars$mid <- bars$start + bars$seats / 2
+bars$label <- paste(bars$party, bars$seats)
+
+ct <- chamber_thresholds
+ct$kind <- ifelse(ct$fraction == 0.5, "majority",
+                  ifelse(ct$fraction == 0.6, "cloture", "two-thirds"))
+lines_ <- unique(ct[, c("chamber", "seats_at_full_membership", "kind")])
+lines_$chamber <- factor(lines_$chamber, levels = levels(bars$chamber))
+lines_ <- lines_[order(lines_$chamber, lines_$seats_at_full_membership), ]
+lines_$x <- lines_$seats_at_full_membership - 0.5
+# one line of text, "60 cloture", at its own height above the bar
+lines_$label <- paste(lines_$seats_at_full_membership, lines_$kind)
+lines_$y <- 1.55 + 0.32 * (ave(seq_len(nrow(lines_)), lines_$chamber, FUN = seq_along) - 1)
+
+# what each party lacks: "7 short of 60" for each number it does not reach
+gap_text <- function(ch, party) {
+  g <- gaps[gaps$chamber == ch & gaps$party == party, ]
+  g <- g[!duplicated(g$need), ]
+  g <- g[order(g$need), ]
+  has <- g$has
+  parts <- ifelse(has, paste0("has ", g$need), paste0(g$gap, " short of ", g$need))
+  paste0(party, ": ", paste(parts, collapse = "; "))
+}
+ends <- unique(bars[, c("chamber", "total")])
+ends$label <- vapply(seq_len(nrow(ends)), function(i) {
+  ch <- as.character(ends$chamber[i])
+  paste(vapply(names(seats[[ch]]), gap_text, "", ch = ch), collapse = "\n")
+}, "")
+
+lead <- gaps[gaps$party == "Republican" & gaps$chamber == "Senate", ]
+ggplot(bars, aes(seats = seats, fill = party, y = chamber, total = total)) +
+  geom_seatbar(colour = "white", linewidth = 0.5) +
+  # a white line under the dashes, so they show on the dark bars too
+  geom_segment(data = lines_, aes(x = x, xend = x, y = 0.55, yend = y),
+               colour = "white", linewidth = 1.2, inherit.aes = FALSE) +
+  geom_segment(data = lines_, aes(x = x, xend = x, y = 0.55, yend = y),
+               linetype = "dashed", linewidth = 0.4, inherit.aes = FALSE) +
+  geom_text(data = lines_, aes(x = x, y = y, label = label),
+            inherit.aes = FALSE, size = 3, vjust = -0.3) +
+  geom_text(data = bars, aes(x = mid, y = chamber, label = label), colour = "white",
+            fontface = "bold", size = 3, inherit.aes = FALSE) +
+  geom_text(data = ends, aes(x = total, y = 0.5, label = label), hjust = 1, vjust = 1,
+            size = 2.8, lineheight = 1.05, inherit.aes = FALSE) +
+  facet_wrap(~ chamber, ncol = 1, scales = "free") +
+  scale_fill_party(country = "USA", name = NULL, check = FALSE, guide = "none") +
+  scale_y_discrete(expand = expansion(add = c(0.9, 1.5))) +
+  coord_cartesian(clip = "off") +
+  labs(title = "How far the largest party is from each threshold",
+       subtitle = sprintf("Illustrative counts. In the Senate the Republican side has %d over a majority, is %d short of cloture and %d short of two-thirds.",
+                          -lead$gap[1], lead$gap[2], lead$gap[3]),
+       caption = paste0("Rules as of ", format(chamber_thresholds$as_of[1]),
+                        "; thresholds of members present assume full attendance.\n",
+                        "Cloture on nominations and reconciliation bills do not need 60.")) +
+  theme_void(base_size = 10) +
+  theme(strip.text = element_text(face = "bold", hjust = 0),
+        plot.title = element_text(face = "bold"),
+        plot.subtitle = element_text(size = 8, margin = margin(b = 6)),
+        plot.caption = element_text(hjust = 0, size = 7, margin = margin(t = 6)),
+        plot.margin = margin(6, 10, 6, 10))
+```
+
+## Cautions
+
+* The numbers are at full membership. A vacancy or an absence changes a
+  majority, and two-thirds of those present is below 67 or 290 when members
+  stay away; read the `caveat` column.
+* 60 is not universal: cloture on nominations is a simple majority, and
+  reconciliation avoids the filibuster. Precedents can change any of this,
+  which is why the caption names the date.
+* With a 50-50 Senate the Vice President's vote decides, so 50 senators plus
+  the Vice President also carry a vote. The table counts 51 and says so in its
+  caveat; do not call 50 and 51 both "a majority" on one chart.

@@ -1,17 +1,23 @@
 #' Save a figure at journal size
 #'
-#' Saves a plot with the width, resolution and file type a journal asks for.
-#' Without `journal`, `"single"` is 3.5 inches wide, `"double"` is 7 inches,
-#' and raster files get 300 dpi. With `journal`, the rules come from
-#' [`journal_specs`], and the function says where each rule it used comes from
-#' and which values are package defaults. The file type comes from the
+#' Saves a plot at the package's default size (`"single"` is 3.5 inches wide,
+#' `"double"` is 7 inches) and, for raster files, 300 dpi. With `journal`, it
+#' also applies the journal's file type and dpi rules from [`journal_specs`]
+#' (the table holds no width rules yet, so the default widths are used), and
+#' the function says where each rule it used comes from and which values are
+#' package defaults. The file type comes from the
 #' extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
 #' files use R's Cairo TIFF device where R has Cairo (standard R builds do)
 #' and are compressed with LZW.
 #'
-#' With a journal, only width, minimum resolution and preferred file types are
-#' applied. Font and color advice in `journal_specs` is not applied; the
-#' function tells you when a journal has some. For journals that ask for
+#' The message about a journal's rules comes once per journal in a session, so
+#' a later save to the same journal with another width or file type does not
+#' repeat the sources or the package defaults it used.
+#'
+#' With a journal, only the minimum resolution and the preferred file types are
+#' applied (and a width, if the journal's rows give one). Font and color advice
+#' in `journal_specs` is not applied; the function tells you when a journal has
+#' some. For journals that ask for
 #' figures that read in grayscale, the colors are checked; see the section on
 #' the grayscale check.
 #'
@@ -264,7 +270,8 @@ source_phrase <- function(row) {
   paste0(row$source_url[[1]], " (", when, ")")
 }
 
-# Tell the user where each applied rule came from and what is a default
+# Tell the user where each applied rule came from and what is a default (once
+# per journal and session)
 say_rules_source <- function(rules, used, defaults, short) {
   name <- rules$journal[[1]]
   if (length(used)) {
@@ -291,19 +298,8 @@ say_rules_source <- function(rules, used, defaults, short) {
     extra <- c(extra, paste0(short, " also gives ", what, " advice, which ",
                              "save_figure() does not apply; see journal_specs."))
   }
-  all <- c(first, extra)
-  old <- options(cli.width = max(80L, max(nchar(all, type = "width")) + 10L))
-  on.exit(options(old))
-  l1 <- first
-  l2 <- if (length(extra) > 0L) extra[[1]] else ""
-  l3 <- if (length(extra) > 1L) extra[[2]] else ""
-  if (length(extra) == 0L) {
-    cli::cli_inform("{l1}")
-  } else if (length(extra) == 1L) {
-    cli::cli_inform(c("{l1}", i = "{l2}"))
-  } else {
-    cli::cli_inform(c("{l1}", i = "{l2}", i = "{l3}"))
-  }
+  # classed, and shown once per journal in a session
+  inform_once(first, class = "ggpolsci_journal_rules", key = name, lines = extra)
 }
 
 # Error with the text kept literal and the line width widened to fit

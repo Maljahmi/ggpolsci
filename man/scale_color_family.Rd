@@ -108,7 +108,6 @@ the messages again. The option \code{ggpolsci.check} sets the default of
 }
 
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 fam <- data.frame(family = c("Social democracy", "Conservative",
                              "Green/Ecologist"),
@@ -123,7 +122,6 @@ ep <- data.frame(group = c("EPP", "S&D", "Renew", "Greens/EFA"),
 ggplot(ep, aes(group, seats, fill = group)) +
   geom_col() +
   scale_fill_epgroup(check = FALSE)
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=scale_color_party]{scale_color_party()}} for the party scales.

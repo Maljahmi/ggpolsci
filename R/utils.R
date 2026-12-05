@@ -76,13 +76,28 @@ v1_countries <- function() {
     "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO")
 }
 
-#' The 21 columns of the party table, in order
+#' The 21 columns of the review sheet, in order
 #' @noRd
 party_columns <- function() {
   c("partyfacts_id", "parlgov_id", "manifesto_id", "wikidata_id", "country",
     "name_short", "name_english", "name_native", "aliases", "color",
     "color_source", "source_url", "checked_on", "checked_by", "family",
     "left_right", "year_first", "year_last", "valid_from", "valid_to", "notes")
+}
+
+#' The 26 columns of the shipped party table, in order
+#'
+#' The 21 columns of `party_columns()` plus `ches_id`, `vparty_id`,
+#' `name_common`, `left_right_source` and `left_right_n_surveys`, which the
+#' freeze adds (they are not in the review sheet).
+#' @noRd
+party_table_columns <- function() {
+  c("partyfacts_id", "parlgov_id", "manifesto_id", "ches_id", "vparty_id",
+    "wikidata_id", "country", "name_short", "name_common", "name_english",
+    "name_native", "aliases", "color", "color_source", "source_url",
+    "checked_on", "checked_by", "family", "left_right", "left_right_source",
+    "left_right_n_surveys", "year_first", "year_last", "valid_from", "valid_to",
+    "notes")
 }
 
 #' The ten allowed values of `family`: ParlGov's nine families and "no family"

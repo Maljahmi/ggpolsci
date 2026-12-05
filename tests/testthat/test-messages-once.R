@@ -1,12 +1,6 @@
 # The readability and not-found messages come once per session for each
 # distinct message, and the option ggpolsci.check sets the default of `check`.
 
-# Default verbosity and an empty cache for the rest of the calling test
-local_once_messages <- function(env = parent.frame()) {
-  withr::local_options(rlib_message_verbosity = "default", .local_envir = env)
-  forget_shown_messages()
-  withr::defer(forget_shown_messages(), envir = env)
-}
 
 once_bars <- function(parties, ...) {
   d <- data.frame(party = factor(parties, levels = parties), v = 1)
@@ -34,8 +28,8 @@ test_that("a different problem still gives its message", {
   expect_message(ggplot2::ggplot_build(once_bars(c("Lab", "Lab-ish"), country = "GBR",
                                                  check = FALSE)),
                  class = "ggpolsci_unmatched")
-  # same function, other problem
-  d <- data.frame(party = c("Lab", "SNP", "Con"), v = 1)
+  # other problems: the message is new even from another function
+  d <- data.frame(party = c("Lab", "SNP", "Grn"), v = 1)
   p2 <- ggplot2::ggplot(d, ggplot2::aes(party, v, colour = party)) +
     ggplot2::geom_point() + scale_color_party(country = "GBR")
   expect_message(ggplot2::ggplot_build(p2), "scale_color_party", class = "ggpolsci_readability")

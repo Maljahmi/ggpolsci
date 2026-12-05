@@ -88,7 +88,7 @@ test_that("the color-blindness sentence needs a color-blind pair of two parties"
 test_that("the legend has one full row per party, keys drawn, name on the last key", {
   d <- data.frame(id = 1:4, w = c("Lab", "Lab", "Con", "LD"), m = c(2, 7, 12, 30))  # all 3 bins occur
   d$f <- party_margin(d$w, d$m)
-  p <- ggplot2::ggplot(d, ggplot2::aes(id, 1, fill = f)) + ggplot2::geom_tile(show.legend = TRUE) +
+  p <- ggplot2::ggplot(d, ggplot2::aes(id, 1, fill = f)) + ggplot2::geom_tile() +
     scale_fill_party_margin(country = "GBR", check = FALSE)
   gd <- ggplot2::get_guide_data(p, "fill")
   expect_equal(nrow(gd), 9)                                   # 3 parties x 3 bins
@@ -116,9 +116,9 @@ test_that("the targeted checks name pale bins, and many winners get a message", 
 # Final fix wave
 mplot <- function(d, ...) {
   ggplot2::ggplot(d, ggplot2::aes(id, 1, fill = f)) +
-    ggplot2::geom_tile(show.legend = TRUE) + scale_fill_party_margin(...)
+    ggplot2::geom_tile() + scale_fill_party_margin(...)
 }
-fill_scale <- function(p) ggplot2::ggplot_build(p)$plot$scales$get_scales("fill")
+fill_scale <- function(p) ggplot2::ggplot_build(p)@plot@scales$get_scales("fill")
 test_that("a factor keeps every bin, so a map in one end bin gets the shades of the full map", {
   full <- data.frame(id = 1:3, f = party_margin(rep("Lab", 3), c(2, 7, 12)))
   low <- data.frame(id = 1:2, f = party_margin(rep("Lab", 2), c(1, 2)))
@@ -166,18 +166,14 @@ test_that("the NA shade stays visible on white for any unknown color", {
     expect_match(suppressMessages(fill_scale(p))$name, "gray: no margin$")
   }
 })
-test_that("the first margin legend gives the show.legend hint, whatever check says", {
+test_that("the margin legend gives no show.legend hint, and guide = 'none' still works", {
   withr::local_options(rlib_message_verbosity = "default")
   forget_shown_messages()
   withr::defer(forget_shown_messages())
   full <- data.frame(id = 1:3, f = party_margin(rep("Lab", 3), c(2, 7, 12)))
-  expect_message(ggplot2::ggplot_build(mplot(full, country = "GBR", check = FALSE)),
-                 "show.legend = TRUE", class = "ggpolsci_margin_legend_hint")
-  expect_no_message(ggplot2::ggplot_build(mplot(full, country = "GBR", check = TRUE)),
-                    class = "ggpolsci_margin_legend_hint")      # once per session
-  forget_shown_messages()
-  expect_no_message(ggplot2::ggplot_build(mplot(full, country = "GBR", guide = "none")),
-                    class = "ggpolsci_margin_legend_hint")      # no legend, no hint
+  expect_no_message(ggplot2::ggplot_build(mplot(full, country = "GBR", check = FALSE)))
+  sc <- fill_scale(mplot(full, country = "GBR", guide = "none", check = FALSE))
+  expect_identical(sc$guide, "none")
 })
 test_that("odd breaks round-trip, with no scientific notation", {
   for (br in list(c(5, 1e5), c(1e-4, 5), c(0.5, 2.25, 1e6))) {

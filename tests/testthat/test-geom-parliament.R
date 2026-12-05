@@ -38,9 +38,10 @@ test_that("leftover seats go to the largest remainders, outer rows first", {
   # 7 seats in 3 rows: the three remainders tie at one third, so the outer row gets the extra seat
   l <- parliament_layout(7, rows = 3)
   expect_equal(as.vector(table(l$row)), c(1, 2, 4))
-  # the largest remainder wins when there is no tie
-  l2 <- parliament_layout(1, rows = 2)
-  expect_equal(l2$row, 2)
+  # the largest remainder wins when there is no tie: 5 seats in 2 rows of
+  # radius 0.4 and 1 have shares 1.43 and 3.57, so the outer row gets the seat
+  l2 <- parliament_layout(5, rows = 2)
+  expect_equal(as.vector(table(l2$row)), c(1, 4))
 })
 test_that("a user coord replaces the layer's coord without a message", {
   s <- data.frame(party = c("A", "B"), n = c(3, 2))
@@ -113,17 +114,17 @@ test_that("panels with no seat rows are empty, not errors", {
     geom_parliament() + ggplot2::facet_wrap(~year)
   expect_error(ggplot2::layer_data(g4), "a panel has no seats")
 })
-test_that("text parties are sorted in radix order, so the legend and seats agree", {
+test_that("text parties keep the order of the data, so the legend and seats agree", {
   d <- data.frame(seats = c(411, 72), fill = c("Lab", "LD"), PANEL = factor(1))
   out <- StatParliament$setup_data(d, list())
   expect_s3_class(out$fill, "factor")
-  expect_equal(levels(out$fill), c("LD", "Lab"))
+  expect_equal(levels(out$fill), c("Lab", "LD"))
   df <- data.frame(party = c("Lab", "LD"), n = c(411, 72))
   b <- ggplot2::ggplot_build(ggplot2::ggplot(df, ggplot2::aes(seats = n, fill = party)) +
                                geom_parliament())
-  sc <- b$plot$scales$get_scales("fill")
-  expect_equal(sc$get_limits(), c("LD", "Lab"))
-  expect_equal(as.vector(table(b$data[[1]]$group)), c(72, 411))
+  sc <- b@plot@scales$get_scales("fill")
+  expect_equal(sc$get_limits(), c("Lab", "LD"))
+  expect_equal(as.vector(table(b$data[[1]]$group)), c(411, 72))
 })
 test_that("the layout has the same number of seats on each side of the middle", {
   count <- function(n) {
@@ -190,7 +191,7 @@ test_that("unused factor levels leave no dots and no legend key", {
   b <- ggplot2::ggplot_build(ggplot2::ggplot(d, ggplot2::aes(seats = n, fill = party)) +
                                geom_parliament())
   expect_equal(as.vector(table(b$data[[1]]$group)), c(3, 2))
-  expect_equal(b$plot$scales$get_scales("fill")$get_limits(), c("A", "B"))
+  expect_equal(b@plot@scales$get_scales("fill")$get_limits(), c("A", "B"))
 })
 
 test_that("1 or 2 seats get a dot that stays inside the half circle", {
@@ -250,17 +251,15 @@ test_that("majority errors name the calling function", {
 })
 
 # Final fix wave
-test_that("a grid with more rows than seats: the line stops at the lowest seat, the label has room", {
-  path <- grid_majority_path(9, 12, 5)
-  expect_equal(min(path$y), 12 - 9 + 0.5)                   # the lowest occupied row
+test_that("a narrow grid: the line stops at the lowest seat, the label has room", {
   expect_equal(min(grid_majority_path(100, 8, 51)$y), 0.5)
   s <- data.frame(party = c("A", "B"), n = c(5, 4))
   p <- ggplot2::ggplot(s, ggplot2::aes(seats = n, fill = party)) +
-    geom_parliament(type = "grid", rows = 12, majority = TRUE)
+    geom_parliament(type = "grid", rows = 9, majority = TRUE)
   ld <- ggplot2::layer_data(p)
   expect_gte(max(ld$xmax) - min(ld$xmin), 5)                # room for the label across the panel
   withr::local_pdf(NULL)
-  lab <- ggplot2::layer_grob(p)[[1]]$children[[2]]$children[[3]]
+  lab <- ggplot2::layer_grob(p)[[1]]$children[[2]]$children[[2]]
   expect_s3_class(lab, "ggpolsci_majority_label")           # breaks onto two lines when narrow
   expect_equal(lab$text, "Majority: 5 of 9")
 })
@@ -269,7 +268,7 @@ test_that("the grid labels a threshold as Threshold, and a bad type names geom_p
   p <- ggplot2::ggplot(s, ggplot2::aes(seats = n, fill = party)) +
     geom_parliament(type = "grid", majority = 2 / 3)
   withr::local_pdf(NULL)
-  lab <- ggplot2::layer_grob(p)[[1]]$children[[2]]$children[[3]]
+  lab <- ggplot2::layer_grob(p)[[1]]$children[[2]]$children[[2]]
   expect_equal(lab$text, "Threshold: 34 of 51")
-  expect_error(geom_parliament(type = "waffle"), "geom_parliament[(][)]: `type` must be \"arc\" or \"grid\"")
+  expect_error(geom_parliament(type = "waffle"), "geom_parliament[(][)]: `type` must be \"arc\", \"grid\" or \"benches\"")
 })

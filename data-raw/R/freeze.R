@@ -117,6 +117,114 @@ prepare_party_table <- function(sheet, draft = FALSE) {
   list(table = out, deferred = deferred, problems = problems)
 }
 
+# --- Fields added after the review sheet ------------------------------------
+# left_right_source, left_right_n_surveys, ches_id, vparty_id and name_common
+# are not in the review sheet. They are made here, from the ParlGov release
+# (read_parlgov("party")), the Party Facts external links and
+# data-raw/name_common.csv, so a rebuild of the sheet cannot change them.
+
+# ParlGov view_party columns that hold one expert survey each. (cmp, euprofiler
+# and ees are IDs or other data sets, not expert placements.)
+expert_columns <- function() {
+  c("castles_mair", "huber_inglehart", "ray", "benoit_laver", "chess")
+}
+
+# The number of parties whose left_right is the value of their family, which
+# the documentation of party_table states.
+expected_family_scores <- 186L
+
+# Where each left_right comes from. `tbl` has parlgov_id and left_right; `pg`
+# is ParlGov view_party (character columns, empty = missing). Returns a list:
+# `source` ("parlgov_expert", "parlgov_family", or NA when the party has no
+# score), `n` (the number of expert columns that are not missing; NA when the
+# party has no ParlGov row) and `parlgov_row`. A party with a score but no
+# ParlGov row gets source NA and the validator reports it.
+left_right_fields <- function(tbl, pg) {
+  cols <- expert_columns()
+  m <- match(as.character(tbl$parlgov_id), pg$party_id)
+  n <- as.integer(rowSums(!is.na(as.data.frame(pg[m, cols, drop = FALSE]))))
+  n[is.na(m)] <- NA_integer_
+  src <- rep(NA_character_, nrow(tbl))
+  scored <- !is.na(tbl$left_right) & !is.na(m)
+  src[scored & n > 0] <- "parlgov_expert"
+  src[scored & n == 0] <- "parlgov_family"
+  list(source = src, n = n, parlgov_row = m)
+}
+
+# The IDs that Party Facts links to each party in dataset `key` ("ches" or
+# "vparty"): the lowest one, and the others as text ("a, b") or NA.
+external_links <- function(partyfacts_id, external, key) {
+  e <- external[external$dataset_key == key, , drop = FALSE]
+  e$id <- suppressWarnings(as.integer(e$dataset_party_id))
+  e <- e[!is.na(e$id) & !is.na(e$partyfacts_id), , drop = FALSE]
+  by_pf <- lapply(split(e$id, e$partyfacts_id), function(v) sort(unique(v)))
+  ids <- by_pf[as.character(partyfacts_id)]
+  first <- vapply(ids, function(v) if (is.null(v)) NA_integer_ else v[1], integer(1))
+  extra <- vapply(ids, function(v) {
+    if (is.null(v) || length(v) < 2) NA_character_ else paste(v[-1], collapse = ", ")
+  }, character(1))
+  list(id = unname(first), extra = unname(extra))
+}
+
+# Read data-raw/name_common.csv: country, partyfacts_id, name_common.
+read_name_common <- function(path) {
+  read_table_csv(path, c("country", "partyfacts_id", "name_common"))
+}
+
+# Add the new fields to the party table. `pg` is ParlGov view_party,
+# `external` the Party Facts external-links table (character columns),
+# `name_common` the hand-made table. Returns list(table, problems); the
+# columns are in party_table_columns() order.
+add_party_fields <- function(tbl, pg, external, name_common) {
+  problems <- character()
+  lr <- left_right_fields(tbl, pg)
+  tbl$left_right_source <- lr$source
+  tbl$left_right_n_surveys <- lr$n
+
+  # a table score that ParlGov does not give, or gives differently (the sheet
+  # holds one decimal, so 7.85 may be 7.9)
+  pg_lr <- suppressWarnings(as.numeric(pg$left_right[lr$parlgov_row]))
+  label <- sprintf("%s %s", tbl$country, tbl$name_short)
+  off <- which(!is.na(tbl$left_right) &
+                 (is.na(pg_lr) | abs(pg_lr - tbl$left_right) > 0.051))
+  problems <- c(problems, sprintf("%s: left_right %s is not ParlGov's value (%s)",
+                                  label[off], tbl$left_right[off], pg_lr[off]))
+
+  tbl$ches_id <- NA_integer_
+  tbl$vparty_id <- NA_integer_
+  for (key in c("ches", "vparty")) {
+    ln <- external_links(tbl$partyfacts_id, external, key)
+    tbl[[paste0(key, "_id")]] <- ln$id
+    has <- which(!is.na(ln$extra))
+    add <- paste0("also ", key, "_id: ", ln$extra[has])
+    tbl$notes[has] <- ifelse(is.na(tbl$notes[has]), add, paste0(tbl$notes[has], "; ", add))
+  }
+
+  tbl$name_common <- NA_character_
+  nc <- name_common
+  nc$partyfacts_id <- suppressWarnings(as.integer(nc$partyfacts_id))
+  nc$name_common <- trimws(nc$name_common)
+  row <- sprintf("name_common.csv row %s (%s)", seq_len(nrow(nc)) + 1L, nc$name_common)
+  bad <- which(is.na(nc$partyfacts_id) | is_blank(nc$name_common))
+  problems <- c(problems, sprintf("%s: needs a partyfacts_id and a name_common", row[bad]))
+  i <- match(nc$partyfacts_id, tbl$partyfacts_id)
+  gone <- which(!is.na(nc$partyfacts_id) & is.na(i))
+  problems <- c(problems, sprintf("%s: partyfacts_id %s is not in the party table", row[gone],
+                                  nc$partyfacts_id[gone]))
+  wrong <- which(!is.na(i) & tbl$country[i] != nc$country)
+  problems <- c(problems, sprintf("%s: partyfacts_id %s is in %s, not %s", row[wrong],
+                                  nc$partyfacts_id[wrong], tbl$country[i[wrong]],
+                                  nc$country[wrong]))
+  twice <- which(duplicated(nc$partyfacts_id) & !is.na(nc$partyfacts_id))
+  problems <- c(problems, sprintf("%s: partyfacts_id %s appears twice", row[twice],
+                                  nc$partyfacts_id[twice]))
+  ok <- !is.na(i) & !is_blank(nc$name_common)
+  tbl$name_common[i[ok]] <- nc$name_common[ok]
+
+  tbl <- tbl[c(party_table_columns(), setdiff(names(tbl), party_table_columns()))]
+  list(table = tbl, problems = problems)
+}
+
 # --- The small tables -----------------------------------------------------
 
 # Required text columns, optional color column and the label column of each.
@@ -137,9 +245,10 @@ small_specs <- list(
     label = "abbreviation"),
   elections_example = list(file = "elections_example.csv", object = "elections_example",
     cols = c("country", "election_date", "party", "partyfacts_id", "votes", "vote_share",
-             "seats", "source_url", "license", "checked_on", "checked_by"),
-    required = c("country", "election_date", "party", "source_url", "checked_on",
-                 "checked_by"),
+             "seats", "valid_votes", "seats_prev", "votes_prev", "vote_share_prev", "basis_prev",
+             "lumped", "source_url", "license", "checked_on", "checked_by"),
+    required = c("country", "election_date", "party", "valid_votes", "basis_prev", "lumped",
+                 "source_url", "checked_on", "checked_by"),
     label = "party"))
 
 # A small table's source_url: one or more links separated by "; ", each an
@@ -185,13 +294,20 @@ prepare_small_table <- function(x, spec) {
     ok <- grepl("^#[0-9A-Fa-f]{6}$", out$color)
     out$color[ok] <- toupper(out$color[ok])
   }
-  for (v in intersect(c("partyfacts_id", "votes", "seats"), spec$cols)) {
+  for (v in intersect(c("partyfacts_id", "votes", "seats", "valid_votes", "seats_prev", "votes_prev"),
+                     spec$cols)) {
     out[[v]] <- conv(to_number(x[[v]], integer = TRUE, nonneg = TRUE), v,
                      "a whole number of 0 or more")
   }
-  if ("vote_share" %in% spec$cols) {
-    out$vote_share <- conv(to_number(x$vote_share, nonneg = TRUE), "vote_share",
-                            "a number of 0 or more")
+  if ("lumped" %in% spec$cols) {
+    lu <- toupper(out$lumped)
+    bad <- !is.na(lu) & !lu %in% c("TRUE", "FALSE")
+    problems <- c(problems, sprintf("%s: lumped '%s' is not TRUE or FALSE",
+                                    label[bad], x$lumped[bad]))
+    out$lumped <- lu == "TRUE"
+  }
+  for (v in intersect(c("vote_share", "vote_share_prev"), spec$cols)) {
+    out[[v]] <- conv(to_number(x[[v]], nonneg = TRUE), v, "a number of 0 or more")
   }
   for (v in intersect(c("election_date", "checked_on"), spec$cols)) {
     out[[v]] <- conv(to_date(x[[v]]), v, "a date (2026-11-05 or 11/5/2026)")
@@ -308,6 +424,21 @@ run_freeze <- function(draft = FALSE,
   pt <- prepare_party_table(sheet, draft = draft)
   problems <- pt$problems
   tbl <- pt$table
+  # the fields made here, not in the review sheet
+  rows <- attr(tbl, "sheet_row")
+  pg <- read_parlgov("party", src_root)
+  ext_dir <- trimws(readLines(file.path(src_root, "review_sources.txt"), warn = FALSE)[1])
+  external <- read_chr(file.path(src_root, ext_dir, "partyfacts_external.csv"))
+  extra <- add_party_fields(tbl, pg, external,
+                            read_name_common(file.path(small_dir, "name_common.csv")))
+  tbl <- extra$table
+  attr(tbl, "sheet_row") <- rows
+  problems <- c(problems, extra$problems)
+  n_family <- sum(tbl$left_right_source %in% "parlgov_family")
+  if (!draft && n_family != expected_family_scores) {
+    problems <- c(problems, sprintf("%d rows have left_right_source parlgov_family, not the expected %d",
+                                    n_family, expected_family_scores))
+  }
   fam <- read_table_csv(file.path(small_dir, "family_colors.csv"), small_specs$family_colors$cols)$family
   v <- validate_party_table(tbl, countries = v1_countries(), draft = draft,
                             families = trimws(fam))

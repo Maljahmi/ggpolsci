@@ -326,7 +326,7 @@ color_problems <- function(colors,
 #'   A physiologically-based model for simulation of color vision deficiency.
 #'   *IEEE Transactions on Visualization and Computer Graphics* 15(6),
 #'   1291-1298.
-#' @examplesIf exists("party_table")
+#' @examples
 #' library(ggplot2)
 #' uk <- data.frame(party = c("Lab", "Con", "LD", "GP", "SNP"),
 #'                  share = c(33.7, 23.7, 12.2, 6.4, 2.5))

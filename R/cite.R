@@ -20,6 +20,11 @@
 #' <doi:10.1177/1354068818820671>) and ParlGov (Döring and Manow
 #' 2024, <doi:10.7910/DVN/2VZ5ZC>).
 #'
+#' Colors that you gave with `extra =` are counted apart, as "N user-supplied
+#' colors", and the parties of the table are counted without them. A plot that
+#' has only such colors gets "0 parties" and the count of user-supplied
+#' colors.
+#'
 #' The sentence does not mention `tint`. If you lightened the colors, add that
 #' yourself.
 #'
@@ -30,12 +35,12 @@
 #'   plot drawn.
 #' @return One character string. The function builds the plot, so a message
 #'   that lists values that matched no party can appear, if it has not been
-#'   shown in this session; it explains a lower count. The readability message of the party scales and the seat
-#'   chart's message about repeated parties are held back. The readability
-#'   message still comes when the plot is drawn, also if you cite the plot
-#'   first.
+#'   shown in this session; it explains a lower count. The readability
+#'   message of the party scales and the seat chart's message about repeated
+#'   parties are held back. The readability message still comes when the plot
+#'   is drawn, also if you cite the plot first.
 #' @seealso [check_colorblind()]
-#' @examplesIf exists("party_table")
+#' @examples
 #' library(ggplot2)
 #' uk <- data.frame(party = c("Lab", "Con", "LD"), share = c(33.7, 23.7, 12.2))
 #' p <- ggplot(uk, aes(party, share, fill = party)) +
@@ -62,23 +67,31 @@ cite_party_colors <- function(plot = ggplot2::last_plot()) {
     ggpolsci_readability = function(cnd) rlang::cnd_muffle(cnd),
     ggpolsci_repeated_party = function(cnd) rlang::cnd_muffle(cnd)
   ))
-  scales <- built$plot$scales$scales
+  scales <- built@plot@scales$scales
   is_party <- vapply(scales, function(s) {
-    inherits(s, "ScaleLookup") && identical(s$kind, "party")
+    inherits(s, "ScaleGgpolsciLookup") && identical(s$kind, "party")
   }, logical(1))
   if (!any(is_party)) {
     msg <- "cite_party_colors(): this plot has no ggpolsci party scale."
     cli::cli_abort(c("{msg}", i = "Add scale_fill_party() or scale_color_party()."),
                    call = NULL)
   }
+  used_extra <- character()
   rows <- unique(unlist(lapply(scales[is_party], function(s) {
     limits <- as.character(s$get_limits())
     limits <- limits[!is.na(limits) & nzchar(trimws(limits))]
-    match_parties(limits, country = s$country, by = s$by,
-                  fn = "cite_party_colors")
+    # a margin scale holds "party|bin" values: cite the parties
+    if (inherits(s, "ScaleGgpolsciMargin")) {
+      limits <- unique(split_margin_values(limits, "cite_party_colors")$party)
+    }
+    r <- match_parties(limits, country = s$country, by = s$by,
+                       fn = "cite_party_colors")
+    used_extra <<- union(used_extra, extra_used(limits, r, s$extra, s$by))
+    r
   })))
   rows <- rows[!is.na(rows)]
-  if (length(rows) == 0) {
+  n_extra <- length(used_extra)
+  if (length(rows) == 0 && n_extra == 0) {
     msg <- paste0("cite_party_colors(): the plot's party scales show no ",
                   "party from the party table.")
     inform_wide(msg, abort = TRUE)
@@ -88,8 +101,10 @@ cite_party_colors <- function(plot = ggplot2::last_plot()) {
   n <- nrow(tbl)
   parties <- paste(n, if (n == 1) "party" else "parties")
   text <- paste0("Party colors from ggpolsci ", package_version_text(),
-                 package_doi_text(), ": ", parties, "; sources: ",
-                 source_counts_text(tbl$color_source))
+                 package_doi_text(), ": ", parties)
+  if (n > 0) text <- paste0(text, "; sources: ", source_counts_text(tbl$color_source))
+  if (n_extra > 0) text <- paste0(text, "; ", n_extra, " user-supplied color",
+                                  if (n_extra == 1) "" else "s")
   dates <- as.Date(tbl$checked_on)
   dates <- dates[!is.na(dates)]
   if (length(dates) > 0) {
@@ -98,6 +113,7 @@ cite_party_colors <- function(plot = ggplot2::last_plot()) {
     text <- paste0(text, "; checked ",
                    if (first == last) first else paste(first, "to", last))
   }
+  if (n == 0) return(paste0(text, "."))
   paste0(text, ". ", data_sources_text())
 }
 

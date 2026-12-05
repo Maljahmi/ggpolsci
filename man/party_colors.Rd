@@ -4,20 +4,58 @@
 \alias{party_colors}
 \title{Party colors as a named vector of hex codes}
 \usage{
-party_colors(x, country = NULL, by = "auto", tint = 0)
+party_colors(
+  x,
+  country = NULL,
+  by = "auto",
+  tint = 0,
+  extra = NULL,
+  role = c("fill", "line", "text"),
+  bg = "white"
+)
 }
 \arguments{
 \item{x}{Party names or IDs. A vector of text, a factor or numbers.}
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
-\code{"GBR"}). One or more codes limit the search to those countries for every
-value in \code{x}.}
+\code{"GBR"}) that limit the search. One code applies to every value of \code{x}.
+A vector with one code per value applies each code to its own value (\code{NA}
+searches all countries), so a bare data frame column and \code{df$col} behave
+the same. To search a set of countries, give a \code{list()}: a list of length
+1 holds one set for every value, and a list with one entry per value
+holds one set per value, such as \code{list("GBR", c("DEU", "AUT"))}. Any other
+length is an error of class \code{ggpolsci_error_country_length}. The party
+scales (\code{\link[=scale_fill_party]{scale_fill_party()}} and \code{\link[=scale_color_party]{scale_color_party()}}) and the labeller of
+\code{\link[=label_party]{label_party()}} work
+differently: there a vector of codes is a set for the whole plot.}
 
 \item{by}{What \code{x} holds: \code{"auto"}, \code{"partyfacts"}, \code{"parlgov"},
 \code{"manifesto"} or \code{"name"}.}
 
 \item{tint}{A number from 0 to 1 that mixes the colors with white: 0 leaves
 them unchanged and 1 gives white. Gray for unmatched values is not tinted.}
+
+\item{extra}{Colors for parties that are not in the party table: a named
+character vector such as \code{c("My party" = "#336699")}. The names are matched
+like the values of \code{x} (exactly, then after folding case, accents and
+punctuation; IDs with \code{by}). They are used only for values with no match
+in the table, and they count as found, so they are not in the not-found
+message. A name that matches a party of the table is an error of class
+\code{ggpolsci_error_extra_conflict}; a color that R cannot read is an error of
+class \code{ggpolsci_error_extra_color}. \code{tint} and \code{role} apply to them too.}
+
+\item{role}{What the colors are for: \code{"fill"} (the default) leaves them as
+they are. \code{"line"} and \code{"text"} darken a color that is too pale against
+\code{bg}, until its contrast reaches 3 to 1 (lines, WCAG 2 for graphics) or 4.5
+to 1 (text). The darkening is done in OKLCH: the hue stays the same,
+lightness goes down in steps of 0.01, and chroma is cut back to what
+sRGB can show. A color that already passes is not changed. Yellows turn
+olive, because a yellow cannot be dark without changing how it looks.
+The gray of unmatched values is darkened too. A \code{tint} is applied first,
+so a tint that makes a color too pale for its role is undone by \code{role}.}
+
+\item{bg}{The background color for \code{role}, such as \code{"white"} (the
+default). On a dark background the colors are lightened instead.}
 }
 \value{
 A named character vector, the same length as \code{x}.
@@ -29,11 +67,23 @@ Values that match no party get gray (\verb{#999999}), and one message lists them
 (once per session).
 }
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 party_colors(c("Lab", "Con"), country = "GBR")
 party_colors(c("CDU", "SPD"), country = "DEU", tint = 0.3)
-\dontshow{\}) # examplesIf}
+
+# A party the table does not have
+party_colors(c("Lab", "My party"), country = "GBR",
+             extra = c("My party" = "#336699"))
+
+# The SNP's yellow is faint as text on white; "text" darkens it
+party_colors("SNP", country = "GBR")
+party_colors("SNP", country = "GBR", role = "text")
 }
 \seealso{
 \code{\link[=party_lookup]{party_lookup()}}, \code{\link[=add_party_colors]{add_party_colors()}}
+
+Other party tools:
+\code{\link[=check_parties]{check_parties()}},
+\code{\link[=party_lump]{party_lump()}},
+\code{\link[=scale_color_party]{scale_color_party()}}
 }
+\concept{party tools}

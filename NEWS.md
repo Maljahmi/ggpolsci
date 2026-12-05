@@ -1,46 +1,242 @@
-# ggpolsci 1.1.0
+# ggpolsci 1.2.0
 
-## New functions
+This release includes the 1.1.0 work (seat bars, grid
+seat charts, coalition options, margin maps, party-system indices, party
+change, seat allocation, power indices, the `extra =` and `role =` arguments,
+`party_lump()`, `check_parties()` and `districts_example`), which was never
+released on its own. Everything below is new since 1.0.0.
 
-* `party_margin()` joins each district's winner and winning margin into one
-  value, such as "Lab|under 5", for margin maps. The default bins are under
-  5, 5 to 10 and 10 or more percentage points.
-* `scale_fill_party_margin()` shades each winner's party color by margin bin:
-  the closer the race, the lighter the shade. Neighboring shades are far
-  enough apart for the readability check, and the legend has one row per
-  party.
-* `geom_seatbar()` draws seats as one stacked bar per parliament or
-  coalition, with an optional majority tick, and with `share = TRUE` compares
-  chambers of different sizes.
-* `coalition_options()` lists the coalitions that reach a majority: minimal
-  winning, minimal connected winning, or all winning coalitions. It takes
-  blocs (such as the CDU/CSU) and excluded parties, and its result plots with
-  `geom_seatbar()`.
+## New charts
 
-## Seat charts
-
+* `geom_parliament()` and `geom_seatbar()` take `aes(status = )`: `TRUE` or
+  `"cabinet"` keeps the party color, `"support"` mixes it 0.35 of the way
+  toward the theme's paper and `FALSE` or `"opposition"` 0.65. Legend keys
+  are not faded, and the readability check does not look at faded colors.
+* `geom_parliament(type = "benches")` draws Westminster benches from
+  `aes(side = )` ("government", "opposition", "cross" or "speaker"): the
+  government on the Speaker's right (`flip = TRUE` for the other side), two
+  benches of equal length, and the label "Government N, majority of M".
+* `geom_seatbar(layout = "tug")` pulls the government from the left and the
+  opposition from the right, with majority ticks from both ends and the
+  label "Majority +n" or "n short".
+* `geom_parliament(ghost = "ring")` draws the previous election from
+  `aes(seats_prev = )` as a ring of wedges outside the half circle, each
+  the party's share of the previous total (so a chamber that changed size,
+  736 to 630 seats, is still compared fairly), in the seat order and mixed
+  0.65 toward the paper. A party with seats before and none now keeps its
+  wedge. `ghost = "ticks"` marks only the boundaries, for small print.
+* `geom_parliament_bracket()` draws coalitions from `coalition_options()` as
+  ink brackets outside a seat chart, stacked outward (at most `max_brackets`,
+  3 by default), labelled "328 of 630, +12 over". The brackets are laid out
+  from `parliament` with the same `rows` (a mismatch is an error of class
+  `ggpolsci_error_layout_mismatch`), and coalitions not seated together are
+  split into runs joined by a dotted arc (or an error of class
+  `ggpolsci_error_bracket_split`).
+* `geom_seat_vote()` draws the gap between votes and seats as arrows, a
+  scatter plot or ribbons between two bars, with optional index text
+  (`indices =`, from `election_indices()`).
+* `geom_seat_blocks()` draws one column (or row) per region with each
+  party's area equal to its seats.
+* `stat_parliament()` is the stat of `geom_parliament()`, for drawing the
+  seats as points or other geoms.
+* The seat charts animate with `gganimate::transition_states()` (gganimate
+  is suggested, not imported): each state is laid out on its own, each party
+  keeps its key, and the majority numbers are rounded when the label is
+  drawn, so in-between frames show whole seats.
 * `geom_parliament(type = "grid")` and `parliament_layout(type = "grid")` seat
   a small body in a grid of squares instead of a half circle, with a stepped
   majority line.
-* Changed from 1.0.0: the majority label says "Majority" only for
-  `majority = TRUE`. Any other threshold, such as `majority = 2/3`, is now
-  labeled "Threshold" (for example "Threshold: 434 of 650", where 1.0.0 said
-  "Majority: 434 of 650"), on the half circle, the grid and the seat bar.
-  Captions or tests that match the old label need updating.
+* `geom_seatbar()` draws seats as one stacked bar per parliament or
+  coalition, with an optional majority tick, and with `share = TRUE` compares
+  chambers of different sizes.
+* `party_margin()` and `scale_fill_party_margin()` shade each district
+  winner's party color by margin bin, for margin maps: the closer the race,
+  the lighter the shade.
+* `geom_parliament()` and `geom_seatbar()` take `majority_label =` (a text
+  with `{need}` and `{total}`, a function, or `FALSE`) and `non_voting =`
+  (seats that do not vote, such as a Speaker). Their colors, labels and
+  majority line follow the theme's paper, ink and font.
+* `theme_polsci()` takes `header_family`, `base_line_size`, `base_rect_size`,
+  `ink`, `paper` and `accent`, so a chart can be drawn on any paper (a dark
+  theme, a warm paper) without manual theme changes.
+* `autoplot()` of a `coalition_options()` result draws a matrix of coalitions
+  by party (filled dots for members, a seat bar with the majority line and
+  "+n over") or horizontal bars.
+* `geom_parliament()` has a per-seat mode: map `aes(id = )` to a key that
+  never changes and each row is one seat, whose `group` is the id, so a seat
+  keeps its identity across panels and across the states of a gganimate
+  animation (a living parliament). `aes(rank = )` orders the seats inside a
+  party block, and `aes(marginal = )` (0 to 1, or `TRUE`/`FALSE`) draws close
+  seats as rings, for a fragility chart that reads in grayscale. A repeated
+  id, `seats` other than 1 and states with different seat totals are errors
+  of class `ggpolsci_error_ids`; a bad `marginal` is `ggpolsci_error_marginal`.
+* `seats_at_swing(by = "district")` returns the winner, runner-up and margin of
+  every district at each swing, and whether the winner changed from swing 0;
+  `id =` names the district column. Its counts equal those of `by = "party"`.
+  `hold =` keeps chosen districts (a logical column, or district ids) at their
+  result of swing 0, with no margin, for example the uncontested seats of
+  `us_house_2024`, where a uniform swing would give a party votes it never had.
+* A `ghost` ring with `aes(id = )` is an error of class `ggpolsci_error_ids`
+  (use per-party rows for a ghost ring). A marginal ring in a party color too
+  pale for the paper is edged in the ink.
+* New articles: a chart gallery, party-colored tables, animation recipes, a
+  swing curve, a tipping-point strip, a swingometer, party stripes and a living
+  parliament (small multiples, animation, a fragility style, a median-seat
+  recipe).
 
-## Options
+## New analysis tools
 
-* Changed from 1.0.0: `options(ggpolsci.min_contrast = )` above 21, the
-  contrast of black on white, is now an error. In 1.0.0 such a value marked
-  every color as pale.
+* `threshold_gaps()` gives each party's distance, in seats, to each threshold
+  of `chamber_thresholds`. `closest_flip()` finds, exactly, the states of the
+  winner that would have to change hands at the fewest switched voters to give
+  the loser 270 electoral votes (a covering knapsack, not a greedy sort). New
+  articles: threshold ladder, closest path and median line. Electors that
+  stay as cast (Maine and Nebraska districts) go in `fixed_ev =`.
 
-## Data and guides
+* `coalition_options()` lists the coalitions that reach a majority: minimal
+  winning, minimal connected winning, or all winning coalitions. It takes
+  blocs (such as the CDU/CSU) and excluded parties, caps the search at
+  `max_coalitions` (error `ggpolsci_error_too_many_coalitions`), and its
+  result has a class with a print method and plots with `geom_seatbar()`.
+* `power_index()` gives the Banzhaf or Shapley-Shubik power of each party in a
+  weighted voting game of seats, computed exactly by dynamic programming over
+  seat counts. It takes `blocs` and `exclude` (a restricted game).
+* `vote_use()` sorts each party's votes into needed (the winner's votes up to
+  the runner-up's plus 1), surplus (the winner's votes above that) and lost
+  (every vote for a candidate who did not win), checks that they add up to
+  the party's votes, and stores the rule in the attribute `rule` for a
+  caption. Two candidates level at the top are an error of class
+  `ggpolsci_error_tie`.
+* `median_party()` gives the party that holds the middle seat on the
+  left-right line (both parties on an even split), and flags a family-level
+  score.
+* `election_indices()` gives, for each election, the effective number of
+  parties of votes and seats, the Golosov index, the Gallagher and
+  Loosemore-Hanby indices, and the seat bonus and advantage ratio of the
+  largest party. A lumped "Others" row is an error (class
+  `ggpolsci_error_lumped_party`) unless `others = "bounds"` (Taagepera's
+  lower and upper bounds of the effective number of parties) or
+  `others = "drop"`.
+* `party_change()` lines up two elections by Party Facts ID or exact party
+  text and gives the change in seats, vote share and rank, flags new and
+  gone parties (names are never matched fuzzily), and carries Pedersen
+  volatility with Powell and Tucker's Types A and B (`volatility()`).
+  `swing(data, party_a, party_b)` gives the Butler or Steed swing between two
+  parties.
+* `allocate_seats()` shares out seats in one national district by D'Hondt,
+  Sainte-Lague, modified Sainte-Lague, Hare or Droop, with a threshold and
+  exempt parties. It is a mechanical counterfactual, not any country's
+  real procedure.
+* `largest_party()` finds the largest party of each election (and its
+  runner-up and margin), flagging ties.
+* `seats_at_swing()` and `swing_bands()` give the seats of a party, and who
+  would have a majority, at a margin, uniform or proportional swing, for
+  swing curves and swingometers.
+* `party_lump()` puts parties with fewer than `min` seats, and parties whose
+  color is that of a larger party, into one "Other" level of a factor.
+* `check_parties()` tells, for each value, whether it matches one party,
+  several, none, or only through an alias of an older party, without
+  stopping.
+* `party_colors()`, the party scales and `scale_fill_party_margin()` take
+  `extra =`, a named vector of colors for parties that are not in the table
+  (errors `ggpolsci_error_extra_color`, `ggpolsci_error_extra_names` and
+  `ggpolsci_error_extra_conflict`). The readability check covers them, and
+  `cite_party_colors()` adds "N user-supplied colors".
+* `party_colors()` and `scale_colour_party()` take `role = "line"` or
+  `"text"` and `bg`: a color that is too pale against `bg` is darkened in
+  OKLCH at the same hue until its contrast is 3 (lines) or 4.5 (text) to 1.
+  Yellows turn olive.
+* `label_party(style = "common")` shows the everyday name and falls back to
+  the short name.
+* `party_factor()`, the party scales with `order = "left_right"` and
+  `coalition_options()` give a message, once per session (class
+  `ggpolsci_message_imputed_left_right`), when a family-level score takes
+  part in the order.
 
+## New data
+
+* `chamber_thresholds` lists ten vote thresholds of the US House and Senate
+  (majority, cloture, veto override, amendment, conviction, expulsion), each
+  with its constitutional clause or Senate rule and an `as_of` date of
+  2026-12-04. `us_president_2024` has the 2024 presidential result by state
+  and DC (CC0, MIT Election Data and Science Lab) with the electoral votes;
+  Maine and Nebraska district electors are fixed as cast. `us_house_2024`
+  has the 2024 House result in each of the 435 districts (CC0, same source):
+  votes, winner (220 Republicans, 215 Democrats), margin and an
+  `uncontested` flag. Blank, void, over- and under-votes and exhausted
+  ranked choice ballots are left out of
+  `other` and `total`; write-ins and scattering stay. It is the data for the
+  Living House article.
+
+* `party_table` has five new columns (26 in all): `left_right_source`
+  ("parlgov_expert", "parlgov_family" or missing) and `left_right_n_surveys`
+  say whether a `left_right` score is an expert score (186 rows carry their
+  family's value); `ches_id` and `vparty_id` are the Chapel Hill Expert
+  Survey and V-Party IDs from Party Facts' links (IDs only; a second link is
+  noted in `notes`); `name_common` holds everyday names for 12 UK and 8
+  German parties. Colors are unchanged.
+* `elections_example` has new columns `vote_share_prev` (ParlGov's share at
+  the previous election), `valid_votes`, `seats_prev`, `votes_prev`,
+  `basis_prev` and `lumped`. It is rebuilt from the pinned sources by
+  `data-raw/elections_example.R` and now has a row for every party with at
+  least 0.1% of the valid votes (36 rows, was 22), including parties that won
+  no seat, and one "Others" row per election with `lumped = TRUE`. The seats
+  of an election still add up to 650 and 630. The previous seats are from
+  ParlGov (CC0).
 * `districts_example`: the winner, the runner-up and the winning margin of
   each of the 650 UK constituencies in 2024, from the House of Commons
   Library (Open Parliament Licence v3.0).
-* The seat charts guide has new sections on the grid, seat bars and coalition
-  options, and a new article shows margin maps.
+* `districts_votes` (new): the votes of every candidate in the 650 UK seats
+  of 2024 (4,515 rows).
+* `parlgov_elections` (new): the parliamentary elections of 37 countries
+  from the ParlGov 2024 Release (last election 2023-06-25), with Party Facts
+  IDs and ParlGov's "others", "one seat", "no seat" and Croatia's
+  "ethnic" (minority seats) rows marked `lumped = TRUE` (447 rows; CC0).
+  `partyfacts_shared` is `TRUE` where two ParlGov parties of one election
+  share a Party Facts ID (28 rows; sum by `partyfacts_id` before joining).
+
+## Breaking changes
+
+* The `country =` rule of `party_colors()`, `party_lookup()`,
+  `party_factor()`, `label_party()`, `add_party_colors()` and
+  `coalition_options()`: a single code applies to every value, a vector as
+  long as the values gives one country per value, and a `list()` is a set of
+  countries for every value. Any other length is an error of class
+  `ggpolsci_error_country_length`. A vector that used to mean "any of these
+  countries" must now be written `country = list(c("GBR", "DEU"))`.
+* The hint that asked for `show.legend = TRUE` on margin maps is gone, and so
+  is its message class: `scale_fill_party_margin()` draws every key of its
+  legend without it.
+* Seats are drawn in the order of the data, not alphabetically, when the fill
+  is not a factor.
+* `elections_example` has more rows: code that used every row as a party must
+  drop the "Others" row (`lumped`), and seat charts need `seats > 0`.
+* A party color whose contrast with the paper is below 1.5 (such as the
+  black of the CDU on a dark theme) is outlined in the ink, not the paper, in
+  every seat chart and in `autoplot()` of coalitions. Snapshots of dark
+  charts with a black party change.
+* The majority label says "Majority" only for `majority = TRUE`. Any other
+  threshold, such as `majority = 2/3`, is labeled "Threshold" (for example
+  "Threshold: 434 of 650", where 1.0.0 said "Majority: 434 of 650"), on the
+  half circle, the grid and the seat bar.
+* `options(ggpolsci.min_contrast = )` above 21, the contrast of black on
+  white, is an error. In 1.0.0 such a value marked every color as pale.
+* A seat chart with `rows` greater than its seats, and a seat bar with an
+  unknown `orientation`, are errors.
+
+## Fixes
+
+* In `elections_example`, Labour's 2019 seats are 202 and the Speaker has his
+  own row (ParlGov counts him with Labour).
+* Readability and `save_figure()` messages are shown once per session for the
+  same problem, and the note is shown only with the first message.
+* The fill scales of the seat charts and the legend keys follow the theme's
+  paper and ink, so charts on dark or tinted paper are drawn with the right
+  outlines, labels and majority line.
+* The party-name lookup is cached for the session.
+* The help pages say what `save_figure()` applies (size, resolution and file
+  type) and what it does not (fonts and color advice), and name the sources of
+  the minimal-range coalitions.
 
 # ggpolsci 1.0.0
 

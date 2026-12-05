@@ -53,6 +53,16 @@ party_code <- function(d) {
   check(all(is.na(abbr) == (speaker | indep)),
         "a candidate with no party who is neither independent nor the Speaker")
   out <- ifelse(abbr %in% names(to_example_code), to_example_code[abbr], abbr)
+  # "Green" is three parties; districts_votes codes them by name, so do the
+  # same here: GP (England and Wales), SGP (Scotland), and the Northern Ireland
+  # party under its name
+  green <- !is.na(abbr) & abbr == "Green"
+  gname <- d[["Main party name"]]
+  check(all(gname[green] %in% c("Green Party", "Scottish Green Party",
+                                "Green Party Northern Ireland")),
+        "the names of the Green parties")
+  out[green & gname == "Scottish Green Party"] <- "SGP"
+  out[green & gname == "Green Party Northern Ireland"] <- "Green Party Northern Ireland"
   out[indep] <- "Independent"
   out[speaker] <- "Speaker"
   unname(out)
@@ -113,7 +123,7 @@ check(all(d$nation %in% c("England", "Scotland", "Wales", "Northern Ireland")), 
 check(!anyNA(d$region), "no NA in region")
 e <- new.env()
 load("data/elections_example.rda", envir = e)
-uk <- e$elections_example[e$elections_example$country == "GBR", ]
+uk <- e$elections_example[e$elections_example$country == "GBR" & e$elections_example$seats > 0, ]
 won <- table(d$winner)
 check(setequal(names(won), uk$party) &&
         all(as.vector(won[uk$party]) == uk$seats),

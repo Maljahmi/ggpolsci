@@ -33,25 +33,34 @@
 #'
 #' @param x Party names or IDs. A vector of text, a factor or numbers.
 #' @param country Optional ISO 3166 alpha-3 country codes (for example
-#'   `"GBR"`). One or more codes limit the search to those countries for every
-#'   value in `x`.
+#'   `"GBR"`) that limit the search. One code applies to every value of `x`.
+#'   A vector with one code per value applies each code to its own value (`NA`
+#'   searches all countries), so a bare data frame column and `df$col` behave
+#'   the same. To search a set of countries, give a `list()`: a list of length
+#'   1 holds one set for every value, and a list with one entry per value
+#'   holds one set per value, such as `list("GBR", c("DEU", "AUT"))`. Any other
+#'   length is an error of class `ggpolsci_error_country_length`. The party
+#'   scales ([scale_fill_party()] and [scale_color_party()]) and the labeller of
+#'   [label_party()] work
+#'   differently: there a vector of codes is a set for the whole plot.
 #' @param by What `x` holds: `"auto"`, `"partyfacts"`, `"parlgov"`,
 #'   `"manifesto"` or `"name"`.
 #' @return A data frame with an `input` column (a copy of `x`) followed by the
 #'   columns of the party table, one row per element of `x`. A value with no
 #'   match gets a row of `NA`.
 #' @seealso [party_colors()], [add_party_colors()], [party_factor()]
-#' @examplesIf exists("party_table")
+#' @examples
 #' party_lookup(c("Lab", "Con"), country = "GBR")
 #' party_lookup(c("CDU", "SPD"), country = "DEU")$name_english
 #' @export
 party_lookup <- function(x, country = NULL, by = "auto") {
+  country <- row_country(country, length(x), "party_lookup")
   idx <- match_parties(x, country = country, by = by)
   inform_unmatched(unmatched_values(x, idx), "party_lookup",
                    ids_hint = ids_hint(x, by),
                    suggest = party_suggestions(x, idx, country, by))
   tbl <- pc_table()
-  out <- tbl[idx, party_columns(), drop = FALSE]
+  out <- tbl[idx, intersect(party_table_columns(), names(tbl)), drop = FALSE]
   rownames(out) <- NULL
   input <- if (is.null(x)) character() else if (is.factor(x)) as.character(x) else x
   data.frame(input = input, out, stringsAsFactors = FALSE)
@@ -63,40 +72,88 @@ party_lookup <- function(x, country = NULL, by = "auto") {
 #' `left_right` score to the highest. Parties with no score, or with no match,
 #' come last in alphabetical order. `NA` stays `NA`.
 #'
+#' When a party's score is its family's value, not an expert score (see
+#' `left_right_source` in [party_table]), the order of that party may not be
+#' meaningful, and a message says so once per session for each set of parties (class
+#' `ggpolsci_message_imputed_left_right`). The party scales with
+#' `order = "left_right"` and [coalition_options()] give the same message.
+#'
+#' The order follows the scores of [party_table], which are ParlGov's expert
+#' scores for the parties it covers; parties within about 0.5 points of each
+#' other are not meaningfully ordered (for example, the Liberal Democrats sit
+#' just left of Labour in the UK).
+#'
 #' @inheritParams party_lookup
 #' @return A factor with the same length as `x`. The levels are the values of
 #'   `x` as text.
 #' @seealso [party_lookup()]
-#' @examplesIf exists("party_table")
+#' @examples
 #' party_factor(c("Con", "Lab", "LD"), country = "GBR")
 #' @export
 party_factor <- function(x, country = NULL, by = "auto") {
+  country <- row_country(country, length(x), "party_factor")
   idx <- match_parties(x, country = country, by = by)
   inform_unmatched(unmatched_values(x, idx), "party_factor",
                    ids_hint = ids_hint(x, by),
                    suggest = party_suggestions(x, idx, country, by))
-  lv <- order_left_right(x, country, by)
+  lv <- order_left_right(x, country, by, idx = idx)
   factor(as.character(x), levels = lv)
 }
 
 #' Sort the distinct values of `x` by `left_right`, lowest first
 #'
 #' Values with no score or no match come last, in alphabetical order.
-#' Returns the values as text. Gives no not-found message.
+#' Returns the values as text. Gives no not-found message. `idx` can hold the
+#' matched table rows of `x` (one per element, from match_parties()), so that
+#' a country given per value is respected; a value that repeats takes the
+#' score of its first row.
 #' @noRd
-order_left_right <- function(x, country = NULL, by = "auto", fn = NULL) {
+order_left_right <- function(x, country = NULL, by = "auto", fn = NULL, idx = NULL) {
   if (is.factor(x)) x <- as.character(x)
-  x <- x[!is.na(x)]
-  x <- x[!duplicated(as.character(x))]
+  keep <- !is.na(x) & !duplicated(as.character(x))
+  x <- x[keep]
   if (length(x) == 0) return(character())
-  idx <- match_parties(x, country = country, by = by, fn = fn)
+  idx <- if (is.null(idx)) {
+    match_parties(x, country = country, by = by, fn = fn)
+  } else {
+    idx[keep]
+  }
   score <- pc_table()$left_right[idx]
+  inform_imputed_left_right(idx)
   lab <- as.character(x)
   scored <- which(!is.na(score))
   scored <- scored[order(score[scored], lab[scored], method = "radix")]
   rest <- setdiff(seq_along(lab), scored)
   rest <- rest[order(lab[rest], method = "radix")]
   lab[c(scored, rest)]
+}
+
+# Message once per session when the order or the range rests on a left-right
+# score that is not an expert score (`left_right_source` is "parlgov_family"
+# or another source than "parlgov_expert"). `idx` holds the matched table
+# rows; a row with no score does not count, it is not on the line.
+inform_imputed_left_right <- function(idx) {
+  tbl <- pc_table()
+  src <- tbl[["left_right_source"]]
+  if (is.null(src)) return(invisible(FALSE))
+  idx <- unique(idx[!is.na(idx)])
+  idx <- idx[!is.na(tbl$left_right[idx]) & !is.na(src[idx]) & src[idx] != "parlgov_expert"]
+  if (length(idx) == 0) return(invisible(FALSE))
+  nm <- tbl$name_short[idx]
+  nm <- nm[order(nm, method = "radix")]
+  shown <- if (length(nm) > 6) {
+    paste0(paste(nm[1:6], collapse = ", "), " and ", length(nm) - 6, " more")
+  } else {
+    paste(nm, collapse = ", ")
+  }
+  msg <- if (length(idx) == 1) {
+    paste0("1 party (", shown, ") has a family-level left-right score, not an expert ",
+           "score; its order may not be meaningful.")
+  } else {
+    paste0(length(idx), " parties (", shown, ") have family-level left-right scores, ",
+           "not expert scores; their order may not be meaningful.")
+  }
+  inform_once(msg, class = "ggpolsci_message_imputed_left_right")
 }
 
 # Values of `x` that found no party, as text (NA values are skipped)
@@ -233,12 +290,15 @@ close_names <- function(v, keys, n = 3, words = TRUE) {
 #' `country` is `NULL` (search everywhere), a character vector (a set used
 #' for every value) or a list with one entry per value (`NULL` or `NA` for
 #' all countries). Gives no not-found message; stops on ambiguous matches and
-#' unknown country codes. `fn` names the exported function in errors (default:
+#' unknown country codes (with `on_ambiguous = "mark"` an ambiguous match gives
+#' `NA` and the rows go in the attribute `ambiguous`). `fn` names the exported function in errors (default:
 #' the caller's name).
 #' @return Integer row numbers in `pc_table()`, `NA` for no match.
 #' @noRd
 match_parties <- function(x, country = NULL, by = "auto",
-                          call = rlang::caller_env(), fn = NULL, hint = NULL) {
+                          call = rlang::caller_env(), fn = NULL, hint = NULL,
+                          on_ambiguous = c("abort", "mark")) {
+  on_ambiguous <- match.arg(on_ambiguous)
   if (is.null(fn)) fn <- call_fn_name(call)
   by <- check_by(by, fn)
   tbl <- pc_table()
@@ -275,14 +335,23 @@ match_parties <- function(x, country = NULL, by = "auto",
     if (length(hits) == 1) {
       found[[k]] <- hits
     } else if (length(hits) > 1) {
-      ambiguous[[length(ambiguous) + 1]] <- list(value = as.character(x)[i], rows = hits)
+      ambiguous[[length(ambiguous) + 1]] <- list(value = as.character(x)[i], rows = hits,
+                                                  key = key[i])
     }
   }
-  if (length(ambiguous) > 0) abort_ambiguous(ambiguous, tbl, fn, hint = hint)
+  if (length(ambiguous) > 0 && on_ambiguous == "abort") {
+    abort_ambiguous(ambiguous, tbl, fn, hint = hint)
+  }
 
   res <- vapply(found, function(h) if (is.null(h)) NA_integer_ else h, 1L)
   out <- res[match(key, key[first])]
   out[!usable] <- NA_integer_
+  if (on_ambiguous == "mark") {
+    # the table rows of an ambiguous match, for each element (else NULL)
+    rows <- vector("list", n)
+    for (a in ambiguous) rows[key == a$key & usable] <- list(a$rows)
+    attr(out, "ambiguous") <- rows
+  }
   out
 }
 
@@ -302,6 +371,31 @@ check_by <- function(by, fn) {
     cli::cli_abort("{msg}", call = NULL)
   }
   by
+}
+
+# The `country` argument of the row-wise functions, for `n` values. NULL stays
+# NULL. One code (or a list of length 1) applies to every value; a vector or a
+# list with one entry per value applies per value; any other length is an
+# error. Returns what country_per_row() reads: NULL, a character vector (one
+# set for every value) or a list with one entry per value.
+row_country <- function(country, n, fn, what = "values") {
+  if (is.null(country)) return(NULL)
+  if (is.factor(country)) country <- as.character(country)
+  len <- length(country)
+  if (is.list(country)) {
+    if (len == 1L) return(as.character(unlist(country[[1]], use.names = FALSE)))
+    if (len == n) return(country)
+  } else {
+    if (len == 1L) return(country)
+    if (len == n) return(as.list(clean_codes(country)))
+  }
+  msg <- paste0(fn, "(): `country` has length ", len, ", but there ",
+                if (n == 1L) "is 1 value" else paste0("are ", n, " ", what), ".")
+  cli::cli_abort(c("{msg}",
+                   i = paste0("Give one code (for every value), one code per value, ",
+                              "or a list() of country sets: one set for every ",
+                              "value, or one per value.")),
+                 class = "ggpolsci_error_country_length", call = NULL)
 }
 
 # Clean country codes: trimmed, upper case, blank becomes NA
@@ -366,8 +460,22 @@ check_countries <- function(codes, tbl, fn) {
   cli::cli_abort("{msg}", call = NULL)
 }
 
-# One row per (party, name) pair over short, English and native names and aliases
+# One row per (party, name) pair over short, English and native names and
+# aliases. The keys of the last table are kept for the session, because every
+# lookup asks for them; a different table (for example in a test) builds its
+# own.
+name_keys_cache <- new.env(parent = emptyenv())
 name_keys <- function(tbl) {
+  if (!is.null(name_keys_cache$tbl) && identical(tbl, name_keys_cache$tbl)) {
+    return(name_keys_cache$keys)
+  }
+  keys <- build_name_keys(tbl)
+  name_keys_cache$tbl <- tbl
+  name_keys_cache$keys <- keys
+  keys
+}
+
+build_name_keys <- function(tbl) {
   parts <- list(tbl$name_short, tbl$name_english, tbl$name_native)
   rows <- rep(seq_len(nrow(tbl)), 3)
   text <- unlist(parts, use.names = FALSE)

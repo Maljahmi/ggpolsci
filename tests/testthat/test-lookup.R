@@ -1,7 +1,7 @@
 test_that("names match exactly and after folding", {
   local_party_table()
   r <- party_lookup(c("Lab", "labour party", "Gr\u00fcne", "GRUNE", "Les Republicains"),
-                    country = c("GBR", "DEU", "FRA"))
+                    country = list(c("GBR", "DEU", "FRA")))
   expect_equal(r$partyfacts_id, c(9001, 9001, 9013, 9013, 9022))
   expect_equal(r$input[3], "Gr\u00fcne")
 })
@@ -86,7 +86,7 @@ test_that("add_party_colors applies a single code, a set and an NA country", {
   expect_equal(r$party_color, c("#E4003B", "#999999"))
   expect_error(add_party_colors(d, p), "Parti socialiste")
   d3 <- data.frame(p = c("PS", "PS", "PS"))
-  expect_equal(add_party_colors(d3, p, country = c("FRA", "GBR"))$party_color, rep("#ED1651", 3))
+  expect_equal(add_party_colors(d3, p, country = list(c("FRA", "GBR")))$party_color, rep("#ED1651", 3))
   d2 <- data.frame(p = c("Lab", "PS"), iso = c("GBR", NA))
   expect_error(add_party_colors(d2, p, country = iso), "Partido Socialista")
   d4 <- data.frame(p = c("Lab", "Grune"), iso = c(NA, NA))
@@ -111,9 +111,9 @@ test_that("country codes: bad format, uncovered and several", {
   expect_match(conditionMessage(e),
                paste0("Codes are ISO 3166 alpha-3, such as \"DEU\" for Germany; ",
                       "?party_table lists the countries covered."), fixed = TRUE)
-  expect_error(party_lookup("Lab", country = c("UK", "NGA")), "unknown country code: UK.",
+  expect_error(party_lookup("Lab", country = list(c("UK", "NGA"))), "unknown country code: UK.",
                fixed = TRUE)
-  expect_error(party_lookup("Lab", country = c("NGA", "ARG")), "country code NGA, ARG.",
+  expect_error(party_lookup("Lab", country = list(c("NGA", "ARG"))), "country code NGA, ARG.",
                fixed = TRUE)
   expect_error(party_colors("Lab", country = "NGA"), "party_colors(): no parties", fixed = TRUE)
 })
@@ -169,6 +169,6 @@ test_that("regression checks for messages and matching", {
 test_that("party_lookup(NULL) keeps the input column", {
   local_party_table()
   r <- party_lookup(NULL)
-  expect_equal(names(r), c("input", party_columns()))
+  expect_equal(names(r), c("input", party_table_columns()))
   expect_equal(nrow(r), 0L)
 })

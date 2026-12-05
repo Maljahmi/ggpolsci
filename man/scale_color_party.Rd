@@ -13,6 +13,9 @@ scale_color_party(
   order = c("data", "left_right"),
   tint = 0,
   unknown = "grey60",
+  extra = NULL,
+  role = c("fill", "line", "text"),
+  bg = "white",
   check = getOption("ggpolsci.check", TRUE)
 )
 
@@ -23,6 +26,9 @@ scale_colour_party(
   order = c("data", "left_right"),
   tint = 0,
   unknown = "grey60",
+  extra = NULL,
+  role = c("fill", "line", "text"),
+  bg = "white",
   check = getOption("ggpolsci.check", TRUE)
 )
 
@@ -33,6 +39,7 @@ scale_fill_party(
   order = c("data", "left_right"),
   tint = 0,
   unknown = "grey60",
+  extra = NULL,
   check = getOption("ggpolsci.check", TRUE)
 )
 }
@@ -46,7 +53,9 @@ color both with one scale. \code{palette} and \code{na.value} are not allowed; u
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
 \code{"GBR"}). One or more codes limit the search to those countries for every
-party in the plot.}
+party in the plot: in a scale, a vector of codes is a set of countries
+(unlike in \code{\link[=party_lookup]{party_lookup()}}, where a vector with one code per value
+applies each code to its own value).}
 
 \item{by}{What the plotted values hold: \code{"auto"}, \code{"partyfacts"},
 \code{"parlgov"}, \code{"manifesto"} or \code{"name"}. With \code{"auto"}, text (including
@@ -54,10 +63,12 @@ factors and digit strings such as \code{"9001"}) is read as names. For IDs,
 say so with \code{by}.}
 
 \item{order}{\code{"data"} keeps the order of the data (the factor levels, or
-sorted values for text). \code{"left_right"} sorts the legend by the
+sorted values for text; seat charts keep text in data order). \code{"left_right"} sorts the legend by the
 \code{left_right} score from lowest to highest, with parties that have no
-score last in alphabetical order. It does not change the order of
-stacked bars (or, later, seats); for that, make the party column with
+score last in alphabetical order. A party whose score is its family's
+value, not an expert score, gets a message once per session for each set of parties (see
+\code{left_right_source} in \link{party_table}). It does not change the order of
+stacked bars or the seats of \code{\link[=geom_parliament]{geom_parliament()}}; for that, make the party column with
 \code{\link[=party_factor]{party_factor()}}. Ignored if you pass \code{limits}.}
 
 \item{tint}{A number from 0 to 1 that mixes the party colors with white: 0
@@ -65,6 +76,25 @@ leaves them unchanged and 1 gives white. The \code{unknown} color is not
 tinted.}
 
 \item{unknown}{The color for \code{NA} and for values that match no party.}
+
+\item{extra}{Colors for parties that are not in the party table: a named
+character vector such as \code{c("My party" = "#336699")}. The names are matched
+like the plotted values (see \code{\link[=party_colors]{party_colors()}}). They are used only for
+values with no match in the table, they count as found (not in the
+not-found message), the readability check covers them, and
+\code{\link[=cite_party_colors]{cite_party_colors()}} counts them as user-supplied. A name that matches
+a party of the table (within \code{country}) is an error of class
+\code{ggpolsci_error_extra_conflict}; a color that R cannot read is an error of
+class \code{ggpolsci_error_extra_color}. \code{tint} and \code{role} apply to them too.}
+
+\item{role}{Only in \code{scale_color_party()} and \code{scale_colour_party()}: what
+the colors are for. \code{"fill"} (the default) leaves them as they are.
+\code{"line"} and \code{"text"} darken a color that is too pale against \code{bg} until
+its contrast reaches 3 to 1 (lines) or 4.5 to 1 (text), in OKLCH at the
+same hue (see \code{\link[=party_colors]{party_colors()}}). Yellows turn olive. The \code{unknown} color
+is darkened too.}
+
+\item{bg}{The background color for \code{role}, such as \code{"white"}.}
 
 \item{check}{\code{TRUE} to check that the colors can be told apart, or \code{FALSE}
 for no check. The default is \code{getOption("ggpolsci.check", TRUE)}. See the
@@ -149,7 +179,6 @@ color is never called pale.
 }
 
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 # United Kingdom, 2024 general election (vote share, percent)
 uk <- data.frame(party = c("Lab", "Con", "LD", "GP", "SNP"),
@@ -178,7 +207,6 @@ ids <- data.frame(id = c(1516, 1567, 1388), share = c(33.7, 23.7, 12.2))
 ggplot(ids, aes(factor(id), share, fill = factor(id))) +
   geom_col() +
   scale_fill_party(by = "partyfacts", check = FALSE)
-\dontshow{\}) # examplesIf}
 }
 \references{
 Machado, G. M., Oliveira, M. M. and Fernandes, L. A. F. (2009).
@@ -190,4 +218,10 @@ A physiologically-based model for simulation of color vision deficiency.
 \code{\link[=party_colors]{party_colors()}} for the colors as a vector, \code{\link[=party_lookup]{party_lookup()}} for
 the matching rules, \code{\link[=party_factor]{party_factor()}} for a party column ordered from left
 to right.
+
+Other party tools:
+\code{\link[=check_parties]{check_parties()}},
+\code{\link[=party_colors]{party_colors()}},
+\code{\link[=party_lump]{party_lump()}}
 }
+\concept{party tools}

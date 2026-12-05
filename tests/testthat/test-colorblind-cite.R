@@ -306,6 +306,16 @@ test_that("a shown party with no recorded source is counted in the sources", {
 test_that("the cite string names the ParlGov authors Doering and Manow only", {
   local_party_table()
   out <- cite_party_colors(lab_plot(c("Lab", "Con", "LD")))
-  expect_match(out, "Döring and Manow 2024", fixed = TRUE)
+  expect_match(out, "D\u00f6ring and Manow 2024", fixed = TRUE)
   expect_false(grepl("Huber", out, fixed = TRUE))
+})
+
+test_that("cite_party_colors cites the parties of a margin scale", {
+  local_party_table()
+  d <- data.frame(x = 1:3, y = 1, winner = c("Lab", "Con", "LD"), margin = c(3, 7, 12))
+  d$value <- party_margin(d$winner, d$margin)
+  p <- ggplot2::ggplot(d, ggplot2::aes(x, y, fill = value)) + ggplot2::geom_tile() +
+    scale_fill_party_margin(country = "GBR", check = FALSE)
+  txt <- cite_party_colors(p)
+  expect_match(txt, "3 parties", fixed = TRUE)
 })

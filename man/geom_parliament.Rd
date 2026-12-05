@@ -2,6 +2,7 @@
 % Please edit documentation in R/geom-parliament.R
 \name{geom_parliament}
 \alias{geom_parliament}
+\alias{stat_parliament}
 \title{Seat charts: one mark per seat on a half circle or a grid}
 \usage{
 geom_parliament(
@@ -10,7 +11,30 @@ geom_parliament(
   ...,
   rows = NULL,
   majority = FALSE,
-  type = c("arc", "grid")
+  majority_label = NULL,
+  non_voting = 0,
+  type = c("arc", "grid", "benches"),
+  flip = FALSE,
+  ghost = c("none", "ring", "ticks"),
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE,
+  key_glyph = NULL
+)
+
+stat_parliament(
+  mapping = NULL,
+  data = NULL,
+  geom = "parliament",
+  position = "identity",
+  ...,
+  rows = NULL,
+  type = c("arc", "grid", "benches"),
+  flip = FALSE,
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE,
+  key_glyph = NULL
 )
 }
 \arguments{
@@ -35,15 +59,15 @@ will be used as the layer data. A \code{function} can be created
 from a \code{formula} (e.g. \code{~ head(.x, 10)}).}
 
 \item{...}{Other arguments passed on to the layer, such as \code{colour} (the dot
-outline, white by default; \code{NA} for none), \code{linewidth} (the outline width,
-0.2 by default), \code{alpha} or \code{size} (the text size of the majority label,
-in mm as in \code{\link[ggplot2:geom_text]{ggplot2::geom_text()}}). The layer arguments \code{na.rm} (default \code{FALSE}),
-\code{show.legend} (default \code{NA}), \code{inherit.aes} (default \code{TRUE}) and
-\code{key_glyph} (default \code{NULL}) work as in other layers.}
+outline, the theme's paper by default; \code{NA} for none), \code{linewidth} (the
+outline width, 0.2 by default), \code{alpha}, \code{size} (the text size of the
+majority label, in mm as in \code{\link[ggplot2:geom_text]{ggplot2::geom_text()}}), \code{family} (its font),
+\code{ink} (the color of the label and of the dashes of the line) or \code{paper}
+(the color of the band under the dashes).}
 
 \item{rows}{The number of rows of dots or squares: one whole number of 1
-or more. The default depends on the total number of seats; see
-\code{\link[=parliament_layout]{parliament_layout()}}.}
+or more, and no more than the seats. The default depends on the total
+number of seats; see \code{\link[=parliament_layout]{parliament_layout()}}.}
 
 \item{majority}{\code{TRUE} draws a dashed line where a majority (more than
 half of the seats) is reached, with a label such as "Majority: 326 of
@@ -51,8 +75,61 @@ half of the seats) is reached, with a label such as "Majority: 326 of
 \code{2/3}, sets another threshold, labeled "Threshold". \code{FALSE} (the default)
 draws no line. See the section "Majority line".}
 
+\item{majority_label}{The label of the majority line. \code{NULL} (the default)
+gives "Majority: N of M", or "Threshold: N of M" for a number. A text
+with \code{{need}} and \code{{total}}, a function of \code{need} and \code{total} that
+returns one string, or \code{FALSE} for no label.}
+
+\item{non_voting}{The number of seats that do not vote (0 by default). They
+are taken out of the total before the majority is worked out, and the
+default label reads "Majority: N of M voting seats".}
+
 \item{type}{\code{"arc"} (the default) draws dots on a half circle; \code{"grid"}
-draws squares in a grid. See the section "Grid".}
+draws squares in a grid; \code{"benches"} draws the Westminster benches and
+needs \code{side} mapped. See the sections "Grid" and "Benches".}
+
+\item{flip}{Only for \code{type = "benches"}: \code{TRUE} puts the government above
+the aisle. \code{FALSE} (the default) puts it below, on the Speaker's right.}
+
+\item{ghost}{\code{"none"} (the default) draws no ring; \code{"ring"} draws the
+previous election from \code{aes(seats_prev = )} as a ring of faded wedges
+outside the half circle; \code{"ticks"} marks only its boundaries. See the
+section "Ghost parliament".}
+
+\item{na.rm}{If \code{FALSE}, the default, missing values are removed with
+a warning. If \code{TRUE}, missing values are silently removed.}
+
+\item{show.legend}{logical. Should this layer be included in the legends?
+\code{NA}, the default, includes if any aesthetics are mapped.
+\code{FALSE} never includes, and \code{TRUE} always includes.
+It can also be a named logical vector to finely select the aesthetics to
+display. To include legend keys for all levels, even
+when no data exists, use \code{TRUE}.  If \code{NA}, all levels are shown in legend,
+but unobserved levels are omitted.}
+
+\item{inherit.aes}{If \code{FALSE}, overrides the default aesthetics,
+rather than combining with them. This is most useful for helper functions
+that define both data and aesthetics and shouldn't inherit behaviour from
+the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
+
+\item{key_glyph}{A legend key drawing function or a string providing the
+function name minus the \code{draw_key_} prefix. See \link[ggplot2]{draw_key} for details.}
+
+\item{geom}{The geom that draws the seats: \code{"parliament"} (the default)
+or another geom, such as \code{"point"}.}
+
+\item{position}{A position adjustment to use on the data for this layer. This
+can be used in various ways, including to prevent overplotting and
+improving the display. The \code{position} argument accepts the following:
+\itemize{
+\item The result of calling a position function, such as \code{position_jitter()}.
+This method allows for passing extra arguments to the position.
+\item A string naming the position adjustment. To give the position as a
+string, strip the function name of the \code{position_} prefix. For example,
+to use \code{position_jitter()}, give the position as \code{"jitter"}.
+\item For more information and other ways to specify the position, see the
+\link[ggplot2:layer_positions]{layer position} documentation.
+}}
 }
 \value{
 A list of a ggplot2 layer and a coord, which \code{+} adds to a plot.
@@ -61,19 +138,23 @@ A list of a ggplot2 layer and a coord, which \code{+} adds to a plot.
 A ggplot2 layer that draws one dot for each seat of a parliament, on rows of
 a half circle, or one square per seat in a grid (\code{type = "grid"}). Map
 \code{seats} to the number of seats and \code{fill} to the party;
-both are required. (ggplot2's own messages call the layer
-\code{stat_parliament()}.) Rows with a missing party or missing seats are dropped
-with ggplot2's "Removed n rows" warning.
+both are required. Map \code{status} to fade the parties out of the cabinet
+(see the section "Government status"), and \code{side} to place the parties on
+Westminster benches (\code{type = "benches"}; see the section "Benches").
+Rows with a missing party or missing seats are dropped
+with ggplot2's "Removed n rows" warning. \code{stat_parliament()} computes the
+seat positions (\code{x}, \code{y}, \code{seat}, \code{row} and the dot \code{radius}) for another
+geom, such as \code{geom = "point"} or \code{geom = "text"}.
 }
 \section{Seat order}{
 
 Parties are seated from left to right in the order of the levels of the
-\code{fill} column. A text column is sorted alphabetically with capital letters
-first, and the legend follows the same order. To seat parties by ideology,
-make the party column with \code{\link[=party_factor]{party_factor()}}, as in the example below.
-\code{scale_fill_party(order = "left_right")} sorts only the legend, not the
-seats. The colors and the legend come from the usual fill scale, for example
-\code{\link[=scale_fill_party]{scale_fill_party()}}.
+\code{fill} column. A text column keeps the order in which the parties first
+appear in the data, and the legend follows the same order as the seats. To
+seat parties by ideology, make the party column with \code{\link[=party_factor]{party_factor()}}, as in
+the example below. \code{scale_fill_party(order = "left_right")} sorts only the
+legend, not the seats. The colors and the legend come from the usual fill
+scale, for example \code{\link[=scale_fill_party]{scale_fill_party()}}.
 }
 
 \section{Size and coord}{
@@ -89,6 +170,40 @@ Cartesian, such as \code{\link[ggplot2:coord_cartesian]{ggplot2::coord_cartesian
 need a coord without a fixed ratio, which stretches the half circle.
 }
 
+\section{One dot per seat}{
+
+Map \code{id} and each row is one seat (\code{seats} is 1, or left out). \code{id} is a
+key that never changes, such as a constituency code, and it becomes the
+\code{group} of the seat, so a seat keeps its identity from one panel or one
+state of an animation to the next (the key is the position of the id among
+all the ids of the layer, so a seat absent from one state does not shift
+the others). Other mapped aesthetics come from the seat's own row, not from
+the party's first row. A repeated \code{id} in a panel or state, \code{seats} other
+than 1, \code{type = "benches"}, a \code{ghost} ring (not supported with \code{id} yet:
+use per-party rows with \code{seats} and \code{seats_prev} for a ghost ring), and
+states with different numbers of seats are
+errors of class \code{ggpolsci_error_ids}; a seat that is vacant in one state
+needs a row of its own, with a level such as "Vacant".
+
+Seats go to parties in the order of the levels of \code{fill}. Inside a party,
+\code{rank} (numbers, lowest first; by default the order of the rows) orders the
+seats, and seat k of the chamber takes slot k of \code{\link[=parliament_layout]{parliament_layout()}}. A
+useful rank puts the closest seats of each party at the edge toward the
+party they would lose to, so seats that flip move a short way: for example
+\code{ifelse(party_on_the_left, -margin, margin)}.
+
+\code{marginal} (numbers from 0 to 1, or \code{TRUE} and \code{FALSE}) draws a seat as a
+ring: 0 is solid, 1 a ring with the fill mixed to the paper and the
+outline in the seat's color (the ink, where that color is too pale to show
+against the paper). The shape carries the information, so the
+chart reads in grayscale. It is a number so that it tweens in an animation.
+You choose the cut, for example \code{marginal = margin < 5}; label the unit of
+the margin (points of the valid votes, not votes). Seats are laid out by
+party block, not by place, and a swing is a what-if, not a forecast: say so
+on the chart. See \code{\link[=seats_at_swing]{seats_at_swing()}} with \code{by = "district"} for the winner
+of each seat at a swing, and the article "A living parliament".
+}
+
 \section{Facets, repeated rows and checks}{
 
 Each panel of a faceted chart is laid out on its own, with its own number of
@@ -99,8 +214,9 @@ show separate elections or chambers, use \code{\link[ggplot2:facet_wrap]{ggplot2
 
 Seats must be whole numbers of 0 or more, and a panel with seat rows needs
 at least one seat. \code{NA} seats are dropped with a warning, and parties with 0
-seats are dropped without one. Vote shares given by mistake (fractions) are
-an error.
+seats are dropped without one (they keep their wedge in a ghost ring; see
+the section "Ghost parliament"). Vote shares given by mistake (fractions) are
+an error, and so are more \code{rows} than a panel has seats.
 
 Other mapped aesthetics, such as \code{colour}, \code{alpha} or \code{linewidth}, are
 taken from each party's first row in the panel.
@@ -127,6 +243,23 @@ majority; only \code{majority = TRUE} is labeled "Majority". \code{majority = 1}
 because it would mean one seat, not all seats. With facets, each panel gets
 its own line and label. A threshold above a panel's seats is an error. The label is
 0.8 times the theme's text size; set \code{size} to change it.
+
+\code{non_voting} takes seats that do not vote, such as a Speaker or members who
+do not take their seats, out of the count before the majority is worked
+out. In the House of Commons, 650 seats less the Speaker, the three deputy
+speakers and Sinn Fein's 7 members who do not take their seats is
+\code{non_voting = 11}: a majority is more than half of the 639 voting seats, and
+the label reads "Majority: 320 of 639 voting seats" (a threshold reads
+"Threshold: ... voting seats"). The line still counts seats from the left
+end, so seat the non-voting members at the right end, for example as the last
+level of \code{fill}. The deputy speakers belong to a party's row, so they cannot
+sit at the right end: the line can then be off by up to their number of
+seats.
+
+\code{majority_label} changes the label. A text with \code{{need}} and \code{{total}} has
+them replaced by the numbers (\code{total} is the voting seats), for example
+\code{majority_label = "{need} seats for a majority"}. A function gets the two
+numbers and returns one string. \code{FALSE} draws the line with no label.
 }
 
 \section{Grid}{
@@ -140,6 +273,100 @@ centered under the grid, on two lines when one is too wide. Each panel of a
 faceted chart gets its own grid.
 }
 
+\section{Government status}{
+
+Map \code{status} to show who governs: \code{TRUE} for parties in the cabinet and
+\code{FALSE} for the rest, or a factor (or text) with the values \code{"cabinet"},
+\code{"support"} (such as confidence-and-supply partners) and \code{"opposition"}.
+Cabinet seats keep the party color. Support seats are mixed 0.35 of the
+way toward the theme's paper, and opposition seats 0.65 of the way, so
+they still show their party but step back. Mixing (not transparency)
+prints the same on screen, in a PDF and on paper. Every party needs a
+status: \code{NA} or another value is an error of class
+\code{ggpolsci_error_status}. The legend keys are not faded, so the legend
+still names the parties in their own colors.
+
+The readability check of \code{\link[=scale_fill_party]{scale_fill_party()}} looks at the party colors,
+not at the faded ones: faded seats are meant to be paler, and the check
+does not flag them.
+}
+
+\section{Benches}{
+
+\code{type = "benches"} draws the chamber in the Westminster style: the
+Speaker at the left end, the government and the opposition on two long
+benches facing each other across an aisle, and the cross benches at the
+far end, facing the Speaker. Map \code{side} to \code{"government"},
+\code{"opposition"}, \code{"cross"} or \code{"speaker"} for every party. Nothing is
+guessed: without \code{side}, or with a missing or other value, or with two
+sides for one party, the layer stops with an error of class
+\code{ggpolsci_error_side}.
+\itemize{
+\item The two long benches have the same length. Their depth is set by their
+seats: \code{rows} is the depth of the larger side (by default about the
+square root of a quarter of its seats), and the smaller side is only as
+deep as its seats need.
+\item The government sits on the Speaker's right. The Speaker faces down the
+chamber, toward the right of the chart, so the government is below the
+aisle; \code{flip = TRUE} puts it above.
+\item The parties of a side sit together, in the order of the levels of
+\code{fill}, and fill their bench column by column from the Speaker's end,
+each column from the aisle out.
+\item The seats are squares, as in the grid, and so are the legend keys.
+\item With \code{majority}, there is no line: a label under the benches says, for
+example, "Government 411, majority of 183". The majority is the
+government's seats less all the other voting seats (\code{non_voting} seats
+do not count): twice its seats minus the voting seats, so it is not its
+seats minus the whole opposition when some members do not vote; when the government is short, the label reads, for
+example, "Government 300, 20 short of a majority". A threshold reads
+"Government 420, threshold 434: 14 short". A \code{majority_label} template
+may also hold \code{{government}} (the government's seats) and \code{{over}} (its
+seats over the need, below 0 when short).
+\item Seats with \code{side = "speaker"} are counted like any other seat. To take
+them out of the majority, count them in \code{non_voting}.
+}
+
+What this does not show: how members vote. The benches show where the
+parties sit, as given in \code{side}; they say nothing about rebels, free
+votes or parties that vote with the other side.
+}
+
+\section{Ghost parliament}{
+
+\code{ghost = "ring"} adds the previous election as a thin ring outside the
+half circle. Map \code{seats_prev} to each party's seats at the previous
+election. The ring has one wedge per party, in the same party order as
+the seats, and each wedge's angle is the party's share of the previous
+total: the ring compares the sizes of blocks, so it stays right when the
+chamber changed size (the Bundestag had 736 seats after 2021 and 630
+after 2025). The wedges are the party colors mixed 0.65 of the way
+toward the theme's paper, outlined like the seats.
+\itemize{
+\item No wedge belongs to a seat: the seat in a given place now is not the
+seat that was in that place before, so do not read a dot against the
+ring beside it.
+\item A party with seats before and none now keeps its wedge: keep its row
+in the data with \code{seats = 0}. \code{seats_prev} of \code{NA} counts as no seats
+before (a new party). Seats of repeated rows are added up.
+\item \code{ghost = "ticks"} draws only short ink ticks at the boundaries between
+the previous parties, with no colors: for small print and grayscale.
+\item The ring works on the half circle only (\code{type = "arc"}). Without
+\code{seats_prev}, or with a panel with no previous seats, the layer stops
+with an error of class \code{ggpolsci_error_ghost}.
+\item \code{\link[ggplot2:layer_data]{ggplot2::layer_data()}} has one more row per party for the ring, with
+\code{ghost = TRUE}.
+}
+
+Say what the ring is in the caption: the previous total and the basis of
+the previous seats (the \code{basis_prev} column of \link{elections_example}), as
+in the example below. UK seats of 2019 are on the old boundaries, so they
+are not the "notional" change the press reports.
+
+What this does not show: where seats moved. The ring and the dots compare
+each party's share then and now; they say nothing about which seats
+changed hands, or about voters moving between parties.
+}
+
 \section{Same name in ggpol}{
 
 The ggpol package also has a function called \code{geom_parliament()}. If you
@@ -147,15 +374,27 @@ load both packages, the one attached last hides the other. Call
 \code{ggpolsci::geom_parliament()} to be sure you get this one.
 }
 
-\section{Dot outline}{
+\section{Theme, outline and majority line}{
 
-Each dot has a thin white outline (\code{colour = "white"}, \code{linewidth = 0.2}),
-and so has the legend key. It keeps neighboring dots apart where two
-parties meet, also when their colors look alike or print as the same gray,
-and it stays thin enough for a 650-seat chart 3.5 inches wide. On a white
-background the outline looks like a small gap. On a gray or dark
-background, set \code{colour} to the background color. Use \code{colour = NA} for no
-outline, or \code{colour = "grey25"} for a dark one around pale colors.
+The chart takes its look from the theme, through the \code{paper}, \code{ink} and
+\code{family} of \code{\link[ggplot2:theme]{ggplot2::theme()}}'s \code{geom} element (ggplot2 4.0). Each dot
+has a thin outline (\code{linewidth = 0.2}) in the paper color, and so has the
+legend key, so on any background the outline reads as a small gap. It keeps
+neighboring dots apart where two parties meet, also when their colors look
+alike or print as the same gray, and it stays thin enough for a 650-seat
+chart 3.5 inches wide. When the paper is \code{NA} or transparent, as in
+\code{\link[ggplot2:theme_void]{ggplot2::theme_void()}}, the outline is white. A party color that hardly
+stands out from the paper (a WCAG contrast below 1.5, such as the black of
+the CDU on a dark paper, or a pale yellow on white) gets a hairline outline
+in the ink instead, on its seats and its legend key, so its seats keep
+their shape. The majority line is ink
+dashes over a wider band of the paper, so it shows on dark and light colors
+alike, and the label is in the ink color and the theme's font. For a dark
+chart, use for example \code{theme_polsci(ink = "grey90", paper = "grey10")}.
+
+To set them for one layer, give \code{colour} (the outline; \code{NA} for none, or
+\code{"grey25"} for a dark one around pale colors), \code{ink}, \code{paper} (the band) or
+\code{family} to the layer.
 }
 
 \examples{
@@ -164,20 +403,60 @@ ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
   geom_parliament(majority = TRUE) +
   ggplot2::theme_void()
 
-# the same seats on a grid
+# the same seats on a grid, on a dark theme
 ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
   geom_parliament(type = "grid", majority = TRUE) +
+  theme_polsci(ink = "grey90", paper = "grey10")
+
+# the seats as points, from stat_parliament()
+ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
+  stat_parliament(geom = "point", shape = 21, size = 3) +
   ggplot2::theme_void()
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
+
 # United Kingdom, 2024 (selected parties)
 uk <- data.frame(party = c("Lab", "Con", "LD", "SNP", "GP"),
                  n = c(411, 121, 72, 9, 4))
 ggplot2::ggplot(uk, ggplot2::aes(seats = n,
                                  fill = party_factor(party, country = "GBR"))) +
-  geom_parliament(majority = TRUE) +
+  geom_parliament(majority = TRUE, majority_label = "{need} seats to govern") +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
   ggplot2::theme_void()
-\dontshow{\}) # examplesIf}
+
+# Germany, 2025: the cabinet (CDU, CSU and SPD) in full color, the other
+# parties faded toward the paper
+de <- subset(elections_example, country == "DEU" & seats > 0)
+de$cabinet <- de$party \%in\% c("CDU", "CSU", "SPD")
+ggplot2::ggplot(de, ggplot2::aes(seats = seats, status = cabinet,
+                                 fill = party_factor(party, country = "DEU"))) +
+  geom_parliament(majority = TRUE) +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
+  ggplot2::theme_void()
+
+# United Kingdom, 2024, on Westminster benches: Labour governs, the
+# Speaker sits at the head, and 11 seats do not vote (the Speaker, the
+# three deputy speakers and the 7 members of Sinn Fein)
+uk <- subset(elections_example, country == "GBR" & seats > 0)
+uk$side <- ifelse(uk$party == "Lab", "government",
+                  ifelse(uk$party == "Speaker", "speaker", "opposition"))
+ggplot2::ggplot(uk, ggplot2::aes(seats = seats, side = side,
+                                 fill = party_factor(party, country = "GBR"))) +
+  geom_parliament(type = "benches", majority = TRUE, non_voting = 11) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  ggplot2::theme_void()
+
+# Germany, 2025, with the seats of 2021 as a ring: the FDP (92 seats in
+# 2021, none in 2025) keeps its row with seats = 0, so its wedge shows
+de <- subset(elections_example, country == "DEU" & !lumped &
+               (seats > 0 | seats_prev \%in\% 1:1000))
+prev_total <- sum(de$seats_prev, na.rm = TRUE)
+ggplot2::ggplot(de, ggplot2::aes(seats = seats, seats_prev = seats_prev,
+                                 fill = party_factor(party, country = "DEU"))) +
+  geom_parliament(ghost = "ring", majority = TRUE) +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
+  ggplot2::labs(caption = paste0("Ring: seats after the 2021 election\n(",
+                                 prev_total, " seats; ",
+                                 unique(de$basis_prev), " results)")) +
+  ggplot2::theme_void()
 }
 \seealso{
 \code{\link[=parliament_layout]{parliament_layout()}}, \code{\link[=party_factor]{party_factor()}}, \code{\link[=scale_fill_party]{scale_fill_party()}}

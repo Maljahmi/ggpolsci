@@ -118,7 +118,7 @@ test_that("districts_example has one row per UK seat, in the documented columns"
   expect_true(all(d$margin <= d$winner_share))
 })
 test_that("districts_example winners match the seats in elections_example", {
-  uk <- subset(elections_example, country == "GBR")
+  uk <- subset(elections_example, country == "GBR" & seats > 0)
   won <- table(districts_example$winner)
   expect_setequal(names(won), uk$party)
   expect_equal(as.vector(won[uk$party]), uk$seats)
@@ -127,7 +127,7 @@ test_that("districts_example makes a margin map with only the expected messages"
   d <- districts_example
   d$result <- party_margin(d$winner, d$margin)
   p <- ggplot2::ggplot(d, ggplot2::aes(margin, winner_share, fill = result)) +
-    ggplot2::geom_tile(show.legend = TRUE) +
+    ggplot2::geom_tile() +
     scale_fill_party_margin(country = "GBR")
   got <- list()
   ld <- withCallingHandlers(ggplot2::layer_data(p), message = function(m) {
@@ -137,7 +137,7 @@ test_that("districts_example makes a margin map with only the expected messages"
   expect_false(anyNA(ld$fill))
   classes <- vapply(got, function(m) {
     hit <- intersect(class(m), c("ggpolsci_unmatched", "ggpolsci_many_winners",
-                                 "ggpolsci_readability", "ggpolsci_margin_legend_hint"))
+                                 "ggpolsci_readability"))
     if (length(hit)) hit[1] else "other"
   }, character(1))
   expect_false("other" %in% classes)
@@ -158,4 +158,130 @@ test_that("districts_example keeps two decimals, so seats near a break keep thei
     expect_equal(d[[v]], round(d[[v]], 2))
     expect_false(isTRUE(all.equal(d[[v]], round(d[[v]], 1))))
   }
+})
+
+test_that("the documented facts about the imputed scores, GPEW and the journal rules hold", {
+  # DUP, Sinn Fein, Alliance, Reform UK and the AfD carry their family's value:
+  # the most common score of the party's family among the ParlGov-linked rows
+  pt <- party_table
+  linked <- pt[!is.na(pt$parlgov_id) & !is.na(pt$left_right), ]
+  family_value <- function(f) {
+    tb <- table(linked$left_right[linked$family == f])
+    as.numeric(names(tb)[which.max(tb)])
+  }
+  five <- rbind(pt[pt$country == "GBR" & pt$name_short %in% c("DUP", "SF", "All", "Reform"), ],
+                pt[pt$country == "DEU" & pt$name_short == "AfD", ])
+  expect_equal(nrow(five), 5)
+  expect_equal(five$left_right, unname(vapply(five$family, family_value, numeric(1))))
+  # the UK "GP" row of elections_example is the Green Party of England and Wales
+  gp <- elections_example[elections_example$country == "GBR" & elections_example$party == "GP", ]
+  expect_equal(gp$seats, 4)
+  expect_equal(pt$name_english[match(gp$partyfacts_id, pt$partyfacts_id)],
+               "Green Party of England and Wales")
+  # the table holds no width rules, as the documentation says
+  expect_setequal(unique(journal_specs$rule), c("min_dpi", "file_types", "font", "color_note"))
+})
+
+test_that("elections_example has the documented columns and totals", {
+  e <- elections_example
+  expect_identical(names(e), c("country", "election_date", "party", "partyfacts_id", "votes",
+                               "vote_share", "seats", "valid_votes", "seats_prev",
+                               "votes_prev", "vote_share_prev", "basis_prev", "lumped",
+                               "source_url", "license", "checked_on", "checked_by"))
+  # ParlGov's shares of the previous election: percent, none for the Others
+  # rows, and the UK keeps votes_prev missing (ParlGov has no counts)
+  expect_true(all(e$vote_share_prev >= 0 & e$vote_share_prev <= 100, na.rm = TRUE))
+  expect_true(all(is.na(e$vote_share_prev[e$lumped])))
+  expect_true(all(is.na(e$votes_prev[e$country == "GBR"])))
+  expect_equal(e$vote_share_prev[e$country == "GBR" & e$party == "Lab"], 32.16)
+  expect_equal(e$vote_share_prev[e$country == "DEU" & e$party == "AfD"], 10.34)
+  expect_type(e$lumped, "logical")
+  valid <- c(GBR = 28809340L, DEU = 49649512L)
+  for (cc in names(valid)) {
+    d <- e[e$country == cc, ]
+    expect_equal(sum(d$votes), valid[[cc]])
+    expect_true(all(d$valid_votes == valid[[cc]]))
+    # shares are recomputed from the votes
+    expect_equal(d$vote_share, round(100 * d$votes / valid[[cc]], 1))
+    # one Others row, and it is the only lumped row
+    expect_identical(d$party[d$lumped], "Others")
+    expect_true(all(d$votes[!d$lumped] >= 0.001 * valid[[cc]] | d$party[!d$lumped] == "Speaker"))
+  }
+  expect_equal(sum(e$seats[e$country == "GBR"]), 650)
+  expect_equal(sum(e$seats[e$country == "DEU"]), 630)
+  expect_equal(e$seats[e$lumped & e$country == "DEU"], 0)
+  expect_setequal(e$basis_prev[e$country == "GBR"], "actual (2019 boundaries)")
+  expect_setequal(e$basis_prev[e$country == "DEU"], "actual")
+  # the 2021 Bundestag had 736 seats; the 2019 House of Commons 650
+  de <- subset(e, country == "DEU")
+  expect_equal(sum(de$seats_prev, na.rm = TRUE), 736)
+  expect_true(is.na(de$seats_prev[de$party == "BSW"]))
+  expect_true(all(is.na(e$votes_prev[e$country == "GBR"])))
+  expect_equal(sum(subset(e, country == "GBR")$seats_prev, na.rm = TRUE), 650 - 0)
+})
+test_that("the lumped row is not a party", {
+  e <- elections_example
+  expect_false(any(e$party[!e$lumped] == "Others"))
+  expect_true(all(is.na(e$partyfacts_id[e$lumped])))
+  expect_true(all(e$party[!e$lumped] %in% c(party_table$name_short, "Independent", "Speaker",
+                                             "TUV", "WPB", "SGP", "SDP", "BSW", "FW", "Tier",
+                                             "Volt", "PARTEI", "dieBasis", "BD", "ODP")))
+})
+test_that("districts_votes has every candidate of the 650 seats", {
+  d <- districts_votes
+  expect_identical(names(d), c("ons_code", "constituency", "region", "nation", "party",
+                               "votes", "share"))
+  expect_equal(length(unique(d$ons_code)), 650)
+  expect_equal(sum(d$votes), 28809340)
+  expect_false(anyNA(d))
+  # the first row of each seat is the winner
+  first <- d[!duplicated(d$ons_code), ]
+  w <- districts_example[match(first$ons_code, districts_example$ons_code), "winner"]
+  expect_identical(first$party, w)
+  expect_true(all(first$votes == tapply(d$votes, d$ons_code, max)[first$ons_code]))
+  # shares add up to about 100 in every seat
+  expect_true(all(abs(tapply(d$share, d$ons_code, sum) - 100) < 0.5))
+  # the seats per party equal elections_example
+  uk <- subset(elections_example, country == "GBR" & seats > 0)
+  expect_equal(as.vector(table(first$party)[uk$party]), uk$seats)
+  # the party codes are those of elections_example
+  expect_true(all(subset(elections_example, country == "GBR" & !lumped)$party %in% d$party))
+})
+test_that("parlgov_elections is parliament-only, CC0 ParlGov data with lumped rows marked", {
+  p <- parlgov_elections
+  expect_identical(names(p), c("country", "election_date", "election_type", "party_id_parlgov",
+                               "party_name_short", "party_name_english", "partyfacts_id",
+                               "vote_share", "seats", "seats_total", "lumped", "partyfacts_shared"))
+  expect_true(all(p$election_type == "parliament"))
+  expect_s3_class(p$election_date, "Date")
+  expect_true(max(p$election_date) < as.Date("2023-07-01"))
+  expect_true(all(p$country %in% party_table$country))
+  expect_false(anyDuplicated(paste(p$country, p$election_date, p$party_id_parlgov)) > 0)
+  # lumped rows are ParlGov's pseudo-parties, and they have no Party Facts ID
+  expect_setequal(unique(p$party_name_short[p$lumped]), c("etc", "one-seat", "no-seat", "none", "ethnic"))
+  expect_true(all(is.na(p$partyfacts_id[p$lumped])))
+  expect_false(any(p$party_name_short[!p$lumped] %in% c("etc", "one-seat", "no-seat", "none", "ethnic")))
+  # the Croatian minority seats are a bloc of seats, not a party
+  expect_true(all(p$lumped[p$party_id_parlgov == 2192]))
+  # two ParlGov parties with one Party Facts ID in an election are flagged
+  expect_type(p$partyfacts_shared, "logical")
+  expect_false(anyNA(p$partyfacts_shared))
+  expect_true(all(is.na(p$partyfacts_id[!p$partyfacts_shared & p$lumped]) ))
+  k <- paste(p$country, p$election_date, p$partyfacts_id)
+  dup <- !is.na(p$partyfacts_id) & (duplicated(k) | duplicated(k, fromLast = TRUE))
+  expect_identical(p$partyfacts_shared, dup)
+  expect_true(any(p$partyfacts_shared[p$country == "GBR" & p$party_name_short == "Con" &
+                                        format(p$election_date, "%Y") == "1950"]))
+  expect_equal(sum(p$partyfacts_shared), 28)
+  # the seats of an election add up to seats_total (lumped rows included)
+  key <- paste(p$country, p$election_date)
+  ok <- !tapply(is.na(p$seats), key, any)
+  expect_equal(tapply(p$seats, key, sum)[ok], tapply(p$seats_total, key, function(v) v[1])[ok])
+  # counting parties leaves the lumped rows out
+  gbr19 <- subset(p, country == "GBR" & election_date == as.Date("2019-12-12") & !lumped)
+  expect_equal(sum(gbr19$seats), 650)
+  expect_true(all(gbr19$partyfacts_id[match(c("Lab", "Con"), gbr19$party_name_short)] %in% c(1516, 1567)))
+  # Party Facts IDs agree with party_table where the party is there
+  i <- match(p$party_id_parlgov, party_table$parlgov_id)
+  expect_identical(p$partyfacts_id[!is.na(i)], party_table$partyfacts_id[i[!is.na(i)]])
 })

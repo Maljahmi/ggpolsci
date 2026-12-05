@@ -22,14 +22,24 @@
 #'   `is_minimum` column needs a table as long as the seats of the chamber,
 #'   which is small for seats; with vote counts, divide them first (for
 #'   example into thousands).
+#'   The `left_right` scores of the DUP, Sinn Fein, Alliance, Reform UK and
+#'   the AfD are their party family's value, not expert-survey scores, so
+#'   which coalitions count as connected for them comes from the family; see
+#'   the section on the left-right order. `left_right_source` in
+#'   [party_table] says which parties these are, and a message names the ones
+#'   in your data, once per session for each set of parties (class
+#'   `ggpolsci_message_imputed_left_right`); `range` rests on the same scores.
 #' * `"winning"`: every coalition that reaches the majority. With many
 #'   parties this gives very many rows: 15 parties can give more than 16,000
-#'   coalitions, each with one row per member.
+#'   coalitions, each with one row per member. `max_coalitions` stops a search
+#'   that would give too many.
 #'
 #' `"minimal"` and `"winning"` try every set of parties (2^n sets for n
 #' parties), so they stop with an error above `max_parties` parties. The
 #' count is of the parties searched: a bloc counts as one, and excluded
-#' parties and parties with 0 seats do not count.
+#' parties and parties with 0 seats do not count. Every type also stops with an
+#' error when it finds more than `max_coalitions` coalitions; the count is made
+#' before any row is built.
 #'
 #' @section Columns:
 #' * `coalition`: the coalition, as a factor whose values are the labels. Its
@@ -50,7 +60,8 @@
 #'   Leiserson's (1968) bargaining proposition expects the minimal winning
 #'   coalition with the fewest members.
 #' * `range`: the left-right distance between the end parties (minimal range
-#'   theory; de Swaan 1973), the highest minus the lowest score of the member
+#'   theory, Leiserson 1966; closed minimal range theory, de Swaan 1973), the
+#'   highest minus the lowest score of the member
 #'   parties, in ParlGov points (0 to 10). It uses the score of each party in
 #'   a bloc, not the bloc's mean, so a bloc's own spread counts: SPD +
 #'   CDU/CSU is 7.3 (CSU) - 3.6 (SPD) = 3.7. To score a bloc as one party,
@@ -89,7 +100,8 @@
 #' value; 186 parties of the table carry such a family value (see
 #' [party_table]). For those parties, the place on the line, `range` and
 #' whether a coalition is connected come from the party family, not the
-#' party. For research, give your own order with `order =`, for example from
+#' party. Among them are the DUP, Sinn Fein, the Alliance Party, Reform UK and
+#' the AfD. For research, give your own order with `order =`, for example from
 #' the Chapel Hill Expert Survey of the election year.
 #'
 #' Parties with the same place (in [party_table], the Conservatives and the
@@ -123,7 +135,7 @@
 #'   result then counts votes, not seats, and coalitions form in parliament.
 #'   With large counts, see the note on `"connected"` in the section Types.
 #' @param country Optional ISO 3166 alpha-3 country codes (for example
-#'   `"DEU"`), used to find the left-right scores in [party_table]. Without
+#'   `"DEU"`; a column of `data` or `data$col`), used to find the left-right scores in [party_table]. Without
 #'   it, names are matched in every country of the table: a short name such
 #'   as "SPD" can then match parties of several countries (an error), and one
 #'   message names the countries the scores come from. Not used with
@@ -150,10 +162,19 @@
 #'   gives "CDU + AfD" as a minimum winning coalition (tied with SPD + CSU +
 #'   AfD).
 #' @param max_parties The most parties `"minimal"` and `"winning"` search
-#'   (20 by default, at most 25). Memory doubles with each party searched:
-#'   about 250 MB at 22 parties and about 2 GB at 25. `"connected"` has no
-#'   cap.
-#' @return A data frame with one row per coalition and member party, and the
+#'   (20 by default, at most 25). The search holds one value for each of the 2^n
+#'   sets of parties, so its memory doubles with each party searched.
+#'   `"connected"` has no cap.
+#' @param max_coalitions The most coalitions the function will build (5000 by
+#'   default; `Inf` for no cap). The coalitions are counted before any row is built, and a search
+#'   that finds more stops with an error that gives the count. Each coalition
+#'   takes one row for each of its members, so the result can be much larger
+#'   than the count: 20 parties of one seat each with `type = "winning"` give
+#'   431,910 coalitions and 5,242,880 rows. Raise the cap only when you need
+#'   all of them; `type = "minimal"`, fewer parties or `blocs` make the result
+#'   smaller.
+#' @return A data frame (class `ggpolsci_coalitions`, which adds a one-line
+#'   summary when printed) with one row per coalition and member party, and the
 #'   columns `coalition`, `label`, `party`, `seats`, `total_seats`,
 #'   `chamber_seats`, `need`, `seats_over_majority`, `oversized`,
 #'   `n_parties`, `range`, `is_minimal_winning`, `is_connected` and
@@ -169,6 +190,9 @@
 #' Gamson, W. A. (1961). A theory of coalition formation. *American
 #' Sociological Review* 26(3), 373-382.
 #'
+#' Leiserson, M. (1966). *Coalitions in Politics: A Theoretical and Empirical
+#' Study*. PhD thesis, Yale University.
+#'
 #' Leiserson, M. (1968). Factions and coalitions in one-party Japan: An
 #' interpretation based on the theory of games. *American Political Science
 #' Review* 62(3), 770-787.
@@ -178,11 +202,14 @@
 #'
 #' von Neumann, J. and Morgenstern, O. (1944). *Theory of Games and Economic
 #' Behavior*. Princeton University Press.
-#' @seealso [geom_seatbar()] to plot the result, [party_factor()]
-#' @examplesIf exists("party_table")
+#' @family coalitions
+#' @seealso [geom_seatbar()] to plot the result, [ggplot2::autoplot()] for a
+#'   matrix or bar chart of it ([autoplot.ggpolsci_coalitions()]),
+#'   [party_factor()], [power_index()], [median_party()]
+#' @examples
 #' # Germany, 2025 federal election: the CDU and the CSU as one bloc, and the
 #' # AfD left out by the other parties
-#' de <- subset(elections_example, country == "DEU")
+#' de <- subset(elections_example, country == "DEU" & seats > 0)
 #' co <- coalition_options(de, party, seats, country = "DEU", exclude = "AfD",
 #'                         blocs = list("CDU/CSU" = c("CDU", "CSU")))
 #' co[, c("label", "party", "seats", "total_seats", "need", "is_minimum")]
@@ -213,7 +240,7 @@ coalition_options <- function(data, party, seats, country = NULL,
                               majority = TRUE,
                               type = c("minimal", "connected", "winning"),
                               order = NULL, exclude = NULL, blocs = NULL,
-                              max_parties = 20) {
+                              max_parties = 20, max_coalitions = 5000) {
   fn <- "coalition_options"
   if (!is.data.frame(data)) {
     cli::cli_abort("coalition_options(): `data` must be a data frame.", call = NULL)
@@ -236,6 +263,8 @@ coalition_options <- function(data, party, seats, country = NULL,
   }
   x <- rlang::eval_tidy(party_quo, data)
   s <- rlang::eval_tidy(seats_quo, data)
+  # `country` may be a column of `data`, as in add_party_colors()
+  country <- rlang::eval_tidy(rlang::enquo(country), data)
   n <- nrow(data)
   cols <- c(party = rlang::as_label(party_quo), seats = rlang::as_label(seats_quo))
   for (arg in c("party", "seats")) {
@@ -265,9 +294,14 @@ coalition_options <- function(data, party, seats, country = NULL,
   }
   majority <- check_majority(majority, fn = fn)
   max_parties <- check_max_parties(max_parties)
+  max_coalitions <- check_max_coalitions(max_coalitions)
+  # `country` is read like that of party_lookup(), for the rows of `data`
+  country_raw <- country
+  if (is.null(order)) country <- row_country(country, n, fn, what = "rows")
 
   # 1. column checks
   lab <- check_party_column(x, cols[["party"]])
+  country_kept <- keep_country(country_raw, n, lab)
   s <- check_seats_column(s, cols[["seats"]])
   blocs <- check_blocs(blocs, lab)
   exclude <- check_party_names(exclude, lab, "exclude")
@@ -310,6 +344,8 @@ coalition_options <- function(data, party, seats, country = NULL,
   if (is.null(order)) {
     key <- if (is.factor(x)) as.character(x) else x
     key <- key[match(in_act, lab)]
+    # a country given per row follows the parties of the search
+    country <- if (is.list(country)) country[match(in_act, lab)] else country
     idx <- match_parties(key, country = country, fn = fn, hint = function(same) {
       if (is.null(country) && !same) {
         "Pass `country =`, or give the parties from left to right with `order =`."
@@ -332,6 +368,8 @@ coalition_options <- function(data, party, seats, country = NULL,
     }
     unmatched <- in_act[is.na(idx)]
     score <- pc_table()$left_right[idx]
+    # the places, the connected search and `range` rest on these scores
+    inform_imputed_left_right(idx)
   } else {
     unmatched <- character()
     score <- as.numeric(match(in_act, order))
@@ -360,9 +398,9 @@ coalition_options <- function(data, party, seats, country = NULL,
 
   # 4. the search
   m <- if (type == "connected") {
-    search_connected(act, need)
+    search_connected(act, need, max_coalitions)
   } else {
-    search_subsets(act, need, minimal = type == "minimal")
+    search_subsets(act, need, minimal = type == "minimal", max_coalitions, type)
   }
   # the smallest winning total (Ruling 12): from the coalitions found for
   # "minimal" and "winning", which hold every minimum one; from the
@@ -386,7 +424,24 @@ coalition_options <- function(data, party, seats, country = NULL,
     }
     inform_once(msg, class = "ggpolsci_no_coalition")
   }
-  coalition_rows(m, act, need, chamber, scores = is.null(order), min_total = min_total)
+  out <- coalition_rows(m, act, need, chamber, scores = is.null(order),
+                        min_total = min_total)
+  # kept so that autoplot() finds the party colors
+  attr(out, "country") <- country_kept
+  out
+}
+
+# The country as given, for autoplot(): one set for all parties, or one per
+# party (a list named by the party)
+keep_country <- function(country, n, lab) {
+  cty <- tryCatch(row_country(country, n, "coalition_options", what = "rows"),
+                  error = function(e) NULL)
+  if (is.list(cty) && length(cty) == n && n > 1L) {
+    # one code for every row, given for each row, is kept as that one code
+    if (length(unique(cty)) == 1L) return(as.character(unlist(cty[[1]], use.names = FALSE)))
+    names(cty) <- lab
+  }
+  cty
 }
 
 # "minimal" (the default, when the whole choice vector is passed), "connected"
@@ -401,71 +456,103 @@ check_coalition_type <- function(type) {
                         "\"connected\" or \"winning\"."), call = NULL)
 }
 
-# A whole number from 1 to 25 (2^25 sets take about 2 GB)
+# A whole number of 1 or more, or Inf for no cap
+check_max_coalitions <- function(x) {
+  ok <- is.numeric(x) && length(x) == 1L && !is.na(x) &&
+    (is.infinite(x) && x > 0 || (is.finite(x) && abs(x - round(x)) < 1e-8 && x >= 1))
+  if (!ok) {
+    cli::cli_abort(c("coalition_options(): `max_coalitions` must be a whole number of 1 or more, or Inf.",
+                     i = "The default is 5000; Inf means no cap."),
+                   class = "ggpolsci_error_max_coalitions", call = NULL)
+  }
+  if (is.infinite(x)) x else as.numeric(round(x))
+}
+
+# Stop when a search found more coalitions than `max`. Called before any row
+# is built.
+check_coalition_count <- function(n, max, type) {
+  if (n <= max) return(invisible(n))
+  count <- format(n, big.mark = ",", scientific = FALSE, trim = TRUE)
+  cap <- format(max, big.mark = ",", scientific = FALSE, trim = TRUE)
+  msg <- paste0("coalition_options(): type \"", type, "\" gives ", count,
+                " coalitions, more than `max_coalitions` (", cap, ").")
+  use <- if (type == "winning") "Use `type = \"minimal\"`, " else ""
+  advice <- paste0(use, if (nzchar(use)) "search " else "Search ",
+                   "fewer parties (join some in `blocs` or list them in `exclude`), ",
+                   "or raise `max_coalitions`. Each coalition takes one row for each of ",
+                   "its members.")
+  cli::cli_abort(c("{msg}", i = "{advice}"),
+                 class = "ggpolsci_error_too_many_coalitions", call = NULL)
+}
+
+# A whole number from 1 to 25 (the search holds one value for each of 2^n sets)
 check_max_parties <- function(max_parties) {
   ok <- is.numeric(max_parties) && length(max_parties) == 1L &&
     is.finite(max_parties) && abs(max_parties - round(max_parties)) < 1e-8 &&
     max_parties >= 1 && max_parties <= 25
   if (!ok) {
     cli::cli_abort(c("coalition_options(): `max_parties` must be a whole number from 1 to 25.",
-                     i = "Memory doubles with each party: about 2 GB at 25."),
+                     i = "Memory doubles with each party searched."),
                    call = NULL)
   }
   as.integer(round(max_parties))
 }
 
 # The party column as text: no NA or empty names, each party once
-check_party_column <- function(x, col) {
+check_party_column <- function(x, col, fn = "coalition_options") {
+  pre <- paste0(fn, "(): ")
   if (!(is.character(x) || is.factor(x) || is.numeric(x))) {
-    msg <- paste0("coalition_options(): `party` (column `", col, "`) must be text, ",
+    msg <- paste0(pre, "`party` (column `", col, "`) must be text, ",
                   "a factor or numbers.")
     cli::cli_abort("{msg}", call = NULL)
   }
   lab <- as.character(x)
   bad <- which(is.na(lab) | !nzchar(trimws(lab)))
   if (length(bad) > 0) {
-    msg <- paste0("coalition_options(): `party` has NA or empty names (column `", col,
+    msg <- paste0(pre, "`party` has NA or empty names (column `", col,
                   "`, ", rows_text(bad), ").")
     cli::cli_abort(c("{msg}", i = "Give every party a name."), call = NULL)
   }
-  check_no_plus(lab, "`party`")
+  check_no_plus(lab, "`party`", fn)
   dup <- unique(lab[duplicated(lab)])
   if (length(dup) > 0) {
-    msg <- paste0("coalition_options(): each party must be listed once in `party` (column `",
+    msg <- paste0(pre, "each party must be listed once in `party` (column `",
                   col, "`); listed more than once: ", paste(dup, collapse = ", "), ".")
     cli::cli_abort(c("{msg}",
-                     i = "Add up the seats first, or call coalition_options() once per election."),
+                     i = paste0("Add up the seats first, or call ", fn, "() once per election.")),
                    call = NULL)
   }
   lab
 }
 
 # The seats column: whole numbers of 0 or more, no NA, at least one seat
-check_seats_column <- function(s, col) {
+check_seats_column <- function(s, col, fn = "coalition_options") {
+  pre <- paste0(fn, "(): ")
   if (!is.numeric(s)) {
-    msg <- paste0("coalition_options(): `seats` (column `", col, "`) must be numbers.")
+    msg <- paste0(pre, "`seats` (column `", col, "`) must be numbers.")
     cli::cli_abort("{msg}", call = NULL)
   }
   bad <- which(is.na(s))
   if (length(bad) > 0) {
-    msg <- paste0("coalition_options(): `seats` has NA (column `", col, "`, ",
+    msg <- paste0(pre, "`seats` has NA (column `", col, "`, ",
                   rows_text(bad), ").")
     cli::cli_abort(c("{msg}", i = "Give every party its seats; use 0 for none."),
                    call = NULL)
   }
   if (!all(is.finite(s) & s >= 0 & abs(s - round(s)) < 1e-8)) {
-    msg <- paste0("coalition_options(): `seats` (column `", col, "`) must be whole ",
+    msg <- paste0(pre, "`seats` (column `", col, "`) must be whole ",
                   "numbers of 0 or more.")
     cli::cli_abort(c("{msg}", i = "Pass seat counts, not vote shares."), call = NULL)
   }
-  as.numeric(check_seats(s, "coalition_options"))
+  as.numeric(check_seats(s, fn))
 }
 
 # Labels join names with " + ", so a name may not contain it
-check_no_plus <- function(nm, what) {
+check_no_plus <- function(nm, what, fn = "coalition_options") {
+  pre <- paste0(fn, "(): ")
   bad <- unique(nm[grepl(" + ", nm, fixed = TRUE)])
   if (length(bad) > 0) {
-    msg <- paste0("coalition_options(): names in ", what, " cannot contain \" + \", ",
+    msg <- paste0(pre, "names in ", what, " cannot contain \" + \", ",
                   "which joins names in the labels: ", paste(bad, collapse = ", "), ".")
     cli::cli_abort(c("{msg}", i = "Rename them, for example with \"/\" or \"-\"."),
                    call = NULL)
@@ -482,27 +569,28 @@ rows_text <- function(i) {
 }
 
 # Names in `exclude` or `order`: text, no NA, each once, all in the data
-check_party_names <- function(v, lab, arg) {
+check_party_names <- function(v, lab, arg, fn = "coalition_options") {
+  pre <- paste0(fn, "(): ")
   if (is.null(v)) return(NULL)
   if (is.factor(v)) v <- as.character(v)
   if (!is.character(v) && !is.numeric(v)) {
-    msg <- paste0("coalition_options(): `", arg, "` must be party names.")
+    msg <- paste0(pre, "`", arg, "` must be party names.")
     cli::cli_abort("{msg}", call = NULL)
   }
   v <- as.character(v)
   if (anyNA(v)) {
-    msg <- paste0("coalition_options(): `", arg, "` has NA.")
+    msg <- paste0(pre, "`", arg, "` has NA.")
     cli::cli_abort("{msg}", call = NULL)
   }
   dup <- unique(v[duplicated(v)])
   if (length(dup) > 0) {
-    msg <- paste0("coalition_options(): `", arg, "` lists a party more than once: ",
+    msg <- paste0(pre, "`", arg, "` lists a party more than once: ",
                   paste(dup, collapse = ", "), ".")
     cli::cli_abort("{msg}", call = NULL)
   }
   miss <- setdiff(v, lab)
   if (length(miss) > 0) {
-    msg <- paste0("coalition_options(): `", arg, "` has parties not in `party`: ",
+    msg <- paste0(pre, "`", arg, "` has parties not in `party`: ",
                   paste(miss, collapse = ", "), ".")
     cli::cli_abort(c("{msg}", i = "Use the party names as they are written in `data`."),
                    call = NULL)
@@ -512,7 +600,8 @@ check_party_names <- function(v, lab, arg) {
 
 # A named list of party names; each member in the data and in one bloc only;
 # a bloc name is not the name of a party outside the bloc
-check_blocs <- function(blocs, lab) {
+check_blocs <- function(blocs, lab, fn = "coalition_options") {
+  pre <- paste0(fn, "(): ")
   if (is.null(blocs)) return(list())
   nm <- names(blocs)
   ok <- is.list(blocs) && length(blocs) > 0 && !is.null(nm) && !anyNA(nm) &&
@@ -521,30 +610,30 @@ check_blocs <- function(blocs, lab) {
       (is.character(b) || is.factor(b)) && length(b) > 0 && !anyNA(b)
     }, logical(1)))
   if (!ok) {
-    cli::cli_abort(c(paste0("coalition_options(): `blocs` must be a list of party names ",
+    cli::cli_abort(c(paste0(pre, "`blocs` must be a list of party names ",
                             "with a different name for each bloc."),
                      i = "For example, `blocs = list(\"CDU/CSU\" = c(\"CDU\", \"CSU\"))`."),
                    call = NULL)
   }
-  check_no_plus(nm, "`blocs`")
+  check_no_plus(nm, "`blocs`", fn)
   blocs <- lapply(blocs, function(b) unique(as.character(b)))
   members <- unlist(blocs, use.names = FALSE)
   miss <- setdiff(members, lab)
   if (length(miss) > 0) {
-    msg <- paste0("coalition_options(): `blocs` has parties not in `party`: ",
+    msg <- paste0(pre, "`blocs` has parties not in `party`: ",
                   paste(miss, collapse = ", "), ".")
     cli::cli_abort(c("{msg}", i = "Use the party names as they are written in `data`."),
                    call = NULL)
   }
   twice <- unique(members[duplicated(members)])
   if (length(twice) > 0) {
-    msg <- paste0("coalition_options(): a party can be in one bloc only: ",
+    msg <- paste0(pre, "a party can be in one bloc only: ",
                   paste(twice, collapse = ", "), ".")
     cli::cli_abort("{msg}", call = NULL)
   }
   for (b in nm) {
     if (b %in% setdiff(lab, blocs[[b]])) {
-      msg <- paste0("coalition_options(): the bloc name ", b, " is the name of a ",
+      msg <- paste0(pre, "the bloc name ", b, " is the name of a ",
                     "party outside the bloc.")
       cli::cli_abort(c("{msg}", i = "Give the bloc another name."), call = NULL)
     }
@@ -611,7 +700,7 @@ inform_tied_places <- function(act, scores) {
 # Coalitions as a logical matrix, one row per coalition and one column per
 # actor. "minimal" and "winning": every set of the actors not excluded, as
 # bit masks.
-search_subsets <- function(act, need, minimal) {
+search_subsets <- function(act, need, minimal, max_coalitions = Inf, type = "winning") {
   ids <- which(!act$excluded)
   k <- length(ids)
   out <- matrix(FALSE, 0, length(act$name))
@@ -627,6 +716,7 @@ search_subsets <- function(act, need, minimal) {
   }
   keep <- tot >= need
   if (minimal) keep <- keep & tot - low < need
+  check_coalition_count(sum(keep), max_coalitions, type)
   masks <- masks[keep]
   out <- matrix(FALSE, length(masks), length(act$name))
   for (j in seq_len(k)) {
@@ -638,7 +728,7 @@ search_subsets <- function(act, need, minimal) {
 # "connected": runs of neighbors on the line (placed actors, in place order).
 # Excluded actors stay on the line and split it. A run is kept when it wins
 # and dropping either end loses.
-search_connected <- function(act, need) {
+search_connected <- function(act, need, max_coalitions = Inf) {
   line <- which(!is.na(act$line))
   na <- length(act$name)
   runs <- list()
@@ -653,6 +743,7 @@ search_connected <- function(act, need) {
       for (jj in j[ok]) runs[[length(runs) + 1]] <- seg[i:jj]
     }
   }
+  check_coalition_count(length(runs), max_coalitions, "connected")
   out <- matrix(FALSE, length(runs), na)
   for (r in seq_along(runs)) out[r, runs[[r]]] <- TRUE
   out
@@ -754,5 +845,34 @@ coalition_rows <- function(m, act, need, chamber, scores, min_total) {
     stringsAsFactors = FALSE
   )
   rownames(out) <- NULL
+  class(out) <- c("ggpolsci_coalitions", "data.frame")
   out
+}
+
+# Prints a one-line summary (the number of coalitions and the smallest
+# winning one) above the table. Without the coalition columns, for example
+# after `[` or a dplyr verb dropped them, the table prints as a data frame.
+#' @rdname coalition_options
+#' @param x A result of `coalition_options()`, to print. It prints a one-line
+#'   summary, such as "2 coalitions; minimum: SPD + CDU/CSU (328 seats)", above
+#'   the table. `as.data.frame()`, `[`, `nrow()` and dplyr verbs work on it as
+#'   on any data frame.
+#' @param ... Passed on to the data frame print method.
+#' @export
+print.ggpolsci_coalitions <- function(x, ...) {
+  need <- c("coalition", "label", "total_seats", "is_minimum")
+  if (all(need %in% names(x))) {
+    plain <- as.data.frame(x)
+    n <- length(unique(as.character(plain$coalition)))
+    line <- paste0(n, if (n == 1) " coalition" else " coalitions")
+    low <- plain[plain$is_minimum %in% TRUE, , drop = FALSE]
+    if (nrow(low) > 0) {
+      lab <- unique(as.character(low$label))
+      seats <- format(low$total_seats[1], big.mark = ",", trim = TRUE)
+      line <- paste0(line, "; minimum: ", paste(lab, collapse = "; "),
+                     " (", seats, " seats)")
+    }
+    cat(line, "\n", sep = "")
+  }
+  NextMethod()
 }

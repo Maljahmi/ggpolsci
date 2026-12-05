@@ -10,8 +10,8 @@ A data frame with one row per rule and 7 columns:
 \item{journal}{Character. The full journal name.}
 \item{abbreviation}{Character. The usual abbreviation, such as "APSR".}
 \item{rule}{Character. The rule name (see Details).}
-\item{value}{Character. The rule: a number for widths and \code{min_dpi},
-a comma-separated list for \code{file_types}, and text for \code{font} and
+\item{value}{Character. The rule: a number for \code{min_dpi}, a
+comma-separated list for \code{file_types}, and text for \code{font} and
 \code{color_note}.}
 \item{source_url}{Character. The guidelines page the rule comes from.}
 \item{checked_on}{Date. The day the rule was checked.}
@@ -28,22 +28,25 @@ journal_specs
 }
 \description{
 Some figure rules from journals' author guidelines: minimum resolution,
-preferred file types, and short notes on fonts and color. Other rules are
-not recorded. AJPS, for example, asks for no background gridlines and for
+preferred file types, and short notes on fonts and color. The table holds no
+figure widths yet, and other rules are not recorded. AJPS, for example, asks for no background gridlines and for
 legends below or inside the figure with no box. Read the guidelines at each
 row's \code{source_url} before you submit.
 }
 \details{
-JOP, EJPR and CPS are not listed yet, because their pages could not be read
+JOP, EJPR and CPS are not covered yet, because their pages could not be read
 automatically.
 
 For APSR, PA, IO and PSRM, \code{min_dpi} is Cambridge's artwork guide's 1000
 dpi for line drawings, which include charts. BJPolS's own page says 300.
 
-One row is one rule. The rule names are \code{single_width_in},
-\code{double_width_in}, \code{min_dpi}, \code{file_types}, \code{font} and \code{color_note}.
-\code{file_types} lists the publisher's preferred formats, and \code{\link[=save_figure]{save_figure()}}
-saves only in those.
+One row is one rule. The rules in the table are \code{min_dpi}, \code{file_types},
+\code{font} and \code{color_note}. \code{\link[=save_figure]{save_figure()}} also reads the rule names
+\code{single_width_in} and \code{double_width_in} if a row has them, but no row does
+yet. \code{file_types} lists the publisher's preferred formats, and
+\code{\link[=save_figure]{save_figure()}} saves only in those. Of these rules, \code{\link[=save_figure]{save_figure()}}
+applies \code{min_dpi} and \code{file_types}; the \code{font} and \code{color_note} rows are
+advice that it reports but does not apply.
 
 \code{source_url} can hold several links. Several links are separated by "; ",
 each optionally followed by a label in parentheses.

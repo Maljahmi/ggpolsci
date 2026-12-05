@@ -5,7 +5,7 @@
 \alias{party_table}
 \title{Party colors, checked one party at a time}
 \format{
-A data frame with one row per party and 21 columns:
+A data frame with one row per party and 26 columns:
 \describe{
 \item{partyfacts_id}{Integer. The Party Facts ID. Unique.}
 \item{parlgov_id}{Integer. The ParlGov party ID.}
@@ -13,9 +13,23 @@ A data frame with one row per party and 21 columns:
 Facts' links. Seven rows linked by hand to a ParlGov party carry the
 Manifesto ID of the predecessor that Party Facts links (BEL CD&V, CHE
 FDP, CZE US-DEU, FRA LÉ, FRA LR, FRA MoDem, ITA FI).}
+\item{ches_id}{Integer. The party's ID in the Chapel Hill Expert Survey
+(CHES), through Party Facts' links; missing where Party Facts has no CHES
+link. Only the ID is given, no CHES scores. When Party Facts links
+several CHES parties to one row, the lowest ID is kept and the others
+are listed in \code{notes} ("also ches_id: a, b").}
+\item{vparty_id}{Integer. The party's ID in V-Party (Varieties of Party
+Identity and Organization), through Party Facts' links; the same rules
+as \code{ches_id} ("also vparty_id: a, b" in \code{notes}). No V-Party scores
+are given.}
 \item{wikidata_id}{Character. The Wikidata item, such as "Q49766".}
 \item{country}{Character. Three-letter ISO country code, such as "GBR".}
 \item{name_short}{Character. The usual abbreviation, such as "Lab".}
+\item{name_common}{Character. The everyday name that the English-language press uses, such
+as "Labour", "Lib Dems" or "The Left". Set by hand for 12 parties of the
+United Kingdom and 8 of Germany, and missing everywhere else (also for
+the other UK and German parties, such as UKIP); \code{\link[=label_party]{label_party()}} with
+\code{style = "common"} uses it and falls back to \code{name_short}.}
 \item{name_english}{Character. The English name.}
 \item{name_native}{Character. The name in the party's own language, as
 Party Facts gives it: in Latin letters for languages written in other
@@ -56,22 +70,40 @@ score come last), and by \code{\link[=coalition_options]{coalition_options()}} f
 family's value: 186 parties carry such a value (for example 47 at
 6.0, the Liberal value, and 41 at 8.7, the Right-wing value, among
 them both Reform UK and the AfD); 22 more have no expert data and no
-score. Treat the scores as rough: for such
-parties, an order or a distance says more about the family than the
-party.}
+score. Among the parties with a family value are the DUP, Sinn Fein, the
+Alliance Party, Reform UK and the AfD. Treat the scores as rough: for
+such parties, an order or a distance says more about the family than
+the party.}
+\item{left_right_source}{Character. Where \code{left_right} comes from:
+"parlgov_expert" when at least one of the five expert surveys in
+ParlGov (Castles and Mair, Huber and Inglehart, Ray, Benoit and Laver,
+and the Chapel Hill survey) placed the party, and "parlgov_family" when
+none did and ParlGov gave the party its family's value (186 rows).
+Missing where the party has no \code{left_right} score.
+\code{\link[=party_factor]{party_factor()}}, \code{\link[=coalition_options]{coalition_options()}} and the party scales with
+\code{order = "left_right"} give a message, once per session for each set of
+parties, when a score that is not an expert score takes part in the
+order.}
+\item{left_right_n_surveys}{Integer. How many of those five expert
+surveys placed the party (0 to 5); missing for a party with no ParlGov
+row. A party with 0 has the family value. Two parties (HRV HSU and NLD
+PvdD) have one survey but no ParlGov score, so their \code{left_right} and
+\code{left_right_source} are missing.}
 \item{year_first, year_last}{Integer. The years the party was active:
 from Party Facts' core table, corrected by hand where another source
 shows otherwise (see \code{notes}). \code{year_last} is missing for a party that
 still exists.}
-\item{valid_from, valid_to}{Date. Empty in version 1.0; kept for colors
-that change over time in a later version.}
+\item{valid_from, valid_to}{Date. Not yet filled; kept for colors that
+change over time.}
 \item{notes}{Character. Free-text notes about the row.}
 }
 }
 \source{
 Party Facts (\doi{10.7910/DVN/TJINLQ}) for the IDs and names;
 ParlGov (\doi{10.7910/DVN/2VZ5ZC}) for the families, the left-right
-scores and the ParlGov IDs; the Manifesto Project for \code{manifesto_id};
+scores, the number of expert surveys and the ParlGov IDs; the Manifesto
+Project for \code{manifesto_id}; Party Facts' links to the Chapel Hill Expert
+Survey and V-Party for \code{ches_id} and \code{vparty_id} (IDs only);
 Wikidata (property P465, sRGB color) and Wikipedia for the colors, and
 for a few rows a party's own website or an official results site. Each
 row's \code{source_url} supports its color.
@@ -180,7 +212,8 @@ Social democracy. The 27 hand-coded countries use stated rules instead
 (see the \code{family} item). A chart of families across countries therefore
 mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
 expert-survey input, so 186 of them sit at the family value and 22 have
-no score.
+neither; 2 more (HSU in Croatia, PvdD in the Netherlands) have a survey but
+no ParlGov score, so 24 have no score.
 
 An empty value (\code{NA}) means missing. Names are in Latin letters, because
 Party Facts romanizes names written in other scripts (Greek, Hebrew,
@@ -195,12 +228,14 @@ CC0 1.0. The values are facts: families and scores from the CC0 ParlGov
 publishes (except the 12 newer parties and the seven years named above,
 which come from the Party Facts website, and the eight end years the
 package left empty); names that start from Party
-Facts, some edited by hand; and colors, each with a source
+Facts, some edited by hand; \code{name_common}, the package's own short list of
+everyday names; and colors, each with a source
 link (most from Wikidata, which is CC0).
 }
 
 \examples{
 head(party_table[, c("country", "name_short", "color", "family")])
+table(party_table$left_right_source, useNA = "ifany")
 }
 \seealso{
 \code{\link[=party_colors]{party_colors()}} for the colors as a vector.

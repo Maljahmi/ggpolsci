@@ -68,7 +68,6 @@ Gradient and pattern fills are left as they are.
 }
 
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 uk <- data.frame(party = c("Lab", "Con", "LD", "GP", "SNP"),
                  share = c(33.7, 23.7, 12.2, 6.4, 2.5))
@@ -76,7 +75,6 @@ p <- ggplot(uk, aes(party, share, fill = party)) +
   geom_col() +
   scale_fill_party(country = "GBR", check = FALSE)
 check_colorblind(p)
-\dontshow{\}) # examplesIf}
 }
 \references{
 Machado, G. M., Oliveira, M. M. and Fernandes, L. A. F. (2009).

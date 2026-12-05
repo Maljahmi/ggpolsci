@@ -39,9 +39,10 @@ colors of the two big American parties, so for a figure of US parties use
 
 ## Seats by family
 
-We use seats, not votes. `elections_example` holds only the parties that won
-seats, so its vote shares do not add up to 100 percent, while its seats are
-complete: `r sum(elections_example$seats[elections_example$country == "GBR"])`
+We use seats, not votes. `elections_example` also lists parties that won no
+seat, and an Others row that adds up the small ones, so we keep the rows with
+seats (`seats > 0`). Their vote shares do not add up to 100 percent, while their
+seats are complete: `r sum(elections_example$seats[elections_example$country == "GBR"])`
 for the United Kingdom and
 `r sum(elections_example$seats[elections_example$country == "DEU"])` for Germany.
 
@@ -49,7 +50,7 @@ for the United Kingdom and
 and keep the family. `aggregate()` adds up the seats.
 
 ```{r seats}
-e <- elections_example
+e <- subset(elections_example, seats > 0)
 e$family <- party_lookup(e$partyfacts_id)$family
 
 fam <- aggregate(seats ~ country + family, data = e, FUN = sum)

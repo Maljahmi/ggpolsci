@@ -87,3 +87,20 @@ test_that("one row's own repeated name is not a clash", {
   tbl$aliases <- "Lab | lab"
   expect_length(validate_party_table(tbl, countries = "GBR"), 0)
 })
+
+test_that("every row needs a checked_on date and a source_url, blank text included", {
+  bad <- fixture_table()
+  bad$checked_on[1] <- NA
+  bad$source_url[2] <- "   "
+  bad$source_url[3] <- NA
+  p <- validate_party_table(bad, countries = six)
+  expect_length(p, 3)
+  expect_match(p, "missing checked_on", all = FALSE, fixed = TRUE)
+  expect_equal(sum(grepl("missing source_url", p, fixed = TRUE)), 2)
+})
+
+test_that("the shipped party table passes the freeze check", {
+  expect_equal(validate_party_table(ggpolsci::party_table), character())
+  expect_false(anyNA(ggpolsci::party_table$checked_on))
+  expect_true(all(nzchar(trimws(ggpolsci::party_table$source_url))))
+})

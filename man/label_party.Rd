@@ -5,18 +5,31 @@
 \title{Party labels for ggplot2 scales}
 \usage{
 label_party(
-  style = c("short", "english", "native"),
+  style = c("short", "english", "native", "common"),
   country = NULL,
   by = "auto"
 )
 }
 \arguments{
-\item{style}{The name to show: \code{"short"}, \code{"english"} or \code{"native"}. A
-party without that name keeps the value it was given.}
+\item{style}{The name to show: \code{"short"}, \code{"english"}, \code{"native"} or
+\code{"common"}. A party without that name keeps the value it was given,
+except for \code{"common"}. \code{"common"} is the everyday English-language press name, such as
+"Labour", "Lib Dems" or "The Left"; it is set only for the parties of
+the United Kingdom (GBR) and Germany (DEU) that are in the list of
+\code{name_common} in \link{party_table}, and falls back to the short name, then to
+the English name, then to the value given.}
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
-\code{"GBR"}). One or more codes limit the search to those countries for every
-value in \code{x}.}
+\code{"GBR"}) that limit the search. One code applies to every value of \code{x}.
+A vector with one code per value applies each code to its own value (\code{NA}
+searches all countries), so a bare data frame column and \code{df$col} behave
+the same. To search a set of countries, give a \code{list()}: a list of length
+1 holds one set for every value, and a list with one entry per value
+holds one set per value, such as \code{list("GBR", c("DEU", "AUT"))}. Any other
+length is an error of class \code{ggpolsci_error_country_length}. The party
+scales (\code{\link[=scale_fill_party]{scale_fill_party()}} and \code{\link[=scale_color_party]{scale_color_party()}}) and the labeller of
+\code{\link[=label_party]{label_party()}} work
+differently: there a vector of codes is a set for the whole plot.}
 
 \item{by}{What \code{x} holds: \code{"auto"}, \code{"partyfacts"}, \code{"parlgov"},
 \code{"manifesto"} or \code{"name"}.}
@@ -32,19 +45,23 @@ message, because the party scale already reports them. \code{NA} stays \code{NA}
 }
 \details{
 A name that fits parties in two countries stops with an error when the
-labels are made (when the plot is drawn); pass \code{country} to settle it. IDs
+labels are made (when the plot is drawn); pass \code{country} to settle it. The
+function gets the breaks of a scale, not rows of data, so here a vector of
+codes is a set of countries, as in \code{\link[=scale_fill_party]{scale_fill_party()}} (unlike in
+\code{\link[=party_lookup]{party_lookup()}}, where a vector with one code per value applies each code
+to its own value). A \code{list()} follows the rules of \code{\link[=party_lookup]{party_lookup()}}: one set
+for every label, or one set per label. IDs
 stored as text, such as \code{"9001"}, are read as names unless you say
 \code{by = "partyfacts"} (or another ID type).
 }
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 uk <- data.frame(party = c("Lab", "Con", "LD"), share = c(33.7, 23.7, 12.2))
 ggplot(uk, aes(party, share, fill = party)) +
   geom_col() +
   scale_fill_party(country = "GBR", check = FALSE,
                    labels = label_party("english", country = "GBR"))
-\dontshow{\}) # examplesIf}
+label_party("common", country = "GBR")(c("LD", "All", "UKIP"))
 }
 \seealso{
 \code{\link[=scale_color_party]{scale_color_party()}}, \code{\link[=party_lookup]{party_lookup()}}

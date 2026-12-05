@@ -9,6 +9,8 @@ reference:
       - party_colors
       - add_party_colors
       - party_factor
+      - party_lump
+      - check_parties
       - label_party
   - title: "Scales"
     desc: "Color scales for ggplot2."
@@ -18,12 +20,33 @@ reference:
   - title: "Seat charts"
     contents:
       - geom_parliament
+      - stat_parliament
+      - geom_parliament_bracket
+      - geom_seat_blocks
+      - geom_seat_vote
       - geom_seatbar
       - parliament_layout
   - title: "Coalitions"
     desc: "Coalitions that could form a majority, ready for seat bars."
     contents:
       - coalition_options
+      - power_index
+      - median_party
+      - autoplot.ggpolsci_coalitions
+  - title: "Elections"
+    desc: "Party-system indices, change between elections and counterfactual seat allocation."
+    contents:
+      - election_indices
+      - party_change
+      - volatility
+      - swing
+      - seats_at_swing
+      - swing_bands
+      - largest_party
+      - allocate_seats
+      - vote_use
+      - threshold_gaps
+      - closest_flip
   - title: "Figures"
     desc: "Theme, saving, readability checks and citation text."
     contents:
@@ -39,6 +62,11 @@ reference:
       - journal_specs
       - elections_example
       - districts_example
+      - districts_votes
+      - parlgov_elections
+      - chamber_thresholds
+      - us_president_2024
+      - us_house_2024
 
 articles:
   - title: "Guides"
@@ -51,6 +79,24 @@ articles:
   - title: "Galleries"
     navbar: "Galleries"
     contents:
+      - articles/gallery
       - articles/color-gallery
       - articles/recipes
       - articles/margin-maps
+  - title: "Election analysis"
+    navbar: "Election analysis"
+    contents:
+      - articles/swing-curve
+      - articles/tipping-point
+      - articles/swingometer
+      - articles/party-stripes
+      - articles/living-parliament
+      - articles/living-house
+      - articles/median-line
+      - articles/threshold-ladder
+      - articles/closest-path
+  - title: "Tables and animation"
+    navbar: "Tables and animation"
+    contents:
+      - articles/tables
+      - articles/animating

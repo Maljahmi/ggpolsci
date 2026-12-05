@@ -4,7 +4,20 @@
 \alias{geom_seatbar}
 \title{Seat bars: one stacked bar of seats per parliament or coalition}
 \usage{
-geom_seatbar(mapping = NULL, data = NULL, ..., majority = FALSE, share = FALSE)
+geom_seatbar(
+  mapping = NULL,
+  data = NULL,
+  ...,
+  majority = FALSE,
+  majority_label = NULL,
+  non_voting = 0,
+  share = FALSE,
+  layout = c("stack", "tug"),
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE,
+  key_glyph = NULL
+)
 }
 \arguments{
 \item{mapping}{Set of aesthetic mappings created by \code{\link[ggplot2:aes]{aes()}}. If specified and
@@ -28,10 +41,9 @@ will be used as the layer data. A \code{function} can be created
 from a \code{formula} (e.g. \code{~ head(.x, 10)}).}
 
 \item{...}{Other arguments passed on to the layer, such as \code{colour} (the
-outline, white by default; \code{NA} for none), \code{linewidth} (0.2 by default),
-\code{alpha} or \code{size} (the text size of the label, in mm). The layer
-arguments \code{na.rm}, \code{show.legend} and \code{inherit.aes} work as in other
-layers.}
+outline, the theme's paper by default; \code{NA} for none), \code{linewidth} (0.2
+by default), \code{alpha}, \code{size} (the text size of the label, in mm),
+\code{family}, \code{ink} or \code{paper}, as in \code{\link[=geom_parliament]{geom_parliament()}}.}
 
 \item{majority}{\code{TRUE} draws a dashed tick where a majority (more than half
 of the total) is reached, with a label such as "Majority: 316 of 630". A
@@ -39,8 +51,41 @@ number of seats, or a share between 0 and 1 (not 1) such as \code{2/3}, sets
 another threshold, labeled "Threshold". \code{FALSE} (the default) draws no
 tick.}
 
+\item{majority_label}{The label of the majority line. \code{NULL} (the default)
+gives "Majority: N of M", or "Threshold: N of M" for a number. A text
+with \code{{need}} and \code{{total}}, a function of \code{need} and \code{total} that
+returns one string, or \code{FALSE} for no label.}
+
+\item{non_voting}{The number of seats of each bar's total that do not vote
+(0 by default). They are taken out of the total before the majority is
+worked out, and the default label reads "Majority: N of M voting
+seats".}
+
 \item{share}{\code{TRUE} draws every bar as a percent of its total, from 0 to
 100. \code{FALSE} (the default) draws seats.}
+
+\item{layout}{\code{"stack"} (the default) stacks the parties from the left;
+\code{"tug"} stacks the government from the left and the opposition from the
+right, and needs \code{side} mapped. See the section "Tug of war".}
+
+\item{na.rm}{If \code{FALSE}, the default, missing values are removed with
+a warning. If \code{TRUE}, missing values are silently removed.}
+
+\item{show.legend}{logical. Should this layer be included in the legends?
+\code{NA}, the default, includes if any aesthetics are mapped.
+\code{FALSE} never includes, and \code{TRUE} always includes.
+It can also be a named logical vector to finely select the aesthetics to
+display. To include legend keys for all levels, even
+when no data exists, use \code{TRUE}.  If \code{NA}, all levels are shown in legend,
+but unobserved levels are omitted.}
+
+\item{inherit.aes}{If \code{FALSE}, overrides the default aesthetics,
+rather than combining with them. This is most useful for helper functions
+that define both data and aesthetics and shouldn't inherit behaviour from
+the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
+
+\item{key_glyph}{A legend key drawing function or a string providing the
+function name minus the \code{draw_key_} prefix. See \link[ggplot2]{draw_key} for details.}
 }
 \value{
 A ggplot2 layer, which \code{+} adds to a plot.
@@ -64,10 +109,20 @@ tall, so bars at dates five years apart are drawn as tall as bars at 1,
 2 and 3.
 \item \code{total} (optional): the number of seats in the chamber, the same for every
 row of a bar, and at least the seats of the bar.
+\item \code{status} (optional): \code{TRUE} for parties in the cabinet and \code{FALSE} for
+the rest, or \code{"cabinet"}, \code{"support"} and \code{"opposition"}. Support
+segments are mixed 0.35 of the way toward the theme's paper and
+opposition segments 0.65, as in \code{\link[=geom_parliament]{geom_parliament()}} (see its section
+"Government status"); the legend keys are not faded, and the
+readability check of the party scales does not look at faded colors.
+\item \code{side} (required for \code{layout = "tug"}): \code{"government"},
+\code{"opposition"}, \code{"cross"} or \code{"speaker"}, one for each party of a bar.
 }
 
 Parties stack from left to right in the order of the levels of \code{fill}, as
-in \code{\link[=geom_parliament]{geom_parliament()}}. Rows with the same party in the same bar are added
+in \code{\link[=geom_parliament]{geom_parliament()}}: a text column keeps the order of the data, and the
+legend follows the same order. The bars are always horizontal, so
+\code{orientation} is an error. Rows with the same party in the same bar are added
 up, with one message. To show separate bars, map \code{y}.
 }
 
@@ -84,21 +139,64 @@ own seats count as the total, which suits a bar that shows a whole chamber.
 \section{Majority tick}{
 
 With \code{majority = TRUE}, a dashed tick crosses each bar in the middle of the
-seat that reaches the majority, at \code{need - 0.5} seats. The tick is dark
-dashes over a thin white line, so it shows on dark and light colors alike.
+seat that reaches the majority, at \code{need - 0.5} seats. The tick is the
+line of \code{\link[=geom_parliament]{geom_parliament()}}: ink dashes over a wider band of the paper, from
+the theme, so it shows on dark and light colors alike.
 A label such as "Majority: 316 of 630" sits above the top bar when every
 bar has the same majority and total. When they differ, each bar gets its
 own label at its right end. A number of seats or a share (as in
 \code{\link[=geom_parliament]{geom_parliament()}}) sets another threshold, labeled "Threshold", for
 example "Threshold: 420 of 630" for \code{majority = 2/3}: only
 \code{majority = TRUE} is labeled "Majority". A threshold above a bar's total is
-an error. The label is 0.8 times the theme's text size; set \code{size} to
-change it.
+an error. The label is 0.8 times the theme's text size, in the theme's ink
+and font; set \code{size}, \code{ink} or \code{family} to change it. \code{majority_label} and
+\code{non_voting} work as in \code{\link[=geom_parliament]{geom_parliament()}}: with \code{non_voting}, the seats
+that do not vote are taken out of \code{total} before the majority is worked
+out, and the label reads, for example, "Majority: 320 of 639 voting
+seats" for 650 seats with \code{non_voting = 11}.
 
 One seat of 650 is too thin to see on a bar 3.5 inches wide, whatever the
 tick looks like. To show whether a bar just reaches the majority, label
 its end with the seats, for example "328 (+12)" from \code{total_seats} and
 \code{seats_over_majority} of \code{\link[=coalition_options]{coalition_options()}}.
+}
+
+\section{Tug of war}{
+
+\code{layout = "tug"} pulls the two sides apart. The government stacks from
+the left end of the bar and the opposition from the right end, each in
+the order of the levels of \code{fill}, and the gap between them holds the
+cross benches and the Speaker (centered in it) and any seats that the
+data leaves out of \code{total} (vacancies, abstainers). Map \code{side} for every
+party; it is never guessed, and a missing or unknown value is an error of
+class \code{ggpolsci_error_side}.
+
+With \code{majority}, two ticks cross each bar, at \code{need} seats from the left
+end and at \code{need} seats from the right end, so either side can be read
+against its own tick. For a simple majority the two ticks nearly meet in
+the middle. A label after the end of the bar says how the government
+stands: "Majority +12" when it has 12 seats more than it needs, or
+"23 short" when it needs 23 more (a threshold reads "Threshold +6"). A
+\code{majority_label} template may hold \code{{need}}, \code{{total}}, \code{{government}}
+and \code{{over}} (the government's seats over the need, below 0 when short).
+The x axis runs past the chamber to make room for the label, so set the
+breaks (as in the section "Share axis") to keep the axis to the chamber.
+
+Each party keeps its own segment, keyed by the party, so a tug-of-war of
+one coalition per state animates with \code{gganimate::transition_states()};
+between two states, the labels show whole seats.
+
+What this does not show: how members vote. The tug of war is a picture
+of two sides; parties that cross the floor, abstain or support the
+government from outside (use \code{status} for them) are not in it.
+}
+
+\section{Outline}{
+
+Segments are outlined in the theme's paper. A party color that hardly
+stands out from the paper (a WCAG contrast below 1.5, such as the black of
+the CDU on a dark paper) gets a hairline outline in the ink instead, on
+its segments and its legend key.
 }
 
 \section{Axis titles and small parties}{
@@ -108,8 +206,8 @@ the name of the column mapped to \code{y}. Set both with \code{\link[ggplot2:lab
 example \code{labs(x = "Seats", y = NULL)}, or \code{x = "Share of seats (\%)"} with
 \code{share = TRUE}.
 
-A party with 1 seat of 630 is narrower than the white outline between
-parties, so it does not show in the bar. Name such parties in a label, or
+A party with 1 seat of 630 is narrower than the outline between parties,
+so it does not show in the bar. Name such parties in a label, or
 draw the bars with \code{colour = NA}.
 }
 
@@ -152,6 +250,25 @@ ggplot2::ggplot(two, ggplot2::aes(seats = seats, fill = party, y = chamber)) +
   geom_seatbar(majority = TRUE, share = TRUE) +
   ggplot2::scale_x_continuous(breaks = seq(0, 100, by = 25)) +
   ggplot2::labs(x = "Share of seats (\%)", y = NULL, fill = "Party")
+
+# a tug of war: two possible governments in the Bundestag of 2025, the
+# government from the left and the opposition from the right
+de <- subset(elections_example, country == "DEU" & seats > 0)
+de$party <- party_factor(de$party, country = "DEU")
+two <- rbind(
+  transform(de, option = "CDU/CSU + SPD",
+            side = ifelse(party \%in\% c("CDU", "CSU", "SPD"),
+                          "government", "opposition")),
+  transform(de, option = "CDU/CSU + B90/Gr",
+            side = ifelse(party \%in\% c("CDU", "CSU", "B90/Gr"),
+                          "government", "opposition"))
+)
+ggplot2::ggplot(two, ggplot2::aes(seats = seats, fill = party, side = side,
+                                  y = option)) +
+  geom_seatbar(layout = "tug", majority = TRUE) +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 600, by = 200)) +
+  ggplot2::labs(x = "Seats", y = NULL)
 }
 \seealso{
 \code{\link[=geom_parliament]{geom_parliament()}}

@@ -1,3 +1,6 @@
+#' @include scales-party.R
+NULL
+
 #' Winner and winning margin as one value, for margin maps
 #'
 #' Turns each district's winner and winning margin into one value of the form
@@ -253,11 +256,9 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #' `theme(legend.position = "bottom", legend.title.position = "top")`.
 #'
 #' In ggplot2 4.0 a layer draws legend keys only for the values in its data,
-#' so a bin that no district has would get an empty key. Use
-#' `show.legend = TRUE` on the map layer (for example
-#' `geom_sf(show.legend = TRUE)`) so that every row is full. The first time
-#' in a session that the scale builds a legend, one message (whatever `check`
-#' says) gives this hint.
+#' so a bin that no district has would get an empty key. The scale's own
+#' legend draws every key, so every row is full. With your own `guide =` (or
+#' [ggplot2::guides()]), ggplot2's own rule applies.
 #'
 #' Set the legend title with `name =`. The scale sets its own title, and a
 #' scale's title beats one given with [ggplot2::labs()].
@@ -283,6 +284,9 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #' [party_margin()].
 #'
 #' @inheritParams scale_color_party
+#' @param extra Colors for winners that are not in the party table: a named
+#'   character vector, as in [scale_fill_party()]. Their shades are made like
+#'   those of a table color.
 #' @param ... Other arguments passed on to [ggplot2::discrete_scale()], such as
 #'   `name`, `labels`, `limits` or `guide`. A first argument without a name is
 #'   the legend title. `palette` and `na.value` are not allowed; the shade of
@@ -297,7 +301,7 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #' @return A ggplot2 discrete scale.
 #' @seealso [party_margin()] to make the values, [scale_fill_party()] for
 #'   plain party colors.
-#' @examplesIf exists("party_table")
+#' @examples
 #' library(ggplot2)
 #' # A tile map of made-up districts; the parties are in left-right order
 #' d <- expand.grid(x = 1:5, y = 1:4)
@@ -307,7 +311,7 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #'               16, 7, 12, 25, 0.5, 5, 18, 3, 13, 9)
 #' d$result <- party_margin(d$winner, d$margin)
 #' ggplot(d, aes(x, y, fill = result)) +
-#'   geom_tile(colour = "white", show.legend = TRUE) +
+#'   geom_tile(colour = "white") +
 #'   scale_fill_party_margin(country = "GBR", check = FALSE) +
 #'   coord_equal() +
 #'   theme_void()
@@ -324,7 +328,7 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #' uk$region <- factor(uk$region,
 #'                     levels = rev(sort(unique(uk$region), method = "radix")))
 #' ggplot(uk, aes(seat, region, fill = party_margin(winner, margin))) +
-#'   geom_tile(height = 0.8, show.legend = TRUE) +
+#'   geom_tile(height = 0.8) +
 #'   scale_fill_party_margin(country = "GBR", check = FALSE) +
 #'   labs(x = "Seats", y = NULL) +
 #'   theme_minimal() +
@@ -332,13 +336,15 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #'         legend.title = element_text(size = 8), panel.grid = element_blank())
 #' @export
 scale_fill_party_margin <- function(..., country = NULL, by = "auto",
-                                    unknown = "grey60",
+                                    unknown = "grey60", extra = NULL,
                                     check = getOption("ggpolsci.check", TRUE)) {
   call <- rlang::current_call()
   fn <- "scale_fill_party_margin"
   by <- check_by(by, fn)
   front <- scale_front(list(...), "fill", fn, unknown, check, country = country)
   country <- front$country
+  extra <- check_extra(extra, fn)
+  check_extra_conflict(extra, country, by, fn)
   args <- front$args
   # the guide and the title are set when the scale is trained, unless given
   user_name <- "name" %in% names(args)
@@ -346,13 +352,13 @@ scale_fill_party_margin <- function(..., country = NULL, by = "auto",
   if (!"labels" %in% names(args)) args$labels <- margin_key_labels(fn)
   lookup <- function(parties) {
     idx <- match_parties(parties, country = country, by = by, fn = fn)
-    pc_table()$color[idx]
+    fill_extra(pc_table()$color[idx], parties, extra, by)
   }
   scale <- rlang::exec(lookup_scale, front$aesthetics, !!!args, lookup = lookup,
                        unknown = unknown, check = check, fn_name = fn,
                        kind = "party", country = country, by = by,
-                       noun = c("party", "parties"), .call = call,
-                       scale_class = margin_scale_class())
+                       noun = c("party", "parties"), extra = extra,
+                       .call = call, scale_class = ScaleGgpolsciMargin)
   scale$user_name <- user_name
   scale$user_guide <- user_guide
   scale
@@ -391,131 +397,145 @@ margin_key_labels <- function(fn) {
   }
 }
 
-# ScaleLookup is defined in scales-party.R, which is loaded after this file,
-# so the class is made the first time it is needed.
-margin_class_cache <- new.env(parent = emptyenv())
-margin_scale_class <- function() {
-  if (is.null(margin_class_cache$class)) {
-    margin_class_cache$class <- ggplot2::ggproto(
-      "ScaleMargin", ScaleLookup,
-      user_name = FALSE,
-      user_guide = FALSE,
-      # the break numbers of the levels of a factor input
-      level_breaks = NULL,
-
-      get_limits = function(self) {
-        if (self$is_empty() || !is.null(self$limits)) {
-          return(ggplot2::ggproto_parent(ScaleLookup, self)$get_limits())
-        }
-        margin_limits(self$range$range, isTRUE(self$range$factor), self$fn_name,
-                      extra_breaks = self$level_breaks)
-      },
-
-      # ggplot2 builds the guides before it maps the values, so the guide and
-      # the title are set here
-      train = function(self, x) {
-        ggplot2::ggproto_parent(ScaleLookup, self)$train(x)
-        # a factor from party_margin() has every bin as a level, also after
-        # subsetting, so its bins are kept even when no value is in them
-        if (is.factor(x)) {
-          lv <- levels(x)
-          lv <- lv[!is.na(lv)]
-          if (length(lv) > 0) {
-            b <- attr(split_margin_values(lv, self$fn_name), "breaks")
-            self$level_breaks <- sort(unique(c(self$level_breaks, b)))
-          }
-        }
-        if (self$is_empty()) return(invisible())
-        lim <- as.character(self$get_limits())
-        has_na <- anyNA(lim) && isTRUE(self$na.translate)
-        lim <- lim[!is.na(lim)]
-        if (length(lim) == 0) return(invisible())
-        bins <- attr(split_margin_values(lim, self$fn_name), "bins")
-        if (!isTRUE(self$user_name)) {
-          self$name <- "Winning margin\n(points)"
-          # the NA key has no label, so the title names it
-          if (has_na) {
-            self$name <- paste0(self$name, "\n",
-                                margin_na_word(self$unknown, length(bins)),
-                                ": no margin")
-          }
-        }
-        if (!isTRUE(self$user_guide)) {
-          # the keys of a row nearly touch, so a party's shades read as one
-          # ramp; the party name keeps a small gap from its key
-          self$guide <- ggplot2::guide_legend(
-            ncol = length(bins),
-            theme = ggplot2::theme(
-              legend.byrow = TRUE,
-              legend.key.spacing.x = grid::unit(1, "pt"),
-              legend.text = ggplot2::element_text(margin = ggplot2::margin(l = 4))
-            )
-          )
-        }
-        invisible()
-      },
-
-      map = function(self, x, limits = self$get_limits()) {
-        if (self$is_empty()) return(rep(self$unknown, length(x)))
-        limits <- as.character(limits)
-        has_na <- anyNA(limits)
-        limits <- limits[!is.na(limits)]
-        translate <- isTRUE(self$na.translate)
-        if (length(limits) == 0) {
-          return(rep(if (translate) self$unknown else NA_character_, length(x)))
-        }
-
-        s <- split_margin_values(limits, self$fn_name)
-        n_bins <- length(attr(s, "bins"))
-        # winners not in the table get shades of the unknown gray, so their
-        # margins still show; NA (no margin) gets one flat shade apart from them
-        gray <- margin_ramp(self$unknown, n_bins, self$unknown)
-        none <- if (translate) margin_na_color(gray) else NA_character_
-        parties <- unique(s$party)
-        party_cols <- self$lookup(parties)
-        ramps <- lapply(party_cols, function(cl) {
-          if (is.na(cl)) NULL else margin_ramp(cl, n_bins, self$unknown)
-        })
-        which_party <- match(s$party, parties)
-        cols <- vapply(seq_along(limits), function(j) {
-          r <- ramps[[which_party[j]]]
-          if (is.null(r)) NA_character_ else r[s$bin_rank[j]]
-        }, character(1))
-
-        if (!self$done) {
-          self$done <- TRUE
-          # the not-found message names parties, not "party|bin" values
-          inform_unmatched(unmatched_values(parties, party_cols), self$fn_name,
-                           noun = self$noun,
-                           ids_hint = ids_hint(parties, self$by),
-                           hint = self$hint,
-                           suggest = party_suggestions(parties, party_cols,
-                                                       self$country, self$by))
-          inform_many_winners(parties, self$fn_name)
-          if (isTRUE(self$check)) {
-            # the grays of winners not in the table, bin by bin, or the
-            # flat NA shade when only NA shows
-            unk <- if (anyNA(party_cols)) gray else if (has_na && translate) none
-            inform_margin_problems(s, cols, self$fn_name, unknown = unk)
-          }
-          if (!identical(self$guide, "none") && !inherits(self$guide, "GuideNone")) {
-            inform_once(paste0(self$fn_name, "(): the legend has a key for every ",
-                               "party and bin. A layer draws keys only for values in ",
-                               "its own data, so if some keys are empty, add ",
-                               "`show.legend = TRUE` to the map layer."),
-                        class = "ggpolsci_margin_legend_hint")
-          }
-        }
-        unmatched <- is.na(cols)
-        cols[unmatched] <- gray[s$bin_rank[unmatched]]
-        out <- cols[match(as.character(x), limits)]
-        out[is.na(out)] <- none
-        out
-      }
+# The legend of the margin scale: ggplot2's legend, but every layer draws
+# every key. In ggplot2 4.0 a layer with `show.legend = NA` draws keys only
+# for the values in its own data, which would leave the keys of bins that no
+# district has empty. Only layers that already show in this legend get here.
+#' @noRd
+GuideGgpolsciMargin <- ggplot2::ggproto("GuideGgpolsciMargin",
+  ggplot2::GuideLegend,
+  get_layer_key = function(self, params, layers, data, theme = NULL) {
+    layers <- lapply(layers, function(layer) {
+      show <- layer$show.legend
+      if (!anyNA(show)) return(layer)
+      show[is.na(show)] <- TRUE
+      ggplot2::ggproto(NULL, layer, show.legend = show)
+    })
+    ggplot2::ggproto_parent(ggplot2::GuideLegend, self)$get_layer_key(
+      params, layers, data, theme
     )
   }
-  margin_class_cache$class
+)
+
+# The margin scale's default legend: one column per bin, read row by row
+margin_guide <- function(n_bins) {
+  # the keys of a row nearly touch, so a party's shades read as one ramp; the
+  # party name keeps a small gap from its key
+  theme <- ggplot2::theme(
+    legend.byrow = TRUE,
+    legend.key.spacing.x = grid::unit(1, "pt"),
+    legend.text = ggplot2::element_text(margin = ggplot2::margin(l = 4))
+  )
+  ggplot2::new_guide(
+    title = ggplot2::waiver(), theme = theme, direction = NULL,
+    override.aes = list(), nrow = NULL, ncol = n_bins, reverse = FALSE,
+    order = 0, position = NULL, available_aes = "any", name = "legend",
+    super = GuideGgpolsciMargin
+  )
 }
+
+#' @noRd
+ScaleGgpolsciMargin <- ggplot2::ggproto(
+  "ScaleGgpolsciMargin", ScaleGgpolsciLookup,
+  user_name = FALSE,
+  user_guide = FALSE,
+  # the break numbers of the levels of a factor input
+  level_breaks = NULL,
+
+  get_limits = function(self) {
+    if (self$is_empty() || !is.null(self$limits)) {
+      return(ggplot2::ggproto_parent(ScaleGgpolsciLookup, self)$get_limits())
+    }
+    margin_limits(self$range$range, isTRUE(self$range$factor), self$fn_name,
+                  extra_breaks = self$level_breaks)
+  },
+
+  # ggplot2 builds the guides before it maps the values, so the guide and
+  # the title are set here
+  train = function(self, x) {
+    ggplot2::ggproto_parent(ScaleGgpolsciLookup, self)$train(x)
+    # a factor from party_margin() has every bin as a level, also after
+    # subsetting, so its bins are kept even when no value is in them
+    if (is.factor(x)) {
+      lv <- levels(x)
+      lv <- lv[!is.na(lv)]
+      if (length(lv) > 0) {
+        b <- attr(split_margin_values(lv, self$fn_name), "breaks")
+        self$level_breaks <- sort(unique(c(self$level_breaks, b)))
+      }
+    }
+    if (self$is_empty()) return(invisible())
+    lim <- as.character(self$get_limits())
+    has_na <- anyNA(lim) && isTRUE(self$na.translate)
+    lim <- lim[!is.na(lim)]
+    if (length(lim) == 0) return(invisible())
+    bins <- attr(split_margin_values(lim, self$fn_name), "bins")
+    if (!isTRUE(self$user_name)) {
+      self$name <- "Winning margin\n(points)"
+      # the NA key has no label, so the title names it
+      if (has_na) {
+        self$name <- paste0(self$name, "\n",
+                            margin_na_word(self$unknown, length(bins)),
+                            ": no margin")
+      }
+    }
+    if (!isTRUE(self$user_guide)) {
+      self$guide <- margin_guide(length(bins))
+    }
+    invisible()
+  },
+
+  map = function(self, x, limits = self$get_limits()) {
+    if (self$is_empty()) return(rep(self$unknown, length(x)))
+    limits <- as.character(limits)
+    has_na <- anyNA(limits)
+    limits <- limits[!is.na(limits)]
+    translate <- isTRUE(self$na.translate)
+    if (length(limits) == 0) {
+      return(rep(if (translate) self$unknown else NA_character_, length(x)))
+    }
+
+    s <- split_margin_values(limits, self$fn_name)
+    n_bins <- length(attr(s, "bins"))
+    # winners not in the table get shades of the unknown gray, so their
+    # margins still show; NA (no margin) gets one flat shade apart from them
+    gray <- margin_ramp(self$unknown, n_bins, self$unknown)
+    none <- if (translate) margin_na_color(gray) else NA_character_
+    parties <- unique(s$party)
+    party_cols <- self$lookup(parties)
+    ramps <- lapply(party_cols, function(cl) {
+      if (is.na(cl)) NULL else margin_ramp(cl, n_bins, self$unknown)
+    })
+    which_party <- match(s$party, parties)
+    cols <- vapply(seq_along(limits), function(j) {
+      r <- ramps[[which_party[j]]]
+      if (is.null(r)) NA_character_ else r[s$bin_rank[j]]
+    }, character(1))
+
+    if (!self$done) {
+      self$done <- TRUE
+      # the not-found message names parties, not "party|bin" values
+      inform_unmatched(unmatched_values(parties, party_cols), self$fn_name,
+                       noun = self$noun,
+                       ids_hint = ids_hint(parties, self$by),
+                       hint = self$hint,
+                       suggest = party_suggestions(parties, party_cols,
+                                                   self$country, self$by))
+      inform_many_winners(parties, self$fn_name)
+      if (isTRUE(self$check)) {
+        # the grays of winners not in the table, bin by bin, or the
+        # flat NA shade when only NA shows
+        unk <- if (anyNA(party_cols)) gray else if (has_na && translate) none
+        inform_margin_problems(s, cols, self$fn_name, unknown = unk)
+      }
+    }
+    unmatched <- is.na(cols)
+    cols[unmatched] <- gray[s$bin_rank[unmatched]]
+    out <- cols[match(as.character(x), limits)]
+    out[is.na(out)] <- none
+    out
+  }
+)
 
 # More than 8 winners make a long legend
 inform_many_winners <- function(parties, fn) {
@@ -600,7 +620,7 @@ inform_margin_problems <- function(s, cols, fn, unknown = NULL) {
   msg <- paste0(fn, "(): some colors may be hard to tell apart: ",
                 paste(text, collapse = "; "), ". ", note, "Add direct labels, ",
                 "set colors by hand with a manual scale, or use `check = FALSE`.")
-  inform_once(msg, class = "ggpolsci_readability")
+  inform_once(msg, class = "ggpolsci_readability", key = readability_key(probs))
   invisible(NULL)
 }
 

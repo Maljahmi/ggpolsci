@@ -2,6 +2,7 @@
 % Please edit documentation in R/coalitions.R
 \name{coalition_options}
 \alias{coalition_options}
+\alias{print.ggpolsci_coalitions}
 \title{Coalitions that could form a majority}
 \usage{
 coalition_options(
@@ -14,8 +15,11 @@ coalition_options(
   order = NULL,
   exclude = NULL,
   blocs = NULL,
-  max_parties = 20
+  max_parties = 20,
+  max_coalitions = 5000
 )
+
+\method{print}{ggpolsci_coalitions}(x, ...)
 }
 \arguments{
 \item{data}{A data frame with one row per party. It must hold every
@@ -38,7 +42,7 @@ result then counts votes, not seats, and coalitions form in parliament.
 With large counts, see the note on \code{"connected"} in the section Types.}
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
-\code{"DEU"}), used to find the left-right scores in \link{party_table}. Without
+\code{"DEU"}; a column of \code{data} or \code{data$col}), used to find the left-right scores in \link{party_table}. Without
 it, names are matched in every country of the table: a short name such
 as "SPD" can then match parties of several countries (an error), and one
 message names the countries the scores come from. Not used with
@@ -71,12 +75,29 @@ gives "CDU + AfD" as a minimum winning coalition (tied with SPD + CSU +
 AfD).}
 
 \item{max_parties}{The most parties \code{"minimal"} and \code{"winning"} search
-(20 by default, at most 25). Memory doubles with each party searched:
-about 250 MB at 22 parties and about 2 GB at 25. \code{"connected"} has no
-cap.}
+(20 by default, at most 25). The search holds one value for each of the 2^n
+sets of parties, so its memory doubles with each party searched.
+\code{"connected"} has no cap.}
+
+\item{max_coalitions}{The most coalitions the function will build (5000 by
+default; \code{Inf} for no cap). The coalitions are counted before any row is built, and a search
+that finds more stops with an error that gives the count. Each coalition
+takes one row for each of its members, so the result can be much larger
+than the count: 20 parties of one seat each with \code{type = "winning"} give
+431,910 coalitions and 5,242,880 rows. Raise the cap only when you need
+all of them; \code{type = "minimal"}, fewer parties or \code{blocs} make the result
+smaller.}
+
+\item{x}{A result of \code{coalition_options()}, to print. It prints a one-line
+summary, such as "2 coalitions; minimum: SPD + CDU/CSU (328 seats)", above
+the table. \code{as.data.frame()}, \code{[}, \code{nrow()} and dplyr verbs work on it as
+on any data frame.}
+
+\item{...}{Passed on to the data frame print method.}
 }
 \value{
-A data frame with one row per coalition and member party, and the
+A data frame (class \code{ggpolsci_coalitions}, which adds a one-line
+summary when printed) with one row per coalition and member party, and the
 columns \code{coalition}, \code{label}, \code{party}, \code{seats}, \code{total_seats},
 \code{chamber_seats}, \code{need}, \code{seats_over_majority}, \code{oversized},
 \code{n_parties}, \code{range}, \code{is_minimal_winning}, \code{is_connected} and
@@ -108,15 +129,25 @@ neighbors, so it is fast and has no cap on the number of parties. Its
 \code{is_minimum} column needs a table as long as the seats of the chamber,
 which is small for seats; with vote counts, divide them first (for
 example into thousands).
+The \code{left_right} scores of the DUP, Sinn Fein, Alliance, Reform UK and
+the AfD are their party family's value, not expert-survey scores, so
+which coalitions count as connected for them comes from the family; see
+the section on the left-right order. \code{left_right_source} in
+\link{party_table} says which parties these are, and a message names the ones
+in your data, once per session for each set of parties (class
+\code{ggpolsci_message_imputed_left_right}); \code{range} rests on the same scores.
 \item \code{"winning"}: every coalition that reaches the majority. With many
 parties this gives very many rows: 15 parties can give more than 16,000
-coalitions, each with one row per member.
+coalitions, each with one row per member. \code{max_coalitions} stops a search
+that would give too many.
 }
 
 \code{"minimal"} and \code{"winning"} try every set of parties (2^n sets for n
 parties), so they stop with an error above \code{max_parties} parties. The
 count is of the parties searched: a bloc counts as one, and excluded
-parties and parties with 0 seats do not count.
+parties and parties with 0 seats do not count. Every type also stops with an
+error when it finds more than \code{max_coalitions} coalitions; the count is made
+before any row is built.
 }
 
 \section{Columns}{
@@ -140,7 +171,8 @@ still win.
 Leiserson's (1968) bargaining proposition expects the minimal winning
 coalition with the fewest members.
 \item \code{range}: the left-right distance between the end parties (minimal range
-theory; de Swaan 1973), the highest minus the lowest score of the member
+theory, Leiserson 1966; closed minimal range theory, de Swaan 1973), the
+highest minus the lowest score of the member
 parties, in ParlGov points (0 to 10). It uses the score of each party in
 a bloc, not the bloc's mean, so a bloc's own spread counts: SPD +
 CDU/CSU is 7.3 (CSU) - 3.6 (SPD) = 3.7. To score a bloc as one party,
@@ -182,7 +214,8 @@ a country. ParlGov gives parties without expert-survey data their family's
 value; 186 parties of the table carry such a family value (see
 \link{party_table}). For those parties, the place on the line, \code{range} and
 whether a coalition is connected come from the party family, not the
-party. For research, give your own order with \verb{order =}, for example from
+party. Among them are the DUP, Sinn Fein, the Alliance Party, Reform UK and
+the AfD. For research, give your own order with \verb{order =}, for example from
 the Chapel Hill Expert Survey of the election year.
 
 Parties with the same place (in \link{party_table}, the Conservatives and the
@@ -205,10 +238,9 @@ than one dimension.
 }
 
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 # Germany, 2025 federal election: the CDU and the CSU as one bloc, and the
 # AfD left out by the other parties
-de <- subset(elections_example, country == "DEU")
+de <- subset(elections_example, country == "DEU" & seats > 0)
 co <- coalition_options(de, party, seats, country = "DEU", exclude = "AfD",
                         blocs = list("CDU/CSU" = c("CDU", "CSU")))
 co[, c("label", "party", "seats", "total_seats", "need", "is_minimum")]
@@ -234,7 +266,6 @@ unique(cn$label)
 four <- data.frame(p = c("L", "C", "R", "X"), s = c(45, 2, 10, 43))
 unique(coalition_options(four, p, s, type = "connected",
                          order = c("L", "C", "R", "X"))$label)
-\dontshow{\}) # examplesIf}
 }
 \references{
 Axelrod, R. (1970). \emph{Conflict of Interest: A Theory of Divergent Goals
@@ -245,6 +276,9 @@ Elsevier.
 
 Gamson, W. A. (1961). A theory of coalition formation. \emph{American
 Sociological Review} 26(3), 373-382.
+
+Leiserson, M. (1966). \emph{Coalitions in Politics: A Theoretical and Empirical
+Study}. PhD thesis, Yale University.
 
 Leiserson, M. (1968). Factions and coalitions in one-party Japan: An
 interpretation based on the theory of games. \emph{American Political Science
@@ -257,5 +291,14 @@ von Neumann, J. and Morgenstern, O. (1944). \emph{Theory of Games and Economic
 Behavior}. Princeton University Press.
 }
 \seealso{
-\code{\link[=geom_seatbar]{geom_seatbar()}} to plot the result, \code{\link[=party_factor]{party_factor()}}
+\code{\link[=geom_seatbar]{geom_seatbar()}} to plot the result, \code{\link[ggplot2:autoplot]{ggplot2::autoplot()}} for a
+matrix or bar chart of it (\code{\link[=autoplot.ggpolsci_coalitions]{autoplot.ggpolsci_coalitions()}}),
+\code{\link[=party_factor]{party_factor()}}, \code{\link[=power_index]{power_index()}}, \code{\link[=median_party]{median_party()}}
+
+Other coalitions:
+\code{\link[=autoplot.ggpolsci_coalitions]{autoplot.ggpolsci_coalitions()}},
+\code{\link[=geom_parliament_bracket]{geom_parliament_bracket()}},
+\code{\link[=median_party]{median_party()}},
+\code{\link[=power_index]{power_index()}}
 }
+\concept{coalitions}

@@ -21,7 +21,7 @@ test_that("NA and unknown values get the unknown color; unused levels are skippe
 test_that("order = 'left_right' sorts the legend", {
   local_party_table()
   b <- ggplot2::ggplot_build(bars(gbr, country = "GBR", order = "left_right", check = FALSE))
-  expect_equal(b$plot$scales$get_scales("fill")$get_limits(), c("Grn", "Lab", "SNP", "LD", "Con"))
+  expect_equal(b@plot@scales$get_scales("fill")$get_limits(), c("Grn", "Lab", "SNP", "LD", "Con"))
 })
 test_that("readability problems give one message per plot", {
   local_party_table()
@@ -85,7 +85,7 @@ test_that("a limits argument beats order = 'left_right'", {
   local_party_table()
   p <- bars(gbr, country = "GBR", order = "left_right", limits = c("Con", "Lab"), check = FALSE)
   b <- suppressMessages(ggplot2::ggplot_build(p))
-  expect_equal(b$plot$scales$get_scales("fill")$get_limits(), c("Con", "Lab"))
+  expect_equal(b@plot@scales$get_scales("fill")$get_limits(), c("Con", "Lab"))
 })
 test_that("ID input needs by, and the not-found message hints at it", {
   local_party_table()
@@ -125,7 +125,7 @@ test_that("NA keeps its legend key under order = 'left_right'", {
   local_party_table()
   d <- data.frame(party = c("Lab", "Con", NA), v = 1:3)
   b <- ggplot2::ggplot_build(bars(d, country = "GBR", order = "left_right", check = FALSE))
-  expect_equal(b$plot$scales$get_scales("fill")$get_limits(), c("Lab", "Con", NA))
+  expect_equal(b@plot@scales$get_scales("fill")$get_limits(), c("Lab", "Con", NA))
 })
 test_that("na.translate = FALSE leaves NA unfilled but keeps unknown for unmatched limits", {
   local_party_table()
@@ -241,15 +241,20 @@ test_that("the not-found ending can be replaced, and the ID hint is for parties 
   expect_no_match(msgs, "partyfacts")
 })
 
-test_that("add_party_colors() reads country per row only for a column of data", {
+test_that("add_party_colors() reads a vector per row, and a list as a set", {
   local_party_table()
   three <- data.frame(p = c("Lab", "Con", "SPD"))
   two <- data.frame(p = c("Lab", "SPD"))
-  a <- add_party_colors(three, p, country = c("DEU", "GBR"))$party_color
-  expect_equal(a, party_colors(c("Lab", "Con", "SPD"), country = c("DEU", "GBR")) |> unname())
-  b <- add_party_colors(two, p, country = c("DEU", "GBR"))$party_color
-  expect_equal(b, party_colors(c("Lab", "SPD"), country = c("DEU", "GBR")) |> unname())
+  set <- list(c("DEU", "GBR"))
+  a <- add_party_colors(three, p, country = set)$party_color
+  expect_equal(a, party_colors(c("Lab", "Con", "SPD"), country = set) |> unname())
+  expect_error(add_party_colors(three, p, country = c("DEU", "GBR")),
+               class = "ggpolsci_error_country_length")
+  b <- add_party_colors(two, p, country = set)$party_color
+  expect_equal(b, party_colors(c("Lab", "SPD"), country = set) |> unname())
   expect_false(any(b == "#999999"))
+  # one code per row, written out: the same as a column
+  expect_equal(add_party_colors(two, p, country = c("GBR", "DEU"))$party_color, b)
   two$iso <- c("GBR", "DEU")
   expect_equal(add_party_colors(two, p, country = iso)$party_color,
                party_colors(c("Lab", "SPD"), country = c("GBR", "DEU")) |> unname())

@@ -50,7 +50,7 @@
 #'   [scale_color_party()].
 #' @return A ggplot2 discrete scale.
 #' @seealso [scale_color_party()] for the party scales.
-#' @examplesIf exists("party_table")
+#' @examples
 #' library(ggplot2)
 #' fam <- data.frame(family = c("Social democracy", "Conservative",
 #'                              "Green/Ecologist"),

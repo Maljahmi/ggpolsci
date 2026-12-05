@@ -17,9 +17,9 @@ gray_only_journals <- function() "PSRM"
 # other journals, for plots without such scales, for scales made with
 # `check = FALSE` and when `options(ggpolsci.check = FALSE)`. A patchwork
 # figure's sub-plots are checked together; a part that is not a ggplot gets a
-# message that it was not checked. For PSRM, a
-# plot with no such pairs gets a note (once per session) that the journal
-# asks for gray figures.
+# message that it was not checked. For PSRM, a plot with no such pairs gets a
+# note that the journal asks for gray figures. Each message comes once per
+# journal and session (the pairs message once per journal and set of pairs).
 inform_grayscale <- function(plot, rules) {
   if (!isTRUE(getOption("ggpolsci.check", TRUE))) return(invisible(NULL))
   abbr <- rules$abbreviation[[1]]
@@ -46,7 +46,7 @@ inform_grayscale <- function(plot, rules) {
                        "not look at ", parts$unchecked, " part",
                        if (parts$unchecked > 1L) "s", " of this figure (not a ",
                        "ggplot), so those colors were not checked."),
-                class = "ggpolsci_grayscale")
+                class = "ggpolsci_grayscale", key = list(abbr, "unchecked"))
   }
   if (n == 0) {
     if (gray_only) {
@@ -56,7 +56,7 @@ inform_grayscale <- function(plot, rules) {
                          "party, family and EP group colors of the plot (of ",
                          "all its plots, for a patchwork figure) do not print ",
                          "as the same gray."),
-                  class = "ggpolsci_grayscale")
+                  class = "ggpolsci_grayscale", key = list(abbr, "gray_only"))
     }
     return(invisible(NULL))
   }
@@ -70,7 +70,9 @@ inform_grayscale <- function(plot, rules) {
                 ". Add outlines, direct labels, line types or shapes, or use ",
                 "colors that differ more in lightness. check_colorblind() ",
                 "shows the plot in grayscale.")
-  inform_wide(msg, class = "ggpolsci_grayscale")
+  # once per journal for the same set of pairs; other pairs give a new message
+  inform_once(msg, class = "ggpolsci_grayscale",
+              key = list(abbr, "pairs", readability_key(probs)))
   invisible(NULL)
 }
 
@@ -99,12 +101,13 @@ grayscale_parts <- function(plot) {
 plot_scale_colors <- function(plot) {
   built <- suppressMessages(ggplot2::ggplot_build(plot))
   out <- character()
-  for (s in built$plot$scales$scales) {
-    if (!inherits(s, "ScaleLookup") || !isTRUE(s$check) || s$is_empty()) next
+  for (s in built@plot@scales$scales) {
+    if (!inherits(s, "ScaleGgpolsciLookup") || !isTRUE(s$check) || s$is_empty()) next
     limits <- as.character(s$get_limits())
     limits <- limits[!is.na(limits)]
     if (length(limits) == 0) next
-    cols <- s$lookup(limits)
+    # a margin scale holds "party|bin" values: take the shades it draws
+    cols <- if (inherits(s, "ScaleGgpolsciMargin")) s$map(limits) else s$lookup(limits)
     keep <- !is.na(cols)
     out <- c(out, stats::setNames(cols[keep], limits[keep]))
   }

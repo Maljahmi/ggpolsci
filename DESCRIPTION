@@ -1,6 +1,6 @@
 Package: ggpolsci
 Title: Party Colors, Seat Charts and Figure Tools for Political Science
-Version: 1.1.0
+Version: 1.2.0
 Authors@R:
     person("Mohamed", "Aljahmi", , "maljahmi00@gmail.com", role = c("aut", "cre", "cph"))
 Description: A checked table of party colors keyed by Party Facts IDs, color
@@ -18,6 +18,9 @@ LazyData: true
 LazyDataCompression: xz
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
+Config/Needs/website: pkgdown, cobalt, colorspace, fixest, ggfixest, gganimate,
+    gifski, marginaleffects, modelsummary, patchwork, projoint, ragg, rdrobust,
+    sandwich, sf, systemfonts, tinytable
 VignetteBuilder: knitr
 Depends:
     R (>= 4.1)
@@ -31,6 +34,7 @@ Imports:
     stats,
     utils
 Suggests:
+    gganimate,
     knitr,
     patchwork,
     rmarkdown,
@@ -38,3 +42,40 @@ Suggests:
     vdiffr,
     withr
 Config/roxygen2/version: 8.1.0
+Collate: 
+    'allocate-seats.R'
+    'autoplot-coalitions.R'
+    'check-parties.R'
+    'checks.R'
+    'cite.R'
+    'closest-flip.R'
+    'coalitions.R'
+    'colors.R'
+    'data.R'
+    'election-indices.R'
+    'extra.R'
+    'geom-parliament-bracket.R'
+    'geom-parliament.R'
+    'geom-seat-blocks.R'
+    'geom-seat-vote.R'
+    'geom-seatbar.R'
+    'ggpolsci-package.R'
+    'labels.R'
+    'largest-party.R'
+    'lookup.R'
+    'lump.R'
+    'scales-party.R'
+    'margin.R'
+    'messages.R'
+    'party-change.R'
+    'power-index.R'
+    'save-grayscale.R'
+    'save.R'
+    'scales-groups.R'
+    'seat-helpers.R'
+    'swing.R'
+    'theme.R'
+    'thresholds.R'
+    'utils.R'
+    'validate.R'
+    'vote-use.R'

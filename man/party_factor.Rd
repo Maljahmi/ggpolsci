@@ -10,8 +10,16 @@ party_factor(x, country = NULL, by = "auto")
 \item{x}{Party names or IDs. A vector of text, a factor or numbers.}
 
 \item{country}{Optional ISO 3166 alpha-3 country codes (for example
-\code{"GBR"}). One or more codes limit the search to those countries for every
-value in \code{x}.}
+\code{"GBR"}) that limit the search. One code applies to every value of \code{x}.
+A vector with one code per value applies each code to its own value (\code{NA}
+searches all countries), so a bare data frame column and \code{df$col} behave
+the same. To search a set of countries, give a \code{list()}: a list of length
+1 holds one set for every value, and a list with one entry per value
+holds one set per value, such as \code{list("GBR", c("DEU", "AUT"))}. Any other
+length is an error of class \code{ggpolsci_error_country_length}. The party
+scales (\code{\link[=scale_fill_party]{scale_fill_party()}} and \code{\link[=scale_color_party]{scale_color_party()}}) and the labeller of
+\code{\link[=label_party]{label_party()}} work
+differently: there a vector of codes is a set for the whole plot.}
 
 \item{by}{What \code{x} holds: \code{"auto"}, \code{"partyfacts"}, \code{"parlgov"},
 \code{"manifesto"} or \code{"name"}.}
@@ -25,10 +33,20 @@ Turns party names or IDs into a factor whose levels run from the lowest
 \code{left_right} score to the highest. Parties with no score, or with no match,
 come last in alphabetical order. \code{NA} stays \code{NA}.
 }
+\details{
+When a party's score is its family's value, not an expert score (see
+\code{left_right_source} in \link{party_table}), the order of that party may not be
+meaningful, and a message says so once per session for each set of parties (class
+\code{ggpolsci_message_imputed_left_right}). The party scales with
+\code{order = "left_right"} and \code{\link[=coalition_options]{coalition_options()}} give the same message.
+
+The order follows the scores of \link{party_table}, which are ParlGov's expert
+scores for the parties it covers; parties within about 0.5 points of each
+other are not meaningfully ordered (for example, the Liberal Democrats sit
+just left of Labour in the UK).
+}
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 party_factor(c("Con", "Lab", "LD"), country = "GBR")
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=party_lookup]{party_lookup()}}

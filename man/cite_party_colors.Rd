@@ -14,10 +14,10 @@ plot drawn.}
 \value{
 One character string. The function builds the plot, so a message
 that lists values that matched no party can appear, if it has not been
-shown in this session; it explains a lower count. The readability message of the party scales and the seat
-chart's message about repeated parties are held back. The readability
-message still comes when the plot is drawn, also if you cite the plot
-first.
+shown in this session; it explains a lower count. The readability
+message of the party scales and the seat chart's message about repeated
+parties are held back. The readability message still comes when the plot
+is drawn, also if you cite the plot first.
 }
 \description{
 Writes one sentence for a figure note or a methods section: the package
@@ -41,20 +41,23 @@ left-right scores in the table: Party Facts (Döring and Regel 2019,
 \url{doi:10.1177/1354068818820671}) and ParlGov (Döring and Manow
 2024, \url{doi:10.7910/DVN/2VZ5ZC}).
 
+Colors that you gave with \verb{extra =} are counted apart, as "N user-supplied
+colors", and the parties of the table are counted without them. A plot that
+has only such colors gets "0 parties" and the count of user-supplied
+colors.
+
 The sentence does not mention \code{tint}. If you lightened the colors, add that
 yourself.
 
 A patchwork figure is not supported yet: cite each plot on its own.
 }
 \examples{
-\dontshow{if (exists("party_table")) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 uk <- data.frame(party = c("Lab", "Con", "LD"), share = c(33.7, 23.7, 12.2))
 p <- ggplot(uk, aes(party, share, fill = party)) +
   geom_col() +
   scale_fill_party(country = "GBR", check = FALSE)
 cite_party_colors(p)
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=check_colorblind]{check_colorblind()}}
