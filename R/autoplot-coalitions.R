@@ -60,23 +60,31 @@
 autoplot.ggpolsci_coalitions <- function(object, type = c("matrix", "bars"), n = 15,
                                          country = NULL, theme = theme_polsci(), ...) {
   fn <- "autoplot"
-  type <- check_autoplot_type(type)
+  type <- check_autoplot_type(type, c("matrix", "bars"))
   n <- check_autoplot_n(n)
   pd <- coalition_plot_data(object, n, country, fn)
+  check_autoplot_theme(theme)
+  if (type == "matrix") plot_coalition_matrix(pd, theme) else plot_coalition_bars(pd, theme)
+}
+
+# `type` out of the allowed types `ok`; the whole vector of defaults gives the first
+check_autoplot_type <- function(type, ok) {
+  if (identical(type, ok)) return(ok[1])
+  if (is.character(type) && length(type) == 1L && !is.na(type) && type %in% ok) {
+    return(type)
+  }
+  quoted <- paste0("\"", ok, "\"")
+  opts <- if (length(ok) == 2L) paste(quoted, collapse = " or ") else
+    paste0(paste(utils::head(quoted, -1), collapse = ", "), " or ", utils::tail(quoted, 1))
+  cli::cli_abort(paste0("autoplot(): `type` must be ", opts, "."), call = NULL)
+}
+
+check_autoplot_theme <- function(theme) {
   if (!inherits(theme, "ggplot2::theme")) {
     cli::cli_abort("autoplot(): `theme` must be a complete ggplot2 theme, such as theme_polsci().",
                    call = NULL)
   }
-  if (type == "matrix") plot_coalition_matrix(pd, theme) else plot_coalition_bars(pd, theme)
-}
-
-check_autoplot_type <- function(type) {
-  ok <- c("matrix", "bars")
-  if (identical(type, ok)) return("matrix")
-  if (is.character(type) && length(type) == 1L && !is.na(type) && type %in% ok) {
-    return(type)
-  }
-  cli::cli_abort("autoplot(): `type` must be \"matrix\" or \"bars\".", call = NULL)
+  invisible(theme)
 }
 
 check_autoplot_n <- function(n) {

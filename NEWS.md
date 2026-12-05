@@ -1,3 +1,9 @@
+# ggpolsci 1.3.0
+
+* `seat_flow()` and its `autoplot()` show which seats moved between parties from one election to the next, as a flow chart or a matrix. It shows seats, not voters, keeps new and abolished seats (in a neutral shade, not as changes of hands), counts the changes on the ribbons, and outlines the seats that changed hands in redrawn districts.
+* `party_history()` and its `autoplot()` draw party lifelines: each party's vote share (or seat share) across the elections of one country. Rows are summed by Party Facts ID (so the British Conservatives of 1950 to 1966 are one line), lines break where a party has no figure or the country had no election for more than `max_gap` years, `blocs =` joins parties such as the CDU and CSU, and the lines are named at their ends (a legend when the names cannot fit, and kept clear of the other lines). Lumped rows ("none", "etc") are not parties and are dropped before the top parties are chosen; the chart's source says which years are not from ParlGov.
+* New data `us_house_2022` (the 2022 US House result, same 435 districts as `us_house_2024`), and a `redrawn` column in both US House datasets.
+
 # ggpolsci 1.2.0
 
 This release includes the 1.1.0 work (seat bars, grid

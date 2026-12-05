@@ -5,7 +5,7 @@
 \alias{us_house_2024}
 \title{The 2024 US House election by district}
 \format{
-A data frame with 435 rows and 11 columns:
+A data frame with 435 rows and 12 columns:
 \describe{
 \item{state}{Character. The postal code of the state.}
 \item{district}{Integer. The district number; 0 for a state with one
@@ -24,6 +24,11 @@ rows (not the file's \code{totalvotes}).}
 \item{margin}{Integer. The winner's lead over the runner-up in votes
 (the winner's own votes if unopposed).}
 \item{uncontested}{Logical. See above.}
+\item{redrawn}{Logical. \code{TRUE} in the five states that drew new
+congressional districts for the 2024 election (AL, GA, LA, NC and NY;
+67 seats). There the same id may be a different place than in 2022. US
+Census Bureau, ACS technical documentation, "2024 Geography
+Changes".}
 }
 }
 \source{
@@ -80,7 +85,7 @@ and \code{rep} are the votes of the best Democrat and the best Republican; all
 other candidates, including a second Democrat or Republican, are in
 \code{other}. The district lines are those of 2024: the ids do not mean the
 same place in other years, so do not follow a district across a
-redistricting.
+redistricting. \code{redrawn} marks the states that drew new districts for 2024.
 }
 \section{License}{
 

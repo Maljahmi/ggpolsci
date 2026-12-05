@@ -33,6 +33,16 @@ reference:
       - power_index
       - median_party
       - autoplot.ggpolsci_coalitions
+  - title: "Seat flow"
+    desc: "Which seats moved between parties from one election to the next."
+    contents:
+      - seat_flow
+      - autoplot.ggpolsci_seat_flow
+  - title: "Party history"
+    desc: "How each party did over many elections: party lifelines."
+    contents:
+      - party_history
+      - autoplot.ggpolsci_history
   - title: "Elections"
     desc: "Party-system indices, change between elections and counterfactual seat allocation."
     contents:
@@ -67,6 +77,7 @@ reference:
       - chamber_thresholds
       - us_president_2024
       - us_house_2024
+      - us_house_2022
 
 articles:
   - title: "Guides"
@@ -95,6 +106,8 @@ articles:
       - articles/median-line
       - articles/threshold-ladder
       - articles/closest-path
+      - articles/party-lifelines
+      - articles/seat-flow
   - title: "Tables and animation"
     navbar: "Tables and animation"
     contents:

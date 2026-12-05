@@ -3,7 +3,7 @@ Licenses of the data in ggpolsci
 
 The package code is under the MIT license (see the file LICENSE).
 
-The package ships eleven datasets. They are not all under the same license.
+The package ships twelve datasets. They are not all under the same license.
 Each dataset is described in its help page, for example ?party_table.
 
 CC0 1.0 (public domain dedication)
@@ -25,7 +25,7 @@ CC0 1.0 (public domain dedication)
   Election Data and Science Lab, "U.S. President 1976-2020" (version 10, with
   2024 added; MIT Election Data and Science Lab 2017,
   doi:10.7910/DVN/42MVDX; CC0 1.0). Electoral votes: National Archives.
-- us_house_2024: the 2024 House result by district, from the MIT Election Data
+- us_house_2024, us_house_2022: the 2024 and 2022 House results by district, from the MIT Election Data
   and Science Lab, "U.S. House of Representatives elections 1976-2024" (MIT
   Election Data and Science Lab 2017, doi:10.7910/DVN/IG0UN2; CC0 1.0).
 

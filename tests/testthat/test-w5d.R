@@ -36,8 +36,8 @@ test_that("us_house_2024 leaves blank, void, over- and under-votes out", {
   expect_equal(d$other[d$id == "AL-03"], 5160L)
 })
 
-test_that("data-raw/us_house_2024.R drops the pseudo-candidates", {
-  f <- test_path("..", "..", "data-raw", "us_house_2024.R")
+test_that("data-raw/us_house_build.R drops the pseudo-candidates", {
+  f <- test_path("..", "..", "data-raw", "us_house_build.R")
   skip_if_not(file.exists(f), "data-raw is not available")
   src <- paste(readLines(f, warn = FALSE), collapse = "\n")
   expect_true(grepl("pseudo <- c(\"BLANK\", \"BLANKS\", \"BLANK VOTES\", \"VOID\"", src, fixed = TRUE))

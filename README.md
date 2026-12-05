@@ -9,6 +9,12 @@ keyed to a Party Facts ID and has a source link and a check date.
 
 <img src="man/figures/README-hero-1.png" alt="A half-circle seat chart of the German Bundestag elected in 2025, one dot per seat in each party's color, inside a faded outer ring that shows the seats of the 2021 election as shares of its total. The CDU, CSU, SPD and the other parties are in left-right order, with a dashed majority line and the label Majority: 316 of 630." width="100%" />
 
+- New in 1.3: party lifelines (`party_history()` and its `autoplot()`:
+  each party’s vote or seat share across the elections of a country,
+  with lines that break where there is no figure), seat flow
+  (`seat_flow()` and its `autoplot()`: which seats changed hands, as a
+  flow chart or a matrix) and the 2022 House result (`us_house_2022`,
+  with a `redrawn` flag for districts drawn on new maps in 2024).
 - New in 1.2: swing tools (`seats_at_swing()`, `swing_bands()`,
   `swing()`), a living parliament (and the Living House) that keeps each
   seat’s identity across panels and animation, where every vote went
@@ -23,7 +29,7 @@ keyed to a Party Facts ID and has a source link and a check date.
 - `districts_example` holds the real winner, runner-up and winning
   margin of every UK seat in 2024, ready for a margin map.
 
-This is version 1.2.0. The color table has 1083 parties in 64 countries,
+This is version 1.3.0. The color table has 1083 parties in 64 countries,
 and every row has been checked. Parties that are not in the table plot
 in gray with a “not found” message.
 
@@ -133,7 +139,7 @@ score. The evidence for the hand-coded families ships as
 `cite_party_colors()` writes one sentence for a figure note. For the
 plot above it prints:
 
-> Party colors from ggpolsci 1.2.0: 6 parties; sources: Wikidata (6);
+> Party colors from ggpolsci 1.3.0: 6 parties; sources: Wikidata (6);
 > checked 2026-11-05 to 2026-11-26. Party IDs, names, families and
 > left-right scores: Party Facts (Döring and Regel 2019) and ParlGov
 > (Döring and Manow 2024).
@@ -148,11 +154,12 @@ that shows the party using it. Please file one party per report.
 
 ## Data and licenses
 
-The package has eleven datasets: `party_table`, `party_family_colors`,
+The package has twelve datasets: `party_table`, `party_family_colors`,
 `ep_group_colors`, `journal_specs`, `elections_example`,
 `districts_example`, `districts_votes`, `parlgov_elections`,
-`chamber_thresholds`, `us_president_2024` and `us_house_2024`. Each is
-described in its help page, for example `?party_table`.
+`chamber_thresholds`, `us_president_2024`, `us_house_2024` and
+`us_house_2022`. Each is described in its help page, for example
+`?party_table`.
 
 The party table is also a CSV file, at
 `system.file("extdata", "party_colors.csv", package = "ggpolsci")`. The
@@ -208,9 +215,10 @@ rows from a party’s own site or an official results site. Each row’s
   from (Döring and Manow 2024, <doi:10.7910/DVN/2VZ5ZC>). Its coverage
   ends in mid-2023 (the last election is 2023-06-25). Please cite
   ParlGov.
-- `us_president_2024` and `us_house_2024` are CC0 1.0, as their source,
-  the MIT Election Data and Science Lab (2017; <doi:10.7910/DVN/42MVDX>
-  and <doi:10.7910/DVN/IG0UN2>). Please cite it.
+- `us_president_2024`, `us_house_2024` and `us_house_2022` are CC0 1.0,
+  as their source, the MIT Election Data and Science Lab (2017;
+  <doi:10.7910/DVN/42MVDX> and <doi:10.7910/DVN/IG0UN2>). Please cite
+  it.
 - `chamber_thresholds` quotes the Constitution and the Senate rules
   (public-domain text); the table is released with the package under the
   MIT license.

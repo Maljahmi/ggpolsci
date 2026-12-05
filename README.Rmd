@@ -29,10 +29,11 @@ ggplot(de, aes(seats = seats, seats_prev = seats_prev, fill = party_factor(party
         panel.grid = element_blank())
 ```
 
+- New in 1.3: party lifelines (`party_history()` and its `autoplot()`: each party's vote or seat share across the elections of a country, with lines that break where there is no figure), seat flow (`seat_flow()` and its `autoplot()`: which seats changed hands, as a flow chart or a matrix) and the 2022 House result (`us_house_2022`, with a `redrawn` flag for districts drawn on new maps in 2024).
 - New in 1.2: swing tools (`seats_at_swing()`, `swing_bands()`, `swing()`), a living parliament (and the Living House) that keeps each seat's identity across panels and animation, where every vote went (`vote_use()`), a threshold ladder (`threshold_gaps()`), the closest path to 270 (`closest_flip()`), US data (`us_president_2024`, `us_house_2024`, `chamber_thresholds`), status fades, Westminster benches, tug-of-war seat bars, a ghost ring for the previous election, coalition brackets, votes-to-seats ribbons, region blocks, animation with gganimate, and party-system and coalition tools (`election_indices()`, `party_change()`, `power_index()`, `autoplot()` of coalitions). See `NEWS.md`.
 - `districts_example` holds the real winner, runner-up and winning margin of every UK seat in 2024, ready for a margin map.
 
-This is version 1.2.0. The color table has 1083 parties in 64 countries, and every row has been checked. Parties that are not in the table plot in gray with a "not found" message.
+This is version 1.3.0. The color table has 1083 parties in 64 countries, and every row has been checked. Parties that are not in the table plot in gray with a "not found" message.
 
 ## Installation
 
@@ -87,7 +88,7 @@ If a color looks wrong or a party is missing, please fill in the form at <https:
 
 ## Data and licenses
 
-The package has eleven datasets: `party_table`, `party_family_colors`, `ep_group_colors`, `journal_specs`, `elections_example`, `districts_example`, `districts_votes`, `parlgov_elections`, `chamber_thresholds`, `us_president_2024` and `us_house_2024`. Each is described in its help page, for example `?party_table`.
+The package has twelve datasets: `party_table`, `party_family_colors`, `ep_group_colors`, `journal_specs`, `elections_example`, `districts_example`, `districts_votes`, `parlgov_elections`, `chamber_thresholds`, `us_president_2024`, `us_house_2024` and `us_house_2022`. Each is described in its help page, for example `?party_table`.
 
 The party table is also a CSV file, at `system.file("extdata", "party_colors.csv", package = "ggpolsci")`. The file is UTF-8. Read it with `read.csv(path, na.strings = "", encoding = "UTF-8")`. In Excel, open it with Data > From Text/CSV and choose UTF-8.
 
@@ -100,7 +101,7 @@ What the build read: the families, left-right scores and ParlGov IDs in `party_t
   - Changes: parties with at least 0.1% of the valid votes (and every party that won a seat) are kept, the rest is one Others row, and vote shares were computed from the votes and rounded. The previous seats (`seats_prev`) are from the ParlGov 2024 Release (CC0 1.0).
 - `districts_votes` is not CC0. It keeps the license of its source, the House of Commons Library's election results: Contains Parliamentary information licensed under the Open Parliament Licence v3.0. Changes: party names were replaced by the codes of `elections_example` for 16 parties, and the shares were computed from the votes and rounded.
 - `parlgov_elections` is CC0 1.0, as the ParlGov 2024 Release it comes from (Döring and Manow 2024, doi:10.7910/DVN/2VZ5ZC). Its coverage ends in mid-2023 (the last election is 2023-06-25). Please cite ParlGov.
-- `us_president_2024` and `us_house_2024` are CC0 1.0, as their source, the MIT Election Data and Science Lab (2017; doi:10.7910/DVN/42MVDX and doi:10.7910/DVN/IG0UN2). Please cite it.
+- `us_president_2024`, `us_house_2024` and `us_house_2022` are CC0 1.0, as their source, the MIT Election Data and Science Lab (2017; doi:10.7910/DVN/42MVDX and doi:10.7910/DVN/IG0UN2). Please cite it.
 - `chamber_thresholds` quotes the Constitution and the Senate rules (public-domain text); the table is released with the package under the MIT license.
 - `districts_example` is not CC0. It keeps the license of its source, the House of Commons Library's election results: Contains Parliamentary information licensed under the Open Parliament Licence v3.0. Changes: only the first two candidates of each seat are kept, and the vote shares and margins were computed from the votes and rounded.
 - The package code is under the MIT license. The file `LICENSE.note` in the package root lists each dataset's license and the attribution it needs.

@@ -1,0 +1,133 @@
+---
+title: "Seat flow: which seats changed hands"
+description: "Which US House seats moved between the parties from 2022 to 2024: a flow chart, a matrix, the districts that were redrawn, and your own data with new and abolished seats."
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 3.4, out.width = "100%", message = FALSE)
+library(ggpolsci)
+library(ggplot2)
+```
+
+`seat_flow()` matches the seats of two elections by their id and counts, for
+every pair of parties, the seats that went from one to the other. **It shows
+seats, not voters.** A seat that changed hands says who won the district. It
+does not say that voters switched parties: the electorate changes, turnout
+moves, and a new map moves voters between districts.
+
+The data here is the US House, `us_house_2022` and `us_house_2024` (MIT
+Election Data and Science Lab, CC0), which have the same `r nrow(us_house_2024)` district ids.
+
+```{r flow-data}
+flow <- seat_flow(us_house_2024, us_house_2022, id, winner,
+                  country = "USA", redrawn = redrawn)
+flow
+n_flip <- sum(flow$seats[!flow$held])
+n_redrawn_flip <- sum(flow$redrawn[!flow$held])
+to_dem <- flow$seats[flow$from == "Rep" & flow$to == "Dem"]
+to_rep <- flow$seats[flow$from == "Dem" & flow$to == "Rep"]
+```
+
+`r n_flip` of the `r nrow(us_house_2024)` seats changed hands: `r to_dem` went from the
+Republicans to the Democrats and `r to_rep` from the Democrats to the
+Republicans.
+
+## The flow chart
+
+The seats of 2022 are on the left and those of 2024 on the right, in the same
+order of parties on both sides. A faint ribbon is a seat a party held. A ribbon
+in full color is a seat that changed hands, in the color of the party that took
+it. Seats that changed hands in redrawn districts are outlined, and each pair of parties has a count.
+
+```{r flow-chart, fig.height = 4.2, dpi = 150}
+autoplot(flow) +
+  labs(title = paste0(n_flip, " of ", nrow(us_house_2024), " House seats changed hands between 2022 and 2024"),
+       subtitle = "Seats, not voters. Outlined seats changed hands in districts that were redrawn for 2024.")
+```
+
+## The matrix view
+
+The matrix is a table of the party before (rows) by the party now (columns).
+Held seats are on the diagonal in a muted fill, and seats that changed hands are
+in the color of the party that took them. It is the better chart when there are
+many parties.
+
+```{r flow-matrix, fig.height = 3.2, dpi = 150}
+autoplot(flow, type = "matrix") +
+  labs(title = paste0(to_dem, " seats went from Republican to Democratic and ",
+                      to_rep, " the other way"),
+       subtitle = "Seats by the party that held them in 2022 (rows) and 2024 (columns)")
+```
+
+## Redrawn maps
+
+Alabama, Georgia, Louisiana, North Carolina and New York drew new maps for
+2024 (US Census Bureau, American Community Survey, "2024 Geography Changes").
+`seat_flow()` follows a district by its id, so in these states a flip is the
+same district number under a new map, and it may follow the map more than the
+voters. The data has a `redrawn` column for this.
+
+```{r redrawn}
+red_states <- sort(unique(us_house_2024$state[us_house_2024$redrawn]))
+n_redrawn_seats <- sum(us_house_2024$redrawn)
+flipped <- attr(flow, "flipped")
+```
+
+`r n_redrawn_seats` of the `r nrow(us_house_2024)` districts are in the redrawn states
+(`r paste(red_states, collapse = ", ")`). `r n_redrawn_flip` of the `r n_flip`
+flips are in redrawn districts, and `r n_flip - n_redrawn_flip` are in districts
+with the same lines in both years.
+
+Georgia's 6th and 7th districts changed hands in a way that looks like a swap:
+
+```{r ga}
+ga <- c("GA-06", "GA-07")
+data.frame(id = ga,
+           winner_2022 = us_house_2022$winner[match(ga, us_house_2022$id)],
+           winner_2024 = us_house_2024$winner[match(ga, us_house_2024$id)])
+```
+
+This is consistent with the two districts being renumbered in the new Georgia
+map, so each id follows a number and not a place. Count them as two flips only
+with that in mind.
+
+## The flipped districts
+
+The table lists every flipped district, with its id, the winner before and now,
+and whether it was redrawn.
+
+```{r flip-table}
+i22 <- match(flipped, us_house_2022$id)
+i24 <- match(flipped, us_house_2024$id)
+data.frame(id = flipped,
+           before = us_house_2022$winner[i22],
+           now = us_house_2024$winner[i24],
+           redrawn = us_house_2024$redrawn[i24])
+```
+
+## Your own data
+
+Any two data frames with an id and a winner will do. Seats that are in only one
+of them are not dropped: a seat only in `now` is a "New seat", and a seat only
+in `before` is "Abolished". In the chart, "New seat" is a block on the left (it was not there before) and "Abolished" a block on the right. One message gives the counts. Here is a made-up
+chamber of six seats before and six now, with one seat abolished and one new.
+
+```{r own-data}
+before <- data.frame(seat = paste0("S", 1:6),
+                     party = c("Lab", "Lab", "Lab", "Con", "Con", "LD"))
+now <- data.frame(seat = paste0("S", c(1:4, 6, 7)),
+                  party = c("Lab", "Lab", "Con", "Con", "LD", "LD"))
+
+own <- seat_flow(now, before, seat, party, country = "GBR")
+own
+```
+
+```{r own-chart, fig.height = 3.6, dpi = 150}
+autoplot(own) +
+  labs(title = "S3 went from Labour to the Conservatives; S5 was abolished and S7 is new",
+       subtitle = "Made-up data. Seats, not voters.")
+```
+
+`"New seat"` and `"Abolished"` get fixed neutral colors, so they are never
+mistaken for parties.

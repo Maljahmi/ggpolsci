@@ -10,7 +10,7 @@ test_that("us_house_2024 has the right shape", {
   d <- us_house_2024
   expect_equal(nrow(d), 435L)
   expect_equal(names(d), c("state", "district", "id", "dem", "rep", "other",
-                           "total", "winner", "runner_up", "margin", "uncontested"))
+                           "total", "winner", "runner_up", "margin", "uncontested", "redrawn"))
   expect_false(anyDuplicated(d$id) > 0)
   expect_equal(length(unique(d$state)), 50L)
   expect_true(all(grepl("^[A-Z]{2}-([0-9]{2}|AL)$", d$id)))

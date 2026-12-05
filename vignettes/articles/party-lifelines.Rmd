@@ -1,0 +1,190 @@
+---
+title: "Party lifelines"
+description: "Each party's vote share (or seat share) across the elections of one country: the UK from 1945 to 2024, Germany with the CDU/CSU as one line, where lines break, and what first past the post does to the seat-share lines."
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 3.4, out.width = "100%", message = FALSE)
+library(ggpolsci)
+library(ggplot2)
+```
+
+A party lifeline is one line for each party: its vote share (or seat share) at
+every election of a country, in the party's own color, named at the end of the
+line. `party_history()` prepares the data and `autoplot()` draws it. The source
+is ParlGov (Doring and Manow 2024, `parlgov_elections`), which ends between
+2018 and 2023 depending on the country.
+
+Two things are done for you.
+
+* **Parties are followed by their Party Facts ID.** ParlGov sometimes puts the
+  votes and the seats of one party on two rows (the British Conservatives, 1950
+  to 1966); they are summed, so the party stays one line.
+* **A line breaks where there is no figure.** A missing election is "no figure
+  in ParlGov", never "did not stand". A line also breaks where the country had
+  no election for more than `max_gap` years (7 by default), so it never runs
+  across a war or a dictatorship.
+
+## The UK, 1945 to 2024
+
+ParlGov's British rows stop in 2019. The 2024 election is in
+`elections_example`, so the two are bound. `party_history()` needs only five
+columns (`country`, `election_date`, `partyfacts_id`, `party_name_short` and
+`vote_share`; seat shares also need `seats` and `seats_total`), so the 2024 rows
+are built with those names and stacked under ParlGov's.
+
+```{r uk-data}
+cols <- c("country", "election_date", "partyfacts_id", "party_name_short",
+          "vote_share", "seats", "seats_total")
+
+uk24 <- subset(elections_example, country == "GBR")
+uk24$party_name_short <- uk24$party
+uk24$seats_total <- sum(uk24$seats)       # 650 seats in 2024
+
+uk <- rbind(parlgov_elections[, cols], uk24[, cols])
+tail(uk, 3)
+
+# 1950 to 1966: ParlGov has the joint vote of the Conservatives and the National
+# Liberals on the row "CNL" and splits their seats ("Con", "NLP"), so the
+# three are joined to count the National Liberals in both charts
+blocs_uk <- list(Con = c("Con", "CNL", "NLP"))
+top_vote <- 6
+top_seat <- 4
+h_uk <- party_history(uk, "GBR", from = 1945, top = top_vote, blocs = blocs_uk)
+```
+
+```{r uk-numbers}
+share <- function(h, who, year) {
+  h$value[h$party %in% who & format(h$election_date, "%Y") == year]
+}
+two_1951 <- sum(share(h_uk, c("Lab", "Con"), "1951"))
+two_2024 <- sum(share(h_uk, c("Lab", "Con"), "2024"))
+n_elections <- length(unique(h_uk$election_date))
+```
+
+Labour and the Conservatives together took `r round(two_1951, 1)`% of the votes
+in 1951 and `r round(two_2024, 1)`% in 2024. The chart has `r n_elections`
+elections and `r length(unique(h_uk$party))` parties: the `r top_vote` with the highest
+peak. The Conservative line includes the National Liberals, who stood with them
+from 1950 to 1966 (ParlGov's "CNL" and "NLP" rows).
+
+```{r uk-lifelines, fig.height = 4, dpi = 150}
+autoplot(h_uk) +
+  labs(title = paste0("Labour and the Conservatives together fell from ",
+                      round(two_1951, 1), "% in 1951 to ", round(two_2024, 1),
+                      "% in 2024"),
+       subtitle = paste0("Share of the votes in each general election, the ", top_vote, " parties with the highest peak"),
+       caption = "Source: ParlGov (Doring and Manow 2024); 2024 from elections_example. A line breaks where there is no figure.")
+```
+
+The `top` argument keeps the parties with the highest peak in the window. The
+rest are dropped, not lumped into an "Other" line, because a line for "all the
+rest" would mix different parties over time.
+
+## Germany, 1949 to 2021
+
+The CDU and the CSU run as separate lists in ParlGov and sit as one group in the
+Bundestag. `blocs =` joins them into one line, named by the bloc, as in
+`coalition_options()`.
+
+```{r de-data}
+h_de <- party_history(country = "DEU", from = 1949,
+                      blocs = list("CDU/CSU" = c("CDU", "CSU")))
+bloc <- h_de[h_de$party == "CDU/CSU", ]
+peak <- bloc[which.max(bloc$value), ]
+last <- bloc[which.max(bloc$election_date), ]
+yr <- function(d) format(d, "%Y")
+```
+
+The CDU/CSU peaked at `r round(peak$value, 1)`% in `r yr(peak$election_date)`
+and took `r round(last$value, 1)`% in `r yr(last$election_date)`, the last
+election in ParlGov for Germany.
+
+```{r de-lifelines, fig.height = 4, dpi = 150}
+autoplot(h_de) +
+  labs(title = paste0("The CDU/CSU fell from ", round(peak$value, 1), "% in ",
+                      yr(peak$election_date), " to ", round(last$value, 1),
+                      "% in ", yr(last$election_date)),
+       subtitle = "Share of the votes in each Bundestag election; the CDU and the CSU are one line",
+       caption = "Source: ParlGov (Doring and Manow 2024). A line breaks where there is no figure.")
+```
+
+Parties that ParlGov lists with a missing figure show up as breaks, and a party
+with a single figure is drawn as a labelled point.
+
+## Where lines break
+
+Start the same chart in 1919 and the German lines meet a gap: no election was
+held between 1933 and 1949. `max_gap` sets how long a stretch with no election a
+line may cross. With the default of 7 years the SPD line breaks; with a
+generous `max_gap` it is drawn straight across, as if nothing had happened. (Only the SPD has figures on both sides of the gap, so only its line changes.)
+
+```{r gap-data}
+top_de <- 4
+de_all <- function(max_gap) {
+  party_history(country = "DEU", from = 1919, top = top_de, max_gap = max_gap,
+                blocs = list("CDU/CSU" = c("CDU", "CSU")))
+}
+brk <- de_all(7)
+spd <- brk[brk$party == "SPD", ]
+before <- max(spd$election_date[spd$election_date < as.Date("1940-01-01")])
+after <- min(spd$election_date[spd$election_date > as.Date("1940-01-01")])
+gap_years <- round(as.numeric(after - before) / 365.25)
+```
+
+The SPD has no figure between `r yr(before)` and `r yr(after)`, a stretch of
+`r gap_years` years with no election.
+
+```{r gap-break, fig.height = 3.6, dpi = 150}
+autoplot(brk, points = FALSE) +
+  labs(title = paste0("With max_gap = 7 the lines break across the ", gap_years,
+                      " years with no election"),
+       subtitle = paste0("Germany, 1919 to 2021, the ", top_de, " parties with the highest peak"),
+       caption = "Source: ParlGov (Doring and Manow 2024).")
+```
+
+```{r gap-bridge, fig.height = 3.6, dpi = 150}
+autoplot(de_all(30), points = FALSE) +
+  labs(title = "With max_gap = 30 the SPD is drawn straight across the gap",
+       subtitle = "A straight line from 1933 to 1949, though there was no election in between",
+       caption = "Source: ParlGov (Doring and Manow 2024).")
+```
+
+Leave `max_gap` at its default unless you have a reason. The same rule breaks
+Austria's lines from 1930 to 1945 and the British lines from 1935 to 1945.
+
+## Vote share or seat share
+
+`value = "seat_share"` draws each party's seats as a share of the chamber. For
+a country with first past the post the two charts are very different.
+
+```{r seat-data}
+h_seats <- party_history(uk, "GBR", from = 1945, top = top_seat, value = "seat_share",
+                         blocs = blocs_uk)
+seat_share <- function(who, year) share(h_seats, who, year)
+lab_votes <- share(h_uk, "Lab", "2024")
+lab_seats <- seat_share("Lab", "2024")
+con_votes <- share(h_uk, "Con", "2024")
+con_seats <- seat_share("Con", "2024")
+ld_2005 <- c(votes = share(h_uk, "LD", "2005"), seats = seat_share("LD", "2005"))
+```
+
+In 2024 Labour won `r round(lab_votes, 1)`% of the votes and
+`r round(lab_seats, 1)`% of the seats. The Conservatives won `r round(con_votes, 1)`% of the
+votes and `r round(con_seats, 1)`% of the seats. In 2005 the Liberal Democrats
+had `r round(ld_2005[["votes"]], 1)`% of the votes and
+`r round(ld_2005[["seats"]], 1)`% of the seats.
+
+```{r uk-seats, fig.height = 4, dpi = 150}
+autoplot(h_seats) +
+  labs(title = paste0("Labour won ", round(lab_seats, 1), "% of the seats in 2024 with ",
+                      round(lab_votes, 1), "% of the votes"),
+       subtitle = paste0("Share of the seats in the House of Commons, the ", top_seat, " parties with the highest peak"),
+       caption = "Source: ParlGov (Doring and Manow 2024); 2024 from elections_example. A line breaks where there is no figure.")
+```
+
+The seat-share lines are the first past the post story: the largest party is
+paid in seats for its votes, and a party with a spread-out vote is not. The
+chart shows seats and votes at each election, not what voters would have done
+under another system.
