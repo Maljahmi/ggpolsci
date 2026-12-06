@@ -1,0 +1,548 @@
+# ggpolsci
+
+Political science charts in ggplot2: seat charts, party colors for 1,360
+parties in 79 countries, and election figures in a few lines.
+
+``` r
+
+# install.packages("pak")
+pak::pak("Maljahmi/ggpolsci")
+```
+
+(`remotes::install_github("Maljahmi/ggpolsci")` works too.)
+
+``` r
+
+library(ggpolsci)
+library(ggplot2)
+de <- subset(elections_example, country == "DEU" & !lumped & (seats > 0 | seats_prev %in% 1:1000))
+ggplot(de, aes(seats = seats, seats_prev = seats_prev, fill = party_factor(party, country = "DEU"))) +
+  geom_parliament(ghost = "ring", majority = TRUE, colour = "#FAF7F2") +
+  scale_fill_party(country = "DEU", name = NULL, check = FALSE) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(title = "Bundestag 2025, with the 2021 result as a ring") +
+  theme_seats(paper = "#FAF7F2")
+```
+
+![A half-circle seat chart of the German Bundestag elected in 2025, one
+dot per seat in each party's color, inside a faded outer ring that shows
+the seats of the 2021 election as shares of its total. The Left, Greens,
+SPD, CDU, CSU and AfD are in left-right order, with a dashed majority
+line and the label Majority: 316 of
+630.](reference/figures/README-hero-1.png)
+
+[`party_factor()`](https://maljahmi.github.io/ggpolsci/reference/party_factor.md)
+orders the parties from left to right, and
+[`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md)
+seats them in that order. Every color is keyed to a Party Facts ID and
+has a source link and a check date. How much does this save over plain
+ggplot2? [Six figures drawn both
+ways](https://maljahmi.github.io/ggpolsci/articles/vs-ggplot2.html) show
+it.
+
+Functions take both spellings
+([`party_colors()`](https://maljahmi.github.io/ggpolsci/reference/party_colors.md)
+or
+[`party_colours()`](https://maljahmi.github.io/ggpolsci/reference/party_colors.md),
+[`scale_color_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md)
+or
+[`scale_colour_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md));
+data columns use `color`. Parties that are not in the table plot in gray
+with a “not found” message.
+
+## Start here
+
+| To draw | Use |
+|:---|:---|
+| Party-colored bars | [`scale_fill_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md) |
+| A seat chart | [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md) |
+| Party lifelines over many elections | `autoplot(party_history("GBR"))` |
+| The number of parties over time | `autoplot(party_system("DEU"))` |
+| Which seats changed hands | `autoplot(seat_flow(new, old, id, winner))` |
+| A figure ready for a journal | [`save_figure()`](https://maljahmi.github.io/ggpolsci/reference/save_figure.md) |
+
+A bar chart of the vote share in the 2024 general election in the United
+Kingdom, with each bar in its party’s color:
+
+``` r
+
+uk <- subset(elections_example, country == "GBR" & party %in% c("Lab", "Con", "LD", "GP", "SNP", "Reform"))
+p_bars <- ggplot(uk, aes(party_factor(party, country = "GBR"), vote_share, fill = party)) +
+  geom_col() +
+  scale_fill_party(country = "GBR") +
+  labs(x = NULL, y = "Share of the vote (%)")
+p_bars
+```
+
+![](reference/figures/README-example-1.png)
+
+The scale also checks that the colors can be told apart and prints a
+message when two look alike or one is pale on white. Here it says that
+the SNP yellow is pale. Pass `check = FALSE` to turn the check off.
+
+### Party lifelines
+
+Each party’s vote share across every election of a country, in its own
+color and named at the end of the line:
+
+``` r
+
+autoplot(party_history("GBR", from = 1945))
+```
+
+![](reference/figures/README-lifelines-1.png)
+
+### Seat flow
+
+Which seats of the UK changed hands between the notional 2019 result and
+the 2024 election:
+
+``` r
+
+other <- c("TUV", "PPC")
+uk19 <- constituency_winners[constituency_winners$country == "GBR", ]
+uk24 <- transform(districts_example, id = ons_code)
+uk19$winner[uk19$winner %in% other] <- "Other"
+uk24$winner[uk24$winner %in% other] <- "Other"
+autoplot(seat_flow(uk24, uk19, id, winner, country = "GBR"))
+```
+
+![](reference/figures/README-flow-1.png)
+
+### The closest path to 270
+
+The states of the 2024 US presidential election that would have had to
+change hands, at the fewest switched voters, to give the loser 270
+electoral votes:
+
+``` r
+
+d <- us_president_2024
+held <- c(Democratic = sum(d$ev_fixed_dem), Republican = sum(d$ev_fixed_rep))
+p <- closest_flip(d, state, ev_flip, margin, winner, fixed_ev = held)
+top <- head(p, 16)
+top$state <- factor(top$state, levels = rev(top$state))
+top$lab <- ifelse(top$chosen, paste0(top$state, ": ", top$ev, " EV, total ", top$cum_ev_chosen), NA)
+red <- suppressMessages(party_colors("Republican", country = "USA"))
+ggplot(top, aes(cost, state, fill = chosen)) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = lab), hjust = -0.05, size = 3, na.rm = TRUE) +
+  scale_fill_manual(values = c(`TRUE` = unname(red), `FALSE` = "#E9C9CA"), guide = "none") +
+  scale_x_continuous(breaks = seq(0, 150000, by = 50000),
+                     labels = function(x) format(x, big.mark = ",", scientific = FALSE),
+                     expand = expansion(mult = c(0, 0.45))) +
+  labs(title = "The closest path to 270 for the 2024 loser",
+       x = "Voters who would have to switch (half the margin, plus one)", y = NULL,
+       caption = "A lower bound, not a campaign plan: states do not swing one by one.") +
+  theme_polsci() +
+  theme(plot.caption = element_text(hjust = 0, size = 7))
+```
+
+![](reference/figures/README-us-1.png)
+
+More charts are in the
+[articles](https://maljahmi.github.io/ggpolsci/articles/): galleries,
+margin maps, swing tools, a living parliament, animation and tables.
+What is new in each release is in
+[NEWS.md](https://maljahmi.github.io/ggpolsci/NEWS.md).
+
+## Who it is for
+
+- **Researchers:** journal-ready figures
+  ([`save_figure()`](https://maljahmi.github.io/ggpolsci/reference/save_figure.md),
+  `journal_specs`) with colors that have a source.
+- **Teachers:** a chart in five lines, in the colors students know.
+- **Data journalists:** an election-night chart from a data frame of
+  seats, with the readability check on.
+
+## Related packages
+
+Two older ggplot2 extensions also draw parliaments. As of 2026-12-05,
+their CRAN pages say that both were removed from CRAN and archived
+(ggparliament on 2024-05-03, ggpol on 2025-12-04), so check how you can
+install them before you choose.
+[ggparliament](https://rdrr.io/cran/ggparliament/) describes itself as
+simple parliament plots built with ggplot2, and its functions include
+overhang seats, highlighting the government, a majority threshold and
+party labels. [ggpol](https://rdrr.io/cran/ggpol/) is a general ggplot2
+extension whose functions include a parliament diagram, an arc bar chart
+and a hybrid box plot. Both are worth a look for charts that ggpolsci
+does not make. What ggpolsci adds is the table of checked party colors,
+the left-right order of parties, and the election tools around the seat
+charts (lifelines, seat flow, coalitions, swing).
+
+## Citing the colors and the package
+
+[`cite_party_colors()`](https://maljahmi.github.io/ggpolsci/reference/cite_party_colors.md)
+writes one sentence for a figure note. For the bar chart above it
+prints:
+
+> Party colors from ggpolsci 1.4.0: 6 parties; sources: Wikidata (6);
+> checked 2026-11-05 to 2026-11-26. Party IDs, names, families and
+> left-right scores: Party Facts (Döring and Regel 2019) and ParlGov
+> (Döring and Manow 2024).
+
+To cite the package itself, use `citation("ggpolsci")`. It also gives
+the Party Facts (Doring and Regel 2019) and ParlGov (Doring and Manow
+2024) references. The package has no DOI yet.
+
+## Coverage and licenses
+
+The table has only parties that have a Party Facts entry, so it is not a
+full list of the parties that won seats. The families and left-right
+scores come from ParlGov, and the color of each party comes from a
+source that is linked in its row. The [coverage and
+licenses](https://maljahmi.github.io/ggpolsci/articles/coverage-and-licenses.html)
+page says which parties are covered and gives the license and
+attribution of every dataset.
+
+## A wrong color
+
+If a color looks wrong or a party is missing, please fill in the form at
+<https://github.com/Maljahmi/ggpolsci/issues/new?template=wrong-color.yml>.
+It asks for the country (ISO3 code), the party name, a Party Facts ID if
+you have one, the color you propose as a hex code, and a link to a page
+that shows the party using it. Please file one party per report.
+
+# Package index
+
+## Party colors
+
+Look up parties and their colors.
+
+- [`party_lookup()`](https://maljahmi.github.io/ggpolsci/reference/party_lookup.md)
+  : Look up parties in the party table
+- [`party_colors()`](https://maljahmi.github.io/ggpolsci/reference/party_colors.md)
+  [`party_colours()`](https://maljahmi.github.io/ggpolsci/reference/party_colors.md)
+  : Party colors as a named vector of hex codes
+- [`add_party_colors()`](https://maljahmi.github.io/ggpolsci/reference/add_party_colors.md)
+  [`add_party_colours()`](https://maljahmi.github.io/ggpolsci/reference/add_party_colors.md)
+  : Add a party color column to a data frame
+- [`party_factor()`](https://maljahmi.github.io/ggpolsci/reference/party_factor.md)
+  : Factor of parties ordered from left to right
+- [`party_lump()`](https://maljahmi.github.io/ggpolsci/reference/party_lump.md)
+  : Group small parties into "Other"
+- [`check_parties()`](https://maljahmi.github.io/ggpolsci/reference/check_parties.md)
+  : Check how party names or IDs match the party table
+- [`label_party()`](https://maljahmi.github.io/ggpolsci/reference/label_party.md)
+  : Party labels for ggplot2 scales
+
+## Scales
+
+Color scales for ggplot2.
+
+- [`scale_color_family()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_family.md)
+  [`scale_colour_family()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_family.md)
+  [`scale_fill_family()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_family.md)
+  [`scale_color_epgroup()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_family.md)
+  [`scale_colour_epgroup()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_family.md)
+  [`scale_fill_epgroup()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_family.md)
+  : Color scales for party families and European Parliament groups
+- [`scale_color_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md)
+  [`scale_colour_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md)
+  [`scale_fill_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md)
+  : Party color scales for ggplot2
+- [`scale_fill_party_margin()`](https://maljahmi.github.io/ggpolsci/reference/scale_fill_party_margin.md)
+  : Party colors shaded by winning margin, for margin maps
+- [`party_margin()`](https://maljahmi.github.io/ggpolsci/reference/party_margin.md)
+  : Winner and winning margin as one value, for margin maps
+
+## Seat charts
+
+- [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md)
+  [`stat_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md)
+  : Seat charts: one mark per seat on a half circle or a grid
+- [`geom_parliament_bracket()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament_bracket.md)
+  : Coalition brackets around a seat chart
+- [`geom_seat_blocks()`](https://maljahmi.github.io/ggpolsci/reference/geom_seat_blocks.md)
+  : Region blocks: seats by region and party, area equal to seats
+- [`geom_seat_vote()`](https://maljahmi.github.io/ggpolsci/reference/geom_seat_vote.md)
+  : Votes to seats: each party's share of the votes against its share of
+  the seats
+- [`geom_seatbar()`](https://maljahmi.github.io/ggpolsci/reference/geom_seatbar.md)
+  : Seat bars: one stacked bar of seats per parliament or coalition
+- [`parliament_layout()`](https://maljahmi.github.io/ggpolsci/reference/parliament_layout.md)
+  : Seat positions for a half-circle or grid seat chart
+
+## Coalitions
+
+Coalitions that could form a majority, ready for seat bars.
+
+- [`coalition_options()`](https://maljahmi.github.io/ggpolsci/reference/coalition_options.md)
+  [`print(`*`<ggpolsci_coalitions>`*`)`](https://maljahmi.github.io/ggpolsci/reference/coalition_options.md)
+  : Coalitions that could form a majority
+- [`power_index()`](https://maljahmi.github.io/ggpolsci/reference/power_index.md)
+  : Voting power of each party: Banzhaf and Shapley-Shubik indices
+- [`median_party()`](https://maljahmi.github.io/ggpolsci/reference/median_party.md)
+  : The median party: the party that holds the middle seat
+- [`autoplot(`*`<ggpolsci_coalitions>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_coalitions.md)
+  : Plot the result of coalition_options()
+
+## Seat flow
+
+Which seats moved between parties from one election to the next.
+
+- [`seat_flow()`](https://maljahmi.github.io/ggpolsci/reference/seat_flow.md)
+  : Which seats changed hands between two elections
+- [`autoplot(`*`<ggpolsci_seat_flow>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_seat_flow.md)
+  : Plot the result of seat_flow()
+
+## Party history
+
+How each party did over many elections: party lifelines.
+
+- [`party_history()`](https://maljahmi.github.io/ggpolsci/reference/party_history.md)
+  : How each party did over many elections
+- [`autoplot(`*`<ggpolsci_history>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_history.md)
+  : Plot the result of party_history()
+
+## Party system
+
+How many parties there are, election by election.
+
+- [`party_system()`](https://maljahmi.github.io/ggpolsci/reference/party_system.md)
+  : The size of the party system over time
+- [`autoplot(`*`<ggpolsci_party_system>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_party_system.md)
+  : Plot the result of party_system()
+
+## Cabinets
+
+Who governed: cabinets and their parties over time.
+
+- [`cabinet_timeline()`](https://maljahmi.github.io/ggpolsci/reference/cabinet_timeline.md)
+  : The cabinets of one country over time
+- [`autoplot(`*`<ggpolsci_cabinets>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_cabinets.md)
+  : Plot the result of cabinet_timeline()
+
+## Elections
+
+Party-system indices, change between elections and counterfactual seat
+allocation.
+
+- [`election_indices()`](https://maljahmi.github.io/ggpolsci/reference/election_indices.md)
+  : Party-system indices from votes and seats
+- [`party_change()`](https://maljahmi.github.io/ggpolsci/reference/party_change.md)
+  : Change in seats, vote share and rank between two elections
+- [`volatility()`](https://maljahmi.github.io/ggpolsci/reference/volatility.md)
+  : Volatility of a party system
+- [`swing()`](https://maljahmi.github.io/ggpolsci/reference/swing.md) :
+  Swing between two parties
+- [`seats_at_swing()`](https://maljahmi.github.io/ggpolsci/reference/seats_at_swing.md)
+  : Seats after a swing in the votes, district by district
+- [`swing_bands()`](https://maljahmi.github.io/ggpolsci/reference/swing_bands.md)
+  : The bands of a swingometer: who has a majority, who is largest
+- [`largest_party()`](https://maljahmi.github.io/ggpolsci/reference/largest_party.md)
+  : The largest party of each election
+- [`allocate_seats()`](https://maljahmi.github.io/ggpolsci/reference/allocate_seats.md)
+  : Allocate seats from votes in one national district
+- [`vote_use()`](https://maljahmi.github.io/ggpolsci/reference/vote_use.md)
+  : Where every vote went: needed, surplus and lost votes by party
+- [`threshold_gaps()`](https://maljahmi.github.io/ggpolsci/reference/threshold_gaps.md)
+  : How far each party is from the thresholds of the US House and Senate
+- [`closest_flip()`](https://maljahmi.github.io/ggpolsci/reference/closest_flip.md)
+  : The closest path to flipping the Electoral College
+
+## Figures
+
+Theme, saving, readability checks and citation text.
+
+- [`theme_polsci()`](https://maljahmi.github.io/ggpolsci/reference/theme_polsci.md)
+  : A plain figure theme for political science
+- [`theme_seats()`](https://maljahmi.github.io/ggpolsci/reference/theme_seats.md)
+  : A theme for seat charts
+- [`save_figure()`](https://maljahmi.github.io/ggpolsci/reference/save_figure.md)
+  : Save a figure at journal size
+- [`check_colorblind()`](https://maljahmi.github.io/ggpolsci/reference/check_colorblind.md)
+  [`check_colourblind()`](https://maljahmi.github.io/ggpolsci/reference/check_colorblind.md)
+  : Preview a plot as color-blind readers may see it
+- [`cite_party_colors()`](https://maljahmi.github.io/ggpolsci/reference/cite_party_colors.md)
+  [`cite_party_colours()`](https://maljahmi.github.io/ggpolsci/reference/cite_party_colors.md)
+  : Cite the party colors in a plot
+
+## Data
+
+- [`party_table`](https://maljahmi.github.io/ggpolsci/reference/party_table.md)
+  : Party colors, checked one party at a time
+- [`party_family_colors`](https://maljahmi.github.io/ggpolsci/reference/party_family_colors.md)
+  : Colors for the ten ParlGov party families
+- [`ep_group_colors`](https://maljahmi.github.io/ggpolsci/reference/ep_group_colors.md)
+  : Colors for the groups of the European Parliament
+- [`journal_specs`](https://maljahmi.github.io/ggpolsci/reference/journal_specs.md)
+  : Figure rules of political science journals
+- [`elections_example`](https://maljahmi.github.io/ggpolsci/reference/elections_example.md)
+  : A small example of election results
+- [`districts_example`](https://maljahmi.github.io/ggpolsci/reference/districts_example.md)
+  : Winners and winning margins of the 650 UK seats, 2024
+- [`districts_votes`](https://maljahmi.github.io/ggpolsci/reference/districts_votes.md)
+  : Votes of every candidate in the 650 UK seats, 2024
+- [`parlgov_elections`](https://maljahmi.github.io/ggpolsci/reference/parlgov_elections.md)
+  : Parliamentary elections in ParlGov, with Party Facts IDs
+- [`parlgov_cabinets`](https://maljahmi.github.io/ggpolsci/reference/parlgov_cabinets.md)
+  : Cabinets of 37 parliamentary democracies, from ParlGov
+- [`chamber_thresholds`](https://maljahmi.github.io/ggpolsci/reference/chamber_thresholds.md)
+  : Vote thresholds of the US House and Senate, with their sources
+- [`us_president_2024`](https://maljahmi.github.io/ggpolsci/reference/us_president_2024.md)
+  : The 2024 US presidential election by state
+- [`us_house_2024`](https://maljahmi.github.io/ggpolsci/reference/us_house_2024.md)
+  : The 2024 US House election by district
+- [`us_house_2022`](https://maljahmi.github.io/ggpolsci/reference/us_house_2022.md)
+  : The 2022 US House election by district
+- [`constituency_winners`](https://maljahmi.github.io/ggpolsci/reference/constituency_winners.md)
+  : Winner and runner-up of each seat: UK 2019 (notional) and Canada
+  2019 and 2021
+
+# Articles
+
+### Guides
+
+- [Getting started: an election-results
+  chart](https://maljahmi.github.io/ggpolsci/articles/ggpolsci.md):
+
+- [Comparing countries with party
+  families](https://maljahmi.github.io/ggpolsci/articles/party-families.md):
+
+- [Seat
+  charts](https://maljahmi.github.io/ggpolsci/articles/seat-charts.md):
+
+- [Readable and citable
+  figures](https://maljahmi.github.io/ggpolsci/articles/readable-figures.md):
+
+- [ggpolsci compared with plain
+  ggplot2](https://maljahmi.github.io/ggpolsci/articles/vs-ggplot2.md):
+
+  Six political science figures drawn twice, once with plain ggplot2 and
+  once with ggpolsci, from the same data: how many lines each takes,
+  what you must know or compute yourself, and where plain ggplot2 is
+  just as good.
+
+- [Coverage and
+  licenses](https://maljahmi.github.io/ggpolsci/articles/coverage-and-licenses.md):
+
+  Which parties the color table covers and which it leaves out, how the
+  families and scores were coded, and the license and attribution of
+  every dataset in ggpolsci.
+
+### Galleries
+
+- [Chart
+  gallery](https://maljahmi.github.io/ggpolsci/articles/gallery.md):
+
+  Seat charts, vote-to-seat gaps, margin maps, coalitions and the new
+  1.2 charts, all drawn with ggpolsci on the 2024 UK and 2025 German
+  results.
+
+- [Color
+  gallery](https://maljahmi.github.io/ggpolsci/articles/color-gallery.md):
+
+  Every party color in the package, with its source link and check date.
+
+- [Recipe
+  gallery](https://maljahmi.github.io/ggpolsci/articles/recipes.md):
+
+  Ten figures political scientists draw often, each with code, the
+  method behind it and the words to go with it.
+
+- [Margin maps: the real 2024 UK result, and a map of made-up
+  results](https://maljahmi.github.io/ggpolsci/articles/margin-maps.md):
+
+  Winner colors shaded by how close the race was: every UK seat of 2024
+  as tiles, and a map of North Carolina with made-up results.
+
+### Election analysis
+
+- [Swing curve: how safe is a
+  majority?](https://maljahmi.github.io/ggpolsci/articles/swing-curve.md):
+
+  Seats against a fall in a party’s lead, with the majority line and the
+  cushion, from the 2024 UK results and seats_at_swing().
+
+- [Tipping-point strip: the seat that decides the
+  majority](https://maljahmi.github.io/ggpolsci/articles/tipping-point.md):
+
+  Every UK seat of 2024 in a row, ordered by Labour’s signed margin,
+  with the tipping seat marked as the seat that gives Labour its
+  majority.
+
+- [Swingometer: a strip for print, a dial for the
+  web](https://maljahmi.github.io/ggpolsci/articles/swingometer.md):
+
+  Which party has a majority at each swing between two parties, as a
+  strip and as a half-circle dial, from the 2024 UK results and
+  swing_bands().
+
+- [Party stripes: the largest party in each
+  election](https://maljahmi.github.io/ggpolsci/articles/party-stripes.md):
+
+  Six countries as rows of colored stripes, one stripe per election,
+  from largest_party() on parlgov_elections.
+
+- [A living parliament: every seat, swing by
+  swing](https://maljahmi.github.io/ggpolsci/articles/living-parliament.md):
+
+  One dot for every seat of the House of Commons, followed through a
+  swing: small multiples for print, an animation, a fragility style that
+  rings the close seats, and where every vote went.
+
+- [A living House: all 435 districts, swing by
+  swing](https://maljahmi.github.io/ggpolsci/articles/living-house.md):
+
+  One dot for each US House district, followed through a uniform swing
+  between the parties: small multiples for print, an animation, and a
+  ring on the districts decided by under 5 points.
+
+- [A median line: the seat in the middle of the
+  parliament](https://maljahmi.github.io/ggpolsci/articles/median-line.md):
+
+  A grid parliament with the parties in their conventional left-to-right
+  order and a rule marking the median seat, from the 2024 UK result and
+  median_party().
+
+- [A threshold ladder: how far a party is from each vote that
+  matters](https://maljahmi.github.io/ggpolsci/articles/threshold-ladder.md):
+
+  A seat bar for the US House and Senate with a line at every threshold
+  of the Constitution and the Senate rules, and the distance of the
+  largest party to each, from chamber_thresholds and threshold_gaps().
+
+- [The closest path to flipping the Electoral
+  College](https://maljahmi.github.io/ggpolsci/articles/closest-path.md):
+
+  The states of the 2024 winner that would have had to change hands, at
+  the fewest switched voters, to give the loser 270 electoral votes: an
+  exact solution with closest_flip() and us_president_2024.
+
+- [Party
+  lifelines](https://maljahmi.github.io/ggpolsci/articles/party-lifelines.md):
+
+  Each party’s vote share (or seat share) across the elections of one
+  country: the UK from 1945 to 2024, Germany with the CDU/CSU as one
+  line, where lines break, and what first past the post does to the
+  seat-share lines.
+
+- [Seat flow: which seats changed
+  hands](https://maljahmi.github.io/ggpolsci/articles/seat-flow.md):
+
+  Which US House seats moved between the parties from 2022 to 2024: a
+  flow chart, a matrix, the districts that were redrawn, and your own
+  data with new and abolished seats.
+
+- [Poll
+  trend](https://maljahmi.github.io/ggpolsci/articles/poll-trend.md):
+
+  A poll tracker in a few lines: each poll as a faint point and a
+  smoothed line for each party, in party colors, with made-up polls.
+
+### Tables and animation
+
+- [Party-colored
+  tables](https://maljahmi.github.io/ggpolsci/articles/tables.md):
+
+  Tables of election results with each party’s color as a swatch and as
+  readable text, with tinytable and the data in ggpolsci.
+
+- [Animating
+  ggpolsci](https://maljahmi.github.io/ggpolsci/articles/animating.md):
+
+  Move between coalitions, elections and swings with gganimate: a tug of
+  war, a ghost ring, votes-to-seats ribbons and a swingometer needle,
+  each with a still version.
