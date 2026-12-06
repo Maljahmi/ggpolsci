@@ -12,6 +12,7 @@ geom_parliament(
   rows = NULL,
   majority = FALSE,
   majority_label = NULL,
+  majority_style = c("ticks", "line"),
   non_voting = 0,
   type = c("arc", "grid", "benches"),
   flip = FALSE,
@@ -69,7 +70,7 @@ majority label, in mm as in \code{\link[ggplot2:geom_text]{ggplot2::geom_text()}
 or more, and no more than the seats. The default depends on the total
 number of seats; see \code{\link[=parliament_layout]{parliament_layout()}}.}
 
-\item{majority}{\code{TRUE} draws a dashed line where a majority (more than
+\item{majority}{\code{TRUE} marks where a majority (more than
 half of the seats) is reached, with a label such as "Majority: 326 of
 650". A number of seats, or a share between 0 and 1 (not 1) such as
 \code{2/3}, sets another threshold, labeled "Threshold". \code{FALSE} (the default)
@@ -79,6 +80,11 @@ draws no line. See the section "Majority line".}
 gives "Majority: N of M", or "Threshold: N of M" for a number. A text
 with \code{{need}} and \code{{total}}, a function of \code{need} and \code{total} that
 returns one string, or \code{FALSE} for no label.}
+
+\item{majority_style}{How the half circle marks the majority: \code{"ticks"}
+(the default), two short ticks outside the seats, or \code{"line"}, a dashed
+line through the gaps between seats. The grid always draws its stepped
+line and the benches a label.}
 
 \item{non_voting}{The number of seats that do not vote (0 by default). They
 are taken out of the total before the majority is worked out, and the
@@ -226,14 +232,18 @@ taken from each party's first row in the panel.
 
 \code{majority = TRUE} marks where a majority is reached. A majority is more
 than half of the seats: \code{floor(seats / 2) + 1}, so 326 of 650. Count that
-many seats in seat order, from the left end of the arc; a dashed line
-across the rows runs through the last of them, and a label such as
-"Majority: 326 of 650" sits at the bottom of the half circle. Seats are
-ordered by angle, so the line is at the middle when a middle seat reaches
+many seats in seat order, from the left end of the arc. On the half
+circle, \code{majority_style = "ticks"} (the default) draws two short ticks at
+the gap after the last of them, one outside the outer row and one inside
+the inner row, with a label such as "Majority: 326 of 650" under the inner
+tick; nothing is drawn over the seats. \code{majority_style = "line"} draws a
+dashed line that runs through the gaps between seats across all the rows,
+with the label at the bottom of the half circle. Seats are
+ordered by angle, so the mark is at the middle when a middle seat reaches
 the majority, and just right of it otherwise. Seats at the same angle count
-from the inner row out, so when several seats sit on the line, the label
-tells you how far to count: parties seated together from the left edge have
-a majority when they hold at least that many seats.
+from the inner row out, so the label tells you how far to count: parties
+seated together from the left edge have a majority when they hold at least
+that many seats.
 
 A number sets another threshold: a number of seats (\code{majority = 434}) or a
 share between 0 and 1 (not 1), rounded up to whole seats (\code{majority = 2/3}
@@ -458,6 +468,13 @@ ggplot2::ggplot(de, ggplot2::aes(seats = seats, seats_prev = seats_prev,
   ggplot2::labs(caption = paste0("Ring: seats after the 2021 election\n(",
                                  prev_total, " seats; ",
                                  unique(de$basis_prev), " results)")) +
+  theme_seats()
+
+# The majority as a dashed line through the gaps between seats
+ggplot2::ggplot(de, ggplot2::aes(seats = seats,
+                                 fill = party_factor(party, country = "DEU"))) +
+  geom_parliament(majority = TRUE, majority_style = "line") +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
   theme_seats()
 }
 \seealso{

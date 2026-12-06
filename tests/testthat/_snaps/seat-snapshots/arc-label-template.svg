@@ -652,9 +652,11 @@
 <circle cx='644.94' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
 <circle cx='660.77' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
 <circle cx='676.60' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
-<line x1='420.02' y1='331.77' x2='521.60' y2='155.83' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='420.02' y1='331.77' x2='521.60' y2='155.83' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
-<text x='360.00' y='442.33' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='53.25px' lengthAdjust='spacingAndGlyphs'>412 seats of 617</text>
+<line x1='407.36' y1='357.39' x2='420.46' y2='335.71' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='520.19' y1='153.20' x2='527.68' y2='139.98' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='407.36' y1='357.39' x2='420.46' y2='335.71' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<line x1='520.19' y1='153.20' x2='527.68' y2='139.98' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<text x='400.81' y='373.18' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='53.25px' lengthAdjust='spacingAndGlyphs'>412 seats of 617</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='254.06' y='484.00' style='font-size: 9.00px; font-family: sans;' textLength='21.01px' lengthAdjust='spacingAndGlyphs'>Party</text>

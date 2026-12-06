@@ -67,7 +67,8 @@ test_that("a color set on the layer still wins, and NA means no outline", {
 })
 
 test_that("the majority line is ink dashes on a wider paper band, on arc, grid and bar", {
-  for (p in list(arc_plot(majority = TRUE), arc_plot(majority = TRUE, type = "grid"),
+  for (p in list(arc_plot(majority = TRUE, majority_style = "line"),
+                 arc_plot(majority = TRUE, type = "grid"),
                  bar_plot(majority = TRUE))) {
     line <- find_class(first_grob(p + dark()), "ggpolsci_majority_line")
     expect_length(line, 1)
@@ -78,9 +79,43 @@ test_that("the majority line is ink dashes on a wider paper band, on arc, grid a
     expect_equal(c(kids[[1]]$gp$lwd, kids[[2]]$gp$lwd), c(3.5, 1.2))
   }
   # theme_void(): a white band and black dashes
-  kids <- find_class(first_grob(arc_plot(majority = TRUE) + ggplot2::theme_void()),
+  kids <- find_class(first_grob(arc_plot(majority = TRUE, majority_style = "line") +
+                                  ggplot2::theme_void()),
                      "ggpolsci_majority_line")[[1]]$children
   expect_equal(unname(vapply(kids, function(k) k$gp$col, "")), c("white", "black"))
+  # the default ticks: solid ink on the paper band
+  ticks <- find_class(first_grob(arc_plot(majority = TRUE) + dark()),
+                      "ggpolsci_majority_ticks")
+  expect_length(ticks, 1)
+  kids <- ticks[[1]]$children
+  expect_equal(unname(vapply(kids, function(k) k$gp$col, "")), c("grey10", "grey90"))
+  expect_equal(kids[[2]]$gp$lty, 1)
+})
+
+test_that("majority marks on the arc never cross a seat", {
+  p <- arc_plot(majority = TRUE)
+  ld <- ggplot2::layer_data(p)
+  m <- majority_spec(ld, TRUE)
+  b <- arc_majority_bounds(ld, m$need)
+  expect_s3_class(b, "data.frame")
+  # every row's gap angle lies between the last seat counted and the next one
+  dist <- round(sqrt(ld$x^2 + ld$y^2), 6)
+  ang <- atan2(ld$y, ld$x)
+  for (k in seq_len(nrow(b))) {
+    i <- dist == b$r[k]
+    expect_true(all(ang[i & ld$seat <= m$need] > b$a[k]))
+    expect_true(all(ang[i & ld$seat > m$need] < b$a[k]))
+  }
+  expect_length(find_class(first_grob(p), "ggpolsci_majority_ticks"), 1)
+  expect_length(find_class(first_grob(arc_plot(majority = TRUE, majority_style = "line")),
+                           "ggpolsci_majority_ticks"), 0)
+  # every seat needed: no row is split, so the line falls back to the seat
+  n <- max(ld$seat)
+  expect_null(arc_majority_bounds(ld, n))
+  expect_length(find_class(first_grob(arc_plot(majority = n)), "ggpolsci_majority_line"), 1)
+  expect_error(geom_parliament(majority = TRUE, majority_style = "dots"),
+               "must be \"ticks\" or \"line\"", fixed = TRUE)
+  expect_error(stat_parliament(majority_style = 1), class = "ggpolsci_error_args")
 })
 
 test_that("the labels use the theme's ink and font", {

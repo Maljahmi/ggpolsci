@@ -652,8 +652,10 @@
 <circle cx='644.94' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
 <circle cx='660.77' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
 <circle cx='676.60' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
-<line x1='360.00' y1='315.69' x2='360.00' y2='112.53' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='360.00' y1='315.69' x2='360.00' y2='112.53' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
+<line x1='365.53' y1='344.35' x2='367.06' y2='319.07' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='360.00' y1='110.95' x2='360.00' y2='95.75' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='365.53' y1='344.35' x2='367.06' y2='319.07' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<line x1='360.00' y1='110.95' x2='360.00' y2='95.75' style='stroke-width: 1.35; stroke-linecap: butt;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='254.06' y='484.00' style='font-size: 9.00px; font-family: sans;' textLength='21.01px' lengthAdjust='spacingAndGlyphs'>Party</text>

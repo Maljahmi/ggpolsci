@@ -652,9 +652,11 @@
 <circle cx='644.94' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
 <circle cx='660.77' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
 <circle cx='676.60' cy='435.73' r='6.60' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #0087DC;' />
-<line x1='357.19' y1='315.72' x2='352.42' y2='112.62' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='357.19' y1='315.72' x2='352.42' y2='112.62' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
-<text x='360.00' y='442.33' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='103.67px' lengthAdjust='spacingAndGlyphs'>Majority: 305 of 609 voting seats</text>
+<line x1='354.47' y1='344.35' x2='352.94' y2='319.07' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='360.00' y1='110.95' x2='360.00' y2='95.75' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='354.47' y1='344.35' x2='352.94' y2='319.07' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<line x1='360.00' y1='110.95' x2='360.00' y2='95.75' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<text x='355.24' y='361.95' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='103.67px' lengthAdjust='spacingAndGlyphs'>Majority: 305 of 609 voting seats</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='254.06' y='484.00' style='font-size: 9.00px; font-family: sans;' textLength='21.01px' lengthAdjust='spacingAndGlyphs'>Party</text>

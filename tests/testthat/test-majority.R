@@ -103,7 +103,10 @@ test_that("majority = FALSE draws only the dots", {
   expect_s3_class(g, "circle")
   kids <- majority_children(seat_plot(c(A = 3, B = 2)))[[1]]
   expect_length(kids, 3)
-  expect_s3_class(kids[[2]], "segments")
+  expect_s3_class(kids[[2]], "segments")                  # the default ticks
+  expect_equal(kids[[2]]$gp$lty, 1)
+  kids <- majority_children(seat_plot(c(A = 3, B = 2), majority_style = "line"))[[1]]
+  expect_s3_class(kids[[2]], "polyline")                  # the dashed line
   expect_equal(kids[[2]]$gp$lty, 2)
 })
 

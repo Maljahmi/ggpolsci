@@ -569,7 +569,8 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
 
   draw_panel = function(data, panel_params, coord, majority = FALSE,
                         type = "arc", majority_label = NULL, non_voting = 0,
-                        flip = FALSE, ghost = "none") {
+                        flip = FALSE, ghost = "none",
+                        majority_style = "ticks") {
     if (!isTRUE(coord$is_linear())) {
       cli::cli_abort(paste0("geom_parliament(): needs a Cartesian coord, ",
                             "such as coord_cartesian() or coord_fixed()."),
@@ -632,7 +633,8 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
       dots
     } else {
       grid::grobTree(dots, majority_grob(data, panel_params, coord, majority,
-                                         type, majority_label, non_voting))
+                                         type, majority_label, non_voting,
+                                         majority_style))
     }
     # the ring goes under the seats; without one the grobs are as before
     if (inherits(ring_grob, "null")) return(out)
@@ -833,7 +835,8 @@ majority_text <- function(need, total, majority, label = NULL, non_voting = 0,
 # A dashed line through the seat that reaches the majority, and a label such
 # as "Majority: 326 of 650" at the bottom of the half circle
 majority_grob <- function(data, panel_params, coord, majority, type = "arc",
-                          majority_label = NULL, non_voting = 0) {
+                          majority_label = NULL, non_voting = 0,
+                          majority_style = "ticks") {
   m <- majority_spec(data, majority, majority_label = majority_label,
                      non_voting = non_voting)
   if (identical(type, "benches")) {
@@ -845,20 +848,103 @@ majority_grob <- function(data, panel_params, coord, majority, type = "arc",
   }
   dist <- sqrt(data$x^2 + data$y^2)
   dot <- max(data$radius)
-  ends <- coord$transform(data.frame(x = c(m$inner, m$outer) * cos(m$angle),
-                                     y = c(m$inner, m$outer) * sin(m$angle)),
-                          panel_params)
-  line <- majority_line(ends$x, ends$y, data[m$at, ], segments = TRUE)
-  if (is.null(m$label)) return(line)
+  rin <- min(dist) - dot
+  rout <- max(dist) + dot
+  b <- arc_majority_bounds(data, m$need)
   # the label sits in the empty middle; the room is the inner row's width
   base <- min(data$y) - dot
-  side <- 0.75 * (min(dist) - dot)
-  spot <- coord$transform(data.frame(x = c(0, -side, side), y = base),
+  side <- 0.75 * rin
+  label_x <- 0
+  if (is.null(b)) {
+    # no row is split (every seat is needed): the old line through the seat
+    ends <- coord$transform(data.frame(x = c(m$inner, m$outer) * cos(m$angle),
+                                       y = c(m$inner, m$outer) * sin(m$angle)),
+                            panel_params)
+    line <- majority_line(ends$x, ends$y, data[m$at, ], segments = TRUE)
+  } else if (identical(majority_style, "line")) {
+    # a dashed line through the gaps between seat `need` and the next one,
+    # row by row, from inside the inner row to outside the outer row
+    pts <- coord$transform(arc_majority_steps(b, rin, rout), panel_params)
+    line <- majority_line(pts$x, pts$y, data[m$at, ])
+  } else {
+    # two ticks, outside the outer row and inside the inner row, at the gap
+    # between seat `need` and the next one; the label hangs under the inner one
+    ai <- b$a[1]
+    ao <- b$a[nrow(b)]
+    tick <- 0.08
+    r0 <- c(max(rin - 0.01 - tick, 0.02), rout + 0.005)
+    r1 <- c(rin - 0.01, rout + 0.005 + 0.6 * tick)
+    ang <- c(ai, ao)
+    p0 <- coord$transform(data.frame(x = r0 * cos(ang), y = r0 * sin(ang)),
                           panel_params)
+    p1 <- coord$transform(data.frame(x = r1 * cos(ang), y = r1 * sin(ang)),
+                          panel_params)
+    line <- majority_ticks(p0$x, p0$y, p1$x, p1$y, data[m$at, ])
+    under <- max(r0[1] - 0.04, 0)
+    base <- under * sin(ai)
+    label_x <- max(min(under * cos(ai), side), -side)
+  }
+  if (is.null(m$label)) return(line)
+  spot <- coord$transform(data.frame(x = c(label_x, -side, side), y = base),
+                          panel_params)
+  # under the inner tick the label hangs down from the tick's end
+  hang <- if (!is.null(b) && identical(majority_style, "ticks")) 1 else NULL
   label <- majority_label_grob(m$label, spot$x[1], spot$y[1],
                                room = abs(spot$x[3] - spot$x[2]),
-                               style = data[m$at, ])
+                               style = data[m$at, ], vjust = hang)
   grid::grobTree(line, label)
+}
+
+# The path of the dashed line between the seats, in data units: in each row a
+# stroke along the row's gap angle, and between rows a step along the empty
+# ring halfway between them, so it never crosses a seat. `b` is from
+# arc_majority_bounds(); `rin` and `rout` are the inner and outer edges.
+arc_majority_steps <- function(b, rin, rout) {
+  n <- nrow(b)
+  mids <- if (n > 1) (b$r[-1] + b$r[-n]) / 2 else numeric()
+  lo <- c(rin, mids)
+  hi <- c(mids, rout)
+  pts <- list()
+  for (k in seq_len(n)) {
+    pts[[length(pts) + 1]] <- data.frame(r = c(lo[k], hi[k]), a = b$a[k])
+    if (k < n) {
+      a <- seq(b$a[k], b$a[k + 1], length.out = 8)
+      pts[[length(pts) + 1]] <- data.frame(r = hi[k], a = a)
+    }
+  }
+  p <- do.call(rbind, pts)
+  data.frame(x = p$r * cos(p$a), y = p$r * sin(p$a))
+}
+
+# Rows of an arc where seat `need` and the next one sit side by side: each
+# row's radius `r` and the angle `a` halfway between the last seat counted
+# and the first one not counted, inner row first. NULL if no row is split.
+arc_majority_bounds <- function(data, need) {
+  dist <- round(sqrt(data$x^2 + data$y^2), 6)
+  ang <- atan2(data$y, data$x)
+  rows <- sort(unique(dist))
+  out <- lapply(rows, function(r) {
+    i <- dist == r
+    left <- ang[i & data$seat <= need]
+    right <- ang[i & data$seat > need]
+    if (!length(left) || !length(right)) return(NULL)
+    data.frame(r = r, a = (min(left) + max(right)) / 2)
+  })
+  out <- do.call(rbind, out)
+  if (is.null(out) || !nrow(out)) NULL else out
+}
+
+# Majority ticks: solid ink strokes on a wider paper band, from (x0, y0) to
+# (x1, y1). Classed like the line, so themes and tests find both.
+majority_ticks <- function(x0, y0, x1, y1, style) {
+  ink <- rlang::`%||%`(style$ink[1], "black")
+  paper <- paper_or_white(rlang::`%||%`(style$paper[1], "white"))
+  band <- grid::segmentsGrob(x0, y0, x1, y1,
+                             gp = grid::gpar(col = paper, lwd = 3.5, lineend = "butt"))
+  tick <- grid::segmentsGrob(x0, y0, x1, y1,
+                             gp = grid::gpar(col = ink, lty = 1, lwd = 1.8, lineend = "butt"))
+  grid::gTree(children = grid::gList(band, tick),
+              cl = c("ggpolsci_majority_ticks", "ggpolsci_majority_line"))
 }
 
 # The two-tone majority line of every chart: ink dashes over a wider band of
@@ -1091,14 +1177,18 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #' @section Majority line:
 #' `majority = TRUE` marks where a majority is reached. A majority is more
 #' than half of the seats: `floor(seats / 2) + 1`, so 326 of 650. Count that
-#' many seats in seat order, from the left end of the arc; a dashed line
-#' across the rows runs through the last of them, and a label such as
-#' "Majority: 326 of 650" sits at the bottom of the half circle. Seats are
-#' ordered by angle, so the line is at the middle when a middle seat reaches
+#' many seats in seat order, from the left end of the arc. On the half
+#' circle, `majority_style = "ticks"` (the default) draws two short ticks at
+#' the gap after the last of them, one outside the outer row and one inside
+#' the inner row, with a label such as "Majority: 326 of 650" under the inner
+#' tick; nothing is drawn over the seats. `majority_style = "line"` draws a
+#' dashed line that runs through the gaps between seats across all the rows,
+#' with the label at the bottom of the half circle. Seats are
+#' ordered by angle, so the mark is at the middle when a middle seat reaches
 #' the majority, and just right of it otherwise. Seats at the same angle count
-#' from the inner row out, so when several seats sit on the line, the label
-#' tells you how far to count: parties seated together from the left edge have
-#' a majority when they hold at least that many seats.
+#' from the inner row out, so the label tells you how far to count: parties
+#' seated together from the left edge have a majority when they hold at least
+#' that many seats.
 #'
 #' A number sets another threshold: a number of seats (`majority = 434`) or a
 #' share between 0 and 1 (not 1), rounded up to whole seats (`majority = 2/3`
@@ -1258,7 +1348,7 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #' @param rows The number of rows of dots or squares: one whole number of 1
 #'   or more, and no more than the seats. The default depends on the total
 #'   number of seats; see [parliament_layout()].
-#' @param majority `TRUE` draws a dashed line where a majority (more than
+#' @param majority `TRUE` marks where a majority (more than
 #'   half of the seats) is reached, with a label such as "Majority: 326 of
 #'   650". A number of seats, or a share between 0 and 1 (not 1) such as
 #'   `2/3`, sets another threshold, labeled "Threshold". `FALSE` (the default)
@@ -1267,6 +1357,10 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #'   gives "Majority: N of M", or "Threshold: N of M" for a number. A text
 #'   with `{need}` and `{total}`, a function of `need` and `total` that
 #'   returns one string, or `FALSE` for no label.
+#' @param majority_style How the half circle marks the majority: `"ticks"`
+#'   (the default), two short ticks outside the seats, or `"line"`, a dashed
+#'   line through the gaps between seats. The grid always draws its stepped
+#'   line and the benches a label.
 #' @param non_voting The number of seats that do not vote (0 by default). They
 #'   are taken out of the total before the majority is worked out, and the
 #'   default label reads "Majority: N of M voting seats".
@@ -1345,9 +1439,17 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #'                                  prev_total, " seats; ",
 #'                                  unique(de$basis_prev), " results)")) +
 #'   theme_seats()
+#'
+#' # The majority as a dashed line through the gaps between seats
+#' ggplot2::ggplot(de, ggplot2::aes(seats = seats,
+#'                                  fill = party_factor(party, country = "DEU"))) +
+#'   geom_parliament(majority = TRUE, majority_style = "line") +
+#'   scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
+#'   theme_seats()
 #' @export
 geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
                             majority = FALSE, majority_label = NULL,
+                            majority_style = c("ticks", "line"),
                             non_voting = 0,
                             type = c("arc", "grid", "benches"),
                             flip = FALSE,
@@ -1360,6 +1462,7 @@ geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
   rows <- check_rows(rows, "geom_parliament")
   majority <- check_majority(majority)
   majority_label <- check_majority_label(majority_label)
+  majority_style <- check_majority_style(majority_style)
   non_voting <- check_non_voting(non_voting)
   layer <- ggplot2::layer(
     geom = GeomParliament, stat = StatParliament, data = data,
@@ -1367,6 +1470,7 @@ geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
     inherit.aes = inherit.aes, key_glyph = key_glyph,
     params = rlang::list2(rows = rows, majority = majority,
                           majority_label = majority_label,
+                          majority_style = majority_style,
                           non_voting = non_voting, type = type, flip = flip,
                           ghost = ghost, na.rm = na.rm, ...)
   )
@@ -1390,6 +1494,9 @@ stat_parliament <- function(mapping = NULL, data = NULL, geom = "parliament",
     check_majority_label(dots$majority_label, "stat_parliament")
   }
   if ("non_voting" %in% names(dots)) check_non_voting(dots$non_voting, "stat_parliament")
+  if ("majority_style" %in% names(dots)) {
+    dots$majority_style <- check_majority_style(dots$majority_style, "stat_parliament")
+  }
   if ("ghost" %in% names(dots)) dots$ghost <- check_ghost(dots$ghost, type, "stat_parliament")
   if (identical(geom, "parliament")) geom <- GeomParliament
   layer <- ggplot2::layer(
@@ -1442,6 +1549,17 @@ check_majority_label <- function(label, fn = "geom_parliament") {
                    class = "ggpolsci_error_majority_label", call = NULL)
   }
   label
+}
+
+# "ticks" (the default) or "line"
+check_majority_style <- function(style, fn = "geom_parliament") {
+  choices <- c("ticks", "line")
+  if (identical(style, choices)) return("ticks")
+  if (!(is.character(style) && length(style) == 1L && style %in% choices)) {
+    msg <- paste0(fn, "(): `majority_style` must be \"ticks\" or \"line\".")
+    cli::cli_abort("{msg}", class = "ggpolsci_error_args", call = NULL)
+  }
+  style
 }
 
 # One whole number of 0 or more

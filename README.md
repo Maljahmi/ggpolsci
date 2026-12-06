@@ -25,7 +25,7 @@ ggplot(de, aes(seats = seats, seats_prev = seats_prev, fill = party_factor(party
   theme_seats(paper = "#FAF7F2")
 ```
 
-<img src="man/figures/README-hero-1.png" alt="A half-circle seat chart of the German Bundestag elected in 2025, one dot per seat in each party's color, inside a faded outer ring that shows the seats of the 2021 election as shares of its total. The Left, Greens, SPD, CDU, CSU and AfD are in left-right order, with a dashed majority line and the label Majority: 316 of 630." width="100%" />
+<img src="man/figures/README-hero-1.png" alt="A half-circle seat chart of the German Bundestag elected in 2025, one dot per seat in each party's color, inside a faded outer ring that shows the seats of the 2021 election as shares of its total. The Left, Greens, SPD, CDU, CSU and AfD are in left-right order, with majority tick marks and the label Majority: 316 of 630." width="100%" />
 
 `party_factor()` orders the parties from left to right, and
 `geom_parliament()` seats them in that order. Every color is keyed to a

@@ -1,5 +1,6 @@
 # ggpolsci 1.4.0
 
+* The majority mark of `geom_parliament()` no longer runs over the seats. By default (`majority_style = "ticks"`) it is two short ticks at the gap after the seat that reaches the majority, one outside the outer row and one inside the inner row, with the label under the inner tick. `majority_style = "line"` draws a dashed line that steps through the gaps between seats.
 * New `theme_seats()`: `theme_polsci()` with no axes and no grid and the legend at the bottom, for seat charts.
 * `party_history()`, `party_system()` and `cabinet_timeline()` take the country as the first argument: `party_history("GBR")`. The long form with `country =` still works.
 * `save_figure()` writes LZW-compressed TIFFs on macOS too: with ragg installed the TIFF is written by ragg, and a `device = grDevices::tiff` is treated the same way.

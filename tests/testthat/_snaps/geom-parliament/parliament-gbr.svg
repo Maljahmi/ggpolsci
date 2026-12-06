@@ -639,9 +639,11 @@
 <circle cx='608.26' cy='446.91' r='6.40' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #619CFF;' />
 <circle cx='623.29' cy='446.91' r='6.40' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #619CFF;' />
 <circle cx='638.32' cy='446.91' r='6.40' style='stroke-width: 0.43; stroke: #FFFFFF; fill: #619CFF;' />
-<line x1='337.71' y1='333.07' x2='337.71' y2='139.90' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='337.71' y1='333.07' x2='337.71' y2='139.90' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
-<text x='337.71' y='453.32' text-anchor='middle' style='font-size: 8.80px; font-family: sans;' textLength='77.29px' lengthAdjust='spacingAndGlyphs'>Majority: 303 of 604</text>
+<line x1='342.95' y1='360.28' x2='344.40' y2='336.28' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='337.71' y1='138.40' x2='337.71' y2='123.97' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='342.95' y1='360.28' x2='344.40' y2='336.28' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<line x1='337.71' y1='138.40' x2='337.71' y2='123.97' style='stroke-width: 1.35; stroke-linecap: butt;' />
+<text x='342.23' y='378.34' text-anchor='middle' style='font-size: 8.80px; font-family: sans;' textLength='77.29px' lengthAdjust='spacingAndGlyphs'>Majority: 303 of 604</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='681.09' y='271.78' style='font-size: 11.00px; font-family: sans;' textLength='24.46px' lengthAdjust='spacingAndGlyphs'>party</text>
