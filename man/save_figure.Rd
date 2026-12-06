@@ -40,9 +40,11 @@ also applies the journal's file type and dpi rules from \code{\link{journal_spec
 (the table holds no width rules yet, so the default widths are used), and
 the function says where each rule it used comes from and which values are
 package defaults. The file type comes from the
-extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
-files use R's Cairo TIFF device where R has Cairo (standard R builds do)
-and are compressed with LZW.
+extension. PDF and EPS files use the Cairo devices, which embed fonts. Where
+Cairo does not work (for example macOS without XQuartz), they fall back to
+ggplot2's default device with a message. TIFF files are compressed with
+LZW: on macOS they are written by ragg if it is installed, elsewhere by R's
+Cairo TIFF device.
 }
 \details{
 The message about a journal's rules comes once per journal in a session, so

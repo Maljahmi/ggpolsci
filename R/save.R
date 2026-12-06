@@ -6,9 +6,11 @@
 #' (the table holds no width rules yet, so the default widths are used), and
 #' the function says where each rule it used comes from and which values are
 #' package defaults. The file type comes from the
-#' extension. PDF and EPS files use the Cairo devices, which embed fonts. TIFF
-#' files use R's Cairo TIFF device where R has Cairo (standard R builds do)
-#' and are compressed with LZW.
+#' extension. PDF and EPS files use the Cairo devices, which embed fonts. Where
+#' Cairo does not work (for example macOS without XQuartz), they fall back to
+#' ggplot2's default device with a message. TIFF files are compressed with
+#' LZW: on macOS they are written by ragg if it is installed, elsewhere by R's
+#' Cairo TIFF device.
 #'
 #' The message about a journal's rules comes once per journal in a session, so
 #' a later save to the same journal with another width or file type does not
@@ -110,6 +112,15 @@ save_figure <- function(plot = ggplot2::last_plot(), file, journal = NULL,
       if (is.null(args[[nm]])) args[[nm]] <- s$device_args[[nm]]
     }
   }
+  # a user-supplied grDevices::tiff gets the same device choice as the default
+  if (file_ext(file) %in% c("tif", "tiff") && identical(args$device, grDevices::tiff) &&
+      is.null(args$type)) {
+    if (use_ragg_tiff()) {
+      args$device <- "tiff"
+    } else if (has_cairo()) {
+      args$type <- "cairo"
+    }
+  }
   # compression only goes with a TIFF device that takes it: the one chosen
   # here, ggsave()'s default, "tiff", or a device function with that argument
   dev <- args$device
@@ -148,12 +159,6 @@ figure_settings <- function(file, journal, width, height, dpi = NULL,
     sf_abort("save_figure(): dpi must be a number above 0.")
   }
   vector_file <- ext %in% c("pdf", "eps", "svg")
-  if (ext %in% c("pdf", "eps") && !device_given && !has_cairo()) {
-    sf_abort(paste0("save_figure(): saving .pdf or .eps needs cairo, which ",
-                    "this R does not have. Pass device = grDevices::pdf ",
-                    "(or grDevices::postscript) to save anyway; fonts may ",
-                    "then not be embedded."))
-  }
 
   rules <- NULL
   if (!is.null(journal)) rules <- journal_rules(journal)
@@ -219,13 +224,31 @@ figure_settings <- function(file, journal, width, height, dpi = NULL,
   }
 
   if (!is.null(rules)) say_rules_source(rules, used, defaults, short)
-  device <- switch(ext, pdf = grDevices::cairo_pdf, eps = grDevices::cairo_ps, NULL)
+  device <- NULL
   device_args <- list()
+  # PDF and EPS: Cairo embeds fonts. Where Cairo does not work, ggplot2's
+  # default device (grDevices::pdf or postscript) writes the file instead.
+  if (ext %in% c("pdf", "eps")) {
+    if (has_cairo()) {
+      device <- if (ext == "pdf") grDevices::cairo_pdf else grDevices::cairo_ps
+    } else if (!device_given) {
+      inform_once(paste0("save_figure(): Cairo does not work in this R, so ",
+                         "the .", ext, " file is written with ggplot2's ",
+                         "default device; fonts may not be embedded."),
+                  class = "ggpolsci_no_cairo", key = "no_cairo")
+    }
+  }
   # Without ragg, ggplot2 uses grDevices::tiff, which on macOS defaults to
-  # quartz and ignores the compression. Ask for Cairo where R has it.
-  if (ext %in% c("tif", "tiff") && has_cairo()) {
-    device <- grDevices::tiff
-    device_args <- list(type = "cairo")
+  # quartz and ignores the compression. The cairo TIFF writer on macOS was also
+  # seen to write uncompressed files, so there ragg (if installed) writes the
+  # TIFF; elsewhere ask for Cairo where R has it.
+  if (ext %in% c("tif", "tiff")) {
+    if (use_ragg_tiff()) {
+      device <- "tiff"
+    } else if (has_cairo()) {
+      device <- grDevices::tiff
+      device_args <- list(type = "cairo")
+    }
   }
   list(width = w, height = h, dpi = out_dpi, device = device,
        device_args = device_args)
@@ -314,9 +337,38 @@ positive_number <- function(x) {
   is.numeric(x) && length(x) == 1L && is.finite(x) && x > 0
 }
 
-# Cairo devices need a cairo build of R (a function so tests can mock it)
+# Cairo devices need a cairo build of R that can also load Cairo (on macOS it
+# needs XQuartz). Checked once per session by writing a tiny PDF; a function
+# so tests can mock it.
+cairo_state <- new.env(parent = emptyenv())
 has_cairo <- function() {
-  isTRUE(unname(capabilities("cairo")))
+  if (is.null(cairo_state$ok)) cairo_state$ok <- cairo_probe()
+  cairo_state$ok
+}
+
+cairo_probe <- function() {
+  if (!isTRUE(unname(capabilities("cairo")))) return(FALSE)
+  f <- tempfile(fileext = ".pdf")
+  on.exit(unlink(f), add = TRUE)
+  before <- grDevices::dev.cur()
+  opened <- tryCatch({
+    suppressWarnings(grDevices::cairo_pdf(f, width = 1, height = 1))
+    !identical(grDevices::dev.cur(), before)
+  }, error = function(e) FALSE)
+  if (!opened) return(FALSE)
+  tryCatch({
+    grid::grid.newpage()
+    grid::grid.rect()
+  }, error = function(e) NULL)
+  grDevices::dev.off()
+  if (before > 1L) grDevices::dev.set(before)
+  file.exists(f) && isTRUE(file.size(f) > 0)
+}
+
+# macOS with ragg installed: TIFFs are written by ragg (mockable in tests)
+use_ragg_tiff <- function() {
+  identical(unname(Sys.info()["sysname"]), "Darwin") &&
+    requireNamespace("ragg", quietly = TRUE)
 }
 
 # Lowercase extension without the dot ("" if none)

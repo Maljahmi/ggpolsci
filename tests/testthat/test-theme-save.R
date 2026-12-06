@@ -127,18 +127,33 @@ test_that("file name needs an extension, plot cannot be NULL", {
                "the file name needs an extension", fixed = TRUE)
   expect_error(save_figure(NULL, "a.png"), "plot is NULL", fixed = TRUE)
 })
-test_that("no cairo gives a clear error", {
+test_that("without cairo, PDF and EPS fall back to ggplot2's default device", {
+  withr::local_options(rlib_message_verbosity = "verbose")
   local_mocked_bindings(has_cairo = function() FALSE)
-  expect_error(figure_settings("a.pdf", NULL, "single", NULL),
-               "saving .pdf or .eps needs cairo", fixed = TRUE)
-  expect_no_error(figure_settings("a.pdf", NULL, "single", NULL, device_given = TRUE))
+  expect_message(s <- figure_settings("a.pdf", NULL, "single", NULL),
+                 class = "ggpolsci_no_cairo")
+  expect_null(s$device)
+  expect_message(s <- figure_settings("a.eps", NULL, "single", NULL),
+                 class = "ggpolsci_no_cairo")
+  expect_null(s$device)
+  expect_no_message(figure_settings("a.pdf", NULL, "single", NULL, device_given = TRUE),
+                    class = "ggpolsci_no_cairo")
   expect_no_error(figure_settings("a.png", NULL, "single", NULL))
+  p <- withr::local_tempfile(fileext = ".pdf")
+  suppressMessages(save_figure(ggplot2::ggplot(), p))
+  expect_identical(readBin(p, "raw", 4), charToRaw("%PDF"))
+})
+test_that("the cairo check gives one TRUE or FALSE and leaves devices alone", {
+  before <- grDevices::dev.cur()
+  ok <- cairo_probe()
+  expect_true(isTRUE(ok) || isFALSE(ok))
+  expect_identical(grDevices::dev.cur(), before)
 })
 test_that("TIFFs are LZW-compressed and PDF/EPS use cairo", {
   f <- withr::local_tempfile(fileext = ".tiff")
   save_figure(ggplot2::ggplot(), f)
   expect_lt(file.size(f), 1050 * 787 * 3 / 10)
-  skip_if_not(capabilities("cairo"))
+  skip_if_not(has_cairo())
   p <- withr::local_tempfile(fileext = ".pdf")
   save_figure(ggplot2::ggplot(), p)
   r <- readBin(p, "raw", file.size(p))
@@ -158,7 +173,20 @@ test_that("TIFFs are LZW-compressed and PDF/EPS use cairo", {
   expect_match(paste(readLines(e, n = 20, warn = FALSE), collapse = " "),
                "BoundingBox: 0 0 504 378", fixed = TRUE)
 })
+test_that("on macOS with ragg, TIFFs are written by ragg", {
+  local_mocked_bindings(use_ragg_tiff = function() TRUE, has_cairo = function() TRUE)
+  s <- figure_settings("a.tiff", NULL, "single", NULL)
+  expect_identical(s$device, "tiff")
+  expect_length(s$device_args, 0L)
+  seen <- NULL
+  local_mocked_bindings(ggsave = function(...) { seen <<- list(...); invisible() },
+                        .package = "ggplot2")
+  save_figure(ggplot2::ggplot(), "a.tiff", device = grDevices::tiff)
+  expect_identical(seen$device, "tiff")
+  expect_equal(seen$compression, "lzw")
+})
 test_that("TIFFs use the cairo device so compression works on macOS", {
+  local_mocked_bindings(use_ragg_tiff = function() FALSE)
   local_mocked_bindings(has_cairo = function() TRUE)
   s <- figure_settings("a.tiff", NULL, "single", NULL)
   expect_identical(s$device, grDevices::tiff)
@@ -171,6 +199,7 @@ test_that("TIFFs use the cairo device so compression works on macOS", {
   expect_length(s$device_args, 0L)
 })
 test_that("save_figure() sends type only with the device it picks", {
+  local_mocked_bindings(use_ragg_tiff = function() FALSE)
   seen <- NULL
   local_mocked_bindings(ggsave = function(...) { seen <<- list(...); invisible() },
                         .package = "ggplot2")
@@ -195,6 +224,7 @@ test_that("save_figure(\"fig.pdf\") says to pass the plot first", {
 })
 
 test_that("compression goes only with the TIFF device save_figure() chose", {
+  local_mocked_bindings(use_ragg_tiff = function() FALSE)
   seen <- NULL
   local_mocked_bindings(ggsave = function(...) { seen <<- list(...); invisible() },
                         .package = "ggplot2")

@@ -2,6 +2,8 @@
 
 * New `theme_seats()`: `theme_polsci()` with no axes and no grid and the legend at the bottom, for seat charts.
 * `party_history()`, `party_system()` and `cabinet_timeline()` take the country as the first argument: `party_history("GBR")`. The long form with `country =` still works.
+* `save_figure()` writes LZW-compressed TIFFs on macOS too: with ragg installed the TIFF is written by ragg, and a `device = grDevices::tiff` is treated the same way.
+* `save_figure()` no longer stops when Cairo does not work (for example on macOS without XQuartz): PDF and EPS files then use ggplot2's default device, with a message. Whether Cairo works is checked once by writing a small test file.
 * `scale_fill_party()` and `scale_color_party()` give "Independent", "Ind", "Speaker", "Other" and "Others" a neutral gray with no "not found" message, as in the seat-flow chart.
 * The readability message lists at most two pairs of colors, then "and N more; run check_colorblind() for the list".
 * The cabinet chart's y-axis has a title, "Share of the cabinet's seats".
