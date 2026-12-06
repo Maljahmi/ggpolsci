@@ -69,7 +69,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.0" id="ggpolsci-140">ggpolsci 1.4.0<a class="anchor" aria-label="anchor" href="#ggpolsci-140"></a></h2>
-<ul><li>New <code><a href="../reference/theme_seats.html">theme_seats()</a></code>: <code><a href="../reference/theme_polsci.html">theme_polsci()</a></code> with no axes and no grid and the legend at the bottom, for seat charts.</li>
+<ul><li>The majority mark of <code><a href="../reference/geom_parliament.html">geom_parliament()</a></code> no longer runs over the seats. By default (<code>majority_style = "ticks"</code>) it is two short ticks at the gap after the seat that reaches the majority, one outside the outer row and one inside the inner row, with the label under the inner tick. <code>majority_style = "line"</code> draws a dashed line that steps through the gaps between seats.</li>
+<li>New <code><a href="../reference/theme_seats.html">theme_seats()</a></code>: <code><a href="../reference/theme_polsci.html">theme_polsci()</a></code> with no axes and no grid and the legend at the bottom, for seat charts.</li>
 <li>
 <code><a href="../reference/party_history.html">party_history()</a></code>, <code><a href="../reference/party_system.html">party_system()</a></code> and <code><a href="../reference/cabinet_timeline.html">cabinet_timeline()</a></code> take the country as the first argument: <code>party_history("GBR")</code>. The long form with <code>country =</code> still works.</li>
 <li>

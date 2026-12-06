@@ -108,6 +108,7 @@ geom, such as <code>geom = "point"</code> or <code>geom = "text"</code>.</p>
 <span>  rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  majority <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  majority_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  majority_style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ticks"</span>, <span class="st">"line"</span><span class="op">)</span>,</span>
 <span>  non_voting <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"arc"</span>, <span class="st">"grid"</span>, <span class="st">"benches"</span><span class="op">)</span>,</span>
 <span>  flip <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -175,7 +176,7 @@ number of seats; see <code><a href="parliament_layout.html">parliament_layout()<
 
 
 <dt id="arg-majority">majority<a class="anchor" aria-label="anchor" href="#arg-majority"></a></dt>
-<dd><p><code>TRUE</code> draws a dashed line where a majority (more than
+<dd><p><code>TRUE</code> marks where a majority (more than
 half of the seats) is reached, with a label such as "Majority: 326 of
 650". A number of seats, or a share between 0 and 1 (not 1) such as
 <code>2/3</code>, sets another threshold, labeled "Threshold". <code>FALSE</code> (the default)
@@ -187,6 +188,13 @@ draws no line. See the section "Majority line".</p></dd>
 gives "Majority: N of M", or "Threshold: N of M" for a number. A text
 with <code>{need}</code> and <code>{total}</code>, a function of <code>need</code> and <code>total</code> that
 returns one string, or <code>FALSE</code> for no label.</p></dd>
+
+
+<dt id="arg-majority-style">majority_style<a class="anchor" aria-label="anchor" href="#arg-majority-style"></a></dt>
+<dd><p>How the half circle marks the majority: <code>"ticks"</code>
+(the default), two short ticks outside the seats, or <code>"line"</code>, a dashed
+line through the gaps between seats. The grid always draws its stepped
+line and the benches a label.</p></dd>
 
 
 <dt id="arg-non-voting">non_voting<a class="anchor" aria-label="anchor" href="#arg-non-voting"></a></dt>
@@ -344,14 +352,18 @@ taken from each party's first row in the panel.</p>
 
 <p><code>majority = TRUE</code> marks where a majority is reached. A majority is more
 than half of the seats: <code>floor(seats / 2) + 1</code>, so 326 of 650. Count that
-many seats in seat order, from the left end of the arc; a dashed line
-across the rows runs through the last of them, and a label such as
-"Majority: 326 of 650" sits at the bottom of the half circle. Seats are
-ordered by angle, so the line is at the middle when a middle seat reaches
+many seats in seat order, from the left end of the arc. On the half
+circle, <code>majority_style = "ticks"</code> (the default) draws two short ticks at
+the gap after the last of them, one outside the outer row and one inside
+the inner row, with a label such as "Majority: 326 of 650" under the inner
+tick; nothing is drawn over the seats. <code>majority_style = "line"</code> draws a
+dashed line that runs through the gaps between seats across all the rows,
+with the label at the bottom of the half circle. Seats are
+ordered by angle, so the mark is at the middle when a middle seat reaches
 the majority, and just right of it otherwise. Seats at the same angle count
-from the inner row out, so when several seats sit on the line, the label
-tells you how far to count: parties seated together from the left edge have
-a majority when they hold at least that many seats.</p>
+from the inner row out, so the label tells you how far to count: parties
+seated together from the left edge have a majority when they hold at least
+that many seats.</p>
 <p>A number sets another threshold: a number of seats (<code>majority = 434</code>) or a
 share between 0 and 1 (not 1), rounded up to whole seats (<code>majority = 2/3</code>
 gives 434 of 650). Its label says "Threshold", for example
@@ -584,6 +596,14 @@ chart, use for example <code>theme_polsci(ink = "grey90", paper = "grey10")</cod
 <span class="r-in"><span>                                 <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">basis_prev</span><span class="op">)</span>, <span class="st">" results)"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="theme_seats.html">theme_seats</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="geom_parliament-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The majority as a dashed line through the gaps between seats</span></span></span>
+<span class="r-in"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">de</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>seats <span class="op">=</span> <span class="va">seats</span>,</span></span>
+<span class="r-in"><span>                                 fill <span class="op">=</span> <span class="fu"><a href="party_factor.html">party_factor</a></span><span class="op">(</span><span class="va">party</span>, country <span class="op">=</span> <span class="st">"DEU"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">geom_parliament</span><span class="op">(</span>majority <span class="op">=</span> <span class="cn">TRUE</span>, majority_style <span class="op">=</span> <span class="st">"line"</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="scale_color_party.html">scale_fill_party</a></span><span class="op">(</span>country <span class="op">=</span> <span class="st">"DEU"</span>, name <span class="op">=</span> <span class="st">"Party"</span>, check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="theme_seats.html">theme_seats</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_parliament-8.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

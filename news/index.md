@@ -2,6 +2,13 @@
 
 ## ggpolsci 1.4.0
 
+- The majority mark of
+  [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md)
+  no longer runs over the seats. By default (`majority_style = "ticks"`)
+  it is two short ticks at the gap after the seat that reaches the
+  majority, one outside the outer row and one inside the inner row, with
+  the label under the inner tick. `majority_style = "line"` draws a
+  dashed line that steps through the gaps between seats.
 - New
   [`theme_seats()`](https://maljahmi.github.io/ggpolsci/reference/theme_seats.md):
   [`theme_polsci()`](https://maljahmi.github.io/ggpolsci/reference/theme_polsci.md)
