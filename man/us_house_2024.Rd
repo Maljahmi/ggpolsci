@@ -34,7 +34,7 @@ Changes".}
 \source{
 MIT Election Data and Science Lab (2017), "U.S. House of
 Representatives elections 1976-2024", Harvard Dataverse,
-\url{https://doi.org/10.7910/DVN/IG0UN2}. Compiled from the Clerk of the
+\doi{10.7910/DVN/IG0UN2}. Compiled from the Clerk of the
 House's "Statistics of the Congressional Election" and the states.
 }
 \usage{

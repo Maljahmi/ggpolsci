@@ -7,7 +7,7 @@
 #' @section Source and license:
 #' The table is the `view_cabinet` table of the ParlGov 2024 Release (Doring
 #' and Manow 2024, Harvard Dataverse,
-#' [doi:10.7910/DVN/2VZ5ZC](https://doi.org/10.7910/DVN/2VZ5ZC)), which is
+#' \doi{10.7910/DVN/2VZ5ZC}), which is
 #' released under CC0 1.0. Only the rows of the parties that are in the cabinet
 #' (`cabinet_party == 1`) are kept, for the countries of [parlgov_elections].
 #' Party Facts IDs are linked the same way as in [parlgov_elections]. It is
@@ -44,7 +44,7 @@
 #'   \item{seats}{The party's seats in the election before the cabinet.}
 #' }
 #' @source ParlGov 2024 Release, Harvard Dataverse,
-#'   <https://doi.org/10.7910/DVN/2VZ5ZC>.
+#'   \doi{10.7910/DVN/2VZ5ZC}.
 #' @references
 #' Doring, H. and Manow, P. (2024). Parliaments and governments database
 #' (ParlGov): Information on parties, elections and cabinets in established

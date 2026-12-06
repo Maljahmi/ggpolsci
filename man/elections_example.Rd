@@ -49,7 +49,7 @@ UK: the House of Commons Library's election results
 (\url{https://electionresults.parliament.uk/}). Germany: the Federal Returning
 Officer (Bundeswahlleiterin, \url{https://www.bundeswahlleiterin.de/}).
 Previous seats: the ParlGov 2024 Release (Döring and Manow
-2024, \url{https://doi.org/10.7910/DVN/2VZ5ZC}).
+2024, \doi{10.7910/DVN/2VZ5ZC}).
 }
 \usage{
 elections_example

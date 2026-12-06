@@ -25,7 +25,7 @@ release, whose \code{end_date} is the end of the release.}
 }
 \source{
 ParlGov 2024 Release, Harvard Dataverse,
-\url{https://doi.org/10.7910/DVN/2VZ5ZC}.
+\doi{10.7910/DVN/2VZ5ZC}.
 }
 \usage{
 parlgov_cabinets
@@ -39,7 +39,7 @@ One row per party in each cabinet of the 37 countries of
 
 The table is the \code{view_cabinet} table of the ParlGov 2024 Release (Doring
 and Manow 2024, Harvard Dataverse,
-\href{https://doi.org/10.7910/DVN/2VZ5ZC}{doi:10.7910/DVN/2VZ5ZC}), which is
+\doi{10.7910/DVN/2VZ5ZC}), which is
 released under CC0 1.0. Only the rows of the parties that are in the cabinet
 (\code{cabinet_party == 1}) are kept, for the countries of \link{parlgov_elections}.
 Party Facts IDs are linked the same way as in \link{parlgov_elections}. It is

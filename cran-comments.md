@@ -1,34 +1,34 @@
 ## Submission
 
-This is a new submission. It has not been sent to CRAN yet; this file records
-what has been checked so far.
+This is a new submission. It has not been sent to CRAN yet.
 
 ## Test environments
 
-What has been run:
+* Local: Windows 11 x64, R 4.5.2, `R CMD check --as-cran` with `NOT_CRAN=false`
+  (2026-12-05): 0 errors, 0 warnings, 2 notes. The PDF manual builds.
 
-* Local: Windows 11, R 4.5.2, `R CMD check` (not `--as-cran`): 0 errors,
-  0 warnings, 0 notes.
-
-What has not been run yet:
-
-* `R CMD check --as-cran`.
-* win-builder (R-devel and R-release).
-* macOS and Linux (the GitHub Actions workflow is in `.github/workflows`, but
-  it has not run on a public repository).
+Not run yet: win-builder (R-devel and R-release), macOS and Linux (the GitHub
+Actions workflow is in `.github/workflows`, but it has not run on a public
+repository).
 
 ## R CMD check results
 
-Local: 0 errors | 0 warnings | 0 notes, on Windows with R 4.5.2. Expect at
-least the "New submission" note from CRAN's own checks. The results of the runs
-that have not been done are not known, and this file will be updated when they
-are.
+0 errors | 0 warnings | 2 notes
+
+1. CRAN incoming feasibility: "New submission". The same note lists URLs that
+   returned 404 because the GitHub repository and the pkgdown site are not
+   public yet (github.com/Maljahmi/ggpolsci, maljahmi.github.io/ggpolsci).
+   They will resolve once the repository is public.
+2. HTML manual: "Skipping checking math rendering: package 'V8' unavailable".
+   This is only because V8 is not installed on the local machine.
 
 ## URL notes
 
-R CMD check may report HTTP 403 for
-https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/
-(in R/data.R and the documentation). The page is the official text of the Open
-Parliament Licence v3.0. The site blocks automated requests, so a check can get
-403. The URL works in a browser. The National Archives site has no copy of this
-licence.
+* https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/
+  may return HTTP 403 to automated requests (in the documentation of
+  `elections_example`, `districts_votes`, `districts_example` and
+  `constituency_winners`). It is the official text of the Open Parliament
+  Licence v3.0 and works in a browser. The National Archives site has no copy
+  of this licence.
+* https://partyfacts.org/ failed once with a TLS error on the local machine;
+  the site works in a browser.

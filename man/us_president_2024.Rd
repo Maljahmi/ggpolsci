@@ -25,7 +25,7 @@ them.}
 }
 \source{
 MIT Election Data and Science Lab (2017), "U.S. President
-1976-2020", Harvard Dataverse, \url{https://doi.org/10.7910/DVN/42MVDX},
+1976-2020", Harvard Dataverse, \doi{10.7910/DVN/42MVDX},
 version 10 (2025-11-20), with 2024 added. Electoral votes: National
 Archives, "Electoral College allocation",
 \url{https://www.archives.gov/electoral-college/allocation}.

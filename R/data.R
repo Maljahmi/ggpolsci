@@ -460,7 +460,7 @@
 #'   (<https://electionresults.parliament.uk/>). Germany: the Federal Returning
 #'   Officer (Bundeswahlleiterin, <https://www.bundeswahlleiterin.de/>).
 #'   Previous seats: the ParlGov 2024 Release (Döring and Manow
-#'   2024, <https://doi.org/10.7910/DVN/2VZ5ZC>).
+#'   2024, \doi{10.7910/DVN/2VZ5ZC}).
 #' @section License:
 #' This dataset is not CC0. Each row keeps the license of its source, given in
 #' the `license` column: the Open Parliament Licence v3.0 for the United
@@ -724,7 +724,7 @@
 #' }
 #' @source ParlGov 2024 Release, Döring, Holger and
 #'   Manow, Philip (2024), Parliaments and Governments Database (ParlGov),
-#'   <https://doi.org/10.7910/DVN/2VZ5ZC>. The links to Party Facts are from
+#'   \doi{10.7910/DVN/2VZ5ZC}. The links to Party Facts are from
 #'   Party Facts (<https://partyfacts.org/>). The newer elections are from the
 #'   official bodies named in the `source` column; their links are in
 #'   `inst/extdata/election_sources.csv`.
@@ -836,7 +836,7 @@
 #'   \item{winner}{Character. "Democratic" or "Republican".}
 #' }
 #' @source MIT Election Data and Science Lab (2017), "U.S. President
-#'   1976-2020", Harvard Dataverse, <https://doi.org/10.7910/DVN/42MVDX>,
+#'   1976-2020", Harvard Dataverse, \doi{10.7910/DVN/42MVDX},
 #'   version 10 (2025-11-20), with 2024 added. Electoral votes: National
 #'   Archives, "Electoral College allocation",
 #'   <https://www.archives.gov/electoral-college/allocation>.
@@ -927,7 +927,7 @@
 #' }
 #' @source MIT Election Data and Science Lab (2017), "U.S. House of
 #'   Representatives elections 1976-2024", Harvard Dataverse,
-#'   <https://doi.org/10.7910/DVN/IG0UN2>. Compiled from the Clerk of the
+#'   \doi{10.7910/DVN/IG0UN2}. Compiled from the Clerk of the
 #'   House's "Statistics of the Congressional Election" and the states.
 #' @section License:
 #' CC0 1.0, as the source. Please cite the MIT Election Data and Science Lab
@@ -999,7 +999,7 @@
 #' }
 #' @source MIT Election Data and Science Lab (2017), "U.S. House of
 #'   Representatives elections 1976-2024", Harvard Dataverse,
-#'   <https://doi.org/10.7910/DVN/IG0UN2>. Maine's 2nd district: Maine
+#'   \doi{10.7910/DVN/IG0UN2}. Maine's 2nd district: Maine
 #'   Secretary of State, via Ballotpedia.
 #' @section License:
 #' CC0 1.0, as the source. Please cite the MIT Election Data and Science Lab

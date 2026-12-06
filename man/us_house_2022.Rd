@@ -31,7 +31,7 @@ rows.}
 \source{
 MIT Election Data and Science Lab (2017), "U.S. House of
 Representatives elections 1976-2024", Harvard Dataverse,
-\url{https://doi.org/10.7910/DVN/IG0UN2}. Maine's 2nd district: Maine
+\doi{10.7910/DVN/IG0UN2}. Maine's 2nd district: Maine
 Secretary of State, via Ballotpedia.
 }
 \usage{

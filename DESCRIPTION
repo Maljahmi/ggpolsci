@@ -39,6 +39,7 @@ Imports:
     stats,
     utils
 Suggests:
+    dplyr,
     gganimate,
     knitr,
     patchwork,
