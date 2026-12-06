@@ -43,6 +43,7 @@ Suggests:
     gganimate,
     knitr,
     patchwork,
+    ragg,
     rmarkdown,
     testthat (>= 3.1.7),
     vdiffr,
