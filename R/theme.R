@@ -74,6 +74,32 @@ theme_polsci <- function(base_size = 9, base_family = "", header_family = NULL,
     )
 }
 
+#' A theme for seat charts
+#'
+#' [theme_polsci()] with no axis text, axis titles or ticks and no panel grid,
+#' and the legend at the bottom. Use it with [geom_parliament()], whose seat
+#' positions mean nothing to the reader. The bars of [geom_seatbar()] and the
+#' blocks of [geom_seat_blocks()] have axes that mean something, so keep the axes there.
+#'
+#' @param ... Passed to [theme_polsci()]: `base_size`, `ink`, `paper` and so on.
+#' @return A ggplot2 theme.
+#' @examples
+#' seats <- data.frame(party = c("Lab", "Con", "LD"), seats = c(411, 121, 72))
+#' ggplot2::ggplot(seats, ggplot2::aes(seats = seats, fill = party)) +
+#'   geom_parliament() +
+#'   theme_seats()
+#' @export
+theme_seats <- function(...) {
+  theme_polsci(...) +
+    ggplot2::theme(
+      axis.text = ggplot2::element_blank(),
+      axis.title = ggplot2::element_blank(),
+      axis.ticks = ggplot2::element_blank(),
+      panel.grid = ggplot2::element_blank(),
+      legend.position = "bottom"
+    )
+}
+
 # A color `amount` of the way from `ink` to `paper` in sRGB (0 gives the
 # ink), as a hex color. A transparent or NA paper counts as white.
 theme_mix <- function(ink, paper, amount) {

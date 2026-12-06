@@ -111,6 +111,11 @@ not found (once per session). Levels of a factor that the plot does not use are 
 up, unless \code{drop = FALSE} or \code{limits} keeps them.
 }
 \details{
+The names "Independent", "Ind", "Speaker", "Other" and "Others" are not parties.
+When the party table has no party of that name, they get a neutral gray (the
+gray of the seat-flow chart), they are not in the not-found message, and
+the readability check leaves them out.
+
 Party Facts IDs stored as numbers cannot go straight into a ggplot2
 discrete scale. Turn them into a factor and say what they are, for example
 \code{fill = factor(partyfacts_id)} with \code{by = "partyfacts"}.

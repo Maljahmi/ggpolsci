@@ -97,7 +97,7 @@ native names. IDs work too if you say what they are: make the column a factor
 and pass `by = "partyfacts"`, `by = "parlgov"` or `by = "manifesto"`, for example
 `fill = factor(id)` with `scale_fill_party(by = "partyfacts")`. (`party_lookup()`
 and `party_colors()` read plain numbers as Party Facts IDs.) The exact rules are
-in `?party_lookup`. A value that matches no party is drawn in grey, and a message
+in `?party_lookup`. A value that matches no party is drawn in gray, and a message
 lists it.
 
 ## Save the figure

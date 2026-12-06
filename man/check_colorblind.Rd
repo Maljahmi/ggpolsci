@@ -2,9 +2,12 @@
 % Please edit documentation in R/checks.R
 \name{check_colorblind}
 \alias{check_colorblind}
+\alias{check_colourblind}
 \title{Preview a plot as color-blind readers may see it}
 \usage{
 check_colorblind(plot = ggplot2::last_plot())
+
+check_colourblind(plot = ggplot2::last_plot())
 }
 \arguments{
 \item{plot}{A ggplot or a patchwork figure. The default is the last plot

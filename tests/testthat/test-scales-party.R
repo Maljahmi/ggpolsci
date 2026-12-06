@@ -43,7 +43,7 @@ test_that("long problem lists are capped and thresholds follow options", {
   d <- data.frame(party = factor(paste0("P", 1:12), levels = paste0("P", 1:12)), v = 1)
   msgs <- testthat::capture_messages(ggplot2::ggplot_build(bars(d)))
   expect_length(msgs, 1)
-  expect_match(msgs, "and 61 more", fixed = TRUE)
+  expect_match(msgs, "and 64 more; run check_colorblind() for the list", fixed = TRUE)
   local_party_table()
   withr::local_options(ggpolsci.min_distance = 5, ggpolsci.min_contrast = 1.1)
   p <- bars(gbr, country = "GBR")
@@ -103,8 +103,8 @@ test_that("twenty or more parties still give one capped message", {
   d <- data.frame(party = factor(paste0("P", 1:25), levels = paste0("P", 1:25)), v = 1)
   msgs <- testthat::capture_messages(ggplot2::ggplot_build(bars(d)))
   expect_length(msgs, 1)
-  expect_match(msgs, "and 295 more", fixed = TRUE)
-  expect_equal(lengths(regmatches(msgs, gregexpr("look alike", msgs))), 5)
+  expect_match(msgs, "and 298 more; run check_colorblind() for the list", fixed = TRUE)
+  expect_equal(lengths(regmatches(msgs, gregexpr("look alike", msgs))), 2L)
 })
 
 # ---- readability message ----
@@ -149,7 +149,7 @@ test_that("aesthetics in ... colors both aesthetics with one scale and one messa
   expect_match(msgs, "scale_fill_party(): some colors", fixed = TRUE)
   expect_equal(ld$colour, ld$fill)
 })
-test_that("the colour scale colors a plot", {
+test_that("the color scale colors a plot", {
   local_party_table()
   p <- ggplot2::ggplot(gbr, ggplot2::aes(party, v, colour = party)) + ggplot2::geom_point() +
     scale_colour_party(country = "GBR", check = FALSE)
@@ -211,7 +211,7 @@ test_that("the unknown color is compared when the plot shows it, and never calle
   expect_no_message(ggplot2::ggplot_build(bars(none)))
   expect_no_message(ggplot2::ggplot_build(bars(only_na, unknown = "white")))
 })
-test_that("pale colors hidden behind 'and N more' are counted", {
+test_that("the 'and N more' ending points to check_colorblind()", {
   tbl <- fixture_table()[rep(1, 8), ]
   tbl$partyfacts_id <- 9301:9308
   tbl$name_short <- tbl$name_english <- tbl$name_native <- paste0("P", 1:8)
@@ -221,7 +221,7 @@ test_that("pale colors hidden behind 'and N more' are counted", {
   d <- data.frame(party = factor(paste0("P", 1:8), levels = paste0("P", 1:8)), v = 1)
   msgs <- testthat::capture_messages(ggplot2::ggplot_build(bars(d)))
   expect_length(msgs, 1)
-  expect_match(msgs, "and [0-9]+ more [(][0-9]+ pairs?, 2 pale colors[)]")
+  expect_match(msgs, "and [0-9]+ more; run check_colorblind[(][)] for the list")
 })
 test_that("displayed numbers round down", {
   v <- data.frame(type = "similar", a = "A", b = "B", vision = "normal", value = 9.96)

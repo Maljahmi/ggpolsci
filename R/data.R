@@ -3,7 +3,7 @@
 #' One row per party, keyed by its Party Facts ID. Every color has a source
 #' link and a check date.
 #'
-#' The table has 1083 parties in 64 countries.
+#' The table has 1360 parties in 79 countries.
 #'
 #' Which parties are in: for the countries in ParlGov, the parties that won a
 #' seat in a national parliament election since 2000, minus the ones Party
@@ -12,13 +12,15 @@
 #' inside one of them is missing. Only parties that have a Party Facts entry
 #' are included.
 #'
-#' For the 27 countries ParlGov does not cover, the table holds Party Facts'
+#' For the 42 countries ParlGov does not cover, the table holds Party Facts'
 #' core parties that were active in 2000 or later and won at least 1% of the
 #' vote. These are the United States, Mexico, Chile, Colombia, Costa Rica and
 #' South Korea; Brazil, Indonesia, South Africa, Taiwan, Uruguay, Ghana,
 #' India and the Philippines; and Tunisia, Lebanon, Iraq, Morocco, Jordan,
 #' Egypt, Ukraine, Serbia, North Macedonia, Montenegro, Albania, Moldova and
-#' Georgia. For the last 21 it also holds every Party Facts core party that
+#' Georgia; and Argentina, Peru, Bolivia, Ecuador, Kenya, Senegal, Zambia,
+#' Nigeria, Malaysia, Thailand, Sri Lanka, Pakistan, Armenia, Bosnia and
+#' Herzegovina and Kosovo. For the last 36 it also holds every Party Facts core party that
 #' won a seat in the latest lower-house election, whatever its share of the
 #' vote (this adds, for example, the Indian Union Muslim League and the Jammu
 #' and Kashmir National Conference). Tunisia's 2022-23 assembly was elected
@@ -48,6 +50,25 @@
 #' only because Party Facts leaves `year_last` empty (for example 19th- and
 #' early-20th-century Costa Rican parties).
 #'
+#' In the 15 countries added in version 1.4.0, many large parties and lists of
+#' the latest election have no Party Facts entry, so a chart of that election
+#' shows them gray (no table row). By country (seats in the latest lower-house
+#' election; the gray share of all seats is in brackets): Argentina 2025,
+#' La Libertad Avanza (64) and Fuerza Patria (45), also Provincias Unidas (8)
+#' (94%); Bolivia 2025, Libre (39) and Unidad (26), also Alianza Popular (8)
+#' and APB Sumate (5) (61%); Ecuador 2025, National Democratic Action (66)
+#' (46%); Kenya 2022, the United Democratic Alliance (143) (50%); Sri Lanka
+#' 2024, National People's Power (159) and Samagi Jana Balawegaya (40) (93%);
+#' Peru 2026, Together for Peru (32), the Party of Good Government (18), Civic
+#' Party OBRAS (14) and Ahora Nacion (10) (57%); Senegal 2024, PASTEF (130)
+#' and every other list (100%); Thailand 2026, the People's Party (120) and
+#' Kla Tham (58) (42%); Armenia 2026, Strong Armenia (29) and the Armenia
+#' Alliance (12) (39%); Zambia 2026, the National Reconciliation Party for
+#' Unity and Prosperity (67), also the Resolute Party (5) (31%). The Zambian
+#' seats are provisional (99.29% of the results counted on 19 August 2026).
+#' Older elections in these countries are covered by the older parties in the
+#' table.
+#'
 #' A list of parties that are not covered ships with the package, in
 #' `inst/extdata/not_covered.csv`. Read it with
 #' `read.csv(system.file("extdata", "not_covered.csv", package = "ggpolsci"))`.
@@ -56,8 +77,10 @@
 #' winners that Party Facts lists only as technical entries, and the
 #' seat-winning parties that have no Party Facts entry. For the first six
 #' countries outside ParlGov, no full search for such parties was made, so
-#' the list can miss some; for the other 21 it lists every party with a
+#' the list can miss some; for the other 36 it lists every party with a
 #' seat in the latest election that has no Party Facts entry.
+#'
+#' Functions take both spellings (`party_colors()` or `party_colours()`); data columns use `color`.
 #'
 #' The countries of version 1.0 are `r paste(v1_countries(), collapse = ", ")`.
 #'
@@ -73,8 +96,8 @@
 #' IDs come from the ParlGov 2024 Release (CC0 1.0; its last election is
 #' 2023-06-25). The Party Facts IDs, names and years were read from the Party
 #' Facts website on 2026-11-05, and checked against the CC0 Party Facts 2023
-#' release. 1071 of the 1083 parties are in that release, with the same links
-#' to ParlGov. Two short names (BGR V, CZE STAN) and the years of seven
+#' release. 1343 of the 1360 parties are in that release, with the same links
+#' to ParlGov. Two short names (BGR V, CZE STAN) and the years of eight
 #' parties differ (for example, CDU and CSU start in 1945 on the website and
 #' in 1949 in the release); the table keeps the website's values. The package
 #' changed four short names itself (BRA PL1985, PHL NPC, TWN DPP, ZAF EFF),
@@ -82,11 +105,12 @@
 #' SOCDEM, FRA LÉ, NOR Ap, CHL PCCh; a renamed party keeps its old name as
 #' an alias) and left `year_last` empty for eight parties that still exist though Party
 #' Facts ends them (IND SAD(M), IRQ Yekgirtû, LBN AK, MAR PPS, PHL
-#' ACT-Teachers, NUP and Sen-Cit, ZAF UDM). The other 12 parties entered
-#' Party Facts later (BGR MECh and Velichie, COL CJL, HRV Fokus, JOR JCP, NLD
-#' NSC, SRB MI–GIN, NPS, SRCE and Z, URY PERI and PG). 41 of the 532 links to ParlGov are the package's own,
+#' ACT-Teachers, NUP and Sen-Cit, ZAF UDM). The other 17 parties entered
+#' Party Facts later (BGR MECh and Velichie, BIH ASDA and PDA, COL CJL, ECU RC,
+#' HRV Fokus, JOR JCP, NLD NSC, PER PL and RP, SRB MI–GIN, NPS, SRCE and Z,
+#' URY PERI and PG). 41 of the 532 links to ParlGov are the package's own,
 #' made by hand in `data-raw/manual_links.csv`. `manifesto_id` (the Manifesto Project's party ID) and
-#' `wikidata_id` come through Party Facts' links. The parties of the 27
+#' `wikidata_id` come through Party Facts' links. The parties of the 42
 #' countries ParlGov does not cover come from Party Facts alone and have no
 #' ParlGov score; their families were coded by hand (see `family`).
 #'
@@ -95,7 +119,7 @@
 #' party's memberships. Examples: GERB in Bulgaria is coded Right-wing though
 #' it belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
 #' Conservative though it belongs to ALDE; Katter's Australian Party is coded
-#' Social democracy. The 27 hand-coded countries use stated rules instead
+#' Social democracy. The 42 hand-coded countries use stated rules instead
 #' (see the `family` item). A chart of families across countries therefore
 #' mixes two schemes. Also, 208 of the 532 ParlGov-linked rows have no
 #' expert-survey input, so 186 of them sit at the family value and 22 have
@@ -155,17 +179,17 @@
 #'     party is not coded. In ParlGov countries, 24 rows have no ParlGov ID
 #'     (mostly parties and lists from elections after ParlGov's last update,
 #'     such as Fidesz-KDNP, KO and HLAS-SD), so they have "no family" too. For
-#'     the 27 countries ParlGov does not cover, the family was coded by hand
+#'     the 42 countries ParlGov does not cover, the family was coded by hand
 #'     from each party's Wikidata ideology, political alignment and
 #'     international memberships (read 2026-11-19 for the first six, 2026-11-21
-#'     for the next eight, 2026-11-26 for the last 13); an alliance led by one party takes that party's
+#'     for the next eight, 2026-11-26 for the next 13, 2026-12-05 for the last 15); an alliance led by one party takes that party's
 #'     family. The evidence for each party
 #'     is in `inst/extdata/family_evidence.csv`, which has the same columns as
 #'     `data-raw/family_by_hand.csv`. Read it with
 #'     `read.csv(system.file("extdata", "family_evidence.csv", package = "ggpolsci"))`.}
 #'   \item{left_right}{Numeric. ParlGov's left-right score, from 0 (left) to
 #'     10 (right); missing where ParlGov has none, which includes every party
-#'     in the 27 countries ParlGov does not cover. One long-run average per
+#'     in the 42 countries ParlGov does not cover. One long-run average per
 #'     party, not a score for an election year, and comparable only within a
 #'     country. Used to order parties within a country (parties without a
 #'     score come last), and by [coalition_options()] for neighbors and
@@ -211,7 +235,7 @@
 #' @section License:
 #' CC0 1.0. The values are facts: families and scores from the CC0 ParlGov
 #' 2024 Release; IDs and years that the CC0 Party Facts 2023 release also
-#' publishes (except the 12 newer parties and the seven years named above,
+#' publishes (except the 17 newer parties and the eight years named above,
 #' which come from the Party Facts website, and the eight end years the
 #' package left empty); names that start from Party
 #' Facts, some edited by hand; `name_common`, the package's own short list of
@@ -587,21 +611,78 @@
 
 #' Parliamentary elections in ParlGov, with Party Facts IDs
 #'
-#' The parliamentary elections of 37 countries from the ParlGov 2024 Release
-#' (Döring and Manow 2024), one row per party and election, with the
-#' Party Facts ID of the party where there is one. It covers the countries of
-#' [party_table] that ParlGov covers. It is meant to put a party's color next
-#' to its history (join on `partyfacts_id`), for example a seat chart of any
-#' past election, and for examples and tests.
+#' The parliamentary elections of 37 countries, one row per party and election,
+#' with the Party Facts ID of the party where there is one. Up to 2018 to 2023
+#' (depending on the country) the rows are from the ParlGov 2024 Release
+#' (Döring and Manow 2024); for 31 of the countries, 37 later elections up
+#' to 2026-11-07 were entered from the official results (see below). It covers
+#' the countries of [party_table] that ParlGov covers. It is meant to put a
+#' party's color next to its history (join on `partyfacts_id`), for example a
+#' seat chart of any past election, and for examples and tests.
 #'
-#' **Coverage ends in mid-2023.** The latest election is 2023-06-25. The
-#' 2024 elections, such as the United Kingdom and Germany's 2025 election, are
-#' in [elections_example], not here. Only parliamentary elections are kept
+#' **The newer elections.** The `source` column says where a row comes from:
+#' "ParlGov 2024 Release", or the name of the official body that published the
+#' result. The sources, their links and licences are in
+#' `inst/extdata/election_sources.csv` (read it with
+#' `read.csv(system.file("extdata", "election_sources.csv", package = "ggpolsci"))`).
+#' The 37 elections are: Australia 2025; Austria 2024; Belgium 2024; Bulgaria
+#' 2024 (June and October) and 2026; Canada 2025; Switzerland 2023; Cyprus 2026;
+#' Czechia 2025; Germany 2025; Denmark 2026; Spain 2023; France 2024; United
+#' Kingdom 2024; Croatia 2024; Hungary 2026; Ireland 2024; Iceland 2024; Israel
+#' 2026; Japan 2024 and 2026; Luxembourg 2023; Latvia 2026;
+#' Malta 2026; the Netherlands 2023 and 2025; Norway 2025; New Zealand 2023 and
+#' 2026; Poland 2023; Portugal 2024 and 2025; Romania 2024; Slovakia 2023;
+#' Slovenia 2026; Sweden 2026. Estonia, Finland, Greece, Italy, Lithuania and Turkey have
+#' no later election than ParlGov's. Only parliamentary elections are kept
 #' (ParlGov's European Parliament rows are not). A few vote shares and seat
 #' counts are missing in ParlGov; they are missing here too.
 #'
-#' ParlGov's lumped pseudo-parties are kept, with `lumped = TRUE`: Croatia's
-#' "ethnic" group (the seats for ethnic-minority representatives), "others"
+#' The newer rows follow ParlGov's counting: the vote is the one ParlGov uses
+#' (the list vote in mixed systems, first preferences in Ireland, Malta and
+#' Australia, the first round in France, the National Council in Switzerland),
+#' a party with a seat or at least 1 percent of the vote has its own row, and
+#' the rest are lumped into "etc" (or "none" for independents). The coding
+#' follows ParlGov's last election of the country, which has these effects:
+#' * A joint list is coded under its leading party, as ParlGov does: the
+#'   French left alliance under La France insoumise and the presidential camp
+#'   under Renaissance, the Czech SPOLU under the ODS, Bulgaria's GERB-SDS and
+#'   PP-DB, Poland's Third Way under the PSL (with Poland 2050 on its own row
+#'   for its seats). In Portugal the Democratic Alliance (AD) is coded as the PSD
+#'   from 2024, with the CDS-PP's seats on their own row; ParlGov coded the AD
+#'   parties apart in 2022 and the PSD's share steps up in 2024 partly for that
+#'   reason. Hungary's 2026 Fidesz-KDNP is coded as in 2022 (the vote on the
+#'   list row, the seats split between Fidesz and the KDNP).
+#' * Japan is coded on the proportional tier, for votes and seats.
+#' * A merger starts a new line, and the data does not join it to the old
+#'   ones: the Dutch GroenLinks-PvdA and Japan's Centrist Reform Alliance have
+#'   no Party Facts ID, and Switzerland's The Centre (the CVP after its merger
+#'   with the BDP) has its own Party Facts ID. Join them with the `blocs`
+#'   argument of [party_history()] if you want one line. The parties with 5
+#'   percent or more in a country's last ParlGov election that have no row in
+#'   its latest election are in `data-raw/ended_or_merged.csv` of the source
+#'   repository, with the reason.
+#' * Luxembourg's ParlGov shares to 2018 add up to about 93 percent; the 2023
+#'   shares are the official shares of all votes, so the step from 2018 to 2023
+#'   is partly a change of base. Latvia's shares, as ParlGov's, are percent of
+#'   the valid envelopes and add up to about 98.7.
+#' * The Speaker is counted with the former party, as ParlGov does (Labour has
+#'   412 seats in the United Kingdom in 2024, not 411).
+#' * Bulgaria's October 2024 result is the one amended after the Constitutional
+#'   Court ruling of 2025.
+#'
+#' Figures that could not be checked: Hungary's DK share in 2026 (1.10) and
+#' Slovakia's Smer share in 2023 (22.94, which one source gives as 22.95) were
+#' not confirmed at the second decimal against the final official table. In
+#' ParlGov's own 2022 Hungarian rows the DK share is 35.74, which no official
+#' base reproduces (the official share is 34.44); the row is left as ParlGov
+#' has it. The Maltese 2026 seats (Labour 42, Nationalist Party 37) and the
+#' Cypriot 2026 seats are from press and secondary reports, as no official seat
+#' table was found. Slovakia's 2023 shares are from a snapshot of 6,013 of the
+#' 6,014 districts.
+#'
+#' ParlGov's lumped pseudo-parties are kept, with `lumped = TRUE`: the
+#' "ethnic" groups of Croatia and Romania (the seats for ethnic-minority
+#' representatives; Romania's is called "etnice" in the ParlGov rows), "others"
 #' (short name "etc"), "one seat", "no seat" (parties that won no seat) and
 #' "no party affiliation". They are groups of parties, not parties: they have
 #' no Party Facts ID, and a count of parties or a color join should leave them
@@ -619,7 +700,7 @@
 #' (dataset "parlgov") and from the package's hand links, so a party can have
 #' no ID.
 #'
-#' @format A data frame with 7,314 rows and 12 columns:
+#' @format A data frame with 7,755 rows and 13 columns:
 #' \describe{
 #'   \item{country}{Character. Three-letter ISO country code.}
 #'   \item{election_date}{Date. The day of the election.}
@@ -633,20 +714,27 @@
 #'   \item{seats}{Integer. Seats won, or missing.}
 #'   \item{seats_total}{Integer. The size of the parliament.}
 #'   \item{lumped}{Logical. `TRUE` for ParlGov's "others", "one seat", "no
-#'     seat" and "no party affiliation" rows and for Croatia's "ethnic" group
-#'     (447 rows).}
+#'     seat" and "no party affiliation" rows, for the "ethnic" groups of
+#'     Croatia and Romania, and for the "etc" and "none" rows of the newer
+#'     elections (503 rows).}
+#'   \item{source}{Character. "ParlGov 2024 Release" for the ParlGov rows, else
+#'     the name of the official body that published the result.}
 #'   \item{partyfacts_shared}{Logical. `TRUE` where two or more ParlGov parties
 #'     of the same election have this row's Party Facts ID.}
 #' }
 #' @source ParlGov 2024 Release, Döring, Holger and
 #'   Manow, Philip (2024), Parliaments and Governments Database (ParlGov),
 #'   <https://doi.org/10.7910/DVN/2VZ5ZC>. The links to Party Facts are from
-#'   Party Facts (<https://partyfacts.org/>).
+#'   Party Facts (<https://partyfacts.org/>). The newer elections are from the
+#'   official bodies named in the `source` column; their links are in
+#'   `inst/extdata/election_sources.csv`.
 #' @section License:
-#' CC0 1.0, as ParlGov. Please cite ParlGov: Döring and Manow (2024),
-#' doi:10.7910/DVN/2VZ5ZC.
-#' @seealso [elections_example] for the 2024 and 2025 results, [party_table]
-#'   for the colors.
+#' CC0 1.0 for the ParlGov rows, as ParlGov; see `election_sources.csv`
+#' (in `inst/extdata`) for the others: it gives, for each newer election, the
+#' licence of the source where it states one (otherwise "no licence stated;
+#' facts only") and the attribution some sources ask for. Please cite ParlGov:
+#' Döring and Manow (2024), doi:10.7910/DVN/2VZ5ZC.
+#' @seealso [elections_example] for the 2024 and 2025 national results, [party_table] for the colors, [party_history()] for the lifelines.
 #' @examples
 #' # Germany's Bundestag elections since 1990: the biggest party's vote share
 #' de <- subset(parlgov_elections, country == "DEU" & !lumped &
@@ -655,6 +743,10 @@
 #'
 #' # The pseudo-parties are not parties
 #' table(parlgov_elections$lumped)
+#'
+#' # The elections that are not ParlGov's, and who published them
+#' newer <- subset(parlgov_elections, source != "ParlGov 2024 Release")
+#' head(unique(newer[, c("country", "election_date", "source")]), 5)
 "parlgov_elections"
 
 #' Vote thresholds of the US House and Senate, with their sources
@@ -920,3 +1012,95 @@
 #' m <- merge(us_house_2022, us_house_2024, by = "id", suffixes = c("_22", "_24"))
 #' table(m$winner_22, m$winner_24)
 "us_house_2022"
+
+#' Winner and runner-up of each seat: UK 2019 (notional) and Canada 2019 and 2021
+#'
+#' One row for each seat and election: the 650 UK constituencies of the
+#' notional 2019 result, and the 338 Canadian ridings at the 2019 and 2021
+#' general elections (1,326 rows). With [districts_example] for the UK in 2024
+#' it is the data of the "Outside the US" section of the seat flow article
+#' (see [seat_flow()]).
+#'
+#' **The UK result is notional.** It is not what voters did in 2019 in the
+#' seats of 2024. It is the estimate of what the 2019 general election would
+#' have given if the constituencies recommended by the four Boundary
+#' Commissions (the map of 2024) had existed. The estimates are by Rallings &
+#' Thrasher, Professor David Denver (Scotland) and Nicholas Whyte (Northern
+#' Ireland) for Sky News, the Press Association, BBC News and ITV News (the
+#' method is in the explainer linked from the source page). The date is that
+#' of the real election, 2019-12-12. There are no UK rows for 2024: use
+#' [districts_example], whose ids are the same ONS codes.
+#'
+#' **The Canadian results are official.** The 338 ridings of 2019 and of 2021
+#' have the same boundaries (the map of 2013), so a riding number is the same
+#' place in both elections. The seat totals are Liberal 157, Conservative 121,
+#' Bloc Quebecois 32, NDP 24, Green 3 and one independent in 2019, and
+#' Liberal 160, Conservative 119, Bloc 32, NDP 25 and Green 2 in 2021.
+#'
+#' @format A data frame with 1,326 rows and 12 columns, ordered by country,
+#'   election date and id:
+#' \describe{
+#'   \item{country}{Character. ISO3 code: `"GBR"` or `"CAN"`.}
+#'   \item{election_date}{Date. 2019-12-12 (GBR), 2019-10-21 or 2021-09-20
+#'     (CAN).}
+#'   \item{id}{Character. The seat's id, unique within a country and date: the
+#'     ONS code of the constituency in the UK (the same as
+#'     `districts_example$ons_code`), the electoral district number in Canada
+#'     (for example `"10001"`, Avalon).}
+#'   \item{name}{Character. The name of the constituency or riding.}
+#'   \item{region}{Character. The English region, or the nation outside
+#'     England (Scotland, Wales, Northern Ireland), as in [districts_example];
+#'     the province or territory in Canada.}
+#'   \item{winner, runner_up}{Character. The party codes of [party_table]
+#'     (`name_short`) of the candidates who came first and second. UK: the
+#'     codes of [districts_example], for example `"Con"`, `"Lab"`, `"LD"`,
+#'     `"SNP"`, `"GP"`, `"Plaid"`, `"DUP"`, `"SF"`, `"SDLP"`, `"All"`,
+#'     `"Speaker"` and `"Independent"`; a party not in [elections_example]
+#'     keeps the source's abbreviation (`"BRX"` for the Brexit Party, `"Ash"`
+#'     for Ashfield Independents). Canada: `"LP"` (Liberal), `"CPC"`
+#'     (Conservative), `"BQ"` (Bloc Quebecois), `"NDP"`, `"GPC"` (Green) and
+#'     `"PPC"` (People's Party; a runner-up only), and `"Ind"` for an
+#'     independent. `"Independent"`, `"Ind"`, `"Speaker"` and `"PPC"` are not
+#'     in [party_table], so [party_colors()] reports them as not found.}
+#'   \item{winner_share, runner_up_share}{Numeric. Percent of the valid votes
+#'     of the seat, rounded to two decimals.}
+#'   \item{margin}{Numeric. `winner_share - runner_up_share`, in percentage
+#'     points, rounded to two decimals.}
+#'   \item{source_url}{Character. The source link.}
+#'   \item{license}{Character. The license of the source (see below).}
+#' }
+#' @source UK: the House of Commons Library's election results, "Notional
+#'   results for a UK general election on 12 December 2019"
+#'   (<https://electionresults.parliament.uk/general-elections/5>, candidacies
+#'   file read 2026-12-05); the estimates are those of Rallings & Thrasher,
+#'   Denver and Whyte named above. Canada: Elections Canada, "43rd General
+#'   Election: Official Voting Results" and "44th General Election: Official
+#'   Voting Results" (tables 11 and 12, read 2026-12-05;
+#'   <https://open.canada.ca/data/en/dataset/199e5070-2fd5-49d3-aa21-aece08964d18>
+#'   and
+#'   <https://open.canada.ca/data/en/dataset/065439a9-c194-4259-9c95-245a852be4a1>).
+#' @section License:
+#' This dataset is not CC0. The rows keep the license of their source, in the
+#' `license` column. Credit the sources when you reuse the data:
+#'
+#' - UK rows: Contains Parliamentary information licensed under the Open
+#'   Parliament Licence v3.0
+#'   (<https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/>),
+#'   and credit the notional estimates to Rallings & Thrasher, Denver and
+#'   Whyte for BBC News, ITV News, Sky News and the Press Association.
+#' - Canadian rows: Elections Canada, used under the Open Government Licence -
+#'   Canada (<https://open.canada.ca/en/open-government-licence-canada>).
+#' - Changes: only the first two candidates of each seat are kept, and the
+#'   shares and margins were computed from the votes and rounded.
+#' @seealso [seat_flow()], [districts_example] for the UK in 2024,
+#'   [us_house_2024] for the US.
+#' @examples
+#' table(constituency_winners$country, constituency_winners$election_date)
+#'
+#' # Canada, 2019 to 2021: the same ridings
+#' can <- constituency_winners[constituency_winners$country == "CAN", ]
+#' flow <- seat_flow(can[can$election_date == as.Date("2021-09-20"), ],
+#'                   can[can$election_date == as.Date("2019-10-21"), ],
+#'                   id, winner, country = "CAN")
+#' flow
+"constituency_winners"

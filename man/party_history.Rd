@@ -23,7 +23,8 @@ and \code{vote_share}; \code{value = "seat_share"} also needs \code{seats} and
 ID when it is there. The default is \link{parlgov_elections}. An error names
 every missing column.}
 
-\item{country}{One country, as an ISO 3166 alpha-3 code such as \code{"GBR"}.}
+\item{country}{One country, as an ISO 3166 alpha-3 code such as \code{"GBR"}.
+A single string given as \code{data} (with \code{country} missing) is the country.}
 
 \item{from, to}{The first and the last election to include, as years
 (numbers) or \code{Date}s; both are inclusive. \code{NULL} (the default) leaves the
@@ -51,9 +52,12 @@ by date: \code{country}, \code{election_date}, \code{party} (the name), \code{pa
 party: it is different for every line), \code{value} (percent; \code{NA} where the
 line breaks) and \code{segment} (the stretch of the line). Attributes:
 \code{country}, \code{value} (\code{"vote_share"} or \code{"seat_share"}), \code{source}
-(\code{"ParlGov"} when the elections of the window are in \link{parlgov_elections},
-else \code{NULL}), \code{added_years} (the years of the elections that are not in
-\link{parlgov_elections}; empty when all are), \code{max_gap} and \code{blocs}.
+(\code{"ParlGov"} when an election of the window is from ParlGov, else
+\code{NULL}), \code{added_years} (the years of the elections of the window that are
+not from ParlGov; empty when all are), \code{added_source} (\code{"official"} when
+all of those rows have a \code{source} that is one of the official sources in
+\link{parlgov_elections}, else \code{"other"}),
+\code{max_gap} and \code{blocs}.
 }
 \description{
 Prepares the data of the party lifelines chart (see
@@ -120,15 +124,29 @@ The name of a party (the column \code{party}) is its short name in
 latest ParlGov short name. ParlGov joins the names of a party that was
 renamed with \code{|} (for example "PDS|Li"); only the last part is used then.
 
-\link{parlgov_elections} ends between 2018 and 2023, depending on the country.
-To draw a newer election, add its rows to the data with the same columns
-and give the result as \code{data}, as in the example below. The source is
-"ParlGov" when every election of the country in the window is in
-\link{parlgov_elections} (compared by date). When only some are, it is
-"ParlGov" and the years that are not are kept in the \code{added_years}
-attribute, and the chart says "Source: ParlGov; 2024 from other data." When
-none is, there is no source, and you should add your own with
-\code{\link[ggplot2:labs]{ggplot2::labs()}}.
+ParlGov codes a joint list under its leading party, so the label shows that
+party: the Hungarian opposition list of 2022 appears as "DK", the Democratic
+Coalition, and not under the name of the list.
+
+\link{parlgov_elections} has ParlGov's elections up to 2018 to 2023, depending on
+the country, and for 31 countries the later elections up to 2026 from
+official results (its \code{source} column says which). The source is read from
+that column when \code{data} has it: it is "ParlGov" when at least one election
+of the window is from ParlGov. The years of the other elections are kept in
+the \code{added_years} attribute, and the chart says, for example, "Source:
+ParlGov; 2023-2026 from official results." ("from other data" when a row has no
+source, or one that is not in \link{parlgov_elections}). When no election of the window is from ParlGov there is no \code{source}
+attribute, and the chart says "Source: official results." if the rows name
+their source. A \code{data} with no \code{source} column is read as before: an
+election counts as ParlGov's when its date is in \link{parlgov_elections}, and
+the others are "from other data". To draw a newer election of your own, add
+its rows to the data with the same columns, including \code{source}, and give the
+result as \code{data}, as in the example below.
+
+If a party has two rows at one date from different \code{source} values (for
+example when the same election was bound onto \link{parlgov_elections} a second
+time), their values would be added, so \code{party_history()} warns with the class
+\code{ggpolsci_warning_history_sources}.
 }
 
 \examples{
@@ -138,12 +156,17 @@ party_history(country = "GBR", from = 1945)
 party_history(country = "DEU", from = 1949,
               blocs = list("CDU/CSU" = c("CDU", "CSU")))
 
-# A newer election: bind its rows to ParlGov's (here the UK in 2024)
-cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
-uk24 <- subset(elections_example, country == "GBR")
-uk24$party_name_short <- uk24$party
-newer <- rbind(parlgov_elections[, cols], uk24[, cols])
-tail(party_history(newer, "GBR", from = 2010, top = 3))
+# An election of your own: bind its rows to the data (here an invented
+# UK election in 2029, made from the 2024 rows with Labour and the
+# Conservatives swapped)
+uk <- subset(parlgov_elections, country == "GBR" & election_date == as.Date("2024-07-04"))
+uk$election_date <- as.Date("2029-05-03")
+uk$source <- "invented for the example"
+lab <- uk$party_name_short == "Lab"; con <- uk$party_name_short == "Con"
+uk[c(which(lab), which(con)), "vote_share"] <- uk[c(which(con), which(lab)), "vote_share"]
+newer <- rbind(parlgov_elections, uk)
+h <- party_history(newer, "GBR", from = 2010, top = 3)
+h[h$election_date > as.Date("2020-01-01"), ]
 }
 \seealso{
 \code{\link[=autoplot.ggpolsci_history]{autoplot.ggpolsci_history()}}, \link{parlgov_elections}

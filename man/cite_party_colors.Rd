@@ -2,9 +2,12 @@
 % Please edit documentation in R/cite.R
 \name{cite_party_colors}
 \alias{cite_party_colors}
+\alias{cite_party_colours}
 \title{Cite the party colors in a plot}
 \usage{
 cite_party_colors(plot = ggplot2::last_plot())
+
+cite_party_colours(plot = ggplot2::last_plot())
 }
 \arguments{
 \item{plot}{A ggplot with at least one party scale

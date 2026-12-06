@@ -43,13 +43,13 @@ is the middle of the other `r total` seats.
 ## The chart
 
 The strip is a grid parliament, fourteen seats high, with the parties in the
-order above. The rule marks the median seat and is labelled above the strip,
+order above. The rule marks the median seat and is labeled above the strip,
 with the party that holds it. The parties are named under the strip, and the
 small ones are put together as "Others"; so the meaning does not rest on color:
 the position along the strip is the order, the label names each block, and the
 rule and its label mark the median.
 
-```{r chart, fig.height = 2.7, fig.alt = "A grid of 643 dots, fourteen rows high, the parties in a conventional left-to-right order from the small left parties (Others) on the left, through Labour in red, the Liberal Democrats, to the Conservatives in blue and the small right parties on the right. Under the strip each block is named with its seats. A vertical rule through the Labour block is labelled Median seat, 322 of 643, Labour."}
+```{r chart, fig.height = 2.7, fig.alt = "A grid of 643 dots, fourteen rows high, the parties in a conventional left-to-right order from the small left parties (Others) on the left, through Labour in red, the Liberal Democrats, to the Conservatives in blue and the small right parties on the right. Under the strip each block is named with its seats. A vertical rule through the Labour block is labeled Median seat, 322 of 643, Labour."}
 rows <- 14
 counts <- setNames(u$seats, as.character(u$party))
 lay <- parliament_layout(counts, rows = rows, type = "grid")

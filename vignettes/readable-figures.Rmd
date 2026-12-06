@@ -199,7 +199,7 @@ The rules are only those in the table, so a journal missing from it still has
 its own rules.
 
 AJPS asks for no background gridlines, all text in black, words spelled out and
-the same font size across figures. `theme_polsci()` draws a light grid and a grey
+the same font size across figures. `theme_polsci()` draws a light grid and a gray
 caption, so remove the grid and make the caption black. `label_party()` gives
 the English names.
 

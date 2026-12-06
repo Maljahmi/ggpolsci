@@ -221,7 +221,7 @@ the paper and the outline keeps the party's color, so the shape carries the
 information and the chart still reads in grayscale. The cut here is a lead under 5
 points of the district's votes. The uncontested seats are never rings, and the
 margin says nothing about the chance that a district flips. The key in the
-middle of the arc says which is which, and the blocks are labelled, so the
+middle of the arc says which is which, and the blocks are labeled, so the
 shape of the dot and the name of the block carry the meaning when color does not.
 
 ```{r fragility, fig.height = 3.4}

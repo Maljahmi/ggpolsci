@@ -58,6 +58,7 @@ round_half_up <- function(x) floor(x + 0.5)
 #' white print shows the color.
 #' @noRd
 simulate_cvd <- function(col, type = c("deutan", "protan", "tritan", "grayscale")) {
+  if (is.character(type) && length(type) == 1L) type <- sub("^greyscale$", "grayscale", type)
   type <- match.arg(type)
   if (type == "grayscale") return(simulate_gray(col))
   m <- rgba_matrix(col)
@@ -92,6 +93,7 @@ simulate_gray <- function(col) {
 #' @noRd
 color_distance <- function(a, b, vision = c("normal", "deutan", "protan", "tritan",
                                             "grayscale")) {
+  if (is.character(vision) && length(vision) == 1L) vision <- sub("^greyscale$", "grayscale", vision)
   vision <- match.arg(vision)
   n <- if (length(a) == 0 || length(b) == 0) 0L else max(length(a), length(b))
   a <- rep_len(as.character(a), n)
@@ -189,6 +191,7 @@ color_problems <- function(colors,
   force(min_contrast)
   force(min_lightness)
   all_visions <- c("normal", "deutan", "protan", "tritan", "grayscale")
+  if (is.character(vision)) vision <- sub("^greyscale$", "grayscale", vision)
   if (!is.character(vision) || length(vision) == 0 || anyNA(vision) ||
       !all(vision %in% all_visions)) {
     cli::cli_abort(paste0("color_problems(): `vision` must be one or more of ",
@@ -373,6 +376,10 @@ check_colorblind <- function(plot = ggplot2::last_plot()) {
   grid::grid.draw(out)
   invisible(out)
 }
+
+#' @rdname check_colorblind
+#' @export
+check_colourblind <- check_colorblind
 
 # A message or an error on one line, so fixed phrases are not split
 inform_wide <- function(msg, class = NULL, abort = FALSE) {

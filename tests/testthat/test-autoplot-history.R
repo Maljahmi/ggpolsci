@@ -1,12 +1,6 @@
 # autoplot() of a party_history() result
 
-uk_history <- function() {
-  cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
-  uk <- subset(elections_example, country == "GBR")
-  uk$party_name_short <- uk$party
-  dat <- rbind(parlgov_elections[, cols], uk[, cols])
-  party_history(dat, "GBR", from = 1945, to = 2024)
-}
+uk_history <- function() party_history(country = "GBR", from = 1945, to = 2024)
 de_history <- function() {
   party_history(country = "DEU", from = 1949, to = 2021,
                 blocs = list("CDU/CSU" = c("CDU", "CSU")))
@@ -50,13 +44,13 @@ test_that("the chart is a ggplot with lines, points and end labels", {
 })
 
 test_that("the party colors are right: Labour red, Conservatives blue, SPD red, CDU/CSU black", {
-  # the colour of the line through the point (date, value)
+  # the color of the line through the point (date, value)
   colour_at <- function(p, date, value) {
     b <- ggplot2::layer_data(p, 1)
     toupper(b$colour[abs(b$x - as.numeric(as.Date(date))) < 1 & abs(b$y - value) < 1e-6][1])
   }
   p <- ggplot2::autoplot(uk_history())
-  expect_equal(colour_at(p, "2024-07-04", 33.7), "#DC241F")
+  expect_equal(colour_at(p, "2024-07-04", 33.79), "#DC241F")
   expect_equal(colour_at(p, "2024-07-04", 23.7), "#0087DC")
   h <- de_history()
   q <- ggplot2::autoplot(h)
@@ -71,7 +65,7 @@ test_that("a bloc and parties with no ID draw without a not-found message", {
 })
 
 test_that("the line breaks across 1933 to 1949", {
-  h <- party_history(country = "DEU", from = 1919, top = 3)
+  h <- party_history(country = "DEU", from = 1919, to = 2021, top = 3)
   p <- ggplot2::autoplot(h)
   b <- ggplot2::layer_data(p, 1)
   # the drawn groups are the (party, segment) pairs
@@ -165,11 +159,12 @@ test_that("snapshots of the lifelines", {
                            suppressWarnings(ggplot2::autoplot(many_parties(12))))
 })
 
+# the UK data with a made-up 2029 election, from some other source
 uk_bound <- function() {
-  cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
-  uk <- subset(elections_example, country == "GBR")
-  uk$party_name_short <- uk$party
-  rbind(parlgov_elections[, cols], uk[, cols])
+  uk <- subset(parlgov_elections, country == "GBR" & election_date == as.Date("2024-07-04"))
+  uk$election_date <- as.Date("2029-05-03")
+  uk$source <- "made up for the test"
+  rbind(parlgov_elections, uk)
 }
 
 test_that("a label is kept clear of the other lines under it", {
@@ -189,7 +184,7 @@ test_that("a label is kept clear of the other lines under it", {
                              hi = 40)$vjust, c(0.5, 0.5))
 })
 
-test_that("the UKIP label of the UK chart with 2024 bound is clear of the other lines", {
+test_that("the UKIP label of the UK chart is clear of the other lines", {
   h <- uk_history()
   p <- ggplot2::autoplot(h)
   lab <- text_layer(p)
@@ -213,10 +208,19 @@ test_that("the UKIP label of the UK chart with 2024 bound is clear of the other 
 test_that("the caption names the years that are not from ParlGov", {
   p <- ggplot2::autoplot(uk_history())
   cap <- ggplot2::get_labs(p)$caption
-  expect_match(cap, "Source: ParlGov; 2024 from other data.", fixed = TRUE)
+  expect_match(cap, "Source: ParlGov; 2024 from official results.", fixed = TRUE)
   expect_false(grepl("Source: ParlGov.", cap, fixed = TRUE))
-  g <- ggplot2::autoplot(party_history(uk_bound(), "GBR", from = 1919, top = 3))
-  expect_match(ggplot2::get_labs(g)$caption, "no figure in ParlGov or the added data", fixed = TRUE)
+  g <- ggplot2::autoplot(party_history(country = "GBR", from = 1919, top = 3))
+  expect_match(ggplot2::get_labs(g)$caption, "no figure in ParlGov or the official results", fixed = TRUE)
+  # several newer years: a range
+  cz <- ggplot2::get_labs(ggplot2::autoplot(party_history(country = "JPN", from = 2017, top = 3)))$caption
+  expect_match(cz, "Source: ParlGov; 2024-2026 from official results.", fixed = TRUE)
+  # rows from some other source: other data
+  o <- ggplot2::autoplot(party_history(uk_bound(), "GBR", from = 2010, top = 3))
+  expect_match(ggplot2::get_labs(o)$caption, "Source: ParlGov; 2024 and 2029 from other data.", fixed = TRUE)
+  # no ParlGov election in the window: official results alone
+  n <- ggplot2::autoplot(party_history(country = "GBR", from = 2024, top = 3))
+  expect_match(ggplot2::get_labs(n)$caption, "Source: official results.", fixed = TRUE)
   # plain ParlGov is unchanged
   expect_identical(ggplot2::get_labs(ggplot2::autoplot(de_history()))$caption, "Source: ParlGov.")
 })
@@ -231,4 +235,14 @@ test_that("autoplot argument errors of the history chart have a class", {
   e <- as.data.frame(h)[0, ]
   class(e) <- c("ggpolsci_history", "data.frame")
   expect_error(ggplot2::autoplot(e), "no rows", class = "ggpolsci_error_autoplot_args")
+})
+
+test_that("the caption names press sources for Malta and Cyprus", {
+  for (cc in c("MLT", "CYP")) {
+    h <- party_history(country = cc, from = 2020)
+    expect_match(ggplot2::get_labs(ggplot2::autoplot(h))$caption, "official and press sources",
+                 fixed = TRUE)
+  }
+  h <- party_history(country = "GBR", from = 2010)
+  expect_false(grepl("press", ggplot2::get_labs(ggplot2::autoplot(h))$caption, fixed = TRUE))
 })

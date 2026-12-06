@@ -10,7 +10,8 @@ party_lump(
   min = 1,
   other = "Other",
   same_color = TRUE,
-  country = NULL
+  country = NULL,
+  same_colour = NULL
 )
 }
 \arguments{
@@ -38,6 +39,9 @@ length is an error of class \code{ggpolsci_error_country_length}. The party
 scales (\code{\link[=scale_fill_party]{scale_fill_party()}} and \code{\link[=scale_color_party]{scale_color_party()}}) and the labeller of
 \code{\link[=label_party]{label_party()}} work
 differently: there a vector of codes is a set for the whole plot.}
+
+\item{same_colour}{An alias of \code{same_color} (British spelling). If both are
+given and differ, the function stops with an error.}
 }
 \value{
 A factor with one value per row of \code{party}, with the attribute

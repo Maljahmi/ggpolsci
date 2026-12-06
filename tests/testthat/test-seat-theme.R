@@ -57,7 +57,7 @@ test_that("a transparent or NA paper gives a white outline and band", {
   expect_equal(unique(lb$colour), "white")
 })
 
-test_that("a colour set on the layer still wins, and NA means no outline", {
+test_that("a color set on the layer still wins, and NA means no outline", {
   ld <- ggplot2::layer_data(arc_plot(colour = NA) + dark())
   expect_true(all(is.na(ld$colour)))
   expect_equal(unique(ld$paper), "grey10")                 # the band keeps the paper

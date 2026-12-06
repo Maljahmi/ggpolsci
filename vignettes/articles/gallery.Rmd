@@ -127,7 +127,7 @@ small <- theme(plot.title = element_text(size = 12.5, face = "bold", colour = ho
                plot.margin = margin(4, 10, 4, 0))
 
 # In a half-width panel the arc's labels are made smaller: the package's
-# majority label (layer 1, so it stays on one line), the centre number and
+# majority label (layer 1, so it stays on one line), the center number and
 # its label (layers 2 and 3). The margin squares are stretched to the full
 # width, and their note moves right, over the low columns, clear of the key.
 resize <- function(layer, ...) ggproto(NULL, layer, ...)

@@ -13,6 +13,7 @@ ggplot2, seat charts, a figure theme, readability checks and citation text.
 Useful links:
 \itemize{
   \item \url{https://github.com/Maljahmi/ggpolsci}
+  \item \url{https://maljahmi.github.io/ggpolsci/}
   \item Report bugs at \url{https://github.com/Maljahmi/ggpolsci/issues}
 }
 

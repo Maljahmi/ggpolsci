@@ -2,9 +2,12 @@
 % Please edit documentation in R/colors.R
 \name{add_party_colors}
 \alias{add_party_colors}
+\alias{add_party_colours}
 \title{Add a party color column to a data frame}
 \usage{
 add_party_colors(data, party, country = NULL, by = "auto")
+
+add_party_colours(data, party, country = NULL, by = "auto")
 }
 \arguments{
 \item{data}{A data frame.}

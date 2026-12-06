@@ -117,6 +117,10 @@ cite_party_colors <- function(plot = ggplot2::last_plot()) {
   paste0(text, ". ", data_sources_text())
 }
 
+#' @rdname cite_party_colors
+#' @export
+cite_party_colours <- cite_party_colors
+
 # The party table's IDs, names, families and left-right scores come from these
 data_sources_text <- function() {
   paste0("Party IDs, names, families and left-right scores: Party Facts ",

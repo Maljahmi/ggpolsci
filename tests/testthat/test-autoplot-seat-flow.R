@@ -46,6 +46,22 @@ test_that("New seat, Abolished and Other get neutral colors with no not-found me
   expect_no_error(ggplot2::ggplot_build(p))
 })
 
+test_that("Independent, Ind and Speaker get the neutral gray with no not-found message", {
+  before <- data.frame(id = letters[1:6], w = c("Lab", "Lab", "Con", "Independent", "Ind", "Speaker"))
+  now <- data.frame(id = letters[1:6], w = c("Lab", "Con", "Con", "Independent", "Lab", "Speaker"))
+  x <- seat_flow(now, before, id, w, country = "GBR")
+  for (type in c("flow", "matrix")) {
+    expect_no_message(p <- ggplot2::autoplot(x, type = type), message = "not found")
+    expect_no_error(ggplot2::ggplot_build(p))
+  }
+  pd <- seat_flow_plot_data(x, "GBR", ggplot2::theme_gray())
+  gray <- unname(pd$colors[c("Independent", "Ind", "Speaker", "Other")[1:3]])
+  expect_length(unique(gray), 1L)
+  expect_false(any(is.na(pd$colors[c("Independent", "Ind", "Speaker")])))
+  # the neutral names are last in the party order, after the real parties
+  expect_identical(utils::tail(pd$cats, 3), c("Independent", "Ind", "Speaker"))
+})
+
 test_that("the coalition type check still gives its error", {
   expect_identical(check_autoplot_type(c("matrix", "bars"), c("matrix", "bars")), "matrix")
   expect_identical(check_autoplot_type("bars", c("matrix", "bars")), "bars")

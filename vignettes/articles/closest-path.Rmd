@@ -74,7 +74,7 @@ ggplot(top, aes(cost, state, fill = chosen)) +
 ```
 
 Besides color, the closest path is the set of dark bars, and each of them is
-labelled with its state, its electors and the running total; the pale bars are
+labeled with its state, its electors and the running total; the pale bars are
 the states left out, so the chart reads in grayscale.
 
 A path that ends at exactly 269 electors does not reach 270, because a tie goes

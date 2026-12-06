@@ -6,6 +6,11 @@
 #' not found (once per session). Levels of a factor that the plot does not use are never looked
 #' up, unless `drop = FALSE` or `limits` keeps them.
 #'
+#' The names "Independent", "Ind", "Speaker", "Other" and "Others" are not parties.
+#' When the party table has no party of that name, they get a neutral gray (the
+#' gray of the seat-flow chart), they are not in the not-found message, and
+#' the readability check leaves them out.
+#'
 #' Party Facts IDs stored as numbers cannot go straight into a ggplot2
 #' discrete scale. Turn them into a factor and say what they are, for example
 #' `fill = factor(partyfacts_id)` with `by = "partyfacts"`.
@@ -208,6 +213,12 @@ party_scale <- function(.aesthetics, .fn, .call, ..., country, by, order, tint,
     idx <- match_parties(values, country = country, by = by, fn = fn)
     col <- pc_table()$color[idx]
     col <- fill_extra(col, values, extra, by)
+    # "Independent", "Speaker" and the like are not parties: the neutral gray
+    # of the seat-flow chart, and no "not found" message
+    if (by != "partyfacts") {
+      neut <- is.na(col) & as.character(values) %in% neutral_party_names()
+      col[neut] <- neutral_party_color()
+    }
     known <- !is.na(col)
     if (any(known) && tint != 0) col[known] <- tint_color(col[known], tint)
     role_colors(col, role, bg)
@@ -223,6 +234,13 @@ party_scale <- function(.aesthetics, .fn, .call, ..., country, by, order, tint,
               country = country, by = by, noun = c("party", "parties"),
               extra = extra, .call = .call)
 }
+
+# Names that stand for no party, and the gray they get (the same gray as in the
+# seat-flow chart with the default ink and paper)
+neutral_party_names <- function() {
+  c("Independent", "Ind", "Speaker", "Other", "Others")
+}
+neutral_party_color <- function() theme_mix("black", "white", 0.7)
 
 # `unknown` as #RRGGBB (it was checked as a color already)
 unknown_hex <- function(unknown) as_hex_or_na(unknown)
@@ -349,7 +367,9 @@ ScaleGgpolsciLookup <- ggplot2::ggproto(
 # One message that lists up to 5 readability problems among the matched colors
 # (and the unknown color, when `unknown` is given)
 inform_problems <- function(labels, cols, fn, unknown = NULL) {
-  keep <- !is.na(cols)
+  # the neutral grays are not parties to tell apart
+  keep <- !is.na(cols) & !(as.character(labels) %in% neutral_party_names() &
+                            toupper(cols) == toupper(neutral_party_color()))
   named <- stats::setNames(cols[keep], labels[keep])
   unk_label <- "the unknown color"
   if (!is.null(unknown)) {
@@ -363,11 +383,10 @@ inform_problems <- function(labels, cols, fn, unknown = NULL) {
   probs <- probs[!(probs$type == "pale" & probs$a == unk_label), , drop = FALSE]
   n <- nrow(probs)
   if (n == 0) return(invisible(NULL))
-  shown <- seq_len(min(n, 5L))
+  shown <- seq_len(min(n, 2L))
   text <- vapply(shown, function(i) describe_problem(probs[i, ]), "")
-  if (n > 5L) {
-    hidden <- probs[-shown, , drop = FALSE]
-    text <- c(text, paste0("and ", n - 5L, " more", hidden_detail(hidden)))
+  if (n > 2L) {
+    text <- c(text, paste0("and ", n - 2L, " more; run check_colorblind() for the list"))
   }
   msg <- paste0(fn, "(): some colors may be hard to tell apart: ",
                 paste(text, collapse = "; "), ". Add direct labels, set colors by ",
@@ -390,16 +409,6 @@ readability_key <- function(probs) {
   vision <- as.character(probs$vision)
   vision[is.na(vision)] <- ""
   sort(paste(probs$type, vision, lo, hi, sep = " | "), method = "radix")
-}
-
-# " (P pairs, Q pale colors)" when pale colors are among the hidden problems
-hidden_detail <- function(hidden) {
-  q <- sum(hidden$type == "pale")
-  if (q == 0) return("")
-  p <- nrow(hidden) - q
-  parts <- c(if (p > 0) paste0(p, if (p == 1) " pair" else " pairs"),
-             paste0(q, if (q == 1) " pale color" else " pale colors"))
-  paste0(" (", paste(parts, collapse = ", "), ")")
 }
 
 # Numbers for display are rounded down, so a value just under the cutoff never

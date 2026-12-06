@@ -3,7 +3,9 @@
 
 six_countries <- c("USA", "MEX", "CHL", "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL",
                    "TUN", "LBN", "IRQ", "MAR", "JOR", "EGY",
-                   "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO")
+                   "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO",
+                   "ARG", "PER", "BOL", "ECU", "KEN", "SEN", "ZMB", "NGA",
+                   "MYS", "THA", "LKA", "PAK", "ARM", "BIH", "XKX")
 
 recent_cols <- c("country", "election_date", "party", "partyfacts_id",
                  "seats", "source_url", "entered_on")

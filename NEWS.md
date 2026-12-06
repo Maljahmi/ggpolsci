@@ -1,3 +1,21 @@
+# ggpolsci 1.4.0
+
+* New `theme_seats()`: `theme_polsci()` with no axes and no grid and the legend at the bottom, for seat charts.
+* `party_history()`, `party_system()` and `cabinet_timeline()` take the country as the first argument: `party_history("GBR")`. The long form with `country =` still works.
+* `scale_fill_party()` and `scale_color_party()` give "Independent", "Ind", "Speaker", "Other" and "Others" a neutral gray with no "not found" message, as in the seat-flow chart.
+* The readability message lists at most two pairs of colors, then "and N more; run check_colorblind() for the list".
+* The cabinet chart's y-axis has a title, "Share of the cabinet's seats".
+* Lithuania 2024 is removed from the newer elections of `parlgov_elections`, because its source asks for permission to reproduce its results. There are now 37 newer elections in 31 countries.
+* British spellings work too: `party_colours()`, `add_party_colours()`, `cite_party_colours()`, `check_colourblind()`, `party_lump(same_colour =)`, and `"greyscale"` wherever the color checks take `"grayscale"`.
+* `parlgov_elections` now runs to 2026. 37 elections after ParlGov's last one were entered from official results for 31 of its 37 countries (the other six, Estonia, Finland, Greece, Italy, Lithuania and Turkey, had none to add), so all 37 countries now run to their latest election, 2022 to 2026, and the party lifelines and every other function that uses the data reach it. A new `source` column says whether a row is from "ParlGov 2024 Release" or from which official body, and `inst/extdata/election_sources.csv` lists each source with its link, licence (or "no licence stated; facts only") and attribution. Joint lists follow ParlGov's coding (under the leading party), and a merger starts a new line, so join it to the old one with `blocs =`; the help page of `parlgov_elections` lists the coding notes and the figures that could not be checked. The Romanian "etnice" rows (the minority seats) are now `lumped`. `party_history()` reads the source of its chart from the `source` column ("Source: ParlGov; 2023-2026 from official results.") and warns, with class `ggpolsci_warning_history_sources`, when a party has two rows at one date from different sources. If you bound `elections_example` GBR 2024 onto `parlgov_elections` for `party_history()`, stop: that election is in the data now and would be counted twice.
+* In `autoplot()` of `seat_flow()`, "Independent", "Ind" and "Speaker" get a fixed neutral gray with no "not found" message, like "New seat", "Abolished" and "Other".
+* In the party lifelines, an end label that had to move away from the last point of its line has a thin leader line from the point to the label.
+* `party_system()` and its `autoplot()` show the effective number of parties of votes and of seats at each election of a country (Laakso and Taagepera 1979), from `election_indices()`. Lumped rows are left out, so it is a slight undercount, and `blocs =` joins parties such as the CDU and CSU. Rows are matched to parties as in `party_history()` (Party Facts ID, then ParlGov ID, then name); a party with seats and no votes counts as 0 votes, and the other way round, so `NA` appears only when an election has no vote shares (or no seats) at all.
+* `parlgov_cabinets` is a new dataset: the cabinet parties of ParlGov's 2024 Release for the 37 countries of `parlgov_elections`, with Party Facts IDs. `cabinet_timeline()` and its `autoplot()` draw who governed, split by seats with the prime minister's party first. The data ends in mid-2024.
+* New data `constituency_winners`: the winner of every seat in the UK 2019 general election (notional results on the 2024 boundaries) and in Canada's 2019 and 2021 elections, for `seat_flow()` outside the US. The seat-flow article has a new section, "Outside the US".
+* A new article, "Poll trend", shows how to draw a poll tracker with `geom_point()`, `geom_smooth()` and `scale_colour_party()`.
+* The color table adds 15 countries (Argentina, Peru, Bolivia, Ecuador, Kenya, Senegal, Zambia, Nigeria, Malaysia, Thailand, Sri Lanka, Pakistan, Armenia, Bosnia and Herzegovina and Kosovo) and now has 1,360 parties in 79 countries. In some new countries the largest recent parties have no Party Facts entry yet, so they plot gray; the help page lists them.
+
 # ggpolsci 1.3.0
 
 * `seat_flow()` and its `autoplot()` show which seats moved between parties from one election to the next, as a flow chart or a matrix. It shows seats, not voters, keeps new and abolished seats (in a neutral shade, not as changes of hands), counts the changes on the ribbons, and outlines the seats that changed hands in redrawn districts.
@@ -33,7 +51,7 @@ released on its own. Everything below is new since 1.0.0.
   wedge. `ghost = "ticks"` marks only the boundaries, for small print.
 * `geom_parliament_bracket()` draws coalitions from `coalition_options()` as
   ink brackets outside a seat chart, stacked outward (at most `max_brackets`,
-  3 by default), labelled "328 of 630, +12 over". The brackets are laid out
+  3 by default), labeled "328 of 630, +12 over". The brackets are laid out
   from `parliament` with the same `rows` (a mismatch is an error of class
   `ggpolsci_error_layout_mismatch`), and coalitions not seated together are
   split into runs joined by a dotted arc (or an error of class

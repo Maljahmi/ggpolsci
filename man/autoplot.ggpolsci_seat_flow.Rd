@@ -71,8 +71,9 @@ The party colors come from \link{party_table}, looked up with \code{\link[=party
 The country is the one given to \code{\link[=seat_flow]{seat_flow()}}, kept with the result (it is
 lost when a row subset or a dplyr verb makes a new data frame, and then
 \code{country} here gives it again). Parties that are not found are gray, with
-the usual message. "New seat", "Abolished" and "Other" are not parties:
-they get fixed shades of the theme's ink.
+the usual message. "New seat", "Abolished", "Other", "Independent", "Ind"
+and "Speaker" are not parties: they get fixed shades of the theme's ink, and
+no message.
 }
 
 \section{Redrawn districts}{

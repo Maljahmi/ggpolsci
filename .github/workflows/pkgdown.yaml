@@ -35,7 +35,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          # the articles' packages are listed in DESCRIPTION, Config/Needs/website
+          # the articles' packages are listed in DESCRIPTION, Config/Needs/website;
+          # it also pins pkgdown >= 2.1.0, which writes llms.txt
           extra-packages: any::pkgdown, local::.
           needs: website
 

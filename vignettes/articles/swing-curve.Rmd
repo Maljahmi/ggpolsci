@@ -50,7 +50,7 @@ parties that is half as much, about `r sprintf("%.1f", cushion / 2)`
 points, because a swing of 1 point takes 1 point from the winner and gives
 1 to the runner-up.
 
-```{r plot, fig.alt = "A step curve of Labour's seats against the fall in its lead over the runner-up, from 0 to 15 points. It starts at 411 seats and falls to the dashed majority line of 326 seats at a fall of 8.62 points, marked with a dot. Past that point the area below the line is shaded and labelled no majority."}
+```{r plot, fig.alt = "A step curve of Labour's seats against the fall in its lead over the runner-up, from 0 to 15 points. It starts at 411 seats and falls to the dashed majority line of 326 seats at a fall of 8.62 points, marked with a dot. Past that point the area below the line is shaded and labeled no majority."}
 lab_col <- party_colors("Lab", country = "GBR")
 ggplot(curve, aes(fall, seats)) +
   annotate("rect", xmin = cushion, xmax = 15, ymin = 240, ymax = need,

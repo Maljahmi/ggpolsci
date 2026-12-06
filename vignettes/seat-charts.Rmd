@@ -28,23 +28,19 @@ library(ggplot2)
 
 uk <- subset(elections_example, country == "GBR" & seats > 0)
 
-# A bare theme with the legend at the bottom
-seat_theme <- theme_void() + theme(legend.position = "bottom")
-
 ggplot(uk, aes(seats = seats, fill = party)) +
   geom_parliament() +
   scale_fill_party(country = "GBR", name = "Party") +
-  seat_theme
+  theme_seats()
 ```
 
-The scale printed two messages. The first lists the parties it could not find:
-Independent, Speaker and TUV. The spelling is right: the independents and the Speaker are not parties,
-and the TUV has no Party Facts entry, so it is not in the table. Their seats are
-drawn in grey, and they still count. The second message is the readability check. It lists colors that
-look alike or are pale on white (it names the first five and
-counts the rest), and the
+The scale printed two messages. The first says that the TUV has no Party Facts
+entry, so it is not in the table and its seats are drawn in gray. The independents and
+the Speaker are not parties, so they get a neutral gray with no message. All of them
+still count. The second message is the readability check. It names at most two pairs of
+colors that look alike or are pale on white and counts the rest, and the
 [readable-figures guide](readable-figures.html) explains it. With so many small
-parties the list is long, so from here on we turn it off with `check = FALSE`.
+parties there are many pairs, so from here on we turn it off with `check = FALSE`.
 That hides the message, not the problem: the colors still look alike.
 
 By default the seats follow the order of the rows: the first party in the
@@ -65,17 +61,17 @@ uk$party <- party_factor(uk$party, country = "GBR")
 ggplot(uk, aes(seats = seats, fill = party)) +
   geom_parliament() +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  seat_theme
+  theme_seats()
 ```
 
 Parties with no score, and values that match no party, come last, in alphabetical
-order. Here that is Independent, Speaker and TUV, so the grey seats sit at the
+order. Here that is Independent, Speaker and TUV, so the gray seats sit at the
 right end. (`scale_fill_party(order = "left_right")` sorts the legend only. It
 does not move the seats.) The not-found message now comes from
 `party_factor()`. The scale has the same message, but each message is shown
 once per session, and the scale's was shown above. Keep those rows: they are `r sum(uk$seats[is.na(uk$partyfacts_id)])`
 of the `r sum(uk$seats)` seats, and the majority line below needs them. The
-message is a reminder that those seats are grey.
+message is a reminder that those seats are gray.
 
 ParlGov's scores put the Liberal Democrats
 (`r party_table$left_right[party_table$country == "GBR" & party_table$name_short == "LD"]`)
@@ -95,7 +91,7 @@ dashed line runs through the last of them, and the label gives the number.
 ggplot(uk, aes(seats = seats, fill = party)) +
   geom_parliament(majority = TRUE) +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  seat_theme
+  theme_seats()
 ```
 
 Labour holds `r uk$seats[uk$party == "Lab"]` of `r sum(uk$seats)` seats,
@@ -113,7 +109,7 @@ need two thirds to change the constitution:
 ggplot(uk, aes(seats = seats, fill = party)) +
   geom_parliament(majority = 2/3) +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  seat_theme
+  theme_seats()
 ```
 
 Two thirds of `r sum(uk$seats)` is `r ceiling(sum(uk$seats) * 2 / 3)` seats
@@ -143,7 +139,7 @@ ggplot(uk_voting, aes(seats = seats, fill = party)) +
   geom_parliament(majority = TRUE,
                   non_voting = sum(uk$seats[uk$party %in% silent]) + deputies) +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  seat_theme
+  theme_seats()
 ```
 
 ```{r working-numbers, include = FALSE}
@@ -180,7 +176,7 @@ ggplot(both, aes(seats = seats, fill = party)) +
   facet_wrap(~ country,
              labeller = as_labeller(c(GBR = "United Kingdom", DEU = "Germany"))) +
   scale_fill_party(country = c("GBR", "DEU"), name = "Party", check = FALSE) +
-  seat_theme
+  theme_seats()
 ```
 
 The not-found messages do not come again: they are the same as above, and each
@@ -206,7 +202,7 @@ council$party <- party_factor(council$party, country = "GBR")
 ggplot(council, aes(seats = seats, fill = party)) +
   geom_parliament(type = "grid", majority = TRUE) +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  seat_theme
+  theme_seats()
 ```
 
 ```{r grid-numbers, include = FALSE}

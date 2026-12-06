@@ -106,16 +106,16 @@ test_that("country codes: bad format, uncovered and several", {
   local_party_table()
   expect_error(party_lookup("Lab", country = "UK"), "unknown country code: UK. Use ISO 3166 alpha-3",
                fixed = TRUE)
-  e <- expect_error(party_lookup("Lab", country = "NGA"), "no parties for country code NGA.",
+  e <- expect_error(party_lookup("Lab", country = "VNM"), "no parties for country code VNM.",
                     fixed = TRUE)
   expect_match(conditionMessage(e),
                paste0("Codes are ISO 3166 alpha-3, such as \"DEU\" for Germany; ",
                       "?party_table lists the countries covered."), fixed = TRUE)
-  expect_error(party_lookup("Lab", country = list(c("UK", "NGA"))), "unknown country code: UK.",
+  expect_error(party_lookup("Lab", country = list(c("UK", "VNM"))), "unknown country code: UK.",
                fixed = TRUE)
-  expect_error(party_lookup("Lab", country = list(c("NGA", "ARG"))), "country code NGA, ARG.",
+  expect_error(party_lookup("Lab", country = list(c("VNM", "NPL"))), "country code VNM, NPL.",
                fixed = TRUE)
-  expect_error(party_colors("Lab", country = "NGA"), "party_colors(): no parties", fixed = TRUE)
+  expect_error(party_colors("Lab", country = "VNM"), "party_colors(): no parties", fixed = TRUE)
 })
 
 test_that("blank values are gray or NA but not reported", {

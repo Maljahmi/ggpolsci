@@ -44,10 +44,10 @@ reaches each number. Rules that need the same number share one line. The labels
 sit above the bar, each at its own height so that close lines (51, 60 and 67 in
 the Senate) do not collide, and the text under each bar says how far each party
 is from each number. The parties are named on the bars, and the lines are
-dashed and labelled with their numbers, so the chart needs no color to be read:
+dashed and labeled with their numbers, so the chart needs no color to be read:
 the party names, the seat counts and the numbers on the lines carry the meaning.
 
-```{r ladder, fig.height = 4.6, fig.alt = "Two seat bars, the Senate above and the House below, each with the Republican seats in red on the left and the Democratic seats in blue on the right, named on the bars. In the Senate, dashed vertical lines mark 51 (majority), 60 (cloture) and 67 (two-thirds), each labelled above the bar at its own height; the red bar passes 51 and stops short of 60. In the House, lines mark 218 (majority) and 290 (two-thirds); the red bar passes 218 and stops short of 290. Text under each bar gives each party's gap to each number."}
+```{r ladder, fig.height = 4.6, fig.alt = "Two seat bars, the Senate above and the House below, each with the Republican seats in red on the left and the Democratic seats in blue on the right, named on the bars. In the Senate, dashed vertical lines mark 51 (majority), 60 (cloture) and 67 (two-thirds), each labeled above the bar at its own height; the red bar passes 51 and stops short of 60. In the House, lines mark 218 (majority) and 290 (two-thirds); the red bar passes 218 and stops short of 290. Text under each bar gives each party's gap to each number."}
 bars <- do.call(rbind, lapply(names(seats), function(ch) {
   data.frame(chamber = ch, party = names(seats[[ch]]), seats = unname(seats[[ch]]),
              total = sum(seats[[ch]]))

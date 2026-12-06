@@ -32,8 +32,9 @@
 #' The country is the one given to [seat_flow()], kept with the result (it is
 #' lost when a row subset or a dplyr verb makes a new data frame, and then
 #' `country` here gives it again). Parties that are not found are gray, with
-#' the usual message. "New seat", "Abolished" and "Other" are not parties:
-#' they get fixed shades of the theme's ink.
+#' the usual message. "New seat", "Abolished", "Other", "Independent", "Ind"
+#' and "Speaker" are not parties: they get fixed shades of the theme's ink, and
+#' no message.
 #'
 #' @section Redrawn districts:
 #' With `redrawn` in [seat_flow()], the flow outlines the seats that changed
@@ -93,7 +94,7 @@ seat_flow_plot_data <- function(object, country, theme) {
   if (is.null(ink) || length(ink) != 1L || is.na(ink)) ink <- "black"
   if (length(paper) != 1L) paper <- "white"
   cats <- unique(c(fl$from, fl$to))
-  neutral <- c("New seat", "Abolished", "Other")
+  neutral <- c("New seat", "Abolished", "Other", "Independent", "Ind", "Speaker")
   real <- setdiff(cats, neutral)
   colors <- character()
   if (length(real) > 0) {
@@ -101,12 +102,13 @@ seat_flow_plot_data <- function(object, country, theme) {
     colors <- coalition_party_colors(real, cty, fn)
   }
   fixed <- c("New seat" = theme_mix(ink, paper, 0.55), "Abolished" = theme_mix(ink, paper, 0.4),
-             "Other" = theme_mix(ink, paper, 0.7))
+             "Other" = theme_mix(ink, paper, 0.7), "Independent" = theme_mix(ink, paper, 0.7),
+             "Ind" = theme_mix(ink, paper, 0.7), "Speaker" = theme_mix(ink, paper, 0.7))
   colors <- c(colors, fixed[setdiff(cats, real)])
   # the party order on both sides: most seats first (at the bottom), then
-  # "Other", "New seat" and "Abolished"
+  # "Other", the independents and the Speaker, "New seat" and "Abolished"
   total <- vapply(cats, function(p) sum(fl$seats[fl$from == p]) + sum(fl$seats[fl$to == p]), 0)
-  cats <- cats[order(cats %in% neutral, match(cats, c("Other", "New seat", "Abolished"), 0L),
+  cats <- cats[order(cats %in% neutral, match(cats, c("Other", "Independent", "Ind", "Speaker", "New seat", "Abolished"), 0L),
                      -total, seq_along(cats))]
   ch <- flow_changed(fl)
   list(fl = fl, cats = cats, colors = colors, ink = ink, paper = paper,

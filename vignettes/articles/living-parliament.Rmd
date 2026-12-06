@@ -66,7 +66,7 @@ seats, with the small parties together as "Others"), the dark outline and full
 strength of a seat that changes hands (a faded dot is unchanged), and the
 position of each block from left to right. In grayscale the changed seats are
 the dark ones. Parties that are not in `party_table` (the TUV, the Workers Party of Britain,
-the Speaker and independents) are drawn in the fallback grey and sit in the
+the Speaker and independents) are drawn in the fallback gray and sit in the
 "Others" label.
 
 This helper places the labels. It merges the parties with fewer than 2% of the
@@ -194,7 +194,7 @@ to 1 (or to `TRUE` and `FALSE`) and a close seat becomes a ring, its fill
 mixed to the paper and its outline kept in the party's color. A ring whose party
 color is too pale to show against the paper gets an ink edge instead. The shape
 carries the information, so the chart reads in grayscale and in a PDF: the key
-in the middle of the arc says which dot is which, and the blocks are labelled
+in the middle of the arc says which dot is which, and the blocks are labeled
 by name. You pick the cut: here a majority under 5 points of the valid votes.
 The margin is in points of the valid votes, not in votes, and says nothing about
 the chance that a seat flips.

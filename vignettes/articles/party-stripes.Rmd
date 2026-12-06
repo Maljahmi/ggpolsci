@@ -1,6 +1,6 @@
 ---
 title: "Party stripes: the largest party in each election"
-description: "Six countries as rows of colored stripes, one stripe per election, from largest_party() on ParlGov and elections_example."
+description: "Six countries as rows of colored stripes, one stripe per election, from largest_party() on parlgov_elections."
 ---
 
 ```{r setup, include = FALSE}
@@ -8,6 +8,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
                       fig.height = 3.6, out.width = "100%")
 library(ggpolsci)
 library(ggplot2)
+six <- c("GBR", "DEU", "FRA", "ESP", "CAN", "AUS")
+latest <- tapply(parlgov_elections$election_date[parlgov_elections$country %in% six],
+                 parlgov_elections$country[parlgov_elections$country %in% six], max)
+latest <- as.Date(latest, origin = "1970-01-01")
+latest_all <- as.Date(tapply(parlgov_elections$election_date, parlgov_elections$country, max),
+                      origin = "1970-01-01")
 ```
 
 Party stripes show who held first place over time, one row per country. Each
@@ -17,20 +23,19 @@ ggpolsci. This article builds the chart from `largest_party()`.
 
 ## The data
 
-ParlGov (`parlgov_elections`) covers the elections up to 25 June 2023.
-Later elections, such as the 2024 election in the United Kingdom and the 2025
-election in Germany, are in `elections_example`. The two are stacked. The CDU
-and the CSU run as separate lists in ParlGov and form one parliamentary group,
-so they are added up first (the CSU alone is never the largest party).
+The only data used is `parlgov_elections`. Its rows are ParlGov's up to 2018-2023,
+depending on the country, and official results after that, so the data runs to
+the latest election of each country, from `r format(min(latest_all), "%Y")` to `r format(max(parlgov_elections$election_date), "%Y")`. For the six countries here the latest election is
+`r format(min(latest))` (`r names(latest)[which.min(latest)]`) to `r format(max(latest))`
+(`r names(latest)[which.max(latest)]`). The CDU and the CSU run as separate lists in ParlGov and form
+one parliamentary group, so they are added up first (the CSU alone is never the
+largest party).
 
 ```{r data}
-countries <- c("GBR", "DEU", "FRA", "ESP", "CAN", "AUS")
-pg <- parlgov_elections[parlgov_elections$country %in% countries,
-                        c("country", "election_date", "party_name_short", "seats", "lumped")]
-names(pg)[3] <- "party"
-ex <- elections_example[elections_example$country %in% countries,
-                        c("country", "election_date", "party", "seats", "lumped")]
-all <- rbind(pg, ex)
+countries <- six
+all <- parlgov_elections[parlgov_elections$country %in% countries,
+                         c("country", "election_date", "party_name_short", "seats", "lumped")]
+names(all)[3] <- "party"
 all$party[all$country == "DEU" & all$party == "CSU"] <- "CDU"
 all <- aggregate(seats ~ country + election_date + party + lumped, data = all,
                  FUN = sum, na.action = stats::na.pass)
@@ -45,28 +50,22 @@ here. `incomplete` is `TRUE` where ParlGov lacks the seat count of some party
 (`r sum(largest$incomplete)` elections): the largest party is then the largest
 of the parties with a count.
 
-## Calendar widths and the edge of the data
+## Calendar widths
 
 A stripe runs from its election to the next one in the same country. The last
-stripe of a country with later data ends on the day the data was checked; for
-the others it ends at the edge of ParlGov, mid-2023, and the rest of the row is
-painted "no data". Painting it in the last party's color would suggest that the
-party stayed in first place, which the data cannot say.
+stripe of each country runs to the date of the latest election in the data, for any
+country (`r format(max(parlgov_elections$election_date), "%d %B %Y")`), so that stripe is the party that won
+its country's most recent election.
 
 ```{r stripes-data}
-edge <- as.Date("2023-06-30")             # ParlGov ends 25 June 2023
-as_of <- as.Date(max(elections_example$checked_on))
-later <- unique(ex$country)               # countries with elections after the edge
+as_of <- max(parlgov_elections$election_date)
 largest <- largest[order(largest$country, largest$election_date), ]
 nxt <- ave(as.numeric(largest$election_date), largest$country,
            FUN = function(d) c(d[-1], NA))
 largest$from <- largest$election_date
 largest$to <- as.Date(nxt, origin = "1970-01-01")
-last <- is.na(largest$to)
-largest$to[last] <- ifelse(largest$country[last] %in% later, as_of, edge)
+largest$to[is.na(largest$to)] <- as_of
 largest$to <- as.Date(largest$to, origin = "1970-01-01")
-# the "no data" stretch: from the edge to today, in countries with no later data
-nodata <- data.frame(country = setdiff(countries, later), from = edge, to = as_of)
 
 # one color per party and country, from the party table
 col_of <- function(party, country) {
@@ -82,7 +81,6 @@ largest$fill2 <- col_of(largest$runner_up, largest$country)
 largest$fill2[is.na(largest$runner_up)] <- "#D9D4C7"
 rows <- c("GBR", "DEU", "FRA", "ESP", "CAN", "AUS")
 largest$row <- match(largest$country, rev(rows))
-nodata$row <- match(nodata$country, rev(rows))
 ```
 
 ## The stripes
@@ -92,7 +90,7 @@ edge, the other 30%, is the runner-up, which makes close races visible: where
 the runner-up's color differs from the next stripe's, first place changed
 hands at the next election.
 
-```{r stripes, fig.height = 3.9, fig.alt = "Six rows of colored stripes from 1945 to 2026, one row each for the United Kingdom, Germany, France, Spain, Canada and Australia. Each stripe is a party's color from one election to the next, with a thin strip along its bottom edge in the runner-up's color. The United Kingdom alternates between Labour red and Conservative blue and ends with a long Labour stripe from 2024. Germany alternates between the CDU's black and the SPD's red. A dashed vertical line near the right marks the end of the ParlGov data in mid-2023. After it, the rows for France, Spain, Canada and Australia are filled in pale tan and labelled no data, while the United Kingdom and Germany continue. Wide stripes carry the party's abbreviation."}
+```{r stripes, fig.height = 3.9, fig.alt = "Six rows of colored stripes from 1945 to 2026, one row each for the United Kingdom, Germany, France, Spain, Canada and Australia. Each stripe is a party's color from one election to the next, with a thin strip along its bottom edge in the runner-up's color. The United Kingdom alternates between Labour red and Conservative blue and ends with a long Labour stripe from 2024. Germany alternates between the CDU's black and the SPD's red. Every row runs to the right edge, the date of the latest election in the data. Wide stripes carry the party's abbreviation."}
 tile_text <- function(fill) {
   rgb <- grDevices::col2rgb(fill)
   lum <- (0.299 * rgb[1, ] + 0.587 * rgb[2, ] + 0.114 * rgb[3, ]) / 255
@@ -121,16 +119,8 @@ ggplot() +
   geom_rect(data = largest,
             aes(xmin = from, xmax = to, ymin = row - 0.45, ymax = row - 0.45 + 0.3,
                 fill = fill2)) +
-  geom_rect(data = nodata,
-            aes(xmin = from, xmax = to, ymin = row - 0.45, ymax = row + 0.45),
-            fill = "#EDE8DC", colour = NA) +
-  geom_text(data = nodata, aes(x = from + (to - from) / 2, y = row, label = "no\ndata"),
-            size = 2.2, colour = "grey30", lineheight = 0.85) +
   geom_text(data = wide, aes(x = as.Date(mid, origin = "1970-01-01"), y = row + 0.15, label = text),
             colour = tile_text(wide$fill), size = 2.6, fontface = "bold") +
-  geom_vline(xintercept = edge, linetype = "22", linewidth = 0.4) +
-  annotate("text", x = edge, y = length(rows) + 0.75, hjust = 1.05, size = 2.7,
-           label = "ParlGov data ends, mid-2023") +
   scale_fill_identity() +
   scale_x_date(limits = c(start, as_of), expand = c(0, 0),
                date_breaks = "10 years", date_labels = "%Y") +
@@ -139,7 +129,7 @@ ggplot() +
   labs(title = "Largest party in the election",
        subtitle = "Each stripe runs from one election to the next; thin lower strip: the runner-up",
        x = NULL, y = NULL,
-       caption = paste0("Sources: ParlGov (to June 2023) and elections_example. Size: seats; the CDU includes the CSU.\n",
+       caption = paste0("Source: parlgov_elections (ParlGov, then official results). Size: seats; the CDU includes the CSU.\n",
                         "Gray: a party not in the color table. White: before the first election in the data. ",
                         "Largest is not in government.")) +
   theme_polsci() +
@@ -156,8 +146,8 @@ ggplot() +
 - The width of a stripe is calendar time, not the strength of the majority:
   the runner-up strip shows who was second, and `margin_to_second` has the
   gap in seats.
-- Elections after mid-2023 are only in the two countries of
-  `elections_example`; the "no data" stretch for the rest is not a claim that
-  nothing changed.
+- The last stripe of a country ends on the date of the latest election in
+  any country in the data, not on a date of its own: it says who won the
+  last election, not who would win after it.
 - Names differ between sources and over time; a party that renamed itself
   can look like a new party in the colors.

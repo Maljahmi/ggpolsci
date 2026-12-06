@@ -172,37 +172,76 @@ test_that("the other arguments are checked", {
   expect_equal(range(h$election_date), as.Date(c("1950-02-23", "1951-10-25")))
 })
 
-test_that("a UK 2024 row from elections_example binds onto ParlGov's rows", {
-  cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
-  uk <- subset(elections_example, country == "GBR")
-  uk$party_name_short <- uk$party
-  dat <- rbind(parlgov_elections[, cols], uk[, cols])
-  h <- party_history(dat, "GBR", from = 1945, to = 2024)
+test_that("the UK 2024 election is in the data, with its source", {
+  h <- party_history(country = "GBR", from = 1945, to = 2024)
   lab <- h[h$party == "Lab" & h$election_date == as.Date("2024-07-04"), ]
-  expect_equal(lab$value, 33.7)
+  expect_equal(lab$value, 33.79)
   expect_equal(max(h$election_date), as.Date("2024-07-04"))
-  # ParlGov, with the 2024 election from other data
+  # ParlGov, with the 2024 election from official results
   expect_identical(attr(h, "source"), "ParlGov")
   expect_identical(attr(h, "added_years"), 2024L)
+  expect_identical(attr(h, "added_source"), "official")
   expect_identical(attr(h, "country"), "GBR")
+  expect_identical(unique(parlgov_elections$source[parlgov_elections$country == "GBR" &
+                                                     parlgov_elections$election_date == as.Date("2024-07-04")]),
+                   "UK Parliament (House of Commons Library)")
 })
+
+# the UK data with a made-up 2029 election from some other source
+uk_with_2029 <- function(source = "made up for the test") {
+  uk <- subset(parlgov_elections, country == "GBR" & election_date == as.Date("2024-07-04"))
+  uk$election_date <- as.Date("2029-05-03")
+  uk$source <- source
+  rbind(parlgov_elections, uk)
+}
 
 test_that("the source is ParlGov, ParlGov plus other data, or nothing", {
   # all dates are ParlGov's, even in a subset of its rows
   sub <- parlgov_elections[parlgov_elections$country == "GBR", ]
-  h <- party_history(sub, "GBR", from = 1945)
+  h <- party_history(sub, "GBR", from = 1945, to = 2019)
   expect_identical(attr(h, "source"), "ParlGov")
   expect_identical(attr(h, "added_years"), integer(0))
   # none of the dates: no source
   x <- made_up()
   expect_null(attr(party_history(x, "XXX"), "source"))
-  # a window before the added election is plain ParlGov
+  # a window of official results only has no ParlGov source
+  o <- party_history(country = "GBR", from = 2024)
+  expect_null(attr(o, "source"))
+  expect_identical(attr(o, "added_years"), 2024L)
+  # rows from some other source are "other data", not official
+  h2 <- party_history(uk_with_2029(), "GBR", from = 2010)
+  expect_identical(attr(h2, "added_years"), c(2024L, 2029L))
+  expect_identical(attr(h2, "added_source"), "other")
+  # a data frame with no source column is read by date, as before
   cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
-  uk <- subset(elections_example, country == "GBR")
-  uk$party_name_short <- uk$party
-  dat <- rbind(parlgov_elections[, cols], uk[, cols])
-  expect_identical(attr(party_history(dat, "GBR", from = 1945, to = 2019), "added_years"),
-                   integer(0))
+  nosrc <- party_history(parlgov_elections[parlgov_elections$country == "GBR", cols], "GBR", from = 2010)
+  expect_identical(attr(nosrc, "source"), "ParlGov")
+  expect_identical(attr(nosrc, "added_years"), integer(0))
+  expect_identical(attr(nosrc, "added_source"), "other")
+})
+
+test_that("two sources for one party and date warn", {
+  # the 2024 election bound a second time, from another source
+  dat <- rbind(parlgov_elections, transform(subset(parlgov_elections, country == "GBR" &
+                                                     election_date == as.Date("2024-07-04")),
+                                            source = "a copy"))
+  expect_warning(party_history(dat, "GBR", from = 2010), class = "ggpolsci_warning_history_sources")
+  # the package data and an election of another date do not
+  expect_no_warning(party_history(country = "GBR", from = 1945))
+  expect_no_warning(party_history(uk_with_2029(), "GBR", from = 2010))
+  # a source that is NA on some rows counts as a different source
+  d2 <- parlgov_elections
+  d2$source[d2$country == "GBR" & d2$election_date == as.Date("2024-07-04") &
+              d2$party_name_short == "Lab"] <- NA
+  d2 <- rbind(d2, subset(parlgov_elections, country == "GBR" & election_date == as.Date("2024-07-04") &
+                           party_name_short == "Lab"))
+  expect_warning(party_history(d2, "GBR", from = 2020), class = "ggpolsci_warning_history_sources")
+})
+
+test_that("no country of the package data warns about its sources", {
+  for (cc in unique(parlgov_elections$country)) {
+    expect_no_warning(party_history(country = cc, top = 50))
+  }
 })
 
 test_that("lumped rows are not parties and are dropped before ranking", {
@@ -215,7 +254,8 @@ test_that("lumped rows are not parties and are dropped before ranking", {
   expect_setequal(h$party, c("Aa", "Bb"))
   # with no lumped column, nothing is dropped
   d$lumped <- NULL
-  expect_true("etc" %in% party_history(d, "XXX", top = 2)$party)
+  # (the toy shares add up to 130, which warns)
+  expect_true("etc" %in% suppressWarnings(party_history(d, "XXX", top = 2))$party)
   # in ParlGov: no lumped row reaches the top parties
   for (cty in c("GBR", "AUS", "IRL", "LTU")) {
     for (v in c("vote_share", "seat_share")) {
@@ -240,4 +280,28 @@ test_that("print works on a column subset of a history", {
   expect_no_error(out <- capture.output(print(sub)))
   expect_match(out[1], "party")
   expect_no_error(capture.output(print(h[1:3, ])))
+})
+
+test_that("an election bound on twice warns even without a source column", {
+  cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
+  uk24 <- subset(parlgov_elections, country == "GBR" & election_date == as.Date("2024-07-04"))[, cols]
+  # the 1.3.0 pattern: the 2024 rows of elections_example bound onto the data
+  ex <- subset(elections_example, country == "GBR")
+  ex <- data.frame(country = "GBR", election_date = as.Date("2024-07-04"),
+                   partyfacts_id = NA_integer_, party_name_short = ex$party,
+                   vote_share = ex$vote_share, stringsAsFactors = FALSE)
+  dat <- rbind(parlgov_elections[parlgov_elections$country == "GBR", cols], ex)
+  w <- expect_warning(party_history(dat, "GBR", from = 2010),
+                      class = "ggpolsci_warning_history_sources")
+  expect_match(conditionMessage(w), "101.5", fixed = TRUE)
+  expect_match(conditionMessage(w), "2024-07-04", fixed = TRUE)
+  # with a source column the same check applies, when the sources are the same
+  dat2 <- rbind(uk24, uk24)
+  dat2 <- rbind(parlgov_elections[parlgov_elections$country == "GBR" &
+                                    parlgov_elections$election_date < as.Date("2024-07-04"), cols], dat2)
+  dat2$source <- "same"
+  expect_warning(party_history(dat2, "GBR", from = 2010), class = "ggpolsci_warning_history_sources")
+  # the shares of the package data (LVA, 98.7, is below) do not warn
+  expect_no_warning(party_history(parlgov_elections[parlgov_elections$country == "GBR", cols],
+                                  "GBR", from = 1945))
 })

@@ -3,7 +3,7 @@ Licenses of the data in ggpolsci
 
 The package code is under the MIT license (see the file LICENSE).
 
-The package ships twelve datasets. They are not all under the same license.
+The package ships fourteen datasets. They are not all under the same license.
 Each dataset is described in its help page, for example ?party_table.
 
 CC0 1.0 (public domain dedication)
@@ -18,9 +18,10 @@ CC0 1.0 (public domain dedication)
 - ep_group_colors: group colors read from the European Parliament's results
   site (https://results.elections.europa.eu/en/).
 - journal_specs: figure rules read from journals' author guidelines.
-- parlgov_elections: the parliamentary elections of the ParlGov 2024 Release
-  (Döring and Manow 2024, doi:10.7910/DVN/2VZ5ZC; CC0 1.0), with
-  Party Facts IDs. Coverage ends in mid-2023.
+- parlgov_cabinets: the cabinet parties of the ParlGov 2024 Release
+  (Doring and Manow 2024, doi:10.7910/DVN/2VZ5ZC; CC0 1.0), for the 37
+  countries of parlgov_elections, with Party Facts IDs. Coverage ends in
+  mid-2024 (the release's end, 2024-08-12).
 - us_president_2024: the 2024 presidential result by state, from the MIT
   Election Data and Science Lab, "U.S. President 1976-2020" (version 10, with
   2024 added; MIT Election Data and Science Lab 2017,
@@ -31,6 +32,29 @@ CC0 1.0 (public domain dedication)
 
 No attribution is required for these datasets. Please cite the package
 and the data sources (see cite_party_colors() and citation("ggpolsci")).
+
+parlgov_elections (mixed: CC0 for the ParlGov rows, other terms for newer rows)
+-------------------------------------------------------------------------------
+
+The parliamentary elections of the ParlGov 2024 Release (Doring and Manow
+2024, doi:10.7910/DVN/2VZ5ZC), with Party Facts IDs, to 2018-2023, and 37 newer
+elections in 31 countries (to 2026-11-07). The `source` column says which
+source each row is from.
+
+- ParlGov rows (source "ParlGov 2024 Release"): CC0 1.0. No attribution is
+  required; please cite ParlGov.
+- Newer rows: each keeps the terms of its source. inst/extdata/election_sources.csv
+  lists, for each newer election, the source, its link, its licence (or "no
+  licence stated; facts only") and the attribution the source asks for. Using
+  these rows requires that attribution. Among them: Ireland is under Creative
+  Commons Attribution Share-Alike 4.0, Germany under dl-de/by-2-0 (attribution),
+  Switzerland under the opendata.swiss terms (source attribution required),
+  France under the Licence Ouverte 2.0 (Etalab), and the United Kingdom under
+  the Open Parliament Licence v3.0.
+- Malta (2026-05-30) and Cyprus (2026-05-24): the seat counts are from press
+  and secondary reports, not from an official source (see the help page of
+  parlgov_elections); the vote shares are from the electoral bodies named in
+  election_sources.csv.
 
 elections_example (not CC0)
 ---------------------------
@@ -94,3 +118,31 @@ The vote thresholds of the US House and Senate. The text of the Constitution
 and of the Standing Rules of the Senate that the table cites is in the public
 domain; the table itself is released with the package under the MIT license
 (see the file LICENSE).
+
+constituency_winners (not CC0)
+------------------------------
+
+The winner, the runner-up and their vote shares in each seat of three
+elections. Each row keeps the license of its source (the "license" column).
+
+- United Kingdom rows (the notional result of the general election of
+  2019-12-12 on the boundaries of 2024), from the House of Commons Library's
+  election results (https://electionresults.parliament.uk/general-elections/5).
+  License: Open Parliament Licence v3.0
+  (https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+  Attribution statement: Contains Parliamentary information licensed under
+  the Open Parliament Licence v3.0. The results are estimates by Rallings &
+  Thrasher, Professor David Denver (Scotland) and Nicholas Whyte (Northern
+  Ireland) for Sky News, the Press Association, BBC News and ITV News.
+
+- Canadian rows (general elections of 2019-10-21 and 2021-09-20), from
+  Elections Canada, "43rd General Election: Official Voting Results" and
+  "44th General Election: Official Voting Results"
+  (https://open.canada.ca/data/en/dataset/199e5070-2fd5-49d3-aa21-aece08964d18
+  and
+  https://open.canada.ca/data/en/dataset/065439a9-c194-4259-9c95-245a852be4a1).
+  License: Open Government Licence - Canada
+  (https://open.canada.ca/en/open-government-licence-canada).
+
+- Changes: only the first two candidates of each seat are kept, and the vote
+  shares and margins were computed from the votes and rounded.

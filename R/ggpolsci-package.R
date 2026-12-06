@@ -9,4 +9,5 @@
 "_PACKAGE"
 
 # names used inside from_theme() in aes(), which ggplot2 evaluates against the theme
-utils::globalVariables(c("ink", "paper", "fontsize"))
+# and "party", the column name election_indices() reads in system_one()
+utils::globalVariables(c("ink", "paper", "fontsize", "party"))

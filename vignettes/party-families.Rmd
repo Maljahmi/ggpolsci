@@ -75,8 +75,8 @@ tapply(e$seats * is.na(e$family), e$country, sum)
 
 That is `r sum(e$seats[e$country == "GBR" & is.na(e$family)])` seats in the United
 Kingdom and `r sum(e$seats[e$country == "DEU" & is.na(e$family)])` in Germany.
-`scale_fill_family()` draws `NA` in grey, the `unknown` color, and prints no
-message for it. A family name that the scale does not know is drawn in grey
+`scale_fill_family()` draws `NA` in gray, the `unknown` color, and prints no
+message for it. A family name that the scale does not know is drawn in gray
 too, but with a message that lists it.
 
 ## The chart
@@ -94,7 +94,7 @@ ggplot(fam, aes(share, country, fill = family)) +
   theme_polsci()
 ```
 
-The grey piece is "Not in the table": seats of independents, the Speaker and
+The gray piece is "Not in the table": seats of independents, the Speaker and
 the TUV, which the party table does not cover. The figure compares the two
 parliaments on one scale. Families are ParlGov's, so they are a rough guide: they
 put parties from different countries together that differ in many ways.
@@ -104,9 +104,9 @@ ParlGov's codes. Some are provisional, and they can disagree with a party's
 memberships. For example, GERB in Bulgaria is coded Right-wing though it
 belongs to the EPP, the IDU and the CDI; Momentum in Hungary is coded
 Conservative though it belongs to ALDE; and Katter's Australian Party in
-Australia is coded Social democracy. The 27 countries that ParlGov does not
+Australia is coded Social democracy. The 42 countries that ParlGov does not
 cover (USA, MEX, CHL, COL, CRI, KOR, BRA, IDN, ZAF, TWN, URY, GHA, IND, PHL,
-TUN, LBN, IRQ, MAR, JOR, EGY, UKR, SRB, MKD, MNE, ALB, MDA, GEO)
+TUN, LBN, IRQ, MAR, JOR, EGY, UKR, SRB, MKD, MNE, ALB, MDA, GEO, ARG, PER, BOL, ECU, KEN, SEN, ZMB, NGA, MYS, THA, LKA, PAK, ARM, BIH, XKX)
 were coded by hand with stated rules
 (see `?party_table`), so a chart of families across countries mixes two
 schemes. Also, 208 of the 532 ParlGov-linked rows have no expert-survey input,

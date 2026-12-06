@@ -14,11 +14,140 @@ file,url,downloaded_on,bytes,md5
 2026-11-20/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-20,63912,c484dc76a6a1878aa0f9023d53890868
 2026-11-26/wikidata_colors.csv,"https://www.wikidata.org/w/api.php (wbgetentities, property P465)",2026-11-26,102060,5a64d97dcd2f341aad2d2da69764e298
 2026-11-26/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-11-26,89062,d6e2eb0ac710a612ac0ca456f3116d35
+2026-12-04/1976-2024-house.csv,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2,2026-12-04,4156562,a9566ac393913a1af343284e837c17bb
+2026-12-04/1976-2024-president.csv,https://dataverse.harvard.edu/api/access/datafile/13887042?format=original,2026-12-04,514108,405af83db7625cb35d8c19a5ebe029ff
+2026-12-04/codebook-us-house-1976-2024.md,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2,2026-12-04,5412,4ca4082f75b976b7245c00126615cd2f
+2026-12-04/codebook-us-president-1976-2020.md,https://dataverse.harvard.edu/api/access/datafile/7241480?format=original,2026-12-04,3176,d40a38c2847781b54f002aa893921ef8
+2026-12-05/aus2022_house_firstprefs_by_party.csv,https://results.aec.gov.au/27966/Website/Downloads/HouseFirstPrefsByPartyDownload-27966.csv,2026-12-05,4306,754e7f2f5647d934975708398c10ec2f
+2026-12-05/aus2025_house_default.html,https://results.aec.gov.au/31496/Website/HouseDefault-31496.htm,2026-12-05,41401,d2659699c00589eb406503597a0cd5bd
+2026-12-05/aus2025_house_firstprefs_by_party.csv,https://results.aec.gov.au/31496/Website/Downloads/HouseFirstPrefsByPartyDownload-31496.csv,2026-12-05,3450,0d0505f12479a53bb5408685ae5e5cc9
+2026-12-05/aut2024_final.xlsx,https://www.bmi.gv.at/412/Nationalratswahlen/Nationalratswahl_2024/files/endgueltiges_ergebnis_beschluss_bundeswahlbehoerde_16102024.xlsx,2026-12-05,500588,a47344b58dbb19bcf3ebc808286beab9
+2026-12-05/aut2024_start.html,https://www.bmi.gv.at/412/Nationalratswahlen/Nationalratswahl_2024/start.aspx,2026-12-05,89281,99144484e36f9cfc51a77aa5e270f893
+2026-12-05/bel2024_CKR_CEListes_2024.xlsx,https://elections.fgov.be/sites/2024.elections.fgov.be/files/inline-files/CKR_CEListes_2024.xlsx,2026-12-05,11927,41dfed6ef5b2ddbfb71ae27b934e7119
+2026-12-05/bel2024_CK_CEListes_2024.xlsx,https://elections.fgov.be/sites/2024.elections.fgov.be/files/inline-files/CK_CEListes_2024.xlsx,2026-12-05,54427,a48e534e2e3cdaf952c6abae24b9f395
+2026-12-05/bgr2023_cik_ns2023.md,https://results.cik.bg/ns2023/rezultati/index.html,2026-12-05,6240,ff4cd98ff7093aba78f2b6bcaf6b99b4
+2026-12-05/bgr2024_jun_cik_europe2024_national_and_ep.md,https://results.cik.bg/europe2024/rezultati/index.html,2026-12-05,51787,964c9c46bebfbd23d8aef428c9da156d
+2026-12-05/bgr2024_oct_cik_pe202410_ks_amended.md,https://results.cik.bg/pe202410_ks/rezultati/index.html,2026-12-05,16061,cdba1c373501ac0228e3e214af0a6e5a
+2026-12-05/bgr2024_oct_cik_pe202410_original.md,https://results.cik.bg/pe202410/rezultati/index.html,2026-12-05,15872,c9d095813fcd8230b54efe497a232929
+2026-12-05/bgr2026_cik_pe202604.md,https://results.cik.bg/pe202604/rezultati/index.html,2026-12-05,6870,e9ad8256b819a0026ab31f3734f67016
+2026-12-05/can2019_table_tableau11.csv,https://elections.ca/res/rep/off/ovr2019app/51/data_donnees/table_tableau11.csv,2026-12-05,47420,31b87a77262504b46f0342ff692f24aa
+2026-12-05/can2019_table_tableau12.csv,https://elections.ca/res/rep/off/ovr2019app/51/data_donnees/table_tableau12.csv,2026-12-05,376453,763fcd52eea07504acc9a0c1eaaf662f
+2026-12-05/can2021_table7E.html,https://www.elections.ca/res/rep/off/ovr2021app/53/table7E.html,2026-12-05,51546,6587ebfdc1e1bf21c9180d0ae17cc4f2
+2026-12-05/can2021_table8E.html,https://www.elections.ca/res/rep/off/ovr2021app/53/table8E.html,2026-12-05,35337,a798fd8cf6f2da07a4ac202d2a840278
+2026-12-05/can2021_table_tableau11.csv,https://www.elections.ca/res/rep/off/ovr2021app/53/data_donnees/table_tableau11.csv,2026-12-05,47532,0b84cd06e2261a300ba319ba0a45871b
+2026-12-05/can2021_table_tableau12.csv,https://www.elections.ca/res/rep/off/ovr2021app/53/data_donnees/table_tableau12.csv,2026-12-05,360118,1f1314746b1a098a09d3a7e8792c10ba
+2026-12-05/can2025_table7E.html,https://www.elections.ca/res/rep/off/ovrGE45/62/table7E.html,2026-12-05,51613,5b116a271f1824bcf6a487b19f349ac4
+2026-12-05/can2025_table8E.html,https://www.elections.ca/res/rep/off/ovrGE45/62/table8E.html,2026-12-05,27521,309f882cdcbb53785cff8caf8a96df94
+2026-12-05/can2025_table9E.html,https://www.elections.ca/res/rep/off/ovrGE45/62/table9E.html,2026-12-05,27472,a3300936e7ce09b163d31df72944105a
+2026-12-05/che2023_metadaten.json,https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-metadaten.json,2026-12-05,127077,b550e86d02fbe44fd899750266c5cce3
+2026-12-05/che2023_parteien.json,https://ogd-static.voteinfo-app.ch/v4/ogd/sd-t-17.02-NRW2023-parteien.json,2026-12-05,7882827,f13bbb3263be31b6c3eb517ce16e8f12
+2026-12-05/cyp2026_moi_islandwide.md,https://results.elections.moi.gov.cy/greek/parliamentary_elections_2026_190/islandwide,2026-12-05,13493,6e54c8394f486149c853cac316b95863
+2026-12-05/cze2021_vysledky.xml,https://www.volby.cz/appdata/ps2021/odata/vysledky.xml,2026-12-05,109378,d895fcf8f65573dd435f39413bf8c80c
+2026-12-05/cze2025_vysledky.xml,https://www.volby.cz/appdata/ps2025/odata/vysledky.xml,2026-12-05,114196,70b62e9ff5a84a02ae374c65ad140924
+2026-12-05/deu2021_bund99.html,https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html,2026-12-05,81727,ef24afd64abe65b074a07e6555b9c0cd
+2026-12-05/deu2025_kerg2.csv,https://www.bundeswahlleiterin.de/dam/jcr/f49a47a1-735b-4e9b-b4e1-4c73cad2292e/btw25_kerg2.csv,2026-12-05,1792225,dbbadd8ed8bdce42211845d3ecc6f314
+2026-12-05/deu2025_results.html,https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/ergebnisse.html,2026-12-05,33863,b0b5e35b96b0b85238487d43d082adc9
+2026-12-05/dnk2022_2026_dst_fvpandel.csv,https://api.statbank.dk/v1/data (table FVPANDEL; POST query),2026-12-05,1930,f19a77835422ff3bd0f1db84f5d89397
+2026-12-05/dnk2022_dst_folketingsvalgetfaroerne2022.pdf,https://www.dst.dk/valg/Valg1968094/other/FolketingsvalgetFaroerne2022.pdf,2026-12-05,216824,7d83a9a9f7e0ed1939814bc02bc956d1
+2026-12-05/dnk2022_dst_folketingsvalgetgroenland2022.pdf,https://www.dst.dk/valg/Valg1968094/other/FolketingsvalgetGroenland2022.pdf,2026-12-05,68976,cca5575dc31652f80ffde8769f86fa8d
+2026-12-05/dnk2022_dst_fordelingenafmandatervedfv2022.pdf,https://www.dst.dk/valg/Valg1968094/other/Fordelingen-af-mandater-ved-FV2022.pdf,2026-12-05,160472,90f4fd041a8bb6af8b9fcca522a5527b
+2026-12-05/dnk2022_dst_fvkand.csv,https://api.statbank.dk/v1/data (table FVKAND; POST query),2026-12-05,2528,37d4feb33dbec4aec17c329760704bc4
+2026-12-05/dnk2022_dst_opgorelsefolketingsvalg2022v2.pdf,https://www.dst.dk/valg/Valg1968094/other/OpgorelseFolketingsvalg2022_v2.pdf,2026-12-05,1746866,98e42a1f7e0287244776b12f26fe77da
+2026-12-05/dnk2026_dst_faroe.pdf,https://dst.dk/valg/Valg2546527/other/Resultater%20fra%20F%C3%A6r%C3%B8erne.pdf,2026-12-05,233169,a1d9478dad37cce4f83c9b76ea8d5d27
+2026-12-05/dnk2026_dst_greenland.pdf,https://dst.dk/valg/Valg2546527/other/Resultater%20fra%20Gr%C3%B8nland.pdf,2026-12-05,136890,78e68b52ac6f138c896bd9b8afd10e3b
+2026-12-05/dnk2026_dst_startside.html,https://dst.dk/valg/Valg2546527/other/startside.htm,2026-12-05,5821,9fd7b3e5c5b0ea659326c2bf3fe575fd
+2026-12-05/dnk2026_valg_im_dk.html,https://www.valg.im.dk/valg/folketingsvalg/resultater-fra-seneste-folketingsvalg,2026-12-05,36933,9f7c6013525e5d2e6ed49f0ffb5dca1d
+2026-12-05/esp2023_boe_pdf_BOE-A-2023-18907.md,https://www.boe.es/boe/dias/2023/09/01/pdfs/BOE-A-2023-18907.pdf,2026-12-05,7517,78cb66fb9440d000cf0cc844359830b0
+2026-12-05/esp2023_boe_txt_BOE-A-2023-18907.md,https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-18907,2026-12-05,43933,9c4907f4252b051f85ebefe9a52f7e39
+2026-12-05/fra2022_t1_france_entiere.xlsx,https://static.data.gouv.fr/resources/elections-legislatives-des-12-et-19-juin-2022-resultats-definitifs-du-premier-tour/20220614-192556/resultats-par-niveau-fe-t1-france-entiere.xlsx,2026-12-05,11356,af5e8af977d4a8040828455bb384028e
+2026-12-05/fra2022_t2_france_entiere.xlsx,https://static.data.gouv.fr/resources/elections-legislatives-des-12-et-19-juin-2022-resultats-definitifs-du-second-tour/20220621-175339/resultats-par-niveau-fe-t2-france-entiere.xlsx,2026-12-05,11170,0ba64d14092569bf5993a1d32d25a00c
+2026-12-05/fra2024_t1_circonscriptions.csv,https://static.data.gouv.fr/resources/elections-legislatives-des-30-juin-et-7-juillet-2024-resultats-definitifs-du-1er-tour/20240710-171413/resultats-definitifs-par-circonscriptions-legislatives.csv,2026-12-05,337917,1d424007d37d7cf2d24d799403d6af00
+2026-12-05/fra2024_t1_france_entiere.xlsx,https://static.data.gouv.fr/resources/elections-legislatives-des-30-juin-et-7-juillet-2024-resultats-definitifs-du-1er-tour/20240710-171253/resultats-definitifs-france-entiere.xlsx,2026-12-05,10013,90ee4ac823152d349bf72a1981544f36
+2026-12-05/fra2024_t2_circonscriptions.csv,https://static.data.gouv.fr/resources/elections-legislatives-des-30-juin-et-7-juillet-2024-resultats-definitifs-du-2nd-tour/20240710-170728/resultats-definitifs-par-circonscription.csv,2026-12-05,147285,5232b0951ce8ca92573ea3b35d5d62a0
+2026-12-05/gbr2019_candidacies.csv,https://electionresults.parliament.uk/general-elections/4/candidacies.csv,2026-12-05,2774746,12d4c3e7144816086e88f2c62c8533ff
+2026-12-05/gbr2019n_candidacies.csv,https://electionresults.parliament.uk/general-elections/5/candidacies.csv,2026-12-05,2674092,e2cd963bedca8930c2a02ad016aa7e62
+2026-12-05/gbr2024_candidacies.csv,https://electionresults.parliament.uk/general-elections/6/candidacies.csv,2026-12-05,3537368,12b02bff9aa83251a39c7283d9a986c6
+2026-12-05/gbr2024_political_parties.csv,https://electionresults.parliament.uk/general-elections/6/political-parties.csv,2026-12-05,30341,17bea830a5569be2ee930c606edefa6c
+2026-12-05/hrv2024_dip_konacni_rezultati_29042024.pdf,https://www.sabor.hr/sites/default/files/uploads/inline-files/DIP_Konacni_rezultati_parl_izbora_29_4_2024_0.pdf,2026-12-05,2905266,fdb65a736d89452ebc81845f0833c9b1
+2026-12-05/hrv2024_nn50_2024_unit01.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_853.html,2026-12-05,157374,522918f8987910f9d1ae9aca79100eec
+2026-12-05/hrv2024_nn50_2024_unit02.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_854.html,2026-12-05,109760,9a68501c1ac037745d09e28cf1eee3d9
+2026-12-05/hrv2024_nn50_2024_unit03.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_855.html,2026-12-05,117136,cb51624bf5b138ad3221e113f4388bd0
+2026-12-05/hrv2024_nn50_2024_unit04.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_856.html,2026-12-05,110206,d4fca88f7cacb61c3f7f5f154ed51a37
+2026-12-05/hrv2024_nn50_2024_unit05.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_857.html,2026-12-05,113278,3c773f2ae5c1c02ddeea0e01b3c32e6c
+2026-12-05/hrv2024_nn50_2024_unit06.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_858.html,2026-12-05,119082,907e778b28d8fb5560945f4ac50e29eb
+2026-12-05/hrv2024_nn50_2024_unit07.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_859.html,2026-12-05,119585,98af0c9a3fed95493b58a65b376ee993
+2026-12-05/hrv2024_nn50_2024_unit08.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_860.html,2026-12-05,111385,88c0eb8da594587dd000af27d0739593
+2026-12-05/hrv2024_nn50_2024_unit09.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_861.html,2026-12-05,125562,8ca2dc3e7ef4fc6895e12e3b3fe9e717
+2026-12-05/hrv2024_nn50_2024_unit10.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_862.html,2026-12-05,122471,25196eec08d8aa1e891a026c8732e0cc
+2026-12-05/hrv2024_nn50_2024_unit11.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_863.html,2026-12-05,62046,5400827a4168697c07c1bfc9ed51f753
+2026-12-05/hrv2024_nn50_2024_unit12_864.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_864.html,2026-12-05,37503,07f5cfda7869eb057a7d75b1426835fe
+2026-12-05/hrv2024_nn50_2024_unit12_865.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_865.html,2026-12-05,36294,d72e6c766352e132a1b8ed74c8e8cc03
+2026-12-05/hrv2024_nn50_2024_unit12_866.html,https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_04_50_866.html,2026-12-05,36920,78f4adc206ddcfdd7c8ffe92eac4bc3e
+2026-12-05/hun2022_ListakEsJeloltek.json,https://vtr.valasztas.hu/ogy2022/data/04022333/ver/ListakEsJeloltek.json,2026-12-05,335260,6bb77fe146530f66612eabf767c8a89b
+2026-12-05/hun2022_ListasJkv.json,https://vtr.valasztas.hu/ogy2022/data/04161400/szavossz/ListasJkv.json,2026-12-05,83949,cceb70672bdff116559a139768897ff1
+2026-12-05/hun2022_Patko.json,https://vtr.valasztas.hu/ogy2022/data/04161400/szavossz/Patko.json,2026-12-05,24560,73a020e11258696b94efbc7ac7dea0d0
+2026-12-05/hun2022_config.json,https://vtr.valasztas.hu/ogy2022/data/config.json,2026-12-05,61,285d77b653513d5504e75074eac60240
+2026-12-05/hun2026_EgyeniJeloltek.json,https://vtr.valasztas.hu/ogy2026/data/04112100/ver/EgyeniJeloltek.json,2026-12-05,761596,4c92ab18b1b1a0ce782e0b8419bc6b6c
+2026-12-05/hun2026_Jlcs.json,https://vtr.valasztas.hu/ogy2026/data/04112100/ver/Jlcs.json,2026-12-05,6443,63a2cdc36079c64906fa1ef8f27df172
+2026-12-05/hun2026_ListakEsJeloltek.json,https://vtr.valasztas.hu/ogy2026/data/04112100/ver/ListakEsJeloltek.json,2026-12-05,298464,a452d3faffdba8b38672823504fcf2ea
+2026-12-05/hun2026_ListasJkv.json,https://vtr.valasztas.hu/ogy2026/data/05071600/szavossz/ListasJkv.json,2026-12-05,81167,ece13a9222f412cd74bab3c417ccdcd0
+2026-12-05/hun2026_Patko.json,https://vtr.valasztas.hu/ogy2026/data/05071600/szavossz/Patko.json,2026-12-05,24786,779b3c4af5a6fdaefd0c362f361e6b81
+2026-12-05/hun2026_Szervezetek.json,https://vtr.valasztas.hu/ogy2026/data/04112100/ver/Szervezetek.json,2026-12-05,14501,1dfb4456cdaa69eb0ae4791980384655
+2026-12-05/hun2026_config.json,https://vtr.valasztas.hu/ogy2026/data/config.json,2026-12-05,61,10ad5ef41f5911e9c1f3f1b3f5b67dde
+2026-12-05/irl2024_results.pdf,https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2025/2025-04-02_34th-dail-general-election-results_en.pdf,2026-12-05,5303255,d0828f4fce88e6c803fd66a0248d5497
+2026-12-05/irl2024_results.xlsx,https://opendata.housing.gov.ie/dataset/7ca52e7b-dd4d-4edd-b159-6ae111bbe538/resource/fb8a1f97-2683-4515-bac4-e2617222b20d/download/2024-dail-general-election-results.xlsx,2026-12-05,936081,a4ba417b792282daa23e8a360c2b46d8
+2026-12-05/isl2024_landskjorstjorn_uthlutun.pdf,https://assets.ctfassets.net/8k0h54kbe6bj/6YWRXsSblaUrKKWRZTrade/ecb23e2ff3230f5dfc0e9fa4d3c6f867/uthlutun2024skyrslaSign.pdf,2026-12-05,570032,e387e13d15833816b3dd752af5a12585
+2026-12-05/isr2026_cec_national_results.md,https://votes26.bechirot.gov.il/?lang=en,2026-12-05,22411,05b8da1cc9312f68bc6ad299e4724729
+2026-12-05/isr2026_govil_final_results.md,https://www.gov.il/en/pages/results-26,2026-12-05,5069,6551142af064753913fae2a8eafaf8d1
+2026-12-05/isr2026_knesset_results.md,https://m.knesset.gov.il/EN/mk/Pages/ElectionsResults26.aspx,2026-12-05,3148,f1d8fd1e08a631b0127484de08564c39
+2026-12-05/jpn2021_pr_seat_allocation.xlsx,https://www.soumu.go.jp/main_content/000776978.xlsx,2026-12-05,86052,3702fc8ac4d37d0047f230d764328df2
+2026-12-05/jpn2021_pr_votes_by_party.xlsx,https://www.soumu.go.jp/main_content/000776971.xlsx,2026-12-05,15995,a9b9e69aca3e7c165c57b1a2e9ed0e24
+2026-12-05/jpn2021_pr_winners_by_party.pdf,https://www.soumu.go.jp/main_content/000776977.pdf,2026-12-05,1003437,8e7cd278b115beeb34a2d0c094cf0d9a
+2026-12-05/jpn2021_soumu_index.html,https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin49/index.html,2026-12-05,43958,c277c5f21507ce10710e56ace5693a39
+2026-12-05/jpn2024_pr_seat_allocation.xls,https://www.soumu.go.jp/main_content/000979133.xls,2026-12-05,166912,6f9fb16a025d088c13a384d97b3d70e4
+2026-12-05/jpn2024_pr_votes_by_party.xls,https://www.soumu.go.jp/main_content/000979126.xls,2026-12-05,35840,47d39c4e39b4bfa6292638b22bca6425
+2026-12-05/jpn2024_pr_winners_by_party.pdf,https://www.soumu.go.jp/main_content/000979132.pdf,2026-12-05,393455,ae0d3459e2ed5058f929a7dc97c4ed87
+2026-12-05/jpn2024_soumu_index.html,https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin50/index.html,2026-12-05,44663,480dedd2dc8b8d9e03259ae102f76aeb
+2026-12-05/jpn2026_pr_seat_allocation.xlsx,https://www.soumu.go.jp/main_content/001061486.xlsx,2026-12-05,86038,645b8ee05a0713b6636fe15058eac11c
+2026-12-05/jpn2026_pr_votes_by_party.xlsx,https://www.soumu.go.jp/main_content/001061479.xlsx,2026-12-05,13261,26785f8a432d5893fe99dc9fcb1920a3
+2026-12-05/jpn2026_pr_winners_by_party.pdf,https://www.soumu.go.jp/main_content/001061485.pdf,2026-12-05,473330,99b0c20b7ee43cd0c1c0f1e3a100f9ad
+2026-12-05/jpn2026_soumu_final_index.html,https://www.soumu.go.jp/senkyo/senkyo_s/data/shugiin51/index.html,2026-12-05,43919,a9ced607e98d5223c1a72957f7816755
+2026-12-05/jpn2026_soumu_index.html,https://www.soumu.go.jp/senkyo/51syusokuhou/index.html,2026-12-05,59641,8eb945bbdff425e8d3197725fb75b722
+2026-12-05/ltu2020_lrs_results.pdf,https://www.lrs.lt/sip/getFile3?p_fid=27605,2026-12-05,917917,b609ab7ccde4c5318965a12dd9c26889
+2026-12-05/ltu2024_lrs_results.pdf,https://www.lrs.lt/sip/getFile3?p_fid=85535,2026-12-05,961789,e197bcb0157d124228e79913eb1e246d
+2026-12-05/lux2018_resultats.html,https://elections.public.lu/fr/elections-legislatives/2018/resultats.html,2026-12-05,152549,b91c227e8c00275894d12e4dbec56bf8
+2026-12-05/lux2023_resultats.html,https://elections.public.lu/fr/elections-legislatives/2023/resultats.html,2026-12-05,334334,539c4c196802f814a8ac073d765ffe66
+2026-12-05/lux2023_resultats_officiels.html,https://elections.public.lu/fr/elections-legislatives/2023/resultats-officiels.html,2026-12-05,53727,a2c07a551145f4a5f7b6e9e51c067d60
+2026-12-05/lva2022_cvk_results.html,https://www.cvk.lv/saeimas-rezultati,2026-12-05,51109,0a39dde7b12efc4d842ea383a2e0593b
+2026-12-05/lva2026_cvk_results.html,https://www.cvk.lv/saeima-2026-rezultati,2026-12-05,227355,3362c740b98a45515ac3bea6eaf68f32
+2026-12-05/mlt2026_first_count.md,https://electoral.gov.mt/pr-31-05-26-en,2026-12-05,714,e587f1128be6335dd80e74fc89b64d17
+2026-12-05/nld2023_csv.zip,https://data.overheid.nl/sites/default/files/dataset/e3fe6e42-06ab-4559-a466-a32b04247f68/resources/Verkiezingsuitslag%20Tweede%20Kamer%202023%20%28CSV%20formaat%29.zip,2026-12-05,2283600,3b84967e128395ac6627f09b18ed5069
+2026-12-05/nld2025_csv.zip,https://data.overheid.nl/sites/default/files/dataset/a16f3352-c9ce-4831-a314-f989d442a258/resources/Verkiezingsuitslag%20Tweede%20Kamer%202025%20%28CSV%20Formaat%29.zip,2026-12-05,2299191,6f3768ebd558134c9cad7c9456772652
+2026-12-05/nor2021_st.json,https://valgresultat.no/api/2021/st,2026-12-05,18328,c1d89247cb9e402b1a0707eb2bc6bdea
+2026-12-05/nor2025_st.json,https://valgresultat.no/api/2025/st,2026-12-05,17812,79616e53fbe0e9639f4a636b693e8e92
+2026-12-05/nzl2020_overall_results_transcribed.csv,https://www.electionresults.govt.nz/electionresults_2020/ (transcribed from page text; site refuses direct download),2026-12-05,667,c9b12f3621879a688ec691b12cdfdb86
+2026-12-05/nzl2023_overall_results_transcribed.csv,https://www.electionresults.govt.nz/electionresults_2023/ (transcribed from page text; site refuses direct download),2026-12-05,697,b6f16c2c368886f93f245f69e9e58f23
+2026-12-05/nzl2026_official_results.html,https://elections.nz/media-and-news/2026/2026-general-election-official-results,2026-12-05,84900,4715b747a3d1bad8ad745f015cfaff51
+2026-12-05/partyfacts_core.csv,https://partyfacts.herokuapp.com/download/core-parties-csv/,2026-11-05,1218636,bda1a31238e14b0cd8c494a2fc4917cd
+2026-12-05/partyfacts_external.csv,https://partyfacts.herokuapp.com/download/external-parties-csv/,2026-11-05,6380932,d23859f5677007afc16a3ee7459db259
+2026-12-05/pol2023_pkw_sejm_wyniki.md,https://wybory.gov.pl/sejmsenat2023/pl/sejm/wynik/pl,2026-12-05,4837,b9834a657f26189897b43d5c8a7804db
+2026-12-05/prt2022_cne_mapa_1_2022.md,https://www.cne.pt/sites/default/files/dl/2022ar_mapa_oficial_resultados.pdf,2026-12-05,27937,e25e09896455c1267271b1e5d0c60c7f
+2026-12-05/prt2024_cne_mapa_2A_2024.md,https://files.diariodarepublica.pt/1s/2024/03/059a00/0000200017.pdf,2026-12-05,28479,eb8a96306b5a2e46445dd83d9a13c9bc
+2026-12-05/prt2024_parlamento_resultados_anteriores.md,https://www.parlamento.pt/Parlamento/Paginas/ResultadosEleitoraisAnteriores.aspx,2026-12-05,47811,1ddc15e208dafb08ac7e95388f39a381
+2026-12-05/prt2025_cne_mapa_2A_2025.md,https://files.diariodarepublica.pt/1s/2025/05/104a00/0000200016.pdf,2026-12-05,28086,2c639bb8e7142e701ce4e1d593bb24e2
+2026-12-05/prt2025_parlamento_resultados_eleitorais.md,https://www.parlamento.pt/Parlamento/Paginas/ResultadosEleitorais.aspx,2026-12-05,32020,93b1e68d94ad191e2abb8630885acf1c
+2026-12-05/rou2024_bec_RFCD_1_extracted.md,https://parlamentare2024.bec.ro/wp-content/uploads/2024/12/RFCD_1.pdf (text extract; PDF not downloadable),2026-12-05,1315,e6ee3fdfafc3e9079cde99c7ce3b3cc1
+2026-12-05/svk2023_tab01_totals.csv,https://volby.statistics.sk/nrsr/nrsr2023/files/NRSR2023_EN_csv.zip (extracted member),2026-12-05,333,937740dc9926ff95da2a225e95f555e3
+2026-12-05/svk2023_tab03a_party_votes.csv,https://volby.statistics.sk/nrsr/nrsr2023/files/NRSR2023_EN_csv.zip (extracted member),2026-12-05,1835,1a33a3c3d14dd583148657401ed12edf
+2026-12-05/svk2023_tab04_seats.csv,https://volby.statistics.sk/nrsr/nrsr2023/files/NRSR2023_EN_csv.zip (extracted member),2026-12-05,804,2db709dcecbcf18bd31fe70c4730871c
+2026-12-05/svn2026_izvoz.xlsx,https://volitve.dvk-rs.si/dz2026/data/izvoz.xlsx,2026-12-05,2064309,684f04f9bdad9f807d2dd428e945cc31
+2026-12-05/swe2022_resultat_val_se.md,https://resultat.val.se/val2022,2026-12-05,390,8280e4f8f6e58f6b9ed47d3061bfbdf8
+2026-12-05/swe2026_resultat_val_se.md,https://resultat.val.se/val2026,2026-12-05,11640,370fc12f605abc915edf557223e189ea
+2026-12-05/swe2026_val_se.html,https://www.val.se/valresultat-och-statistik/riksdags--region--och-kommunval/valresultat-2026,2026-12-05,217063,1f1c8dc4a0b0000db2e7d6d9cc972b00
+2026-12-05/wikidata_colors.csv,"https://www.wikidata.org/w/api.php (wbgetentities, property P465)",2026-12-05,131607,199d7cb2537e5587dfe59797a9088138
+2026-12-05/wikipedia_colors.csv,https://en.wikipedia.org (infobox colors via partycoloR::get_party_color),2026-12-05,114578,03043a27c23e63eea4f94e736ac56846
+releases/parlgov2024_view_cabinet.tab,https://dataverse.harvard.edu/api/access/datafile/10437088?format=original,2026-12-05,1786453,bdd8227f2220bdcdf80b8c1e3d9a0bfc
 releases/parlgov2024_view_election.tab,https://dataverse.harvard.edu/api/access/datafile/10437092,2026-11-20,1243626,a2d77d71d69b9e6a3adecc7dd700a5bc
 releases/parlgov2024_view_party.tab,https://dataverse.harvard.edu/api/access/datafile/10437089,2026-11-20,283618,ec07a5d77624ebe6e2415289ba65c315
 releases/partyfacts2023_core-parties.tab,https://dataverse.harvard.edu/api/access/datafile/7675615,2026-11-20,1639902,879d3fe33c37ea407f1429373adab5fe
 releases/partyfacts2023_external-parties.csv,https://dataverse.harvard.edu/api/access/datafile/7675616,2026-11-20,9122082,67819915af6ad69450ef09f20f9ac368
-2026-12-04/1976-2024-president.csv,https://dataverse.harvard.edu/api/access/datafile/13887042?format=original,2026-12-04,514108,405af83db7625cb35d8c19a5ebe029ff
-2026-12-04/codebook-us-president-1976-2020.md,https://dataverse.harvard.edu/api/access/datafile/7241480?format=original,2026-12-04,3176,d40a38c2847781b54f002aa893921ef8
-2026-12-04/1976-2024-house.csv,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2,2026-12-04,4156562,a9566ac393913a1af343284e837c17bb
-2026-12-04/codebook-us-house-1976-2024.md,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2,2026-12-04,5412,4ca4082f75b976b7245c00126615cd2f

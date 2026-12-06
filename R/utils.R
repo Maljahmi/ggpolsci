@@ -64,7 +64,7 @@ ep_table <- function() ggpolsci::ep_group_colors
 #' @noRd
 js_table <- function() ggpolsci::journal_specs
 
-#' The 64 country codes covered
+#' The 79 country codes covered
 #' @noRd
 v1_countries <- function() {
   c("AUS", "AUT", "BEL", "BGR", "CAN", "CHE", "CYP", "CZE", "DEU", "DNK",
@@ -73,7 +73,9 @@ v1_countries <- function() {
     "POL", "PRT", "ROU", "SVK", "SVN", "SWE", "TUR", "USA", "MEX", "CHL",
     "COL", "CRI", "KOR", "BRA", "IDN", "ZAF", "TWN", "URY", "GHA", "IND", "PHL",
     "TUN", "LBN", "IRQ", "MAR", "JOR", "EGY",
-    "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO")
+    "UKR", "SRB", "MKD", "MNE", "ALB", "MDA", "GEO",
+    "ARG", "PER", "BOL", "ECU", "KEN", "SEN", "ZMB", "NGA",
+    "MYS", "THA", "LKA", "PAK", "ARM", "BIH", "XKX")
 }
 
 #' The 21 columns of the review sheet, in order

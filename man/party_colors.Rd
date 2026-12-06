@@ -2,9 +2,20 @@
 % Please edit documentation in R/colors.R
 \name{party_colors}
 \alias{party_colors}
+\alias{party_colours}
 \title{Party colors as a named vector of hex codes}
 \usage{
 party_colors(
+  x,
+  country = NULL,
+  by = "auto",
+  tint = 0,
+  extra = NULL,
+  role = c("fill", "line", "text"),
+  bg = "white"
+)
+
+party_colours(
   x,
   country = NULL,
   by = "auto",

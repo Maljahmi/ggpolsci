@@ -99,7 +99,7 @@ model.
 The strip is the print default: plain `coord_cartesian()`, the band names
 inside the bands, and the needles above.
 
-```{r strip, fig.height = 3.1, fig.alt = "A horizontal strip of four colored bands along a swing axis from 15 points to the Conservatives on the left to 15 points to Labour on the right. From the left: Conservative blue for a Conservative majority, a lighter blue for Conservatives largest in a hung parliament, a lighter red for Labour largest, and Labour red for a Labour majority, which covers the right of the strip. A solid needle at 0 is labelled with the real 2024 seats. A dashed needle near 11 points to the Conservatives, inside the Conservative majority band, is labelled with the model seats at the observed swing next to the actual 2019 seats."}
+```{r strip, fig.height = 3.1, fig.alt = "A horizontal strip of four colored bands along a swing axis from 15 points to the Conservatives on the left to 15 points to Labour on the right. From the left: Conservative blue for a Conservative majority, a lighter blue for Conservatives largest in a hung parliament, a lighter red for Labour largest, and Labour red for a Labour majority, which covers the right of the strip. A solid needle at 0 is labeled with the real 2024 seats. A dashed needle near 11 points to the Conservatives, inside the Conservative majority band, is labeled with the model seats at the observed swing next to the actual 2019 seats."}
 now <- bands[bands$swing == 0, ]
 ggplot(edges) +
   geom_rect(aes(xmin = from, xmax = to, ymin = 0, ymax = 1, fill = fill),

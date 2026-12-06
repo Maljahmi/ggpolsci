@@ -104,11 +104,12 @@ history_plot_data <- function(object, country, theme) {
   }, 1L)
   blocs <- attr(object, "blocs")
   base <- history_base_colors(pname, pid, blocs, country)
-  list(df = df, groups = groups, names = pname, ink = ink, paper = paper,
+  list(df = df, groups = groups, names = pname, country = attr(object, "country"), ink = ink, paper = paper,
        line = role_colors(base, "line", paper), text = role_colors(base, "text", paper),
        value = if (identical(attr(object, "value"), "seat_share")) "Seat share (%)" else
          "Vote share (%)",
        source = attr(object, "source"), added = attr(object, "added_years"),
+       added_source = attr(object, "added_source"),
        max_gap = attr(object, "max_gap"))
 }
 
@@ -234,19 +235,28 @@ history_obstacles <- function(shown, groups, from, width) {
 
 history_caption <- function(pd, gaps) {
   parlgov <- identical(pd$source, "ParlGov")
-  added <- if (parlgov && length(pd$added) > 0) sort(unique(pd$added)) else NULL
+  added <- if (length(pd$added) > 0) sort(unique(pd$added)) else NULL
+  official <- identical(pd$added_source, "official")
+  from <- if (official) "official results" else "other data"
+  # the seat counts of Malta and Cyprus (2026) are from press reports
+  if (official && !is.null(added) && isTRUE(pd$country %in% c("MLT", "CYP"))) {
+    from <- "official and press sources"
+  }
   txt <- if (!parlgov) {
-    character()
+    if (official && !is.null(added)) paste0("Source: ", from, ".") else character()
   } else if (is.null(added)) {
     "Source: ParlGov."
   } else {
-    yrs <- if (length(added) == 1L) as.character(added) else
+    yrs <- if (length(added) == 1L) as.character(added) else if (official) {
+      paste0(min(added), "-", max(added))
+    } else {
       paste0(paste(utils::head(added, -1), collapse = ", "), " and ", utils::tail(added, 1))
-    paste0("Source: ParlGov; ", yrs, " from other data.")
+    }
+    paste0("Source: ParlGov; ", yrs, " from ", from, ".")
   }
   if (gaps) {
     mg <- if (is.null(pd$max_gap)) 7 else pd$max_gap
-    what <- if (!parlgov) "the data" else if (is.null(added)) "ParlGov" else "ParlGov or the added data"
+    what <- if (!parlgov) "the data" else if (is.null(added)) "ParlGov" else if (official) "ParlGov or the official results" else "ParlGov or the added data"
     txt <- c(txt, paste0("Gaps: no figure in ", what, ", or no election for more than ",
                          format(mg), if (identical(mg, 1)) " year." else " years."))
   }
@@ -322,6 +332,18 @@ plot_history <- function(pd, labels, points, theme) {
                       label = pd$names[match(last$group, groups)],
                       col = pd$text[match(last$group, groups)], stringsAsFactors = FALSE)
     lab$x <- lab$x + 0.012 * (span + ext)
+    # a label that had to move away from the last point of its line gets a thin
+    # leader line from the point to the label, in the color of the line
+    away <- abs(dd$y - last$value) > 0.3 * gap
+    if (any(away)) {
+      seg <- data.frame(x = last$election_date[away], xend = lab$x[away] - 0.004 * (span + ext),
+                        y = last$value[away], yend = dd$y[away], group = last$group[away],
+                        stringsAsFactors = FALSE)
+      p <- p + ggplot2::geom_segment(
+        ggplot2::aes(x = .data$x, xend = .data$xend, y = .data$y, yend = .data$yend,
+                     colour = .data$group),
+        data = seg, linewidth = 0.3, inherit.aes = FALSE)
+    }
     p <- p + ggplot2::geom_text(
       ggplot2::aes(x = .data$x, y = .data$y, label = .data$label, colour = I(.data$col),
                    vjust = .data$v, size = ggplot2::from_theme(0.9 * fontsize)),

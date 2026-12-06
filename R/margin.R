@@ -605,11 +605,10 @@ inform_margin_problems <- function(s, cols, fn, unknown = NULL) {
   probs <- rbind(similar, pale)
   n <- nrow(probs)
   if (n == 0) return(invisible(NULL))
-  shown <- seq_len(min(n, 5L))
+  shown <- seq_len(min(n, 2L))
   text <- vapply(shown, function(i) describe_problem(probs[i, ]), "")
-  if (n > 5L) {
-    hidden <- probs[-shown, , drop = FALSE]
-    text <- c(text, paste0("and ", n - 5L, " more", hidden_detail(hidden)))
+  if (n > 2L) {
+    text <- c(text, paste0("and ", n - 2L, " more; run check_colorblind() for the list"))
   }
   # only for a pair of two parties that look alike with color blindness
   cvd_pair <- across$vision %in% c("deutan", "protan") &

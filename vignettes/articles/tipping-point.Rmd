@@ -50,7 +50,7 @@ at_tip$seats
 
 ## The strip
 
-```{r strip, fig.alt = "A strip of 650 thin tiles, one per seat, from the seats Labour won by most on the left to the seats it lost by most on the right. Labour red fills the first 411 tiles. Then the Conservative blue, Liberal Democrat orange, Scottish National Party yellow and other colors of the seats Labour lost follow. A vertical line marks the 326th seat, the tipping seat, with a bracket above the first 326 labelled Labour majority."}
+```{r strip, fig.alt = "A strip of 650 thin tiles, one per seat, from the seats Labour won by most on the left to the seats it lost by most on the right. Labour red fills the first 411 tiles. Then the Conservative blue, Liberal Democrat orange, Scottish National Party yellow and other colors of the seats Labour lost follow. A vertical line marks the 326th seat, the tipping seat, with a bracket above the first 326 labeled Labour majority."}
 cols <- suppressMessages(party_colors(seats$winner, country = "GBR"))
 seats$fill <- cols
 ggplot(seats, aes(rank, 1, fill = fill)) +

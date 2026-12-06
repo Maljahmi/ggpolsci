@@ -75,6 +75,10 @@ party_colors <- function(x, country = NULL, by = "auto", tint = 0, extra = NULL,
   out
 }
 
+#' @rdname party_colors
+#' @export
+party_colours <- party_colors
+
 #' Add a party color column to a data frame
 #'
 #' Adds a `party_color` column with the hex color of each row's party. See
@@ -128,6 +132,10 @@ add_party_colors <- function(data, party, country = NULL, by = "auto") {
   data$party_color <- unname(colors_from_rows(idx, 0))
   data
 }
+
+#' @rdname add_party_colors
+#' @export
+add_party_colours <- add_party_colors
 
 # Hex colors for table rows; gray for no match (or a row with no color)
 colors_from_rows <- function(idx, tint) {

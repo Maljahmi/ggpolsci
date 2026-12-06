@@ -398,10 +398,21 @@ To set them for one layer, give \code{colour} (the outline; \code{NA} for none, 
 }
 
 \examples{
-seats <- data.frame(party = c("A", "B", "C"), n = c(40, 20, 40))
-ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
+# five parties typed in: the seats are drawn in the order of the rows
+uk <- data.frame(party = c("Lab", "Con", "LD", "SNP", "GP"),
+                 seats = c(411, 121, 72, 9, 4))
+ggplot2::ggplot(uk, ggplot2::aes(seats = seats, fill = party)) +
   geom_parliament(majority = TRUE) +
-  ggplot2::theme_void()
+  theme_seats()
+
+# party_factor() puts the parties in left-to-right order, so the seats run left to right
+ggplot2::ggplot(uk, ggplot2::aes(seats = seats,
+                                 fill = party_factor(party, country = "GBR"))) +
+  geom_parliament(majority = TRUE) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
+  theme_seats()
+
+seats <- data.frame(party = c("A", "B", "C"), n = c(40, 20, 40))
 
 # the same seats on a grid, on a dark theme
 ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
@@ -411,16 +422,7 @@ ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
 # the seats as points, from stat_parliament()
 ggplot2::ggplot(seats, ggplot2::aes(seats = n, fill = party)) +
   stat_parliament(geom = "point", shape = 21, size = 3) +
-  ggplot2::theme_void()
-
-# United Kingdom, 2024 (selected parties)
-uk <- data.frame(party = c("Lab", "Con", "LD", "SNP", "GP"),
-                 n = c(411, 121, 72, 9, 4))
-ggplot2::ggplot(uk, ggplot2::aes(seats = n,
-                                 fill = party_factor(party, country = "GBR"))) +
-  geom_parliament(majority = TRUE, majority_label = "{need} seats to govern") +
-  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  ggplot2::theme_void()
+  theme_seats()
 
 # Germany, 2025: the cabinet (CDU, CSU and SPD) in full color, the other
 # parties faded toward the paper
@@ -430,7 +432,7 @@ ggplot2::ggplot(de, ggplot2::aes(seats = seats, status = cabinet,
                                  fill = party_factor(party, country = "DEU"))) +
   geom_parliament(majority = TRUE) +
   scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
-  ggplot2::theme_void()
+  theme_seats()
 
 # United Kingdom, 2024, on Westminster benches: Labour governs, the
 # Speaker sits at the head, and 11 seats do not vote (the Speaker, the
@@ -442,7 +444,7 @@ ggplot2::ggplot(uk, ggplot2::aes(seats = seats, side = side,
                                  fill = party_factor(party, country = "GBR"))) +
   geom_parliament(type = "benches", majority = TRUE, non_voting = 11) +
   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
-  ggplot2::theme_void()
+  theme_seats()
 
 # Germany, 2025, with the seats of 2021 as a ring: the FDP (92 seats in
 # 2021, none in 2025) keeps its row with seats = 0, so its wedge shows
@@ -456,7 +458,7 @@ ggplot2::ggplot(de, ggplot2::aes(seats = seats, seats_prev = seats_prev,
   ggplot2::labs(caption = paste0("Ring: seats after the 2021 election\n(",
                                  prev_total, " seats; ",
                                  unique(de$basis_prev), " results)")) +
-  ggplot2::theme_void()
+  theme_seats()
 }
 \seealso{
 \code{\link[=parliament_layout]{parliament_layout()}}, \code{\link[=party_factor]{party_factor()}}, \code{\link[=scale_fill_party]{scale_fill_party()}}

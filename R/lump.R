@@ -41,6 +41,8 @@
 #' @param other The label of the lumped group.
 #' @param same_color `TRUE` to lump a party whose color is the same as that of
 #'   a party with more seats. See the details.
+#' @param same_colour An alias of `same_color` (British spelling). If both are
+#'   given and differ, the function stops with an error.
 #' @inheritParams party_lookup
 #' @return A factor with one value per row of `party`, with the attribute
 #'   `lumped`: a logical vector that is `TRUE` for the rows put in `other`.
@@ -53,8 +55,16 @@
 #' sum(attr(grouped, "lumped"))
 #' @export
 party_lump <- function(party, seats, min = 1, other = "Other",
-                       same_color = TRUE, country = NULL) {
+                       same_color = TRUE, country = NULL, same_colour = NULL) {
   fn <- "party_lump"
+  if (!is.null(same_colour)) {
+    if (!missing(same_color) && !identical(same_color, same_colour)) {
+      cli::cli_abort(paste0(fn, "(): `same_color` and `same_colour` are the ",
+                            "same argument, but they differ. Give only one."),
+                     call = NULL)
+    }
+    same_color <- same_colour
+  }
   p <- as.character(party)
   n <- length(p)
   ok_seats <- is.numeric(seats) && length(seats) == n && !anyNA(seats) &&

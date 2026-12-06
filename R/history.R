@@ -60,15 +60,29 @@
 #' latest ParlGov short name. ParlGov joins the names of a party that was
 #' renamed with `|` (for example "PDS|Li"); only the last part is used then.
 #'
-#' [parlgov_elections] ends between 2018 and 2023, depending on the country.
-#' To draw a newer election, add its rows to the data with the same columns
-#' and give the result as `data`, as in the example below. The source is
-#' "ParlGov" when every election of the country in the window is in
-#' [parlgov_elections] (compared by date). When only some are, it is
-#' "ParlGov" and the years that are not are kept in the `added_years`
-#' attribute, and the chart says "Source: ParlGov; 2024 from other data." When
-#' none is, there is no source, and you should add your own with
-#' [ggplot2::labs()].
+#' ParlGov codes a joint list under its leading party, so the label shows that
+#' party: the Hungarian opposition list of 2022 appears as "DK", the Democratic
+#' Coalition, and not under the name of the list.
+#'
+#' [parlgov_elections] has ParlGov's elections up to 2018 to 2023, depending on
+#' the country, and for 31 countries the later elections up to 2026 from
+#' official results (its `source` column says which). The source is read from
+#' that column when `data` has it: it is "ParlGov" when at least one election
+#' of the window is from ParlGov. The years of the other elections are kept in
+#' the `added_years` attribute, and the chart says, for example, "Source:
+#' ParlGov; 2023-2026 from official results." ("from other data" when a row has no
+#' source, or one that is not in [parlgov_elections]). When no election of the window is from ParlGov there is no `source`
+#' attribute, and the chart says "Source: official results." if the rows name
+#' their source. A `data` with no `source` column is read as before: an
+#' election counts as ParlGov's when its date is in [parlgov_elections], and
+#' the others are "from other data". To draw a newer election of your own, add
+#' its rows to the data with the same columns, including `source`, and give the
+#' result as `data`, as in the example below.
+#'
+#' If a party has two rows at one date from different `source` values (for
+#' example when the same election was bound onto [parlgov_elections] a second
+#' time), their values would be added, so `party_history()` warns with the class
+#' `ggpolsci_warning_history_sources`.
 #'
 #' @param data A data frame with one row per party and election. It needs
 #'   `country`, `election_date` (a `Date`), `partyfacts_id`, `party_name_short`
@@ -77,6 +91,7 @@
 #'   ID when it is there. The default is [parlgov_elections]. An error names
 #'   every missing column.
 #' @param country One country, as an ISO 3166 alpha-3 code such as `"GBR"`.
+#'   A single string given as `data` (with `country` missing) is the country.
 #' @param from,to The first and the last election to include, as years
 #'   (numbers) or `Date`s; both are inclusive. `NULL` (the default) leaves the
 #'   window open at that end.
@@ -97,9 +112,12 @@
 #'   party: it is different for every line), `value` (percent; `NA` where the
 #'   line breaks) and `segment` (the stretch of the line). Attributes:
 #'   `country`, `value` (`"vote_share"` or `"seat_share"`), `source`
-#'   (`"ParlGov"` when the elections of the window are in [parlgov_elections],
-#'   else `NULL`), `added_years` (the years of the elections that are not in
-#'   [parlgov_elections]; empty when all are), `max_gap` and `blocs`.
+#'   (`"ParlGov"` when an election of the window is from ParlGov, else
+#'   `NULL`), `added_years` (the years of the elections of the window that are
+#'   not from ParlGov; empty when all are), `added_source` (`"official"` when
+#'   all of those rows have a `source` that is one of the official sources in
+#'   [parlgov_elections], else `"other"`),
+#'   `max_gap` and `blocs`.
 #' @family party history
 #' @seealso [autoplot.ggpolsci_history()], [parlgov_elections]
 #' @examples
@@ -109,12 +127,17 @@
 #' party_history(country = "DEU", from = 1949,
 #'               blocs = list("CDU/CSU" = c("CDU", "CSU")))
 #'
-#' # A newer election: bind its rows to ParlGov's (here the UK in 2024)
-#' cols <- c("country", "election_date", "partyfacts_id", "party_name_short", "vote_share")
-#' uk24 <- subset(elections_example, country == "GBR")
-#' uk24$party_name_short <- uk24$party
-#' newer <- rbind(parlgov_elections[, cols], uk24[, cols])
-#' tail(party_history(newer, "GBR", from = 2010, top = 3))
+#' # An election of your own: bind its rows to the data (here an invented
+#' # UK election in 2029, made from the 2024 rows with Labour and the
+#' # Conservatives swapped)
+#' uk <- subset(parlgov_elections, country == "GBR" & election_date == as.Date("2024-07-04"))
+#' uk$election_date <- as.Date("2029-05-03")
+#' uk$source <- "invented for the example"
+#' lab <- uk$party_name_short == "Lab"; con <- uk$party_name_short == "Con"
+#' uk[c(which(lab), which(con)), "vote_share"] <- uk[c(which(con), which(lab)), "vote_share"]
+#' newer <- rbind(parlgov_elections, uk)
+#' h <- party_history(newer, "GBR", from = 2010, top = 3)
+#' h[h$election_date > as.Date("2020-01-01"), ]
 #' @export
 party_history <- function(data = ggpolsci::parlgov_elections, country, from = NULL, to = NULL,
                           top = 6, value = c("vote_share", "seat_share"), max_gap = 7,
@@ -123,6 +146,10 @@ party_history <- function(data = ggpolsci::parlgov_elections, country, from = NU
   bad <- function(msg) {
     cli::cli_abort("{paste0(fn, '(): ', msg)}", class = "ggpolsci_error_history_args",
                    call = NULL)
+  }
+  if (missing(country) && is.character(data) && length(data) == 1L) {
+    country <- data
+    data <- ggpolsci::parlgov_elections
   }
   value <- history_value(value, bad)
   if (!is.data.frame(data)) bad("`data` must be a data frame.")
@@ -159,11 +186,26 @@ party_history <- function(data = ggpolsci::parlgov_elections, country, from = NU
   }
   d <- d[keep, , drop = FALSE]
   elections <- sort(unique(d$election_date))
-  # ParlGov, or ParlGov with elections added: compare the dates of the window
-  # with those of the country in parlgov_elections
-  pg_all <- ggpolsci::parlgov_elections
-  pg_dates <- unique(pg_all$election_date[!is.na(pg_all$country) & pg_all$country == country])
-  in_pg <- elections %in% pg_dates
+  # ParlGov, or ParlGov with elections added. With a `source` column an
+  # election is ParlGov's when one of its rows says so; without it, when its
+  # date is one of the country's dates in parlgov_elections
+  has_source <- "source" %in% names(d)
+  if (has_source) {
+    src <- as.character(d$source)
+    known_sources <- setdiff(unique(as.character(ggpolsci::parlgov_elections$source)), history_pg_source)
+    in_pg <- vapply(elections, function(dt) any(src[d$election_date == dt] %in% history_pg_source),
+                    NA)
+    added_off <- vapply(elections[!in_pg], function(dt) {
+      s <- src[d$election_date == dt]
+      !anyNA(s) && all(s %in% known_sources)
+    }, NA)
+    added_source <- if (length(added_off) > 0 && all(added_off)) "official" else "other"
+  } else {
+    pg_all <- ggpolsci::parlgov_elections
+    pg_dates <- unique(pg_all$election_date[!is.na(pg_all$country) & pg_all$country == country])
+    in_pg <- elections %in% pg_dates
+    added_source <- "other"
+  }
   is_parlgov <- any(in_pg)
   added_years <- as.integer(format(elections[!in_pg], "%Y"))
   # lumped rows ("none", "etc", ...) are not parties
@@ -182,6 +224,38 @@ party_history <- function(data = ggpolsci::parlgov_elections, country, from = NU
   pg <- pg[has_key]
   nm <- nm[has_key]
   if (length(key) == 0) bad("no row of the window has a party.")
+
+  # one party and date from two different sources: their values would be added
+  clash <- character()
+  if (has_source) {
+    sv <- ifelse(is.na(d$source), "(no source)", as.character(d$source))
+    cell0 <- paste(as.integer(d$election_date), key, sep = "|")
+    n_src <- tapply(sv, cell0, function(z) length(unique(z)))
+    clash <- names(n_src)[n_src > 1L]
+    if (length(clash) > 0) {
+      ex <- utils::head(unique(paste0(nm[match(clash, cell0)], " ",
+                                      format(d$election_date[match(clash, cell0)]))), 3)
+      cli::cli_warn(c(
+        "{paste0(fn, '(): ', length(clash), ' party and date pair(s) have rows from different sources, so their values are added: ', paste(ex, collapse = ', '), if (length(clash) > 3) ', ...' else '.')}",
+        i = "This happens when the same election is bound onto parlgov_elections a second time; drop the extra rows."),
+        class = "ggpolsci_warning_history_sources")
+    }
+  }
+  # an election whose vote shares add up to far more than 100 has rows twice
+  # (the same election bound onto parlgov_elections again, with or without a
+  # `source` column)
+  if (length(clash) == 0) {
+    tot_v <- tapply(as.numeric(d$vote_share), as.integer(d$election_date), sum, na.rm = TRUE)
+    over <- tot_v[tot_v > 101.5]
+    if (length(over) > 0) {
+      ex <- utils::head(paste0(format(as.Date(as.integer(names(over)), origin = "1970-01-01")),
+                               " (", format(round(as.numeric(over), 1), nsmall = 1), "%)"), 3)
+      cli::cli_warn(c(
+        "{paste0(fn, '(): the vote shares of ', length(over), ' election(s) add up to more than 101.5 percent, so some rows may be counted twice: ', paste(ex, collapse = ', '), if (length(over) > 3) ', ...' else '.')}",
+        i = "This happens when the same election is bound onto parlgov_elections a second time; drop the extra rows."),
+        class = "ggpolsci_warning_history_sources")
+    }
+  }
 
   # the latest short name of each party, before blocs
   ord_time <- order(d$election_date, decreasing = TRUE)
@@ -289,11 +363,14 @@ party_history <- function(data = ggpolsci::parlgov_elections, country, from = NU
   attr(res, "value") <- value
   attr(res, "source") <- if (is_parlgov) "ParlGov" else NULL
   attr(res, "added_years") <- added_years
+  attr(res, "added_source") <- added_source
   attr(res, "max_gap") <- max_gap
   attr(res, "blocs") <- blocs
   class(res) <- c("ggpolsci_history", "data.frame")
   res
 }
+
+history_pg_source <- "ParlGov 2024 Release"
 
 history_value <- function(value, bad) {
   ok <- c("vote_share", "seat_share")

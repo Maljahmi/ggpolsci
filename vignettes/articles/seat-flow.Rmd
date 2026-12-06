@@ -106,6 +106,54 @@ data.frame(id = flipped,
            redrawn = us_house_2024$redrawn[i24])
 ```
 
+## Outside the US
+
+`constituency_winners` has the winner of every seat in three more elections:
+the 650 UK constituencies at the notional result of the 2019 election, and the
+338 Canadian ridings in 2019 and 2021. Independents and the Speaker get a neutral gray
+without a message; parties that `party_table` does not have (the TUV and the
+PPC) are recoded to `"Other"`, which the chart also draws in a neutral gray.
+
+```{r uk-flow, fig.height = 4.2, dpi = 150}
+other <- c("TUV", "PPC")
+uk19 <- constituency_winners[constituency_winners$country == "GBR", ]
+uk24 <- transform(districts_example, id = ons_code)
+uk19$winner[uk19$winner %in% other] <- "Other"
+uk24$winner[uk24$winner %in% other] <- "Other"
+uk <- seat_flow(uk24, uk19, id, winner, country = "GBR")
+uk_flip <- sum(uk$seats[!uk$held])
+uk_con_lab <- uk$seats[uk$from == "Con" & uk$to == "Lab"]
+uk_con_before <- sum(uk$seats[uk$from == "Con"])
+autoplot(uk) +
+  labs(title = paste0(uk_flip, " of ", nrow(uk24), " UK seats changed hands between 2019 and 2024"),
+       subtitle = "2019 is the notional result on the 2024 boundaries. Seats, not voters.")
+```
+
+On the 2024 map the Conservatives held `r uk_con_before` seats in the notional
+2019 result, and `r uk_con_lab` of them went to Labour in 2024. The 2019 side
+is an estimate (Rallings & Thrasher, Denver and Whyte, for BBC, ITV, Sky and
+the Press Association), so the chart shows seats on a map that did not exist in
+2019.
+
+```{r can-flow, fig.height = 3.8, dpi = 150}
+can <- constituency_winners[constituency_winners$country == "CAN", ]
+can19 <- can[can$election_date == as.Date("2019-10-21"), ]
+can21 <- can[can$election_date == as.Date("2021-09-20"), ]
+can19$winner[can19$winner %in% other] <- "Other"
+can21$winner[can21$winner %in% other] <- "Other"
+ca <- seat_flow(can21, can19, id, winner, country = "CAN")
+ca_flip <- sum(ca$seats[!ca$held])
+ca_lp_before <- sum(ca$seats[ca$from == "LP"])
+ca_lp_now <- sum(ca$seats[ca$to == "LP"])
+autoplot(ca) +
+  labs(title = paste0(ca_flip, " of ", nrow(can21), " Canadian seats changed hands between 2019 and 2021"),
+       subtitle = "The same 338 ridings in both elections. Seats, not voters.")
+```
+
+The Liberals won `r ca_lp_before` seats in 2019 and `r ca_lp_now` in 2021, and
+only `r ca_flip` of the `r nrow(can21)` ridings changed hands. The ridings are
+the same in both elections, so each flip is the same place.
+
 ## Your own data
 
 Any two data frames with an id and a winner will do. Seats that are in only one

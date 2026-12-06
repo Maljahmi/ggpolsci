@@ -1,5 +1,17 @@
+url: https://maljahmi.github.io/ggpolsci/
+
+title: ggpolsci
+
+home:
+  title: "ggpolsci: political science charts in ggplot2"
+  description: "Political science charts in ggplot2: seat charts, party colors for 1,360 parties in 79 countries, and election figures in a few lines."
+
 template:
   bootstrap: 5
+  opengraph:
+    image:
+      src: man/figures/README-hero-1.png
+      alt: "A half-circle seat chart of the German Bundestag in party colors, with the 2021 result as an outer ring"
 
 reference:
   - title: "Party colors"
@@ -7,7 +19,9 @@ reference:
     contents:
       - party_lookup
       - party_colors
+      - party_colours
       - add_party_colors
+      - add_party_colours
       - party_factor
       - party_lump
       - check_parties
@@ -43,6 +57,16 @@ reference:
     contents:
       - party_history
       - autoplot.ggpolsci_history
+  - title: "Party system"
+    desc: "How many parties there are, election by election."
+    contents:
+      - party_system
+      - autoplot.ggpolsci_party_system
+  - title: "Cabinets"
+    desc: "Who governed: cabinets and their parties over time."
+    contents:
+      - cabinet_timeline
+      - autoplot.ggpolsci_cabinets
   - title: "Elections"
     desc: "Party-system indices, change between elections and counterfactual seat allocation."
     contents:
@@ -61,9 +85,12 @@ reference:
     desc: "Theme, saving, readability checks and citation text."
     contents:
       - theme_polsci
+      - theme_seats
       - save_figure
       - check_colorblind
+      - check_colourblind
       - cite_party_colors
+      - cite_party_colours
   - title: "Data"
     contents:
       - party_table
@@ -74,10 +101,12 @@ reference:
       - districts_example
       - districts_votes
       - parlgov_elections
+      - parlgov_cabinets
       - chamber_thresholds
       - us_president_2024
       - us_house_2024
       - us_house_2022
+      - constituency_winners
 
 articles:
   - title: "Guides"
@@ -87,6 +116,8 @@ articles:
       - party-families
       - seat-charts
       - readable-figures
+      - articles/vs-ggplot2
+      - articles/coverage-and-licenses
   - title: "Galleries"
     navbar: "Galleries"
     contents:
@@ -108,6 +139,7 @@ articles:
       - articles/closest-path
       - articles/party-lifelines
       - articles/seat-flow
+      - articles/poll-trend
   - title: "Tables and animation"
     navbar: "Tables and animation"
     contents:

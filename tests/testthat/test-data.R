@@ -5,7 +5,7 @@ test_that("every row is complete and valid", {
   expect_equal(anyDuplicated(party_table$partyfacts_id), 0)
   expect_true(all(party_table$family %in% party_family_colors$family))
 })
-test_that("all 64 countries are present", {
+test_that("all 79 countries are present", {
   skip_if(isTRUE(attr(party_table, "draft")), "draft table")
   expect_setequal(unique(party_table$country), v1_countries())
 })
@@ -247,22 +247,51 @@ test_that("districts_votes has every candidate of the 650 seats", {
   # the party codes are those of elections_example
   expect_true(all(subset(elections_example, country == "GBR" & !lumped)$party %in% d$party))
 })
+test_that("election_sources.csv names a source for every newer election", {
+  f <- system.file("extdata", "election_sources.csv", package = "ggpolsci")
+  skip_if(!nzchar(f), "election_sources.csv is not installed")
+  s <- utils::read.csv(f, stringsAsFactors = FALSE)
+  expect_named(s, c("country", "election_date", "source_name", "url", "licence", "attribution"))
+  expect_false(anyNA(s$url))
+  expect_true(all(nzchar(s$licence)))
+  p <- parlgov_elections
+  newer <- unique(paste(p$country, p$election_date)[p$source != "ParlGov 2024 Release"])
+  expect_true(all(newer %in% paste(s$country, s$election_date)))
+  # the body named on the rows is the body named in the table
+  expect_true(all(unique(p$source[p$source != "ParlGov 2024 Release"]) %in%
+                    c(s$source_name, "Rigsombudsmanden (Greenland and the Faroe Islands)")))
+})
+
 test_that("parlgov_elections is parliament-only, CC0 ParlGov data with lumped rows marked", {
   p <- parlgov_elections
   expect_identical(names(p), c("country", "election_date", "election_type", "party_id_parlgov",
                                "party_name_short", "party_name_english", "partyfacts_id",
-                               "vote_share", "seats", "seats_total", "lumped", "partyfacts_shared"))
+                               "vote_share", "seats", "seats_total", "lumped", "source", "partyfacts_shared"))
   expect_true(all(p$election_type == "parliament"))
   expect_s3_class(p$election_date, "Date")
-  expect_true(max(p$election_date) < as.Date("2023-07-01"))
+  # ParlGov's rows end in mid-2023; the newer elections, from official results, run to 2026
+  pg <- p$source == "ParlGov 2024 Release"
+  expect_true(max(p$election_date[pg]) < as.Date("2023-07-01"))
+  expect_equal(max(p$election_date), as.Date("2026-11-07"))
+  expect_false(anyNA(p$source))
+  expect_equal(sum(!pg), 425L)
+  expect_equal(length(unique(paste(p$country, p$election_date)[!pg])), 37L)
+  expect_equal(length(unique(p$country[!pg])), 31L)
   expect_true(all(p$country %in% party_table$country))
-  expect_false(anyDuplicated(paste(p$country, p$election_date, p$party_id_parlgov)) > 0)
+  expect_false(anyDuplicated(paste(p$country, p$election_date, p$party_id_parlgov)[pg]) > 0)
+  # newer rows with no ParlGov ID are told apart by Party Facts ID, then ParlGov ID, then name
+  nk <- ifelse(!is.na(p$partyfacts_id), paste0("pf:", p$partyfacts_id),
+               ifelse(!is.na(p$party_id_parlgov), paste0("pg:", p$party_id_parlgov),
+                      paste0("nm:", p$party_name_short)))
+  expect_false(anyDuplicated(paste(p$country, p$election_date, nk)[!pg]) > 0)
   # lumped rows are ParlGov's pseudo-parties, and they have no Party Facts ID
-  expect_setequal(unique(p$party_name_short[p$lumped]), c("etc", "one-seat", "no-seat", "none", "ethnic"))
+  expect_setequal(unique(p$party_name_short[p$lumped]), c("etc", "one-seat", "no-seat", "none", "ethnic", "etnice"))
   expect_true(all(is.na(p$partyfacts_id[p$lumped])))
-  expect_false(any(p$party_name_short[!p$lumped] %in% c("etc", "one-seat", "no-seat", "none", "ethnic")))
+  expect_false(any(p$party_name_short[!p$lumped] %in% c("etc", "one-seat", "no-seat", "none", "ethnic", "etnice")))
   # the Croatian minority seats are a bloc of seats, not a party
-  expect_true(all(p$lumped[p$party_id_parlgov == 2192]))
+  expect_true(all(p$lumped[p$party_id_parlgov %in% 2192L]))
+  # and so are the Romanian ones (ParlGov party 425, "etnice")
+  expect_true(all(p$lumped[p$party_id_parlgov %in% 425L]))
   # two ParlGov parties with one Party Facts ID in an election are flagged
   expect_type(p$partyfacts_shared, "logical")
   expect_false(anyNA(p$partyfacts_shared))
@@ -283,5 +312,11 @@ test_that("parlgov_elections is parliament-only, CC0 ParlGov data with lumped ro
   expect_true(all(gbr19$partyfacts_id[match(c("Lab", "Con"), gbr19$party_name_short)] %in% c(1516, 1567)))
   # Party Facts IDs agree with party_table where the party is there
   i <- match(p$party_id_parlgov, party_table$parlgov_id)
+  i[is.na(p$party_id_parlgov)] <- NA
+  # one newer row keeps ParlGov's party ID but has its own Party Facts ID, as Party Facts
+  # treats it: The Centre (Die Mitte, 2023), the CVP after its merger with the BDP
+  centre <- p$country == "CHE" & p$election_date == as.Date("2023-10-22") & p$party_id_parlgov %in% 531L
+  expect_identical(p$partyfacts_id[centre], 9024L)
+  i[centre] <- NA
   expect_identical(p$partyfacts_id[!is.na(i)], party_table$partyfacts_id[i[!is.na(i)]])
 })
