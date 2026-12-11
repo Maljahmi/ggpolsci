@@ -34,19 +34,50 @@ Democrats and 9 from the Democrats to the Republicans.
 ## The flow chart
 
 The seats of 2022 are on the left and those of 2024 on the right, in the
-same order of parties on both sides. A faint ribbon is a seat a party
-held. A ribbon in full color is a seat that changed hands, in the color
-of the party that took it. Seats that changed hands in redrawn districts
-are outlined, and each pair of parties has a count.
+same order of parties on both sides (the order in which the ribbons
+cross least). A pale ribbon is a seat a party held. A ribbon in full
+color is a seat that changed hands, in the color of the party that took
+it. Seats that changed hands in redrawn districts are outlined. Each
+ribbon has its label: “Rep to Dem 11 (7 redrawn)” in bold for a change,
+“Dem kept 204” for seats held. `periods` puts the years under the two
+sides.
 
 ``` r
 
-autoplot(flow) +
+autoplot(flow, periods = c("2022", "2024")) +
   labs(title = paste0(n_flip, " of ", nrow(us_house_2024), " House seats changed hands between 2022 and 2024"),
        subtitle = "Seats, not voters. Outlined seats changed hands in districts that were redrawn for 2024.")
 ```
 
 ![](seat-flow_files/figure-html/flow-chart-1.png)
+
+## Only the seats that changed hands
+
+`view = "changed"` leaves out the seats a party kept, so the changes
+fill the chart. The left side is the party that lost each seat and the
+right side the party that won it; each side has its own order, so the
+two swaps do not cross.
+
+``` r
+
+autoplot(flow, view = "changed", periods = c("2022", "2024")) +
+  labs(title = paste0("Where the ", n_flip, " House seats that changed hands went"))
+```
+
+![](seat-flow_files/figure-html/flow-changed-1.png)
+
+## Interactive, for HTML reports
+
+[`seat_flow_widget()`](https://maljahmi.github.io/ggpolsci/reference/seat_flow_widget.md)
+draws the same flow as an interactive chart for R Markdown, Quarto or
+the RStudio viewer (it needs the htmlwidgets package). Hover a party to
+see what it kept, won and lost; hover a ribbon for its exact count; the
+buttons switch between all the seats and only those that changed hands.
+
+``` r
+
+seat_flow_widget(flow, periods = c("2022", "2024"))
+```
 
 ## The matrix view
 
@@ -57,7 +88,7 @@ the better chart when there are many parties.
 
 ``` r
 
-autoplot(flow, type = "matrix") +
+autoplot(flow, type = "matrix", periods = c("2022", "2024")) +
   labs(title = paste0(to_dem, " seats went from Republican to Democratic and ",
                       to_rep, " the other way"),
        subtitle = "Seats by the party that held them in 2022 (rows) and 2024 (columns)")
@@ -147,7 +178,10 @@ elections: the 650 UK constituencies at the notional result of the 2019
 election, and the 338 Canadian ridings in 2019 and 2021. Independents
 and the Speaker get a neutral gray without a message; parties that
 `party_table` does not have (the TUV and the PPC) are recoded to
-`"Other"`, which the chart also draws in a neutral gray.
+`"Other"`, which the chart also draws in a neutral gray. `lump = 10`
+draws the parties with fewer than 10 seats in both years as “Other” too,
+so the small parties do not crowd the chart. Changes of fewer than 1.5%
+of the seats are faint and have no label.
 
 ``` r
 
@@ -160,7 +194,7 @@ uk <- seat_flow(uk24, uk19, id, winner, country = "GBR")
 uk_flip <- sum(uk$seats[!uk$held])
 uk_con_lab <- uk$seats[uk$from == "Con" & uk$to == "Lab"]
 uk_con_before <- sum(uk$seats[uk$from == "Con"])
-autoplot(uk) +
+autoplot(uk, periods = c("2019", "2024"), lump = 10) +
   labs(title = paste0(uk_flip, " of ", nrow(uk24), " UK seats changed hands between 2019 and 2024"),
        subtitle = "2019 is the notional result on the 2024 boundaries. Seats, not voters.")
 ```

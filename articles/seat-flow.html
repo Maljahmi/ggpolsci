@@ -86,8 +86,7 @@
 
 
 
-
-<div class="row">
+<script src="seat-flow_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="seat-flow_files/seatflow-binding-1.4.0/seatflow.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Seat flow: which seats changed hands</h1>
@@ -128,15 +127,43 @@ the Democrats and 9 from the Democrats to the Republicans.</p>
 <h2 id="the-flow-chart">The flow chart<a class="anchor" aria-label="anchor" href="#the-flow-chart"></a>
 </h2>
 <p>The seats of 2022 are on the left and those of 2024 on the right, in
-the same order of parties on both sides. A faint ribbon is a seat a
-party held. A ribbon in full color is a seat that changed hands, in the
-color of the party that took it. Seats that changed hands in redrawn
-districts are outlined, and each pair of parties has a count.</p>
+the same order of parties on both sides (the order in which the ribbons
+cross least). A pale ribbon is a seat a party held. A ribbon in full
+color is a seat that changed hands, in the color of the party that took
+it. Seats that changed hands in redrawn districts are outlined. Each
+ribbon has its label: “Rep to Dem 11 (7 redrawn)” in bold for a change,
+“Dem kept 204” for seats held. <code>periods</code> puts the years under
+the two sides.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">flow</span><span class="op">)</span> <span class="op">+</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">flow</span>, periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2022"</span>, <span class="st">"2024"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">n_flip</span>, <span class="st">" of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">us_house_2024</span><span class="op">)</span>, <span class="st">" House seats changed hands between 2022 and 2024"</span><span class="op">)</span>,</span>
 <span>       subtitle <span class="op">=</span> <span class="st">"Seats, not voters. Outlined seats changed hands in districts that were redrawn for 2024."</span><span class="op">)</span></span></code></pre></div>
 <p><img src="seat-flow_files/figure-html/flow-chart-1.png" class="r-plt" alt="" width="100%"></p>
+</div>
+<div class="section level2">
+<h2 id="only-the-seats-that-changed-hands">Only the seats that changed hands<a class="anchor" aria-label="anchor" href="#only-the-seats-that-changed-hands"></a>
+</h2>
+<p><code>view = "changed"</code> leaves out the seats a party kept, so
+the changes fill the chart. The left side is the party that lost each
+seat and the right side the party that won it; each side has its own
+order, so the two swaps do not cross.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">flow</span>, view <span class="op">=</span> <span class="st">"changed"</span>, periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2022"</span>, <span class="st">"2024"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Where the "</span>, <span class="va">n_flip</span>, <span class="st">" House seats that changed hands went"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="seat-flow_files/figure-html/flow-changed-1.png" class="r-plt" alt="" width="100%"></p>
+</div>
+<div class="section level2">
+<h2 id="interactive-for-html-reports">Interactive, for HTML reports<a class="anchor" aria-label="anchor" href="#interactive-for-html-reports"></a>
+</h2>
+<p><code><a href="../reference/seat_flow_widget.html">seat_flow_widget()</a></code> draws the same flow as an interactive
+chart for R Markdown, Quarto or the RStudio viewer (it needs the
+htmlwidgets package). Hover a party to see what it kept, won and lost;
+hover a ribbon for its exact count; the buttons switch between all the
+seats and only those that changed hands.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/seat_flow_widget.html">seat_flow_widget</a></span><span class="op">(</span><span class="va">flow</span>, periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2022"</span>, <span class="st">"2024"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:100%;height:auto;" class="seatflow html-widget"></div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"rows":{"from":["Rep","Rep","Dem","Dem"],"to":["Rep","Dem","Rep","Dem"],"seats":[211,11,9,204],"redrawn":[31,7,4,25],"kind":["held","changed","changed","held"],"small":[false,false,false,false]},"order_all":["Dem","Rep"],"order_changed_left":["Dem","Rep"],"order_changed_right":["Rep","Dem"],"colors":{"Rep":"#E9151E","Dem":"#003CBA"},"ink":"#000000","paper":"#FFFFFF","periods":["2022","2024"],"view":"all","n":435,"changed":20,"redrawn_given":true,"label_min":6.524999999999999,"title_all":"20 of 435 seats changed hands","title_changed":"Where the 20 seats that changed hands went","caption_all":"Seats, not voters: each ribbon is the seats that went from one party to another. 20 seats changed hands (11 in redrawn districts, outlined).","caption_changed":"Seats, not voters: each ribbon is the seats that went from one party to another. Seats that a party kept are left out. 20 seats changed hands (11 in redrawn districts, outlined).","aria":"Seat flow from 2022 to 2024: 20 of 435 seats changed hands."},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="section level2">
 <h2 id="the-matrix-view">The matrix view<a class="anchor" aria-label="anchor" href="#the-matrix-view"></a>
@@ -145,8 +172,8 @@ districts are outlined, and each pair of parties has a count.</p>
 (columns). Held seats are on the diagonal in a muted fill, and seats
 that changed hands are in the color of the party that took them. It is
 the better chart when there are many parties.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">flow</span>, type <span class="op">=</span> <span class="st">"matrix"</span><span class="op">)</span> <span class="op">+</span></span>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">flow</span>, type <span class="op">=</span> <span class="st">"matrix"</span>, periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2022"</span>, <span class="st">"2024"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">to_dem</span>, <span class="st">" seats went from Republican to Democratic and "</span>,</span>
 <span>                      <span class="va">to_rep</span>, <span class="st">" the other way"</span><span class="op">)</span>,</span>
 <span>       subtitle <span class="op">=</span> <span class="st">"Seats by the party that held them in 2022 (rows) and 2024 (columns)"</span><span class="op">)</span></span></code></pre></div>
@@ -161,7 +188,7 @@ Geography Changes”). <code><a href="../reference/seat_flow.html">seat_flow()</
 id, so in these states a flip is the same district number under a new
 map, and it may follow the map more than the voters. The data has a
 <code>redrawn</code> column for this.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">red_states</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">us_house_2024</span><span class="op">$</span><span class="va">state</span><span class="op">[</span><span class="va">us_house_2024</span><span class="op">$</span><span class="va">redrawn</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">n_redrawn_seats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">us_house_2024</span><span class="op">$</span><span class="va">redrawn</span><span class="op">)</span></span>
 <span><span class="va">flipped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">flow</span>, <span class="st">"flipped"</span><span class="op">)</span></span></code></pre></div>
@@ -170,7 +197,7 @@ NY). 11 of the 20 flips are in redrawn districts, and 9 are in districts
 with the same lines in both years.</p>
 <p>Georgia’s 6th and 7th districts changed hands in a way that looks
 like a swap:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ga</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GA-06"</span>, <span class="st">"GA-07"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">ga</span>,</span>
 <span>           winner_2022 <span class="op">=</span> <span class="va">us_house_2022</span><span class="op">$</span><span class="va">winner</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">ga</span>, <span class="va">us_house_2022</span><span class="op">$</span><span class="va">id</span><span class="op">)</span><span class="op">]</span>,</span>
@@ -187,7 +214,7 @@ two flips only with that in mind.</p>
 </h2>
 <p>The table lists every flipped district, with its id, the winner
 before and now, and whether it was redrawn.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">i22</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">flipped</span>, <span class="va">us_house_2022</span><span class="op">$</span><span class="va">id</span><span class="op">)</span></span>
 <span><span class="va">i24</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">flipped</span>, <span class="va">us_house_2024</span><span class="op">$</span><span class="va">id</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">flipped</span>,</span>
@@ -225,8 +252,11 @@ of the 2019 election, and the 338 Canadian ridings in 2019 and 2021.
 Independents and the Speaker get a neutral gray without a message;
 parties that <code>party_table</code> does not have (the TUV and the
 PPC) are recoded to <code>"Other"</code>, which the chart also draws in
-a neutral gray.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+a neutral gray. <code>lump = 10</code> draws the parties with fewer than
+10 seats in both years as “Other” too, so the small parties do not crowd
+the chart. Changes of fewer than 1.5% of the seats are faint and have no
+label.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">other</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TUV"</span>, <span class="st">"PPC"</span><span class="op">)</span></span>
 <span><span class="va">uk19</span> <span class="op">&lt;-</span> <span class="va">constituency_winners</span><span class="op">[</span><span class="va">constituency_winners</span><span class="op">$</span><span class="va">country</span> <span class="op">==</span> <span class="st">"GBR"</span>, <span class="op">]</span></span>
 <span><span class="va">uk24</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">districts_example</span>, id <span class="op">=</span> <span class="va">ons_code</span><span class="op">)</span></span>
@@ -236,7 +266,7 @@ a neutral gray.</p>
 <span><span class="va">uk_flip</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">uk</span><span class="op">$</span><span class="va">seats</span><span class="op">[</span><span class="op">!</span><span class="va">uk</span><span class="op">$</span><span class="va">held</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">uk_con_lab</span> <span class="op">&lt;-</span> <span class="va">uk</span><span class="op">$</span><span class="va">seats</span><span class="op">[</span><span class="va">uk</span><span class="op">$</span><span class="va">from</span> <span class="op">==</span> <span class="st">"Con"</span> <span class="op">&amp;</span> <span class="va">uk</span><span class="op">$</span><span class="va">to</span> <span class="op">==</span> <span class="st">"Lab"</span><span class="op">]</span></span>
 <span><span class="va">uk_con_before</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">uk</span><span class="op">$</span><span class="va">seats</span><span class="op">[</span><span class="va">uk</span><span class="op">$</span><span class="va">from</span> <span class="op">==</span> <span class="st">"Con"</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">uk</span><span class="op">)</span> <span class="op">+</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">uk</span>, periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2019"</span>, <span class="st">"2024"</span><span class="op">)</span>, lump <span class="op">=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">uk_flip</span>, <span class="st">" of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">uk24</span><span class="op">)</span>, <span class="st">" UK seats changed hands between 2019 and 2024"</span><span class="op">)</span>,</span>
 <span>       subtitle <span class="op">=</span> <span class="st">"2019 is the notional result on the 2024 boundaries. Seats, not voters."</span><span class="op">)</span></span></code></pre></div>
 <p><img src="seat-flow_files/figure-html/uk-flow-1.png" class="r-plt" alt="" width="100%"></p>
@@ -245,7 +275,7 @@ result, and 182 of them went to Labour in 2024. The 2019 side is an
 estimate (Rallings &amp; Thrasher, Denver and Whyte, for BBC, ITV, Sky
 and the Press Association), so the chart shows seats on a map that did
 not exist in 2019.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">can</span> <span class="op">&lt;-</span> <span class="va">constituency_winners</span><span class="op">[</span><span class="va">constituency_winners</span><span class="op">$</span><span class="va">country</span> <span class="op">==</span> <span class="st">"CAN"</span>, <span class="op">]</span></span>
 <span><span class="va">can19</span> <span class="op">&lt;-</span> <span class="va">can</span><span class="op">[</span><span class="va">can</span><span class="op">$</span><span class="va">election_date</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2019-10-21"</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="va">can21</span> <span class="op">&lt;-</span> <span class="va">can</span><span class="op">[</span><span class="va">can</span><span class="op">$</span><span class="va">election_date</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2021-09-20"</span><span class="op">)</span>, <span class="op">]</span></span>
@@ -273,7 +303,7 @@ the chart, “New seat” is a block on the left (it was not there before)
 and “Abolished” a block on the right. One message gives the counts. Here
 is a made-up chamber of six seats before and six now, with one seat
 abolished and one new.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">before</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>seat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"S"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">)</span>,</span>
 <span>                     party <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Lab"</span>, <span class="st">"Lab"</span>, <span class="st">"Lab"</span>, <span class="st">"Con"</span>, <span class="st">"Con"</span>, <span class="st">"LD"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">now</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>seat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"S"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">7</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -289,7 +319,7 @@ abolished and one new.</p>
 <span><span class="co">#&gt; 4      Con Abolished     1 FALSE       0</span></span>
 <span><span class="co">#&gt; 5       LD        LD     1  TRUE       0</span></span>
 <span><span class="co">#&gt; 6 New seat        LD     1 FALSE       0</span></span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">own</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"S3 went from Labour to the Conservatives; S5 was abolished and S7 is new"</span>,</span>
 <span>       subtitle <span class="op">=</span> <span class="st">"Made-up data. Seats, not voters."</span><span class="op">)</span></span></code></pre></div>

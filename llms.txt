@@ -104,10 +104,16 @@ uk19 <- constituency_winners[constituency_winners$country == "GBR", ]
 uk24 <- transform(districts_example, id = ons_code)
 uk19$winner[uk19$winner %in% other] <- "Other"
 uk24$winner[uk24$winner %in% other] <- "Other"
-autoplot(seat_flow(uk24, uk19, id, winner, country = "GBR"))
+flow <- seat_flow(uk24, uk19, id, winner, country = "GBR")
+autoplot(flow, periods = c("2019", "2024"), lump = 10)
 ```
 
 ![](reference/figures/README-flow-1.png)
+
+`autoplot(flow, view = "changed")` draws only the seats that changed
+hands, and `seat_flow_widget(flow)` draws the same chart as an
+interactive one for HTML reports: hover a party or a ribbon for its
+counts, and switch between the two views.
 
 ### The closest path to 270
 
@@ -286,6 +292,8 @@ Which seats moved between parties from one election to the next.
   : Which seats changed hands between two elections
 - [`autoplot(`*`<ggpolsci_seat_flow>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_seat_flow.md)
   : Plot the result of seat_flow()
+- [`seat_flow_widget()`](https://maljahmi.github.io/ggpolsci/reference/seat_flow_widget.md)
+  : Interactive seat flow for HTML reports
 
 ## Party history
 

@@ -2,6 +2,26 @@
 
 ## ggpolsci 1.4.0
 
+- The seat-flow chart is easier to read. The parties are put in the
+  order in which the ribbons cross least. Each ribbon has a label on it
+  (“Con to Lab 182” in bold for a change, “Lab kept 193” for held
+  seats), every block is labeled, and changes of fewer than 1.5% of the
+  seats are faint and unlabeled, so the large moves stand out. New
+  arguments of
+  [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html):
+  `periods = c("2019", "2024")` names the two elections,
+  `view = "changed"` draws only the seats that changed hands (the party
+  that lost each seat on the left, the party that won it on the right),
+  and `lump = 10` draws parties with fewer than 10 seats in both
+  elections as “Other”. The ribbon labels now read “Rep to Dem 11 (7
+  redrawn)” instead of “11 Rep to Dem, 7 redrawn”.
+- New
+  [`seat_flow_widget()`](https://maljahmi.github.io/ggpolsci/reference/seat_flow_widget.md):
+  the seat flow as an interactive chart for R Markdown, Quarto and the
+  RStudio viewer. Hover a party for the seats it kept, won and lost;
+  hover a ribbon for its exact count; buttons switch between all seats
+  and the seats that changed hands. It needs the htmlwidgets package
+  (suggested, not required).
 - The majority mark of
   [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md)
   no longer runs over the seats. By default (`majority_style = "ticks"`)

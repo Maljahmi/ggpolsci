@@ -94,7 +94,8 @@ fill it in (with the party that won) before calling.
 [us_house_2024](https://maljahmi.github.io/ggpolsci/reference/us_house_2024.md)
 
 Other seat flow:
-[`autoplot.ggpolsci_seat_flow()`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_seat_flow.md)
+[`autoplot.ggpolsci_seat_flow()`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_seat_flow.md),
+[`seat_flow_widget()`](https://maljahmi.github.io/ggpolsci/reference/seat_flow_widget.md)
 
 ## Examples
 

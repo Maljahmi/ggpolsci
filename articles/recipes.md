@@ -785,7 +785,7 @@ explains the scheme.
 | marginaleffects | 1.0.0   |
 | fixest          | 0.14.2  |
 | ggfixest        | 0.4.0   |
-| rdrobust        | 4.1.2   |
+| rdrobust        | 4.1.3   |
 | projoint        | 1.1.4   |
 | cobalt          | 5.1.0   |
 | sandwich        | 3.1.3   |

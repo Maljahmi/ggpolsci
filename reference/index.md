@@ -80,6 +80,8 @@ Which seats moved between parties from one election to the next.
   : Which seats changed hands between two elections
 - [`autoplot(`*`<ggpolsci_seat_flow>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_seat_flow.md)
   : Plot the result of seat_flow()
+- [`seat_flow_widget()`](https://maljahmi.github.io/ggpolsci/reference/seat_flow_widget.md)
+  : Interactive seat flow for HTML reports
 
 ## Party history
 
