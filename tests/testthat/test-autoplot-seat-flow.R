@@ -116,15 +116,19 @@ test_that("a new seat in a redrawn district is neutral and not outlined", {
                fixed = TRUE)
 })
 
-test_that("the flow labels the ribbons that changed hands with their counts", {
+test_that("the flow labels its ribbons: changes in bold, seats kept in plain", {
   p <- ggplot2::autoplot(us_flow())
   i <- which(layer_geoms(p) == "GeomLabel")
   expect_length(i, 1L)
   d <- ggplot2::layer_data(p, i)
-  expect_setequal(d$label, c("11 Rep to Dem, 7 redrawn", "9 Dem to Rep, 4 redrawn"))
+  expect_setequal(d$label, c("Rep to Dem 11 (7 redrawn)", "Dem to Rep 9 (4 redrawn)",
+                             "Dem kept 204", "Rep kept 211"))
+  expect_equal(d$fontface[grepl("kept", d$label)], c("plain", "plain"))
+  expect_equal(d$fontface[!grepl("kept", d$label)], c("bold", "bold"))
   expect_equal(unique(d$x), 1.5)
   # spread apart: the labels do not sit on each other
-  expect_gt(abs(diff(d$y)), 0)
+  yy <- sort(d$y)
+  expect_true(all(diff(yy) > 0))
   # labels = FALSE: no counts
   q <- ggplot2::autoplot(us_flow(), labels = FALSE)
   expect_false("GeomLabel" %in% layer_geoms(q))
@@ -132,7 +136,8 @@ test_that("the flow labels the ribbons that changed hands with their counts", {
   nr <- seat_flow(us_house_2024, us_house_2022, id, winner, country = "USA")
   r <- ggplot2::autoplot(nr)
   j <- which(layer_geoms(r) == "GeomLabel")
-  expect_setequal(ggplot2::layer_data(r, j)$label, c("11 Rep to Dem", "9 Dem to Rep"))
+  expect_setequal(ggplot2::layer_data(r, j)$label,
+                  c("Rep to Dem 11", "Dem to Rep 9", "Dem kept 204", "Rep kept 211"))
   expect_no_error(ggplot2::ggplot_build(r))
   expect_no_error(ggplot2::ggplot_build(p))
 })
@@ -163,4 +168,129 @@ test_that("autoplot argument errors have a class", {
   x <- as.data.frame(us_flow())[, c("from", "to")]
   class(x) <- c("ggpolsci_seat_flow", "data.frame")
   expect_error(ggplot2::autoplot(x), "lacks the columns", class = "ggpolsci_error_autoplot_args")
+})
+
+# a flow where the order by seats makes a ribbon cross another one
+cross_flow <- function() {
+  before <- data.frame(id = 1:28, w = rep(c("A", "B", "C"), c(15, 10, 3)))
+  now <- before
+  now$w[1:5] <- "C"
+  suppressMessages(seat_flow(now, before, id, w))
+}
+
+test_that("the party order makes the ribbons cross less, and keeps ties in seat order", {
+  x <- cross_flow()
+  fl <- as.data.frame(x)
+  # seats before and now: A 15 + 10, B 10 + 10, C 3 + 8; A to C crosses B
+  by_seats <- c("A", "B", "C")
+  ord <- seat_flow_order(fl, by_seats)
+  expect_lt(seat_flow_crossings(fl, ord), seat_flow_crossings(fl, by_seats))
+  expect_equal(seat_flow_crossings(fl, ord), 0)
+  # the US flow: two parties, nothing to gain, the order by seats stays
+  pd <- seat_flow_plot_data(us_flow(), NULL, theme_polsci())
+  expect_identical(seat_flow_order(pd$fl, pd$cats), pd$cats)
+  # "Other" and the like stay at the top (the end of the order)
+  fl2 <- rbind(fl, data.frame(from = "Other", to = "A", seats = 3L, held = FALSE, redrawn = 0L))
+  expect_identical(utils::tail(seat_flow_order(fl2, c(by_seats, "Other")), 1), "Other")
+})
+
+test_that("with more than 6 parties the order is improved by swaps and never made worse", {
+  p <- LETTERS[1:8]
+  before <- data.frame(id = 1:80, w = rep(p, each = 10))
+  now <- before
+  now$w[c(1:4, 71:74)] <- c(rep("H", 4), rep("A", 4))
+  x <- suppressMessages(seat_flow(now, before, id, w))
+  fl <- as.data.frame(x)
+  ord <- seat_flow_order(fl, p)
+  expect_setequal(ord, p)
+  expect_lte(seat_flow_crossings(fl, ord), seat_flow_crossings(fl, p))
+})
+
+test_that("view = 'changed' drops the held seats and labels the sides", {
+  p <- ggplot2::autoplot(us_flow(), view = "changed", periods = c("2022", "2024"))
+  expect_match(caption_of(p), "Seats that a party kept are left out.", fixed = TRUE)
+  alphas <- vapply(poly_layers(p), function(d) unique(d$alpha)[1], 0)
+  expect_false(0.25 %in% alphas)
+  b <- ggplot2::ggplot_build(p)
+  expect_equal(b$layout$panel_params[[1]]$x$get_labels(), c("2022\nlost by", "2024\nwon by"))
+  # each side has its own order: the two swaps do not cross
+  pd <- seat_flow_changed_only(seat_flow_plot_data(us_flow(), NULL, theme_polsci()), "autoplot")
+  s <- seat_flow_order_sides(pd$fl, pd$cats)
+  expect_equal(seat_flow_crossings(pd$fl, s$left, s$right), 0)
+  expect_gt(seat_flow_crossings(pd$fl, pd$cats, pd$cats), 0)
+  # with no change, the full flow and a message
+  expect_message(q <- ggplot2::autoplot(no_change(), view = "changed"),
+                 class = "ggpolsci_message_flow_view")
+  expect_match(caption_of(q), "No seat changed hands.", fixed = TRUE)
+})
+
+test_that("periods label the two elections, in the flow and the matrix", {
+  p <- ggplot2::autoplot(us_flow(), periods = c("2022", "2024"))
+  b <- ggplot2::ggplot_build(p)
+  expect_equal(b$layout$panel_params[[1]]$x$get_labels(), c("2022", "2024"))
+  m <- ggplot2::autoplot(us_flow(), type = "matrix", periods = c("2022", "2024"))
+  expect_equal(ggplot2::get_labs(m)$x, "2024")
+  expect_equal(ggplot2::get_labs(m)$y, "2022")
+})
+
+test_that("lump draws small parties as Other and keeps their swaps as changes", {
+  before <- data.frame(id = 1:40, w = c(rep("A", 20), rep("B", 15), "s1", "s1", "s2", "s3", "s3"))
+  now <- before
+  now$w[36] <- "s2"   # s1 to s2: a change between two small parties
+  now$w[1:3] <- "B"
+  x <- suppressMessages(seat_flow(now, before, id, w))
+  pd <- suppressMessages(seat_flow_plot_data(x, NULL, theme_polsci(), lump = 3))
+  expect_false(any(c("s1", "s2", "s3") %in% c(pd$fl$from, pd$fl$to)))
+  oo <- pd$fl[pd$fl$from == "Other" & pd$fl$to == "Other", ]
+  expect_equal(sort(oo$held), c(FALSE, TRUE))
+  expect_equal(sum(oo$seats), 5)
+  expect_equal(pd$changed, 4)
+  # lump = 0 changes nothing
+  expect_identical(suppressMessages(seat_flow_plot_data(x, NULL, theme_polsci()))$fl$from,
+                   as.data.frame(x)$from)
+})
+
+test_that("small changes are faint, unlabeled and named in the caption", {
+  before <- data.frame(id = 1:200, w = rep(c("A", "B"), c(120, 80)))
+  now <- before
+  now$w[1:40] <- "B"   # a large change
+  now$w[121:122] <- "A" # a small one: 2 of 200 seats, under 1.5%
+  x <- suppressMessages(seat_flow(now, before, id, w))
+  p <- suppressMessages(ggplot2::autoplot(x))
+  alphas <- vapply(poly_layers(p), function(d) unique(d$alpha)[1], 0)
+  expect_true(0.45 %in% alphas)
+  expect_match(caption_of(p), "Faint ribbons: changes of fewer than 3 seats.", fixed = TRUE)
+  d <- ggplot2::layer_data(p, which(layer_geoms(p) == "GeomLabel"))
+  expect_false(any(grepl(" 2$", d$label)))
+  expect_true("A to B 40" %in% d$label)
+})
+
+test_that("every block is labeled when the labels fit", {
+  p <- ggplot2::autoplot(us_flow())
+  d <- ggplot2::layer_data(p, which(layer_geoms(p) == "GeomText"))
+  expect_setequal(d$label, c("Dem 213", "Rep 222", "Dem 215", "Rep 220"))
+})
+
+test_that("view, periods and lump are checked", {
+  expect_error(ggplot2::autoplot(us_flow(), view = "kept"), class = "ggpolsci_error_autoplot_args")
+  expect_error(ggplot2::autoplot(us_flow(), periods = "2024"), class = "ggpolsci_error_autoplot_args")
+  expect_error(ggplot2::autoplot(us_flow(), periods = c("a", NA)), class = "ggpolsci_error_autoplot_args")
+  expect_error(ggplot2::autoplot(us_flow(), lump = -1), class = "ggpolsci_error_autoplot_args")
+  expect_error(ggplot2::autoplot(us_flow(), lump = c(1, 2)), class = "ggpolsci_error_autoplot_args")
+})
+
+test_that("snapshots of the redesigned views", {
+  expect_doppelganger_skip("seat flow US changed",
+                           ggplot2::autoplot(us_flow(), view = "changed", periods = c("2022", "2024")))
+  expect_doppelganger_skip("seat flow crossing order", suppressMessages(ggplot2::autoplot(cross_flow())))
+})
+
+test_that("the matrix keeps every seat after lump, when a pair has a held and a changed row", {
+  before <- data.frame(id = 1:200, w = c(rep("A", 120), rep("B", 70), rep("c", 5), rep("d", 5)))
+  now <- before
+  now$w[191:195] <- "d"   # c to d: two small parties swap seats
+  x <- suppressMessages(seat_flow(now, before, id, w))
+  m <- suppressMessages(ggplot2::autoplot(x, type = "matrix", lump = 10))
+  d <- ggplot2::layer_data(m, 2)
+  expect_equal(sum(as.integer(d$label[d$label != ""])), 200L)
 })

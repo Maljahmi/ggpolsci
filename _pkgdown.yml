@@ -52,6 +52,7 @@ reference:
     contents:
       - seat_flow
       - autoplot.ggpolsci_seat_flow
+      - seat_flow_widget
   - title: "Party history"
     desc: "How each party did over many elections: party lifelines."
     contents:

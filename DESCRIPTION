@@ -41,6 +41,7 @@ Imports:
 Suggests:
     dplyr,
     gganimate,
+    htmlwidgets,
     knitr,
     patchwork,
     ragg,
@@ -87,6 +88,7 @@ Collate:
     'save-grayscale.R'
     'save.R'
     'scales-groups.R'
+    'seat-flow-widget.R'
     'seat-flow.R'
     'seat-helpers.R'
     'swing.R'

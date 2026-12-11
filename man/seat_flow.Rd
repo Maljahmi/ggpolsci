@@ -85,6 +85,7 @@ attr(flow, "flipped")
 \code{\link[=autoplot.ggpolsci_seat_flow]{autoplot.ggpolsci_seat_flow()}}, \link{us_house_2022}, \link{us_house_2024}
 
 Other seat flow:
-\code{\link[=autoplot.ggpolsci_seat_flow]{autoplot.ggpolsci_seat_flow()}}
+\code{\link[=autoplot.ggpolsci_seat_flow]{autoplot.ggpolsci_seat_flow()}},
+\code{\link[=seat_flow_widget]{seat_flow_widget()}}
 }
 \concept{seat flow}

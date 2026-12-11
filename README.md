@@ -90,10 +90,16 @@ uk19 <- constituency_winners[constituency_winners$country == "GBR", ]
 uk24 <- transform(districts_example, id = ons_code)
 uk19$winner[uk19$winner %in% other] <- "Other"
 uk24$winner[uk24$winner %in% other] <- "Other"
-autoplot(seat_flow(uk24, uk19, id, winner, country = "GBR"))
+flow <- seat_flow(uk24, uk19, id, winner, country = "GBR")
+autoplot(flow, periods = c("2019", "2024"), lump = 10)
 ```
 
 <img src="man/figures/README-flow-1.png" alt="" width="100%" />
+
+`autoplot(flow, view = "changed")` draws only the seats that changed
+hands, and `seat_flow_widget(flow)` draws the same chart as an
+interactive one for HTML reports: hover a party or a ribbon for its
+counts, and switch between the two views.
 
 ### The closest path to 270
 

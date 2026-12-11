@@ -21,28 +21,29 @@
 <rect x='-0.000000000000064' y='0.00' width='720.00' height='576.00' style='stroke-width: 0.87; stroke: none; fill: #FFFFFF;' />
 </g>
 <defs>
-  <clipPath id='cpMzQuMDN8NzE1LjUyfDM5LjQzfDU2MC41OA=='>
-    <rect x='34.03' y='39.43' width='681.49' height='521.15' />
+  <clipPath id='cpMzQuMDN8NzE1LjUyfDM5LjQzfDU1Mi44MQ=='>
+    <rect x='34.03' y='39.43' width='681.49' height='513.38' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMzQuMDN8NzE1LjUyfDM5LjQzfDU2MC41OA==)'>
-<rect x='34.03' y='39.43' width='340.74' height='260.58' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #E0E0E0;' />
-<rect x='34.03' y='300.01' width='340.74' height='260.58' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9151E; fill-opacity: 0.80;' />
-<rect x='374.77' y='39.43' width='340.74' height='260.58' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #003CBA; fill-opacity: 0.80;' />
-<rect x='374.77' y='300.01' width='340.74' height='260.58' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #E0E0E0;' />
-<text x='204.40' y='172.81' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='15.02px' lengthAdjust='spacingAndGlyphs'>211</text>
-<text x='204.40' y='433.39' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='5.01px' lengthAdjust='spacingAndGlyphs'>9</text>
-<text x='545.14' y='172.81' text-anchor='middle' style='font-size: 9.00px; fill: #FFFFFF; font-family: sans;' textLength='10.01px' lengthAdjust='spacingAndGlyphs'>11</text>
-<text x='545.14' y='433.39' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='15.02px' lengthAdjust='spacingAndGlyphs'>204</text>
+<g clip-path='url(#cpMzQuMDN8NzE1LjUyfDM5LjQzfDU1Mi44MQ==)'>
+<rect x='34.03' y='39.43' width='340.74' height='256.69' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #E0E0E0;' />
+<rect x='34.03' y='296.12' width='340.74' height='256.69' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9151E; fill-opacity: 0.80;' />
+<rect x='374.77' y='39.43' width='340.74' height='256.69' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #003CBA; fill-opacity: 0.80;' />
+<rect x='374.77' y='296.12' width='340.74' height='256.69' style='stroke-width: 1.71; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #E0E0E0;' />
+<text x='204.40' y='170.87' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='15.02px' lengthAdjust='spacingAndGlyphs'>211</text>
+<text x='204.40' y='427.56' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='5.01px' lengthAdjust='spacingAndGlyphs'>9</text>
+<text x='545.14' y='170.87' text-anchor='middle' style='font-size: 9.00px; fill: #FFFFFF; font-family: sans;' textLength='10.01px' lengthAdjust='spacingAndGlyphs'>11</text>
+<text x='545.14' y='427.56' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='15.02px' lengthAdjust='spacingAndGlyphs'>204</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <text x='204.40' y='33.90' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='13.21px' lengthAdjust='spacingAndGlyphs'>Rep</text>
 <text x='545.14' y='33.90' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='15.21px' lengthAdjust='spacingAndGlyphs'>Dem</text>
-<text x='29.99' y='432.77' text-anchor='end' style='font-size: 7.20px; font-family: sans;' textLength='15.21px' lengthAdjust='spacingAndGlyphs'>Dem</text>
-<text x='29.99' y='172.20' text-anchor='end' style='font-size: 7.20px; font-family: sans;' textLength='13.21px' lengthAdjust='spacingAndGlyphs'>Rep</text>
+<text x='29.99' y='426.94' text-anchor='end' style='font-size: 7.20px; font-family: sans;' textLength='15.21px' lengthAdjust='spacingAndGlyphs'>Dem</text>
+<text x='29.99' y='170.25' text-anchor='end' style='font-size: 7.20px; font-family: sans;' textLength='13.21px' lengthAdjust='spacingAndGlyphs'>Rep</text>
 <text x='374.77' y='26.70' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='18.01px' lengthAdjust='spacingAndGlyphs'>Now</text>
-<text transform='translate(10.68,300.01) rotate(-90)' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='26.52px' lengthAdjust='spacingAndGlyphs'>Before</text>
+<text transform='translate(10.68,296.12) rotate(-90)' text-anchor='middle' style='font-size: 9.00px; font-family: sans;' textLength='26.52px' lengthAdjust='spacingAndGlyphs'>Before</text>
 <text x='4.48' y='11.92' style='font-size: 10.80px; font-weight: bold; font-family: sans;' textLength='93.04px' lengthAdjust='spacingAndGlyphs'>seat flow US matrix</text>
-<text x='4.48' y='570.02' style='font-size: 7.20px; fill: #4D4D4D; font-family: sans;' textLength='456.70px' lengthAdjust='spacingAndGlyphs'>Seats, not voters: each cell counts the seats that went from the row party to the column party. 20 seats changed hands (11 in redrawn districts).</text>
+<text x='4.48' y='562.25' style='font-size: 7.20px; fill: #4D4D4D; font-family: sans;' textLength='297.39px' lengthAdjust='spacingAndGlyphs'>Seats, not voters: each cell counts the seats that went from the row party to the column party.</text>
+<text x='4.48' y='570.02' style='font-size: 7.20px; fill: #4D4D4D; font-family: sans;' textLength='157.31px' lengthAdjust='spacingAndGlyphs'>20 seats changed hands (11 in redrawn districts).</text>
 </g>
 </svg>
