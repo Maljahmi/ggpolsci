@@ -77,7 +77,7 @@
   function that uses the data reach it. A new `source` column says
   whether a row is from “ParlGov 2024 Release” or from which official
   body, and `inst/extdata/election_sources.csv` lists each source with
-  its link, licence (or “no licence stated; facts only”) and
+  its link, license (or “no licence stated; facts only”) and
   attribution. Joint lists follow ParlGov’s coding (under the leading
   party), and a merger starts a new line, so join it to the old one with
   `blocs =`; the help page of `parlgov_elections` lists the coding notes
