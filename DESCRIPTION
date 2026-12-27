@@ -16,6 +16,7 @@ Description: Political science charts for 'ggplot2': seat charts of parliaments,
     simulation follows Machado, Oliveira and Fernandes (2009)
     <doi:10.1109/TVCG.2009.113>.
 License: MIT + file LICENSE
+Copyright: See the file inst/COPYRIGHTS.
 URL: https://github.com/Maljahmi/ggpolsci, https://maljahmi.github.io/ggpolsci/
 BugReports: https://github.com/Maljahmi/ggpolsci/issues
 Encoding: UTF-8

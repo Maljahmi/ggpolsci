@@ -622,7 +622,7 @@
 #'
 #' **The newer elections.** The `source` column says where a row comes from:
 #' "ParlGov 2024 Release", or the name of the official body that published the
-#' result. The sources, their links and licences are in
+#' result. The sources, their links and licenses are in
 #' `inst/extdata/election_sources.csv` (read it with
 #' `read.csv(system.file("extdata", "election_sources.csv", package = "ggpolsci"))`).
 #' The 37 elections are: Australia 2025; Austria 2024; Belgium 2024; Bulgaria
@@ -725,13 +725,13 @@
 #' @source ParlGov 2024 Release, Döring, Holger and
 #'   Manow, Philip (2024), Parliaments and Governments Database (ParlGov),
 #'   \doi{10.7910/DVN/2VZ5ZC}. The links to Party Facts are from
-#'   Party Facts (<https://partyfacts.org/>). The newer elections are from the
+#'   Party Facts (<https://partyfacts.herokuapp.com/>). The newer elections are from the
 #'   official bodies named in the `source` column; their links are in
 #'   `inst/extdata/election_sources.csv`.
 #' @section License:
 #' CC0 1.0 for the ParlGov rows, as ParlGov; see `election_sources.csv`
 #' (in `inst/extdata`) for the others: it gives, for each newer election, the
-#' licence of the source where it states one (otherwise "no licence stated;
+#' license of the source where it states one (otherwise "no licence stated;
 #' facts only") and the attribution some sources ask for. Please cite ParlGov:
 #' Döring and Manow (2024), doi:10.7910/DVN/2VZ5ZC.
 #' @seealso [elections_example] for the 2024 and 2025 national results, [party_table] for the colors, [party_history()] for the lifelines.

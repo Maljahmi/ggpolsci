@@ -1,0 +1,43 @@
+The code and documentation of ggpolsci are (c) 2026 Mohamed Aljahmi, under the
+MIT license (see the file LICENSE).
+
+The datasets below hold data of other bodies and keep the licenses of their
+sources. The help page of each dataset gives the source, the license and the
+changes that were made. No source endorses this package.
+
+UK Parliament (House of Commons Library)
+  Contains Parliamentary information licensed under the Open Parliament
+  Licence v3.0.
+  Datasets: elections_example (UK rows), districts_example, districts_votes,
+  constituency_winners (UK rows), parlgov_elections (United Kingdom, 2024).
+  The 2019 results in constituency_winners are notional estimates by
+  Rallings & Thrasher, Denver and Whyte for BBC News, ITV News, Sky News and
+  the Press Association.
+
+Die Bundeswahlleiterin, Wiesbaden 2025
+  Data licence Germany - attribution - version 2.0 (dl-de/by-2-0),
+  https://www.govdata.de/dl-de/by-2-0
+  Datasets: elections_example (German rows), parlgov_elections (Germany, 2025).
+
+Elections Canada
+  Open Government Licence - Canada,
+  https://open.canada.ca/en/open-government-licence-canada
+  Dataset: constituency_winners (Canadian rows).
+
+Ministry of the Interior (France), via data.gouv.fr
+  Licence Ouverte / Open Licence version 2.0 (Etalab).
+  Dataset: parlgov_elections (France, 2024).
+
+Irish Department of Housing, Local Government and Heritage
+  Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0),
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Dataset: parlgov_elections (Ireland, 2024).
+
+Swiss Federal Statistical Office (BFS), opendata.swiss
+  Free use, source attribution required.
+  Dataset: parlgov_elections (Switzerland, 2023).
+
+The other rows of parlgov_elections come from the ParlGov 2024 Release
+(CC0 1.0) or are facts taken from official results. The file
+extdata/election_sources.csv lists the source, link, license and attribution
+of each newer election.
