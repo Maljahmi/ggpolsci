@@ -12,7 +12,7 @@ geom_seat_blocks(
   order = c("seats", "lead_share", "data"),
   party_order = c("data", "left_right"),
   country = NULL,
-  min_label = 0.04,
+  min_label = 0.01,
   labels = c("count", "share", "none"),
   na.rm = FALSE,
   show.legend = NA,
@@ -58,7 +58,7 @@ default) or \code{"left_right"}.}
 \code{party_order = "left_right"}.}
 
 \item{min_label}{The share of all the seats (0 to 1) a block needs to be
-labeled. 0.04 by default.}
+labeled. 0.01 by default.}
 
 \item{labels}{What a block says: \code{"count"} (the default, its seats),
 \code{"share"} (its share of the region) or \code{"none"}.}
@@ -123,7 +123,9 @@ these are). A lumped party comes last.
 A block whose seats are at least \code{min_label} of all the seats gets a label
 if the label fits in the block (measured with grid when the chart is drawn):
 the party and its seats (\code{labels = "count"}) or its share of the region
-(\code{"share"}), or the number alone when the name does not fit. Above each
+(\code{"share"}). A block too narrow for that has the text running up, then the
+name alone; a block with no room for its name has no label. The names make the chart readable in
+black and white. Above each
 column (or to the left of each row, with \code{orientation = "y"}) sits the
 name of the region and its seat total, written on the side or cut down to
 the total when the column is narrow. A column too narrow for even the total

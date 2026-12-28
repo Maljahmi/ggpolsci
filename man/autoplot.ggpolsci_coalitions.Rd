@@ -54,7 +54,8 @@ the line shows a party that is skipped. On the right, a seat bar of the
 members' seats, in party colors, has the majority line.
 \item \code{"bars"}: horizontal bars of the seats of each coalition, one segment
 for each member in party colors, with the majority line and the coalition
-labels on the axis.
+labels on the axis. The name of the party and its seats are written in
+each segment that has room for them, so the bars read in black and white.
 }
 }
 

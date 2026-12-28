@@ -13,6 +13,7 @@ geom_seatbar(
   non_voting = 0,
   share = FALSE,
   layout = c("stack", "tug"),
+  labels = FALSE,
   na.rm = FALSE,
   show.legend = NA,
   inherit.aes = TRUE,
@@ -68,6 +69,9 @@ seats".}
 \code{"tug"} stacks the government from the left and the opposition from the
 right, and needs \code{side} mapped. See the section "Tug of war".}
 
+\item{labels}{\code{TRUE} writes the name and seats of each party in its
+segment, where they fit. \code{FALSE} (the default) writes none.}
+
 \item{na.rm}{If \code{FALSE}, the default, missing values are removed with
 a warning. If \code{TRUE}, missing values are silently removed.}
 
@@ -115,6 +119,8 @@ segments are mixed 0.35 of the way toward the theme's paper and
 opposition segments 0.65, as in \code{\link[=geom_parliament]{geom_parliament()}} (see its section
 "Government status"); the legend keys are not faded, and the
 readability check of the party scales does not look at faded colors.
+\item \code{label} (optional): the text of \code{labels = TRUE}, when it is not the party
+of \code{fill}.
 \item \code{side} (required for \code{layout = "tug"}): \code{"government"},
 \code{"opposition"}, \code{"cross"} or \code{"speaker"}, one for each party of a bar.
 }
@@ -140,7 +146,7 @@ own seats count as the total, which suits a bar that shows a whole chamber.
 
 With \code{majority = TRUE}, a dashed tick crosses each bar in the middle of the
 seat that reaches the majority, at \code{need - 0.5} seats. The tick is the
-line of \code{\link[=geom_parliament]{geom_parliament()}}: ink dashes over a wider band of the paper, from
+line of \code{\link[=geom_parliament]{geom_parliament()}}: ink dashes with the paper between them, from
 the theme, so it shows on dark and light colors alike.
 A label such as "Majority: 316 of 630" sits above the top bar when every
 bar has the same majority and total. When they differ, each bar gets its
@@ -191,6 +197,15 @@ of two sides; parties that cross the floor, abstain or support the
 government from outside (use \code{status} for them) are not in it.
 }
 
+\section{Party names}{
+
+Many party colors print as nearly the same gray. \code{labels = TRUE} writes the
+name and the seats of each party in its segment, running up when the
+segment is narrow, or the name alone. A name with no room is left out, and
+a name stays clear of the majority tick. The name is the level of \code{fill};
+map \code{label} to write another text.
+}
+
 \section{Outline}{
 
 Segments are outlined in the theme's paper. A party color that hardly
@@ -236,8 +251,10 @@ coal <- data.frame(
 )
 ggplot2::ggplot(coal, ggplot2::aes(seats = seats, fill = party, y = option,
                                    total = chamber)) +
-  geom_seatbar(majority = TRUE) +
-  ggplot2::labs(x = "Seats", y = NULL, fill = "Party")
+  geom_seatbar(majority = TRUE, labels = TRUE) +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE,
+                   extra = c("CDU/CSU" = "black")) +
+  ggplot2::labs(x = "Seats", y = NULL)
 
 # two chambers of different sizes as shares of their seats (made-up
 # numbers); each bar gets its own label, so keep the breaks at 0 to 100
@@ -265,7 +282,7 @@ two <- rbind(
 )
 ggplot2::ggplot(two, ggplot2::aes(seats = seats, fill = party, side = side,
                                   y = option)) +
-  geom_seatbar(layout = "tug", majority = TRUE) +
+  geom_seatbar(layout = "tug", majority = TRUE, labels = TRUE) +
   scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
   ggplot2::scale_x_continuous(breaks = seq(0, 600, by = 200)) +
   ggplot2::labs(x = "Seats", y = NULL)

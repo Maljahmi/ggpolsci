@@ -14,18 +14,22 @@ test_that("parlgov_cabinets has the documented columns and the 37 countries", {
   expect_true(all(d$end_date > d$start_date))
 })
 
-test_that("each cabinet ends when the next one starts, and the last ends in 2024", {
+test_that("each cabinet ends when the next one starts, but for six gaps, and the last ends in 2024", {
+  gap <- c(1199L, 1241L, 1254L, 1474L, 1554L, 1578L)
   d <- parlgov_cabinets
   cab <- unique(d[, c("country", "cabinet_id", "start_date", "end_date", "last_in_release")])
   cab <- cab[order(cab$country, cab$start_date), ]
   for (cc in unique(cab$country)) {
     x <- cab[cab$country == cc, ]
     n <- nrow(x)
-    expect_equal(x$end_date[-n], x$start_date[-1])
+    before_gap <- x$cabinet_id[-n] %in% gap
+    expect_equal(x$end_date[-n][!before_gap], x$start_date[-1][!before_gap])
+    expect_true(all(x$end_date[-n][before_gap] < x$start_date[-1][before_gap]))
     expect_equal(x$end_date[n], as.Date("2024-08-12"))
     expect_equal(x$last_in_release, c(rep(FALSE, n - 1), TRUE))
   }
   expect_equal(sum(cab$last_in_release), length(unique(d$country)))
+  expect_equal(unique(d$end_date[d$cabinet_name == "Hitler"]), as.Date("1945-04-30"))
 })
 
 test_that("known cabinets are right", {
@@ -73,7 +77,7 @@ test_that("cabinet_timeline() checks its arguments", {
   expect_match(conditionMessage(e), "2024-08-12", fixed = TRUE)
 })
 
-test_that("autoplot() draws one block per cabinet party and labels the PM's party", {
+test_that("autoplot() draws one block per cabinet party and names the parties", {
   x <- cabinet_timeline(country = "DEU", from = 1990, to = 2024)
   p <- ggplot2::autoplot(x)
   expect_s3_class(p, "ggplot")
@@ -87,7 +91,9 @@ test_that("autoplot() draws one block per cabinet party and labels the PM's part
   # the window cuts the first cabinet at 1990
   expect_equal(min(b$xmin), as.numeric(as.Date("1990-01-01")))
   txt <- ggplot2::layer_data(p, 2)
-  expect_true(all(txt$label %in% x$party_name_short[x$prime_minister]))
+  expect_true(all(txt$label %in% x$party_name_short))
+  # the partners too, not only the party of the prime minister
+  expect_true(any(!txt$label %in% x$party_name_short[x$prime_minister]))
   expect_gt(nrow(txt), 3L)
   # no labels when asked, and the data ends in mid-2024 in the caption
   q <- ggplot2::autoplot(x, labels = FALSE)

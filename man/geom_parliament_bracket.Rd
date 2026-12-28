@@ -138,6 +138,9 @@ when short) and \code{{bloc}} (the coalition's name). Unless it holds
 its longest run, on a patch of the paper. Numbers are rounded, so the
 frames between two states of an animation show whole seats.
 
+The brackets take the room outside the seats. To name the parties too, use
+\code{geom_parliament(labels = "inside")}.
+
 At most \code{max_brackets} coalitions are drawn (3 by default; 2 is better on
 a chart 3.5 inches wide): the first ones in the order of the levels of
 \code{bloc}, with one message naming how many were left out.
@@ -164,7 +167,7 @@ de$party <- party_factor(de$party, country = "DEU")
 co <- coalition_options(de, party, seats, country = "DEU", exclude = "AfD",
                         blocs = list("CDU/CSU" = c("CDU", "CSU")))
 ggplot2::ggplot(de, ggplot2::aes(seats = seats, fill = party)) +
-  geom_parliament() +
+  geom_parliament(labels = "inside") +
   geom_parliament_bracket(ggplot2::aes(bloc = coalition, party = party,
                                        seats = seats),
                           data = co, parliament = de) +

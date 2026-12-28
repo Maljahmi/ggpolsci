@@ -349,12 +349,18 @@ plot_history <- function(pd, labels, points, theme) {
                    vjust = .data$v, size = ggplot2::from_theme(0.9 * fontsize)),
       data = lab, hjust = 0, inherit.aes = FALSE)
   }
-  xlim <- c(min(df$election_date), max(df$election_date) + ext)
+  # the names are drawn in the right margin, which is as wide as the longest one
+  if (use_labels) {
+    size <- 0.9 * ggplot2::calc_element("text", theme)$size
+    theme <- theme + ggplot2::theme(
+      plot.margin = ggplot2::margin(5.5, max(nchar(pd$names)) * size * 0.62 + 12, 5.5, 5.5))
+  }
   p +
-    ggplot2::scale_x_date(limits = xlim, date_labels = "%Y",
+    ggplot2::scale_x_date(limits = range(df$election_date), date_labels = "%Y",
+                          oob = function(x, ...) x,  # the names are past the last year
                           expand = ggplot2::expansion(mult = c(0.02, 0))) +
     ggplot2::scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
     ggplot2::coord_cartesian(clip = "off") +
-    ggplot2::labs(x = NULL, y = pd$value, caption = history_caption(pd, gaps)) +
+    ggplot2::labs(x = NULL, y = pd$value, caption = wrap_caption(history_caption(pd, gaps))) +
     theme
 }

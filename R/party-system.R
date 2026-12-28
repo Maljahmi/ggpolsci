@@ -79,27 +79,7 @@ party_system <- function(data = ggpolsci::parlgov_elections, country, from = NUL
     bad(paste0("`data` lacks the column", if (length(miss) > 1) "s " else " ",
                paste0("`", miss, "`", collapse = ", "), "."))
   }
-  if (missing(country) || !is.character(country) || length(country) != 1L || is.na(country)) {
-    bad("`country` must be one country code, such as \"DEU\".")
-  }
-  if (!inherits(data$election_date, "Date")) bad("`election_date` must be a Date.")
-  lo <- history_bound(from, "from", "01-01", bad)
-  hi <- history_bound(to, "to", "12-31", bad)
-
-  d <- as.data.frame(data)
-  in_country <- !is.na(d$country) & d$country == country
-  if (!any(in_country)) {
-    bad(paste0("`data` has no rows for country \"", country, "\"."))
-  }
-  rng <- range(d$election_date[in_country], na.rm = TRUE)
-  keep <- in_country & !is.na(d$election_date)
-  if (!is.null(lo)) keep <- keep & d$election_date >= lo
-  if (!is.null(hi)) keep <- keep & d$election_date <= hi
-  if (!any(keep)) {
-    bad(paste0("there are no elections of ", country, " in the window; the data has ",
-               format(rng[1]), " to ", format(rng[2]), "."))
-  }
-  d <- d[keep, , drop = FALSE]
+  d <- country_window(data, country, from, to, "DEU", bad)
   if ("lumped" %in% names(d)) d <- d[!(d$lumped %in% TRUE), , drop = FALSE]
   elections <- sort(unique(d$election_date))
   if (nrow(d) == 0) bad("no row of the window has a party.")

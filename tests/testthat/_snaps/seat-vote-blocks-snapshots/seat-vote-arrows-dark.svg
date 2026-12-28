@@ -31,8 +31,8 @@
 <polyline points='351.35,548.49 351.35,18.64 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
 <polyline points='508.62,548.49 508.62,18.64 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
 <polyline points='665.90,548.49 665.90,18.64 ' style='stroke-width: 0.64; stroke: #333333; stroke-linecap: butt;' />
-<line x1='42.56' y1='69.48' x2='45.27' y2='69.48' style='stroke-width: 1.07; stroke: #326760; stroke-linecap: butt;' />
-<polygon points='40.60,71.37 45.27,69.48 40.60,67.60 ' style='stroke-width: 1.07; stroke: #326760; stroke-linecap: butt; fill: #326760;' />
+<line x1='42.56' y1='69.48' x2='45.27' y2='69.48' style='stroke-width: 1.07; stroke: #3B7068; stroke-linecap: butt;' />
+<polygon points='40.60,71.37 45.27,69.48 40.60,67.60 ' style='stroke-width: 1.07; stroke: #3B7068; stroke-linecap: butt; fill: #3B7068;' />
 <line x1='87.11' y1='470.88' x2='41.64' y2='470.88' style='stroke-width: 1.07; stroke: #02A95B; stroke-linecap: butt;' />
 <polygon points='46.32,469.00 41.64,470.88 46.32,472.77 ' style='stroke-width: 1.07; stroke: #02A95B; stroke-linecap: butt; fill: #02A95B;' />
 <line x1='42.12' y1='203.28' x2='41.64' y2='203.28' style='stroke-width: 1.07; stroke: #008672; stroke-linecap: butt;' />
@@ -69,7 +69,7 @@
 <polygon points='42.69,174.64 38.01,176.52 42.69,178.41 ' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt; fill: #999999;' />
 <line x1='42.54' y1='337.08' x2='36.80' y2='337.08' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt;' />
 <polygon points='41.48,335.20 36.80,337.08 41.48,338.97 ' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt; fill: #999999;' />
-<circle cx='42.56' cy='69.48' r='1.49' style='stroke-width: 1.07; stroke: #326760; fill: #1A1A1A;' />
+<circle cx='42.56' cy='69.48' r='1.49' style='stroke-width: 1.07; stroke: #3B7068; fill: #1A1A1A;' />
 <circle cx='87.11' cy='470.88' r='1.49' style='stroke-width: 1.07; stroke: #02A95B; fill: #1A1A1A;' />
 <circle cx='42.12' cy='203.28' r='1.49' style='stroke-width: 1.07; stroke: #008672; fill: #1A1A1A;' />
 <circle cx='39.17' cy='149.76' r='1.49' style='stroke-width: 1.07; stroke: #FF0000; fill: #1A1A1A;' />

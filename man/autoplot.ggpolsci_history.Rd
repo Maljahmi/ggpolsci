@@ -83,6 +83,7 @@ ggplot2::autoplot(de, points = FALSE)
 \code{\link[=party_history]{party_history()}}
 
 Other party history:
-\code{\link[=party_history]{party_history()}}
+\code{\link[=party_history]{party_history()}},
+\code{\link[=vote_spectrum]{vote_spectrum()}}
 }
 \concept{party history}

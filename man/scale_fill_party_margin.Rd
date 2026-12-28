@@ -121,6 +121,15 @@ Set the legend title with \verb{name =}. The scale sets its own title, and a
 scale's title beats one given with \code{\link[ggplot2:labs]{ggplot2::labs()}}.
 }
 
+\section{Black and white}{
+
+In gray, a shade can show the margin or the winner, not both: a safe seat
+of a pale party prints like a close seat of a dark one. For print without
+color, give each winner its own panel (\code{facet_grid(cols = vars(winner))}),
+so that the shade has only the margin to show, or use \code{\link[=seat_safety]{seat_safety()}},
+which shows the margin by position.
+}
+
 \section{Readability check}{
 
 With \code{check = TRUE}, one message names the problems among the shades in

@@ -263,6 +263,13 @@ split_margin_values <- function(x, fn, extra_breaks = NULL) {
 #' Set the legend title with `name =`. The scale sets its own title, and a
 #' scale's title beats one given with [ggplot2::labs()].
 #'
+#' @section Black and white:
+#' In gray, a shade can show the margin or the winner, not both: a safe seat
+#' of a pale party prints like a close seat of a dark one. For print without
+#' color, give each winner its own panel (`facet_grid(cols = vars(winner))`),
+#' so that the shade has only the margin to show, or use [seat_safety()],
+#' which shows the margin by position.
+#'
 #' @section Readability check:
 #' With `check = TRUE`, one message names the problems among the shades in
 #' the legend, at most 5 of them:

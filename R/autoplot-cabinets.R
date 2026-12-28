@@ -11,20 +11,21 @@
 #' The colors come from [party_table], matched by Party Facts ID with
 #' [scale_fill_party()]; a party with no ID, or one that is not in the table
 #' (many parties before 2000), is gray, with no "not found" message. A caretaker cabinet is
-#' drawn lighter, and the legend says so. When the window has up to 14
-#' parties, a legend names them; with more, the legend is left out and the
-#' labels are all there is.
+#' drawn lighter, and the legend says so. The legend names the parties that
+#' have a color, up to the 14 that filled the most of the chart. A blank
+#' stretch is a time for which ParlGov has no cabinet, such as 1945 to 1949 in
+#' Germany.
 #'
 #' @section Labels:
-#' The prime minister's party is named inside its part of the block when the
-#' block is wide enough for the name (the width of a label assumes a panel
-#' about 480 pt wide). Short cabinets are left without a label rather than
-#' with a label that spills over. The caption says the data ends in mid-2024
+#' Each party is named inside its part of the block when the part is big enough
+#' for the name (the width of a label assumes a panel about 480 pt wide), so
+#' the chart reads in black and white. Short cabinets are left without labels
+#' rather than with labels that spill over. The caption says the data ends in mid-2024
 #' (the ParlGov 2024 Release).
 #'
 #' @param object A result of [cabinet_timeline()].
-#' @param labels Whether to name the prime minister's party where it fits
-#'   (default `TRUE`).
+#' @param labels Whether to name each party where its name fits (default
+#'   `TRUE`).
 #' @param theme A complete ggplot2 theme, or `NULL` (the default) for
 #'   `theme_polsci()`.
 #' @param ... Not used.
@@ -84,6 +85,10 @@ autoplot.ggpolsci_cabinets <- function(object, labels = TRUE, theme = NULL, ...)
   d$state <- factor(ifelse(d$caretaker %in% TRUE, "Caretaker cabinet", "Cabinet"),
                     levels = c("Cabinet", "Caretaker cabinet"))
   care <- any(d$caretaker %in% TRUE)
+  # the legend: the colored parties with the largest area, in order of time
+  area <- tapply(as.numeric(d$xmax - d$xmin) * (d$ymax - d$ymin), d$fill_id, sum)
+  area <- area[names(area) %in% names(base)[base != "#999999"]]
+  keys <- intersect(ids, names(utils::head(sort(area, decreasing = TRUE), 14L)))
 
   p <- ggplot2::ggplot(d) +
     ggplot2::geom_rect(
@@ -91,11 +96,9 @@ autoplot.ggpolsci_cabinets <- function(object, labels = TRUE, theme = NULL, ...)
                    fill = .data$fill_id, alpha = .data$state),
       colour = paper, linewidth = 0.25) +
     scale_fill_party(by = "partyfacts", name = NULL, check = FALSE,
-                     limits = ids, labels = function(x) unname(short[x]),
+                     limits = ids, breaks = keys, labels = function(x) unname(short[x]),
                      extra = cabinet_scale_extra(ids),
-                     guide = if (length(ids) <= 14L) {
-                       ggplot2::guide_legend(order = 1)
-                     } else "none") +
+                     guide = if (length(keys) > 0) ggplot2::guide_legend(order = 1) else "none") +
     ggplot2::scale_alpha_manual(values = c(Cabinet = 1, "Caretaker cabinet" = 0.4),
                                 breaks = if (care) "Caretaker cabinet" else NULL,
                                 name = NULL,
@@ -105,27 +108,24 @@ autoplot.ggpolsci_cabinets <- function(object, labels = TRUE, theme = NULL, ...)
                                 } else "none")
 
   if (labels) {
-    pm <- d[d$prime_minister %in% TRUE, , drop = FALSE]
-    pm <- pm[!duplicated(paste(pm$country, pm$cabinet_id)), , drop = FALSE]
-    if (nrow(pm) > 0) {
-      size_pt <- 7
-      panel_pt <- 480
-      span <- max(as.numeric(hi) - as.numeric(lo), 1)
-      need_days <- nchar(pm$party_name_short) * size_pt * 0.6 / panel_pt * span
-      width <- as.numeric(pm$xmax) - as.numeric(pm$xmin)
-      pm <- pm[width >= need_days & (pm$ymax - pm$ymin) >= 0.12, , drop = FALSE]
-      if (nrow(pm) > 0) {
-        seen <- cabinet_seen(base[as.character(pm$pf)], pm$caretaker %in% TRUE, paper)
-        seen[is.na(seen)] <- cabinet_seen("#999999", pm$caretaker[is.na(seen)] %in% TRUE, paper)
-        pm$ink <- ifelse(contrast_ratio(seen, ink) >= contrast_ratio(seen, paper), ink, paper)
-        pm$x <- as.Date((as.numeric(pm$xmin) + as.numeric(pm$xmax)) / 2, origin = "1970-01-01")
-        pm$y <- (pm$ymin + pm$ymax) / 2
-        p <- p + ggplot2::geom_text(
-          ggplot2::aes(x = .data$x, y = .data$y, label = .data$party_name_short,
-                       colour = I(.data$ink),
-                       size = ggplot2::from_theme(0.85 * fontsize)),
-          data = pm, inherit.aes = FALSE)
-      }
+    size_pt <- 0.85 * ggplot2::calc_element("text", ggplot2::theme_grey() + theme)$size
+    panel_pt <- 480
+    span <- max(as.numeric(hi) - as.numeric(lo), 1)
+    need_days <- (nchar(d$party_name_short) + 1) * size_pt * 0.6 / panel_pt * span
+    width <- as.numeric(d$xmax) - as.numeric(d$xmin)
+    lab <- d[width >= need_days & (d$ymax - d$ymin) >= 0.06, , drop = FALSE]
+    if (nrow(lab) > 0) {
+      fill <- base[as.character(lab$pf)]
+      fill[is.na(fill)] <- "#999999"
+      seen <- cabinet_seen(fill, lab$caretaker %in% TRUE, paper)
+      lab$ink <- ink_on(seen, ink, paper)
+      lab$x <- as.Date((as.numeric(lab$xmin) + as.numeric(lab$xmax)) / 2, origin = "1970-01-01")
+      lab$y <- (lab$ymin + lab$ymax) / 2
+      p <- p + ggplot2::geom_text(
+        ggplot2::aes(x = .data$x, y = .data$y, label = .data$party_name_short,
+                     colour = I(.data$ink),
+                     size = ggplot2::from_theme(0.85 * fontsize)),
+        data = lab, inherit.aes = FALSE)
     }
   }
   p +
@@ -133,8 +133,11 @@ autoplot.ggpolsci_cabinets <- function(object, labels = TRUE, theme = NULL, ...)
                           expand = ggplot2::expansion(mult = 0.01)) +
     ggplot2::scale_y_continuous(breaks = NULL, expand = c(0, 0)) +
     ggplot2::labs(x = NULL, y = "Share of the cabinet's seats",
-                  caption = paste0("Cabinets and their parties by seats after the last election. ",
-                                   "ParlGov 2024 Release: the data ends in mid-2024.")) +
+                  caption = wrap_caption(paste0(
+                    "Cabinets and their parties by seats after the last election. ",
+                    "ParlGov 2024 Release: the data ends in mid-2024.",
+                    if (anyNA(d$pf) || any(base == "#999999")) " Gray: a party with no color in the table.",
+                    if (cabinet_gap(d)) " Blank: no cabinet in the data."))) +
     theme +
     ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank())
 }
@@ -156,6 +159,12 @@ cabinet_blocks <- function(d, lo, hi) {
   d$ymax <- stats::ave(w / total, cab, FUN = cumsum)
   d$ymin <- d$ymax - w / total
   d
+}
+
+# Whether the blocks leave a stretch of the time between them empty
+cabinet_gap <- function(d) {
+  s <- sort(unique(d$xmin))
+  any(s[-1] > sort(unique(d$xmax))[-length(s)])
 }
 
 # The color of a block as it looks on the paper: a caretaker block is lighter

@@ -115,7 +115,7 @@ test_that("the tick is the two-tone line of the arc: ink dashes on a paper band"
   expect_length(line, 1)
   segs <- line[[1]]$children
   expect_true(all(vapply(segs, function(k) inherits(k, "segments"), TRUE)))
-  expect_equal(unname(vapply(segs, function(k) k$gp$lwd, numeric(1))), c(3.5, 1.2))
+  expect_equal(unname(vapply(segs, function(k) k$gp$lwd, numeric(1))), c(1.2, 1.2))
   expect_equal(unname(vapply(segs, function(k) k$gp$col, "")), c("white", "black"))
   expect_equal(segs[[2]]$gp$lty, 2)
 })

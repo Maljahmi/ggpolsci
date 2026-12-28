@@ -44,6 +44,8 @@ Functions take both spellings (`party_colors()` or `party_colours()`, `scale_col
 | Party-colored bars | `scale_fill_party()` |
 | A seat chart | `geom_parliament()` |
 | Party lifelines over many elections | `autoplot(party_history("GBR"))` |
+| Where the votes sit from left to right | `vote_spectrum(c("DEU", "GBR"))` |
+| How safe every seat is | `seat_safety(seats, winner, margin)` |
 | The number of parties over time | `autoplot(party_system("DEU"))` |
 | Which seats changed hands | `autoplot(seat_flow(new, old, id, winner))` |
 | A figure ready for a journal | `save_figure()` |

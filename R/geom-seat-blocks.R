@@ -133,7 +133,7 @@ GeomSeatBlocks <- ggplot2::ggproto("GeomSeatBlocks", ggplot2::GeomRect,
   },
 
   draw_panel = function(self, data, panel_params, coord, orientation = "x",
-                        min_label = 0.04, labels = "count") {
+                        min_label = 0.01, labels = "count") {
     if (!isTRUE(coord$is_linear()) || inherits(coord, "CoordFlip")) {
       cli::cli_abort(paste0("geom_seat_blocks(): needs a Cartesian coord, ",
                             "such as coord_cartesian()."), class = "ggpolsci_error_args", call = NULL)
@@ -166,15 +166,14 @@ GeomSeatBlocks <- ggplot2::ggproto("GeomSeatBlocks", ggplot2::GeomRect,
         } else {
           paste0(round(100 * data$share[i]), "%")
         }
-        c(paste(data$party[i], what), what)
+        name <- data$party[i]
+        c(paste(name, what), paste(name, what), name, name)
       })
-      on_white <- contrast_ratio(data$fill[big], "#FFFFFF")
-      on_black <- contrast_ratio(data$fill[big], "#000000")
       kids <- c(kids, list(fit_labels_grob(
         (lo$x[big] + hi$x[big]) / 2, (lo$y[big] + hi$y[big]) / 2, cand,
-        hjust = 0.5, vjust = 0.5,
-        room_w = abs(hi$x[big] - lo$x[big]), room_h = abs(hi$y[big] - lo$y[big]),
-        col = ifelse(on_white >= on_black, "#FFFFFF", "#000000"),
+        rot = rep(list(c(0, 90, 0, 90)), length(big)), center = TRUE,
+        room_w = 0.9 * abs(hi$x[big] - lo$x[big]), room_h = abs(hi$y[big] - lo$y[big]),
+        col = ink_on(data$fill[big]),
         fontsize = fontsize, family = family
       )))
     }
@@ -247,7 +246,9 @@ GeomSeatBlocks <- ggplot2::ggproto("GeomSeatBlocks", ggplot2::GeomRect,
 #' A block whose seats are at least `min_label` of all the seats gets a label
 #' if the label fits in the block (measured with grid when the chart is drawn):
 #' the party and its seats (`labels = "count"`) or its share of the region
-#' (`"share"`), or the number alone when the name does not fit. Above each
+#' (`"share"`). A block too narrow for that has the text running up, then the
+#' name alone; a block with no room for its name has no label. The names make the chart readable in
+#' black and white. Above each
 #' column (or to the left of each row, with `orientation = "y"`) sits the
 #' name of the region and its seat total, written on the side or cut down to
 #' the total when the column is narrow. A column too narrow for even the total
@@ -286,7 +287,7 @@ GeomSeatBlocks <- ggplot2::ggproto("GeomSeatBlocks", ggplot2::GeomRect,
 #' @param country ISO 3166 alpha-3 code of the country of the parties, used by
 #'   `party_order = "left_right"`.
 #' @param min_label The share of all the seats (0 to 1) a block needs to be
-#'   labeled. 0.04 by default.
+#'   labeled. 0.01 by default.
 #' @param labels What a block says: `"count"` (the default, its seats),
 #'   `"share"` (its share of the region) or `"none"`.
 #' @return A ggplot2 layer, which `+` adds to a plot.
@@ -313,7 +314,7 @@ geom_seat_blocks <- function(mapping = NULL, data = NULL, ...,
                              orientation = "x",
                              order = c("seats", "lead_share", "data"),
                              party_order = c("data", "left_right"),
-                             country = NULL, min_label = 0.04,
+                             country = NULL, min_label = 0.01,
                              labels = c("count", "share", "none"),
                              na.rm = FALSE, show.legend = NA,
                              inherit.aes = TRUE, key_glyph = NULL) {

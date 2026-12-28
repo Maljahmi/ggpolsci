@@ -78,15 +78,6 @@ v1_countries <- function() {
     "MYS", "THA", "LKA", "PAK", "ARM", "BIH", "XKX")
 }
 
-#' The 21 columns of the review sheet, in order
-#' @noRd
-party_columns <- function() {
-  c("partyfacts_id", "parlgov_id", "manifesto_id", "wikidata_id", "country",
-    "name_short", "name_english", "name_native", "aliases", "color",
-    "color_source", "source_url", "checked_on", "checked_by", "family",
-    "left_right", "year_first", "year_last", "valid_from", "valid_to", "notes")
-}
-
 #' The 26 columns of the shipped party table, in order
 #'
 #' The 21 columns of `party_columns()` plus `ches_id`, `vparty_id`,
@@ -109,3 +100,6 @@ party_families <- function() {
     "Christian democracy", "Agrarian", "Conservative", "Right-wing",
     "Special issue", "no family")
 }
+
+# A caption in lines short enough for a figure 5 inches wide
+wrap_caption <- function(x) if (is.null(x)) NULL else paste(strwrap(x, 88), collapse = "\n")

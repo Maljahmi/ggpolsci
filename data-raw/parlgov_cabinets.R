@@ -47,6 +47,20 @@ all_cab$end_date <- as.Date(nxt, origin = "1970-01-01")
 all_cab$last_in_release <- is.na(all_cab$end_date)
 all_cab$end_date[all_cab$last_in_release] <- release_end
 
+# ParlGov has no cabinets for some years of war, dictatorship or colonial rule.
+# A cabinet before such a gap did not last until the next one in the release,
+# so its real end is given here
+ended <- utils::read.csv(text = "cabinet_id,name,end_date,source
+1554,Dollfuss,1934-07-25,https://en.wikipedia.org/wiki/Engelbert_Dollfuss
+1578,Hitler,1945-04-30,https://en.wikipedia.org/wiki/Hitler_cabinet
+1241,Stauning V,1940-04-10,https://da.wikipedia.org/wiki/Regeringen_Thorvald_Stauning_IV
+1199,Cajander III,1939-12-01,https://en.wikipedia.org/wiki/Cajander_III_cabinet
+1474,Mintoff I,1958-04-26,https://en.wikipedia.org/wiki/Dom_Mintoff
+1254,De Geer II,1940-09-03,https://en.wikipedia.org/wiki/Second_De_Geer_cabinet")
+g <- match(ended$cabinet_id, as.integer(all_cab$cabinet_id))
+check(!anyNA(g) && all(as.Date(ended$end_date) < all_cab$end_date[g]), "the gaps are in the release")
+all_cab$end_date[g] <- as.Date(ended$end_date)
+
 x <- cab[cab$cabinet_party == "1" & cab$country_name_short %in% countries, ]
 m <- match(paste(x$country_name_short, x$cabinet_id), paste(all_cab$country_name_short, all_cab$cabinet_id))
 check(!anyNA(m), "every cabinet has a start")
@@ -60,7 +74,7 @@ pf[lumped] <- NA
 parlgov_cabinets <- data.frame(
   country = x$country_name_short,
   cabinet_id = as.integer(x$cabinet_id),
-  cabinet_name = x$cabinet_name,
+  cabinet_name = trimws(x$cabinet_name),
   start_date = all_cab$start_date[m],
   end_date = all_cab$end_date[m],
   last_in_release = all_cab$last_in_release[m],

@@ -8,7 +8,7 @@ StatSeatbar <- ggplot2::ggproto("StatSeatbar", StatParliament,
   # ggplot2 would drop `total` with "Ignoring unknown aesthetics".
   # `status` fades parties out of the cabinet and `side` places them in the
   # tug-of-war layout
-  optional_aes = c("y", "total", "status", "side"),
+  optional_aes = c("y", "total", "status", "side", "label"),
 
   setup_data = function(data, params) {
     if (is.null(data$y)) data$y <- rep(1, nrow(data))
@@ -37,23 +37,23 @@ StatSeatbar <- ggplot2::ggproto("StatSeatbar", StatParliament,
   },
 
   compute_panel = function(data, scales, majority = FALSE, share = FALSE,
-                           non_voting = 0, layout = "stack") {
+                           non_voting = 0, layout = "stack", labels = FALSE) {
     by_frame(data, function(d) {
-      seatbar_panel(d, majority, share, non_voting, layout)
+      seatbar_panel(d, majority, share, non_voting, layout, labels)
     })
   }
 )
 
 # The bars of one panel (or one state of an animated panel)
 seatbar_panel <- function(data, majority = FALSE, share = FALSE,
-                          non_voting = 0, layout = "stack") {
+                          non_voting = 0, layout = "stack", labels = FALSE) {
   fill <- data$fill
   lev <- if (is.factor(fill)) levels(fill) else sort(unique(fill), method = "radix")
   idx <- match(as.character(fill), as.character(lev))
   ybar <- as.numeric(data$y)
   tug <- identical(layout, "tug")
   extra <- setdiff(names(data), c("seats", "fill", "PANEL", "group", "x", "y",
-                                  "total", "voting"))
+                                  "total", "voting", "label"))
   pieces <- lapply(sort(unique(ybar), method = "radix"), function(b) {
     rows <- which(ybar == b)
     counts <- tapply(data$seats[rows], factor(idx[rows], levels = seq_along(lev)),
@@ -82,6 +82,11 @@ seatbar_panel <- function(data, majority = FALSE, share = FALSE,
                       y = b, group = keep, bar_seats = bar_seats,
                       total = total, voting = voting, need = need)
     if (tug) out$government <- span$government
+    if (labels) {
+      # the name of each party: `aes(label = )` or the level of `fill`
+      out$name <- as.character(if (is.null(data$label)) lev[keep] else data$label[first])
+      out$name_seats <- counts[keep]
+    }
     for (col in extra) out[[col]] <- data[[col]][first]
     out
   })
@@ -215,6 +220,23 @@ seatbar_shared_need <- function(bars) {
   length(unique(bars$need)) == 1L && length(unique(bars$total)) == 1L
 }
 
+# The party names in the segments, clear of the majority ticks
+seatbar_names <- function(data, panel_params, coord, share, layout) {
+  at <- function(x, y) coord$transform(data.frame(x = x, y = y), panel_params)
+  lo <- at(data$xmin, data$ymin)
+  hi <- at(data$xmax, data$ymax)
+  cut <- NULL
+  if (!is.null(data$need) && !anyNA(data$need)) {
+    left <- seatbar_tick_x(data$need, data$total, share)
+    ticks <- list(left)
+    if (layout == "tug") ticks[[2]] <- (if (isTRUE(share)) 100 else data$total) - left
+    cut <- do.call(Map, c(list(f = c), lapply(ticks, function(t) at(t, data$y)$x)))
+  }
+  segment_names_grob(lo$x, hi$x, lo$y, hi$y, data$name, data$name_seats, data$fill,
+                     fontsize = data$size[1] * ggplot2::.pt,
+                     family = rlang::`%||%`(data$family[1], ""), cut = cut)
+}
+
 # The tug-of-war marks: a two-tone tick at `need` seats from each end of
 # every bar, and a label after the bar's end, "Majority +n" or "n short",
 # from the government's seats. Positions use the stat's numbers as they
@@ -279,12 +301,16 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 
   draw_panel = function(self, data, panel_params, coord, majority = FALSE,
                         share = FALSE, majority_label = NULL, non_voting = 0,
-                        layout = "stack") {
+                        layout = "stack", labels = FALSE) {
     # parties out of the cabinet fade toward the paper; fills that do not
     # stand out from the paper get an ink outline
+    look <- seat_draw_colors(data)
     rects <- ggplot2::ggproto_parent(ggplot2::GeomRect, self)$draw_panel(
-      seat_draw_colors(data), panel_params, coord
+      look, panel_params, coord
     )
+    if (labels && nrow(data) > 0) {
+      rects <- grid::grobTree(rects, seatbar_names(look, panel_params, coord, share, layout))
+    }
     if (nrow(data) == 0 || is.null(data$need) || all(is.na(data$need))) {
       return(rects)
     }
@@ -383,6 +409,8 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 #'   opposition segments 0.65, as in [geom_parliament()] (see its section
 #'   "Government status"); the legend keys are not faded, and the
 #'   readability check of the party scales does not look at faded colors.
+#' * `label` (optional): the text of `labels = TRUE`, when it is not the party
+#'   of `fill`.
 #' * `side` (required for `layout = "tug"`): `"government"`,
 #'   `"opposition"`, `"cross"` or `"speaker"`, one for each party of a bar.
 #'
@@ -403,7 +431,7 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 #' @section Majority tick:
 #' With `majority = TRUE`, a dashed tick crosses each bar in the middle of the
 #' seat that reaches the majority, at `need - 0.5` seats. The tick is the
-#' line of [geom_parliament()]: ink dashes over a wider band of the paper, from
+#' line of [geom_parliament()]: ink dashes with the paper between them, from
 #' the theme, so it shows on dark and light colors alike.
 #' A label such as "Majority: 316 of 630" sits above the top bar when every
 #' bar has the same majority and total. When they differ, each bar gets its
@@ -450,6 +478,13 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 #' What this does not show: how members vote. The tug of war is a picture
 #' of two sides; parties that cross the floor, abstain or support the
 #' government from outside (use `status` for them) are not in it.
+#'
+#' @section Party names:
+#' Many party colors print as nearly the same gray. `labels = TRUE` writes the
+#' name and the seats of each party in its segment, running up when the
+#' segment is narrow, or the name alone. A name with no room is left out, and
+#' a name stays clear of the majority tick. The name is the level of `fill`;
+#' map `label` to write another text.
 #'
 #' @section Outline:
 #' Segments are outlined in the theme's paper. A party color that hardly
@@ -500,6 +535,8 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 #' @param layout `"stack"` (the default) stacks the parties from the left;
 #'   `"tug"` stacks the government from the left and the opposition from the
 #'   right, and needs `side` mapped. See the section "Tug of war".
+#' @param labels `TRUE` writes the name and seats of each party in its
+#'   segment, where they fit. `FALSE` (the default) writes none.
 #' @return A ggplot2 layer, which `+` adds to a plot.
 #' @seealso [geom_parliament()]
 #' @examples
@@ -514,8 +551,10 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 #' )
 #' ggplot2::ggplot(coal, ggplot2::aes(seats = seats, fill = party, y = option,
 #'                                    total = chamber)) +
-#'   geom_seatbar(majority = TRUE) +
-#'   ggplot2::labs(x = "Seats", y = NULL, fill = "Party")
+#'   geom_seatbar(majority = TRUE, labels = TRUE) +
+#'   scale_fill_party(country = "DEU", name = "Party", check = FALSE,
+#'                    extra = c("CDU/CSU" = "black")) +
+#'   ggplot2::labs(x = "Seats", y = NULL)
 #'
 #' # two chambers of different sizes as shares of their seats (made-up
 #' # numbers); each bar gets its own label, so keep the breaks at 0 to 100
@@ -543,14 +582,14 @@ GeomSeatbar <- ggplot2::ggproto("GeomSeatbar", ggplot2::GeomRect,
 #' )
 #' ggplot2::ggplot(two, ggplot2::aes(seats = seats, fill = party, side = side,
 #'                                   y = option)) +
-#'   geom_seatbar(layout = "tug", majority = TRUE) +
+#'   geom_seatbar(layout = "tug", majority = TRUE, labels = TRUE) +
 #'   scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
 #'   ggplot2::scale_x_continuous(breaks = seq(0, 600, by = 200)) +
 #'   ggplot2::labs(x = "Seats", y = NULL)
 #' @export
 geom_seatbar <- function(mapping = NULL, data = NULL, ..., majority = FALSE,
                          majority_label = NULL, non_voting = 0, share = FALSE,
-                         layout = c("stack", "tug"),
+                         layout = c("stack", "tug"), labels = FALSE,
                          na.rm = FALSE, show.legend = NA, inherit.aes = TRUE,
                          key_glyph = NULL) {
   layout <- check_seatbar_layout(layout)
@@ -560,6 +599,7 @@ geom_seatbar <- function(mapping = NULL, data = NULL, ..., majority = FALSE,
   if (!(is.logical(share) && length(share) == 1L && !is.na(share))) {
     cli::cli_abort("geom_seatbar(): `share` must be TRUE or FALSE.", class = "ggpolsci_error_args", call = NULL)
   }
+  labels <- check_flag(labels, "labels", "geom_seatbar")
   dots <- rlang::list2(...)
   if ("orientation" %in% names(dots)) {
     cli::cli_abort(c(paste0("geom_seatbar(): the bars are always horizontal, ",
@@ -573,7 +613,7 @@ geom_seatbar <- function(mapping = NULL, data = NULL, ..., majority = FALSE,
     key_glyph = key_glyph,
     params = rlang::list2(majority = majority, majority_label = majority_label,
                           non_voting = non_voting, share = share,
-                          layout = layout, na.rm = na.rm, ...)
+                          layout = layout, labels = labels, na.rm = na.rm, ...)
   )
 }
 

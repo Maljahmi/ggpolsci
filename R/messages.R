@@ -55,13 +55,6 @@ inform_once <- function(msg, class, key = NULL, lines = character()) {
   invisible(TRUE)
 }
 
-# Forget the messages shown so far, so each one can come again
-forget_shown_messages <- function() {
-  rm(list = ls(shown_messages, all.names = TRUE), envir = shown_messages)
-  message_state$note_shown <- FALSE
-  invisible(NULL)
-}
-
 # Evaluate `expr` with messages of `class` not marked as shown. For code that
 # holds such messages back, so the user still sees them later.
 with_unmarked_messages <- function(class, expr) {

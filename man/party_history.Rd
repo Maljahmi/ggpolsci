@@ -172,6 +172,7 @@ h[h$election_date > as.Date("2020-01-01"), ]
 \code{\link[=autoplot.ggpolsci_history]{autoplot.ggpolsci_history()}}, \link{parlgov_elections}
 
 Other party history:
-\code{\link[=autoplot.ggpolsci_history]{autoplot.ggpolsci_history()}}
+\code{\link[=autoplot.ggpolsci_history]{autoplot.ggpolsci_history()}},
+\code{\link[=vote_spectrum]{vote_spectrum()}}
 }
 \concept{party history}

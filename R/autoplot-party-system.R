@@ -79,7 +79,8 @@ autoplot.ggpolsci_party_system <- function(object, value = c("both", "votes", "s
     ggplot2::scale_y_continuous(limits = c(1, ymax), expand = c(0, 0)) +
     ggplot2::labs(x = NULL,
                   y = "Effective number of parties",
-                  caption = paste0("Effective number of parties (Laakso and Taagepera 1979); ",
-                                   "small parties ParlGov lumps together are left out.")) +
+                  caption = wrap_caption(paste0(
+                    "Effective number of parties (Laakso and Taagepera 1979); ",
+                    "small parties ParlGov lumps together are left out."))) +
     theme
 }

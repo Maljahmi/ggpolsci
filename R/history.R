@@ -160,31 +160,11 @@ party_history <- function(data = ggpolsci::parlgov_elections, country, from = NU
     bad(paste0("`data` lacks the column", if (length(miss) > 1) "s " else " ",
                paste0("`", miss, "`", collapse = ", "), "."))
   }
-  if (missing(country) || !is.character(country) || length(country) != 1L || is.na(country)) {
-    bad("`country` must be one country code, such as \"GBR\".")
-  }
   top <- history_whole(top, "top", 1, bad)
   if (!(is.numeric(max_gap) && length(max_gap) == 1L && is.finite(max_gap) && max_gap >= 0)) {
     bad("`max_gap` must be a number of years, 0 or more.")
   }
-  if (!inherits(data$election_date, "Date")) bad("`election_date` must be a Date.")
-  lo <- history_bound(from, "from", "01-01", bad)
-  hi <- history_bound(to, "to", "12-31", bad)
-
-  d <- as.data.frame(data)
-  in_country <- !is.na(d$country) & d$country == country
-  if (!any(in_country)) {
-    bad(paste0("`data` has no rows for country \"", country, "\"."))
-  }
-  rng <- range(d$election_date[in_country], na.rm = TRUE)
-  keep <- in_country & !is.na(d$election_date)
-  if (!is.null(lo)) keep <- keep & d$election_date >= lo
-  if (!is.null(hi)) keep <- keep & d$election_date <= hi
-  if (!any(keep)) {
-    bad(paste0("there are no elections of ", country, " in the window; the data has ",
-               format(rng[1]), " to ", format(rng[2]), "."))
-  }
-  d <- d[keep, , drop = FALSE]
+  d <- country_window(data, country, from, to, "GBR", bad)
   elections <- sort(unique(d$election_date))
   # ParlGov, or ParlGov with elections added. With a `source` column an
   # election is ParlGov's when one of its rows says so; without it, when its
@@ -435,4 +415,30 @@ print.ggpolsci_history <- function(x, ...) {
   cli::cat_line(cli::format_inline("{msg}"))
   print(as.data.frame(x), ...)
   invisible(x)
+}
+
+# The rows of one country in a window of time, for party_history() and
+# party_system(); `example` is the country code that the error message shows
+country_window <- function(data, country, from, to, example, bad) {
+  if (missing(country) || !is.character(country) || length(country) != 1L || is.na(country)) {
+    bad(paste0("`country` must be one country code, such as \"", example, "\"."))
+  }
+  if (!inherits(data$election_date, "Date")) bad("`election_date` must be a Date.")
+  lo <- history_bound(from, "from", "01-01", bad)
+  hi <- history_bound(to, "to", "12-31", bad)
+
+  d <- as.data.frame(data)
+  in_country <- !is.na(d$country) & d$country == country
+  if (!any(in_country)) {
+    bad(paste0("`data` has no rows for country \"", country, "\"."))
+  }
+  rng <- range(d$election_date[in_country], na.rm = TRUE)
+  keep <- in_country & !is.na(d$election_date)
+  if (!is.null(lo)) keep <- keep & d$election_date >= lo
+  if (!is.null(hi)) keep <- keep & d$election_date <= hi
+  if (!any(keep)) {
+    bad(paste0("there are no elections of ", country, " in the window; the data has ",
+               format(rng[1]), " to ", format(rng[2]), "."))
+  }
+  d[keep, , drop = FALSE]
 }

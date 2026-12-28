@@ -144,7 +144,7 @@ test_that("the flow labels its ribbons: changes in bold, seats kept in plain", {
 
 test_that("the matrix has its own caption, and the redrawn clause needs redrawn", {
   m <- caption_of(ggplot2::autoplot(us_flow(), type = "matrix"))
-  expect_match(m, "each cell counts the seats that went from the row party to the column party",
+  expect_match(gsub("\n", " ", m), "each cell counts the seats that went from the row party to the column party",
                fixed = TRUE)
   expect_no_match(m, "ribbon")
   expect_match(m, "20 seats changed hands (11 in redrawn districts).", fixed = TRUE)
@@ -208,7 +208,7 @@ test_that("with more than 6 parties the order is improved by swaps and never mad
 
 test_that("view = 'changed' drops the held seats and labels the sides", {
   p <- ggplot2::autoplot(us_flow(), view = "changed", periods = c("2022", "2024"))
-  expect_match(caption_of(p), "Seats that a party kept are left out.", fixed = TRUE)
+  expect_match(gsub("\n", " ", caption_of(p)), "Seats that a party kept are left out.", fixed = TRUE)
   alphas <- vapply(poly_layers(p), function(d) unique(d$alpha)[1], 0)
   expect_false(0.25 %in% alphas)
   b <- ggplot2::ggplot_build(p)

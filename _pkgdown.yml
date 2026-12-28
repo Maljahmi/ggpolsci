@@ -39,6 +39,7 @@ reference:
       - geom_seat_blocks
       - geom_seat_vote
       - geom_seatbar
+      - seat_safety
       - parliament_layout
   - title: "Coalitions"
     desc: "Coalitions that could form a majority, ready for seat bars."
@@ -58,6 +59,7 @@ reference:
     contents:
       - party_history
       - autoplot.ggpolsci_history
+      - vote_spectrum
   - title: "Party system"
     desc: "How many parties there are, election by election."
     contents:

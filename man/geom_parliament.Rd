@@ -17,6 +17,8 @@ geom_parliament(
   type = c("arc", "grid", "benches"),
   flip = FALSE,
   ghost = c("none", "ring", "ticks"),
+  labels = FALSE,
+  shapes = FALSE,
   na.rm = FALSE,
   show.legend = NA,
   inherit.aes = TRUE,
@@ -101,6 +103,14 @@ the aisle. \code{FALSE} (the default) puts it below, on the Speaker's right.}
 previous election from \code{aes(seats_prev = )} as a ring of faded wedges
 outside the half circle; \code{"ticks"} marks only its boundaries. See the
 section "Ghost parliament".}
+
+\item{labels}{\code{TRUE} (or \code{"outside"}) writes each party's name and seats
+beside its seats, \code{"inside"} writes them inside the half circle, and
+\code{FALSE} (the default) writes none. See the section "Party names, shapes
+and black and white".}
+
+\item{shapes}{\code{TRUE} draws the seats of each party with a mark of its own.
+\code{FALSE} (the default) draws dots, or squares in a grid.}
 
 \item{na.rm}{If \code{FALSE}, the default, missing values are removed with
 a warning. If \code{TRUE}, missing values are silently removed.}
@@ -377,6 +387,38 @@ each party's share then and now; they say nothing about which seats
 changed hands, or about voters moving between parties.
 }
 
+\section{Party names, shapes and black and white}{
+
+Many party colors print as nearly the same gray. \code{labels = TRUE} writes
+each party's name and seats next to its seats: around the half circle,
+above the grid (below it for a party with seats only in the bottom row), or
+on the outer side of the benches. The chart then needs no legend: add
+\code{guide = "none"} to the fill scale. The name is the level of \code{fill}; map
+\code{label} to write another text, for example when \code{fill} is an ID.
+
+Names are measured when the chart is drawn. They keep their distance, with
+a thin line to the seats when a name has to move; when they do not all fit,
+they go without the seat counts, and then without the smallest parties. A
+party with no seat in the row beside the names gets none, because its name
+would point at another party's seats. With many small parties, lump them
+first with \code{\link[=party_lump]{party_lump()}}, or keep the legend.
+
+\code{labels = "inside"} puts the names inside the half circle, which leaves
+the outside free for \code{\link[=geom_parliament_bracket]{geom_parliament_bracket()}}. With a ghost ring, the
+names of the seats are always inside and those of the ring outside, with
+the seats of the previous election. The majority tick is then outside and
+its label under the half circle; with names outside, only the inner tick
+is drawn.
+
+\code{shapes = TRUE} gives each party a mark of its own, so the edge between two
+parties shows without color: circle, triangle, square, triangle pointing
+down and diamond, then the same five hollow (the marks come back with the
+eleventh party). A party keeps its mark in every facet. With \code{status}, the
+parties out of the cabinet are hollow instead of faded, so who governs shows
+in black and white too. The legend keys are plain squares of the color, so
+use \code{labels = TRUE} with it.
+}
+
 \section{Same name in ggpol}{
 
 The ggpol package also has a function called \code{geom_parliament()}. If you
@@ -413,6 +455,7 @@ uk <- data.frame(party = c("Lab", "Con", "LD", "SNP", "GP"),
                  seats = c(411, 121, 72, 9, 4))
 ggplot2::ggplot(uk, ggplot2::aes(seats = seats, fill = party)) +
   geom_parliament(majority = TRUE) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
   theme_seats()
 
 # party_factor() puts the parties in left-to-right order, so the seats run left to right
@@ -468,6 +511,14 @@ ggplot2::ggplot(de, ggplot2::aes(seats = seats, seats_prev = seats_prev,
   ggplot2::labs(caption = paste0("Ring: seats after the 2021 election\n(",
                                  prev_total, " seats; ",
                                  unique(de$basis_prev), " results)")) +
+  theme_seats()
+
+# For black and white: names beside the seats, and a shape for each party
+de <- subset(de, seats > 0)
+ggplot2::ggplot(de, ggplot2::aes(seats = seats,
+                                 fill = party_factor(party, country = "DEU"))) +
+  geom_parliament(majority = TRUE, labels = TRUE, shapes = TRUE) +
+  scale_fill_party(country = "DEU", check = FALSE, guide = "none") +
   theme_seats()
 
 # The majority as a dashed line through the gaps between seats

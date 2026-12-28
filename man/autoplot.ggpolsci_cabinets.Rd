@@ -9,8 +9,8 @@
 \arguments{
 \item{object}{A result of \code{\link[=cabinet_timeline]{cabinet_timeline()}}.}
 
-\item{labels}{Whether to name the prime minister's party where it fits
-(default \code{TRUE}).}
+\item{labels}{Whether to name each party where its name fits (default
+\code{TRUE}).}
 
 \item{theme}{A complete ggplot2 theme, or \code{NULL} (the default) for
 \code{theme_polsci()}.}
@@ -33,17 +33,18 @@ the \code{theme} argument.
 The colors come from \link{party_table}, matched by Party Facts ID with
 \code{\link[=scale_fill_party]{scale_fill_party()}}; a party with no ID, or one that is not in the table
 (many parties before 2000), is gray, with no "not found" message. A caretaker cabinet is
-drawn lighter, and the legend says so. When the window has up to 14
-parties, a legend names them; with more, the legend is left out and the
-labels are all there is.
+drawn lighter, and the legend says so. The legend names the parties that
+have a color, up to the 14 that filled the most of the chart. A blank
+stretch is a time for which ParlGov has no cabinet, such as 1945 to 1949 in
+Germany.
 }
 
 \section{Labels}{
 
-The prime minister's party is named inside its part of the block when the
-block is wide enough for the name (the width of a label assumes a panel
-about 480 pt wide). Short cabinets are left without a label rather than
-with a label that spills over. The caption says the data ends in mid-2024
+Each party is named inside its part of the block when the part is big enough
+for the name (the width of a label assumes a panel about 480 pt wide), so
+the chart reads in black and white. Short cabinets are left without labels
+rather than with labels that spill over. The caption says the data ends in mid-2024
 (the ParlGov 2024 Release).
 }
 

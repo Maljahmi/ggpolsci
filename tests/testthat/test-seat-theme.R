@@ -66,17 +66,19 @@ test_that("a color set on the layer still wins, and NA means no outline", {
   expect_equal(unique(ld2$ink), "red")
 })
 
-test_that("the majority line is ink dashes on a wider paper band, on arc, grid and bar", {
-  for (p in list(arc_plot(majority = TRUE, majority_style = "line"),
-                 arc_plot(majority = TRUE, type = "grid"),
-                 bar_plot(majority = TRUE))) {
+test_that("the majority line is ink dashes on a paper band, wider on arc and grid than on bars", {
+  plots <- list(arc_plot(majority = TRUE, majority_style = "line"),
+                arc_plot(majority = TRUE, type = "grid"),
+                bar_plot(majority = TRUE))
+  for (i in 1:3) {
+    p <- plots[[i]]
     line <- find_class(first_grob(p + dark()), "ggpolsci_majority_line")
     expect_length(line, 1)
     kids <- line[[1]]$children
     expect_equal(unname(vapply(kids, function(k) k$gp$col, "")), c("grey10", "grey90"))
     expect_equal(kids[[2]]$gp$lty, 2)
-    expect_gt(kids[[1]]$gp$lwd, kids[[2]]$gp$lwd)          # the band is wider
-    expect_equal(c(kids[[1]]$gp$lwd, kids[[2]]$gp$lwd), c(3.5, 1.2))
+    # a wide band on a bar would read as a gap between two parties
+    expect_equal(c(kids[[1]]$gp$lwd, kids[[2]]$gp$lwd), c(c(3.5, 3.5, 1.2)[i], 1.2))
   }
   # theme_void(): a white band and black dashes
   kids <- find_class(first_grob(arc_plot(majority = TRUE, majority_style = "line") +

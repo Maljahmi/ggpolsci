@@ -1,6 +1,6 @@
 Package: ggpolsci
 Title: Party Colors, Seat Charts and Figure Tools for Political Science
-Version: 1.4.0
+Version: 1.5.0
 Authors@R:
     person("Mohamed", "Aljahmi", , "maljahmi00@gmail.com", role = c("aut", "cre", "cph"))
 Description: Political science charts for 'ggplot2': seat charts of parliaments,
@@ -84,6 +84,7 @@ Collate:
     'margin.R'
     'messages.R'
     'party-change.R'
+    'party-names.R'
     'party-system.R'
     'power-index.R'
     'save-grayscale.R'
@@ -92,9 +93,10 @@ Collate:
     'seat-flow-widget.R'
     'seat-flow.R'
     'seat-helpers.R'
+    'seat-safety.R'
     'swing.R'
     'theme.R'
     'thresholds.R'
     'utils.R'
-    'validate.R'
+    'vote-spectrum.R'
     'vote-use.R'

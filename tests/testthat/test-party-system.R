@@ -102,7 +102,7 @@ test_that("autoplot() draws lines and points from 1, with the caption", {
   expect_true(all(c("GeomLine", "GeomPoint") %in% layer_classes_ps(p)))
   b <- ggplot2::ggplot_build(p)
   expect_equal(b$layout$panel_params[[1]]$y.range[1], 1)
-  expect_equal(ggplot2::get_labs(p)$caption,
+  expect_equal(gsub("\n", " ", ggplot2::get_labs(p)$caption),
                paste0("Effective number of parties (Laakso and Taagepera 1979); ",
                       "small parties ParlGov lumps together are left out."))
   expect_equal(nrow(ggplot2::layer_data(p, 1)), 2L * nrow(x))

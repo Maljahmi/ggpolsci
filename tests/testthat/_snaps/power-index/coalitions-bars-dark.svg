@@ -40,8 +40,15 @@
 <rect x='156.86' y='316.15' width='75.49' height='96.86' style='stroke-width: 0.43; stroke: #1A1A1A; stroke-linecap: butt; stroke-linejoin: miter; fill: #409A3C;' />
 <rect x='232.35' y='316.15' width='145.66' height='96.86' style='stroke-width: 0.43; stroke: #E5E5E5; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
 <rect x='378.01' y='316.15' width='39.08' height='96.86' style='stroke-width: 0.43; stroke: #1A1A1A; stroke-linecap: butt; stroke-linejoin: miter; fill: #008AC5;' />
-<line x1='380.23' y1='260.80' x2='380.23' y2='122.42' style='stroke-width: 2.62; stroke: #1A1A1A; stroke-linecap: butt;' />
-<line x1='380.23' y1='433.77' x2='380.23' y2='295.39' style='stroke-width: 2.62; stroke: #1A1A1A; stroke-linecap: butt;' />
+<text x='153.31' y='194.09' text-anchor='middle' style='font-size: 7.20px; fill: #FFFFFF; font-family: sans;' textLength='28.82px' lengthAdjust='spacingAndGlyphs'>SPD 120</text>
+<text x='279.43' y='194.09' text-anchor='middle' style='font-size: 7.20px; fill: #FFFFFF; font-family: sans;' textLength='29.62px' lengthAdjust='spacingAndGlyphs'>CDU 164</text>
+<text x='366.24' y='194.09' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='25.22px' lengthAdjust='spacingAndGlyphs'>CSU 44</text>
+<text x='128.44' y='367.06' text-anchor='middle' style='font-size: 7.20px; fill: #FFFFFF; font-family: sans;' textLength='27.22px' lengthAdjust='spacingAndGlyphs'>Linke 64</text>
+<text x='194.61' y='367.06' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='32.82px' lengthAdjust='spacingAndGlyphs'>B90/Gr 85</text>
+<text x='305.18' y='367.06' text-anchor='middle' style='font-size: 7.20px; fill: #FFFFFF; font-family: sans;' textLength='29.62px' lengthAdjust='spacingAndGlyphs'>CDU 164</text>
+<text x='398.66' y='367.06' text-anchor='middle' style='font-size: 7.20px; font-family: sans;' textLength='25.22px' lengthAdjust='spacingAndGlyphs'>CSU 44</text>
+<line x1='380.23' y1='260.80' x2='380.23' y2='122.42' style='stroke-width: 0.90; stroke: #1A1A1A; stroke-linecap: butt;' />
+<line x1='380.23' y1='433.77' x2='380.23' y2='295.39' style='stroke-width: 0.90; stroke: #1A1A1A; stroke-linecap: butt;' />
 <line x1='380.23' y1='260.80' x2='380.23' y2='122.42' style='stroke-width: 0.90; stroke: #E5E5E5; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
 <line x1='380.23' y1='433.77' x2='380.23' y2='295.39' style='stroke-width: 0.90; stroke: #E5E5E5; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
 <text x='428.28' y='194.09' style='font-size: 7.20px; fill: #E5E5E5; font-family: sans;' textLength='28.23px' lengthAdjust='spacingAndGlyphs'>+12 over</text>

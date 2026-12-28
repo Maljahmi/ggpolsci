@@ -250,7 +250,8 @@ vote_arrows <- function(data, panel_params, coord, paper, ink, family,
   from <- coord$transform(data.frame(x = data$x, y = data$y), panel_params)
   to <- coord$transform(data.frame(x = data$xend, y = data$y), panel_params)
   lwd <- data$linewidth * ggplot2::.pt
-  col <- data$fill
+  # a thin arrow needs more contrast than a filled shape
+  col <- role_colors(data$fill, "line", paper[1])
   # an arrow shorter than its head is just a head
   head <- grid::arrow(length = grid::unit(0.07, "inches"), type = "closed",
                       angle = 22)

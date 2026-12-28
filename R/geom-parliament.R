@@ -254,10 +254,16 @@ StatParliament <- ggplot2::ggproto("StatParliament", ggplot2::Stat,
   # `status` fades parties that are not in the cabinet; `side` places them
   # on the benches. Without optional_aes, ggplot2 would drop them with
   # "Ignoring unknown aesthetics".
-  optional_aes = c("status", "side", "seats_prev", "id", "rank", "marginal"),
+  optional_aes = c("status", "side", "seats_prev", "id", "rank", "marginal", "label"),
 
   setup_data = function(data, params) {
     data$fill <- fill_in_data_order(data$fill)
+    if (isTRUE(params$shapes)) {
+      # one mark per party with seats, the same in every panel
+      has <- !is.na(data$fill) & !(data[["seats"]] %in% 0)
+      key <- if (is.factor(data$fill)) as.integer(data$fill) else as.character(data$fill)
+      data$mark <- match(key, sort(unique(key[has]), method = "radix"))
+    }
     if (!is.null(data$id)) data <- seat_ids_setup(data, params)
     if (!is.null(data$marginal)) data$marginal <- check_marginal(data$marginal)
     ok <- !is.na(data$seats) & !is.na(data$fill)
@@ -279,16 +285,18 @@ StatParliament <- ggplot2::ggproto("StatParliament", ggplot2::Stat,
 
   compute_panel = function(data, scales, rows = NULL, type = "arc",
                            majority = FALSE, non_voting = 0, flip = FALSE,
-                           ghost = "none") {
+                           ghost = "none", labels = "none", shapes = FALSE) {
     by_frame(data, function(d) {
-      parliament_panel(d, rows, type, majority, non_voting, flip, ghost)
+      parliament_panel(d, rows, type, majority, non_voting, flip, ghost,
+                       labels, shapes)
     })
   }
 )
 
 # The seats of one panel (or one state of an animated panel)
 parliament_panel <- function(data, rows = NULL, type = "arc", majority = FALSE,
-                             non_voting = 0, flip = FALSE, ghost = "none") {
+                             non_voting = 0, flip = FALSE, ghost = "none",
+                             labels = "none", shapes = FALSE) {
   fill <- data$fill
   lev <- if (is.factor(fill)) levels(fill) else sort(unique(fill), method = "radix")
   idx <- match(as.character(fill), as.character(lev))
@@ -345,7 +353,7 @@ parliament_panel <- function(data, rows = NULL, type = "arc", majority = FALSE,
   }
   # other mapped aesthetics (colour, alpha, ...) come from each party's first row
   extra <- setdiff(names(data), c("seats", "fill", "PANEL", "group", "x", "y",
-                                  "seat", "id", "id_pos", "rank"))
+                                  "seat", "id", "id_pos", "rank", "label", "mark"))
   for (col in extra) {
     # with `id`, each seat keeps the values of its own row
     out[[col]] <- if (per_seat) data[[col]][seat_order] else data[[col]][first[group]]
@@ -363,8 +371,36 @@ parliament_panel <- function(data, rows = NULL, type = "arc", majority = FALSE,
                                            "government")])
     }
   }
+  if (shapes) {
+    mark <- data$mark[first][block] - 1
+    out$shape <- mark %% 5 + 1
+    # hollow marks: the parties out of the cabinet instead of a fade, or else
+    # the sixth to the tenth party
+    hollow <- if (is.null(out$fade)) as.numeric(mark %/% 5 %% 2) else out$fade / status_amounts[["opposition"]]
+    out$fade <- NULL
+    out$marginal <- pmax(rlang::`%||%`(out$marginal, 0), hollow)
+  }
   if (!identical(ghost, "none")) {
     out <- add_ghost_rows(out, data, idx, lev, first, max(lay$dot))
+  }
+  if (labels != "none") {
+    # the name of each party: `aes(label = )` or the level of `fill`
+    text <- as.character(if (is.null(data$label)) lev else data$label[first])
+    out$block <- match(as.character(out$fill), as.character(lev))
+    out$name <- text[out$block]
+    # room for the names outside the seats
+    if (type != "arc") {
+      room <- names_room(out)
+      out$ymax <- pmax(out$ymax, max(out$y) + room)
+      out$ymin <- pmin(out$ymin, min(out$y) - if (isFALSE(majority)) room else room + 1.5)
+    } else if (labels == "outside" || !is.null(out$ghost)) {
+      r <- max(out$xmax, out$ymax, out$ghost_r1, na.rm = TRUE)
+      out$xmin <- -r - 0.27
+      out$xmax <- r + 0.27
+      out$ymax <- r + 0.13
+    }
+    # and for the majority label, which then hangs under the half circle
+    if (labels == "inside" && !isFALSE(majority)) out$ymin <- pmin(out$ymin, -0.17)
   }
   out
 }
@@ -414,6 +450,8 @@ add_ghost_rows <- function(out, data, idx, lev, first, dot) {
   ring$ghost_r0 <- r0
   ring$ghost_r1 <- r1
   ring$ghost <- TRUE
+  ring$name_seats <- prev
+  out$name_seats <- NA_real_
   out$ghost <- FALSE
   out$ghost_a0 <- NA_real_
   out$ghost_a1 <- NA_real_
@@ -543,7 +581,8 @@ draw_key_parliament <- function(data, params, size) {
   gp <- grid::gpar(col = colour,
                    fill = ggplot2::alpha(fill, rlang::`%||%`(data$alpha, NA)),
                    lwd = rlang::`%||%`(data$linewidth, 0.2) * ggplot2::.pt)
-  if (isTRUE(params$type %in% c("grid", "benches"))) {
+  # with `shapes`, a key is a plain square of the color: it cannot know the shape
+  if (isTRUE(params$type %in% c("grid", "benches")) || isTRUE(params$shapes)) {
     return(grid::rectGrob(width = grid::unit(0.76, "snpc"),
                           height = grid::unit(0.76, "snpc"), gp = gp))
   }
@@ -570,7 +609,8 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
   draw_panel = function(data, panel_params, coord, majority = FALSE,
                         type = "arc", majority_label = NULL, non_voting = 0,
                         flip = FALSE, ghost = "none",
-                        majority_style = "ticks") {
+                        majority_style = "ticks", labels = "none",
+                        shapes = FALSE) {
     if (!isTRUE(coord$is_linear())) {
       cli::cli_abort(paste0("geom_parliament(): needs a Cartesian coord, ",
                             "such as coord_cartesian() or coord_fixed()."),
@@ -617,7 +657,9 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
     }
     gp <- grid::gpar(fill = ggplot2::alpha(look$fill, data$alpha),
                      col = look$colour, lwd = lwd * ggplot2::.pt)
-    dots <- if (type %in% c("grid", "benches")) {
+    dots <- if (!is.null(data$shape)) {
+      seat_marks_grob(data, panel_params, coord, vp, gp)
+    } else if (type %in% c("grid", "benches")) {
       grid::rectGrob(
         x = grid::unit(pos$x, "npc"), y = grid::unit(pos$y, "npc"),
         width = grid::unit(2 * data$radius, "native"),
@@ -634,7 +676,10 @@ GeomParliament <- ggplot2::ggproto("GeomParliament", ggplot2::Geom,
     } else {
       grid::grobTree(dots, majority_grob(data, panel_params, coord, majority,
                                          type, majority_label, non_voting,
-                                         majority_style))
+                                         majority_style, labels = labels))
+    }
+    if (labels != "none") {
+      out <- grid::grobTree(out, party_names_grob(data, ring, panel_params, coord, type, labels))
     }
     # the ring goes under the seats; without one the grobs are as before
     if (inherits(ring_grob, "null")) return(out)
@@ -738,6 +783,10 @@ ghost_grob <- function(ring, panel_params, coord, ghost) {
   pts <- coord$transform(do.call(rbind, pts), panel_params)
   ring$fade <- 0.65
   look <- seat_draw_colors(ring)
+  # a wedge too pale to show gets a gray outline
+  paper <- paper_or_white(rlang::`%||%`(ring$paper, "white"))
+  pale <- !is.na(look$fill) & !is.na(look$colour) & contrast_ratio(look$fill, paper) < 1.5
+  look$colour[pale] <- mix_to_paper(rlang::`%||%`(ring$ink, "black"), 0.65, paper)[pale]
   poly <- grid::polygonGrob(
     pts$x, pts$y, id = rep(seq_len(nrow(ring)), times = n_pts),
     default.units = "npc",
@@ -836,15 +885,15 @@ majority_text <- function(need, total, majority, label = NULL, non_voting = 0,
 # as "Majority: 326 of 650" at the bottom of the half circle
 majority_grob <- function(data, panel_params, coord, majority, type = "arc",
                           majority_label = NULL, non_voting = 0,
-                          majority_style = "ticks") {
+                          majority_style = "ticks", labels = "none") {
   m <- majority_spec(data, majority, majority_label = majority_label,
                      non_voting = non_voting)
   if (identical(type, "benches")) {
     return(benches_majority_grob(data, panel_params, coord, m, majority,
-                                 majority_label))
+                                 majority_label, labels))
   }
   if (identical(type, "grid")) {
-    return(grid_majority_grob(data, panel_params, coord, m))
+    return(grid_majority_grob(data, panel_params, coord, m, labels))
   }
   dist <- sqrt(data$x^2 + data$y^2)
   dot <- max(data$radius)
@@ -879,12 +928,24 @@ majority_grob <- function(data, panel_params, coord, majority, type = "arc",
                           panel_params)
     p1 <- coord$transform(data.frame(x = r1 * cos(ang), y = r1 * sin(ang)),
                           panel_params)
+    # only the tick on the side without names
+    if (labels != "none") {
+      i <- if (labels == "inside") 2 else 1
+      p0 <- p0[i, ]
+      p1 <- p1[i, ]
+    }
     line <- majority_ticks(p0$x, p0$y, p1$x, p1$y, data[m$at, ])
     under <- max(r0[1] - 0.04, 0)
     base <- under * sin(ai)
     label_x <- max(min(under * cos(ai), side), -side)
   }
   if (is.null(m$label)) return(line)
+  # names inside the inner row take the middle, so the label goes under it
+  if (labels == "inside") {
+    spot <- coord$transform(data.frame(x = 0, y = -dot - 0.05), panel_params)
+    return(grid::grobTree(line, majority_label_grob(m$label, spot$x, spot$y, room = 0.98,
+                                                    style = data[m$at, ], vjust = 1)))
+  }
   spot <- coord$transform(data.frame(x = c(label_x, -side, side), y = base),
                           panel_params)
   # under the inner tick the label hangs down from the tick's end
@@ -947,14 +1008,16 @@ majority_ticks <- function(x0, y0, x1, y1, style) {
               cl = c("ggpolsci_majority_ticks", "ggpolsci_majority_line"))
 }
 
-# The two-tone majority line of every chart: ink dashes over a wider band of
-# the paper, so it shows on dark and light colors alike. `style` is one row of
+# The two-tone majority line of every chart: ink dashes over a band of the
+# paper, so it shows on dark and light colors alike. `style` is one row of
 # layer data, with `ink` and `paper`. Returns a gTree of the band and the
 # dashes.
 majority_line <- function(x, y, style, segments = FALSE, x1 = NULL, y1 = NULL) {
   ink <- rlang::`%||%`(style$ink[1], "black")
   paper <- paper_or_white(rlang::`%||%`(style$paper[1], "white"))
-  band_gp <- grid::gpar(col = paper, lwd = 3.5, lineend = "butt")
+  # on a bar the band is as thin as the line: a wide one would read as a gap
+  # and cut the segment under it in two
+  band_gp <- grid::gpar(col = paper, lwd = if (segments) 1.2 else 3.5, lineend = "butt")
   dash_gp <- grid::gpar(col = ink, lty = 2, lwd = 1.2, lineend = "butt")
   if (segments) {
     if (is.null(x1)) {
@@ -974,11 +1037,12 @@ majority_line <- function(x, y, style, segments = FALSE, x1 = NULL, y1 = NULL) {
 
 # The label of the arc and the grid: drawn on one line, or on two when one
 # line is wider than the room (see makeContent below). `style` gives the ink,
-# the font family and the text size (in mm, as in geom_text()).
-majority_label_grob <- function(text, x, y, room, style, vjust = NULL) {
+# the font family and the text size (in mm, as in geom_text()). `down` moves it
+# down by that many lines, to clear party names in the same place.
+majority_label_grob <- function(text, x, y, room, style, vjust = NULL, down = 0) {
   family <- rlang::`%||%`(style$family[1], "")
   grid::gTree(
-    text = text, x = x, y = y, room = room, vjust = vjust,
+    text = text, x = x, y = y, room = room, vjust = vjust, down = down,
     col = rlang::`%||%`(style$ink[1], "black"),
     paper = paper_or_white(rlang::`%||%`(style$paper[1], "white")),
     family = if (is.na(family)) "" else family,
@@ -989,7 +1053,7 @@ majority_label_grob <- function(text, x, y, room, style, vjust = NULL) {
 # The majority line and label on a grid: a stepped dashed line between the seat
 # that reaches the majority and the next one, and the label centered under the
 # grid. The number of rows is the top y (seat 1 is in the top row).
-grid_majority_grob <- function(data, panel_params, coord, m) {
+grid_majority_grob <- function(data, panel_params, coord, m, labels = "none") {
   path <- grid_majority_path(max(data$seat), max(data$y), m$need)
   pts <- coord$transform(path, panel_params)
   line <- majority_line(pts$x, pts$y, data[m$at, ])
@@ -998,14 +1062,15 @@ grid_majority_grob <- function(data, panel_params, coord, m) {
                                      y = min(data$y) - 0.7), panel_params)
   # on two lines when one line is wider than the panel
   label <- majority_label_grob(m$label, spot$x, spot$y, room = 0.98,
-                               style = data[m$at, ], vjust = 1)
+                               style = data[m$at, ], vjust = 1,
+                               down = if (labels == "none") 0 else 1.9)
   grid::grobTree(line, label)
 }
 
 # The benches have no majority line: a label under them, such as
 # "Government 411, majority of 183", says it
 benches_majority_grob <- function(data, panel_params, coord, m, majority,
-                                  majority_label) {
+                                  majority_label, labels = "none") {
   gov <- if (is.numeric(data$government)) round(data$government[1]) else 0
   text <- side_majority_text(gov, m$need, m$total, majority, majority_label,
                              style = "benches")
@@ -1013,7 +1078,7 @@ benches_majority_grob <- function(data, panel_params, coord, m, majority,
   spot <- coord$transform(data.frame(x = (min(data$x) + max(data$x)) / 2,
                                      y = min(data$y) - 0.7), panel_params)
   majority_label_grob(text, spot$x, spot$y, room = 0.98, style = data[m$at, ],
-                      vjust = 1)
+                      vjust = 1, down = if (labels == "none") 0 else 1.9)
 }
 
 # The label of the benches and of the tug-of-war bar, from the government's
@@ -1067,7 +1132,7 @@ makeContent.ggpolsci_majority_label <- function(x) {
                              valueOnly = TRUE)
   text <- if (wide <= room) x$text else sub(": ", ":\n", x$text, fixed = TRUE)
   vjust <- if (is.null(x$vjust)) 0 else x$vjust
-  ypos <- grid::unit(x$y, "npc")
+  ypos <- grid::unit(x$y, "npc") - grid::unit(rlang::`%||%`(x$down, 0) * x$fontsize, "pt")
   kids <- list()
   if (vjust == 1) {
     # a label under a grid hangs from its anchor; when the room under the
@@ -1311,6 +1376,36 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #' each party's share then and now; they say nothing about which seats
 #' changed hands, or about voters moving between parties.
 #'
+#' @section Party names, shapes and black and white:
+#' Many party colors print as nearly the same gray. `labels = TRUE` writes
+#' each party's name and seats next to its seats: around the half circle,
+#' above the grid (below it for a party with seats only in the bottom row), or
+#' on the outer side of the benches. The chart then needs no legend: add
+#' `guide = "none"` to the fill scale. The name is the level of `fill`; map
+#' `label` to write another text, for example when `fill` is an ID.
+#'
+#' Names are measured when the chart is drawn. They keep their distance, with
+#' a thin line to the seats when a name has to move; when they do not all fit,
+#' they go without the seat counts, and then without the smallest parties. A
+#' party with no seat in the row beside the names gets none, because its name
+#' would point at another party's seats. With many small parties, lump them
+#' first with [party_lump()], or keep the legend.
+#'
+#' `labels = "inside"` puts the names inside the half circle, which leaves
+#' the outside free for [geom_parliament_bracket()]. With a ghost ring, the
+#' names of the seats are always inside and those of the ring outside, with
+#' the seats of the previous election. The majority tick is then outside and
+#' its label under the half circle; with names outside, only the inner tick
+#' is drawn.
+#'
+#' `shapes = TRUE` gives each party a mark of its own, so the edge between two
+#' parties shows without color: circle, triangle, square, triangle pointing
+#' down and diamond, then the same five hollow (the marks come back with the
+#' eleventh party). A party keeps its mark in every facet. With `status`, the
+#' parties out of the cabinet are hollow instead of faded, so who governs shows
+#' in black and white too. The legend keys are plain squares of the color, so
+#' use `labels = TRUE` with it.
+#'
 #' @section Same name in ggpol:
 #' The ggpol package also has a function called `geom_parliament()`. If you
 #' load both packages, the one attached last hides the other. Call
@@ -1373,6 +1468,12 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #'   previous election from `aes(seats_prev = )` as a ring of faded wedges
 #'   outside the half circle; `"ticks"` marks only its boundaries. See the
 #'   section "Ghost parliament".
+#' @param labels `TRUE` (or `"outside"`) writes each party's name and seats
+#'   beside its seats, `"inside"` writes them inside the half circle, and
+#'   `FALSE` (the default) writes none. See the section "Party names, shapes
+#'   and black and white".
+#' @param shapes `TRUE` draws the seats of each party with a mark of its own.
+#'   `FALSE` (the default) draws dots, or squares in a grid.
 #' @param geom The geom that draws the seats: `"parliament"` (the default)
 #'   or another geom, such as `"point"`.
 #' @return A list of a ggplot2 layer and a coord, which `+` adds to a plot.
@@ -1383,6 +1484,7 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #'                  seats = c(411, 121, 72, 9, 4))
 #' ggplot2::ggplot(uk, ggplot2::aes(seats = seats, fill = party)) +
 #'   geom_parliament(majority = TRUE) +
+#'   scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
 #'   theme_seats()
 #'
 #' # party_factor() puts the parties in left-to-right order, so the seats run left to right
@@ -1440,6 +1542,14 @@ makeContent.ggpolsci_majority_label <- function(x) {
 #'                                  unique(de$basis_prev), " results)")) +
 #'   theme_seats()
 #'
+#' # For black and white: names beside the seats, and a shape for each party
+#' de <- subset(de, seats > 0)
+#' ggplot2::ggplot(de, ggplot2::aes(seats = seats,
+#'                                  fill = party_factor(party, country = "DEU"))) +
+#'   geom_parliament(majority = TRUE, labels = TRUE, shapes = TRUE) +
+#'   scale_fill_party(country = "DEU", check = FALSE, guide = "none") +
+#'   theme_seats()
+#'
 #' # The majority as a dashed line through the gaps between seats
 #' ggplot2::ggplot(de, ggplot2::aes(seats = seats,
 #'                                  fill = party_factor(party, country = "DEU"))) +
@@ -1454,11 +1564,16 @@ geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
                             type = c("arc", "grid", "benches"),
                             flip = FALSE,
                             ghost = c("none", "ring", "ticks"),
+                            labels = FALSE, shapes = FALSE,
                             na.rm = FALSE, show.legend = NA,
                             inherit.aes = TRUE, key_glyph = NULL) {
   type <- check_type(type, "geom_parliament", c("arc", "grid", "benches"))
   flip <- check_flip(flip, type, "geom_parliament")
   ghost <- check_ghost(ghost, type)
+  labels <- check_party_labels(labels, type)
+  # the names of a ghost ring are outside it, so those of the seats go inside
+  if (labels != "none" && ghost != "none") labels <- "inside"
+  shapes <- check_flag(shapes, "shapes", "geom_parliament")
   rows <- check_rows(rows, "geom_parliament")
   majority <- check_majority(majority)
   majority_label <- check_majority_label(majority_label)
@@ -1472,7 +1587,8 @@ geom_parliament <- function(mapping = NULL, data = NULL, ..., rows = NULL,
                           majority_label = majority_label,
                           majority_style = majority_style,
                           non_voting = non_voting, type = type, flip = flip,
-                          ghost = ghost, na.rm = na.rm, ...)
+                          ghost = ghost, labels = labels, shapes = shapes,
+                          na.rm = na.rm, ...)
   )
   list(layer, ggplot2::coord_cartesian(ratio = 1, default = TRUE))
 }
@@ -1498,13 +1614,20 @@ stat_parliament <- function(mapping = NULL, data = NULL, geom = "parliament",
     dots$majority_style <- check_majority_style(dots$majority_style, "stat_parliament")
   }
   if ("ghost" %in% names(dots)) dots$ghost <- check_ghost(dots$ghost, type, "stat_parliament")
+  if ("labels" %in% names(dots)) {
+    dots$labels <- check_party_labels(dots$labels, type, "stat_parliament")
+    if (dots$labels != "none" && !identical(rlang::`%||%`(dots$ghost, "none"), "none")) {
+      dots$labels <- "inside"
+    }
+  }
+  if ("shapes" %in% names(dots)) check_flag(dots$shapes, "shapes", "stat_parliament")
   if (identical(geom, "parliament")) geom <- GeomParliament
   layer <- ggplot2::layer(
     geom = geom, stat = StatParliament, data = data, mapping = mapping,
     position = position, show.legend = show.legend,
     inherit.aes = inherit.aes, key_glyph = key_glyph,
     params = rlang::list2(rows = rows, type = type, flip = flip,
-                          na.rm = na.rm, ...)
+                          na.rm = na.rm, !!!dots)
   )
   list(layer, ggplot2::coord_cartesian(ratio = 1, default = TRUE))
 }

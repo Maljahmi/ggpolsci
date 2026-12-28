@@ -33,61 +33,61 @@
 <polyline points='665.90,548.49 665.90,18.64 ' style='stroke-width: 0.64; stroke: #DCD9D5; stroke-linecap: butt;' />
 <line x1='42.56' y1='69.48' x2='45.27' y2='69.48' style='stroke-width: 1.07; stroke: #326760; stroke-linecap: butt;' />
 <polygon points='40.60,71.37 45.27,69.48 40.60,67.60 ' style='stroke-width: 1.07; stroke: #326760; stroke-linecap: butt; fill: #326760;' />
-<line x1='87.11' y1='470.88' x2='41.64' y2='470.88' style='stroke-width: 1.07; stroke: #02A95B; stroke-linecap: butt;' />
-<polygon points='46.32,469.00 41.64,470.88 46.32,472.77 ' style='stroke-width: 1.07; stroke: #02A95B; stroke-linecap: butt; fill: #02A95B;' />
+<line x1='87.11' y1='470.88' x2='41.64' y2='470.88' style='stroke-width: 1.07; stroke: #00A257; stroke-linecap: butt;' />
+<polygon points='46.32,469.00 41.64,470.88 46.32,472.77 ' style='stroke-width: 1.07; stroke: #00A257; stroke-linecap: butt; fill: #00A257;' />
 <line x1='42.12' y1='203.28' x2='41.64' y2='203.28' style='stroke-width: 1.07; stroke: #008672; stroke-linecap: butt;' />
 <polygon points='46.32,201.40 41.64,203.28 46.32,205.17 ' style='stroke-width: 1.07; stroke: #008672; stroke-linecap: butt; fill: #008672;' />
 <line x1='39.17' y1='149.76' x2='39.22' y2='149.76' style='stroke-width: 1.07; stroke: #FF0000; stroke-linecap: butt;' />
 <polygon points='34.55,151.65 39.22,149.76 34.55,147.88 ' style='stroke-width: 1.07; stroke: #FF0000; stroke-linecap: butt; fill: #FF0000;' />
-<line x1='56.59' y1='390.60' x2='47.69' y2='390.60' style='stroke-width: 1.07; stroke: #FFF95D; stroke-linecap: butt;' />
-<polygon points='52.36,388.72 47.69,390.60 52.36,392.49 ' style='stroke-width: 1.07; stroke: #FFF95D; stroke-linecap: butt; fill: #FFF95D;' />
-<line x1='132.86' y1='417.36' x2='123.91' y2='417.36' style='stroke-width: 1.07; stroke: #FAA61A; stroke-linecap: butt;' />
-<polygon points='128.58,415.48 123.91,417.36 128.58,419.25 ' style='stroke-width: 1.07; stroke: #FAA61A; stroke-linecap: butt; fill: #FAA61A;' />
+<line x1='56.59' y1='390.60' x2='47.69' y2='390.60' style='stroke-width: 1.07; stroke: #969100; stroke-linecap: butt;' />
+<polygon points='52.36,388.72 47.69,390.60 52.36,392.49 ' style='stroke-width: 1.07; stroke: #969100; stroke-linecap: butt; fill: #969100;' />
+<line x1='132.86' y1='417.36' x2='123.91' y2='417.36' style='stroke-width: 1.07; stroke: #C68100; stroke-linecap: butt;' />
+<polygon points='128.58,415.48 123.91,417.36 128.58,419.25 ' style='stroke-width: 1.07; stroke: #C68100; stroke-linecap: butt; fill: #C68100;' />
 <line x1='301.81' y1='42.72' x2='534.03' y2='42.72' style='stroke-width: 1.07; stroke: #DC241F; stroke-linecap: butt;' />
 <polygon points='529.36,44.61 534.03,42.72 529.36,40.84 ' style='stroke-width: 1.07; stroke: #DC241F; stroke-linecap: butt; fill: #DC241F;' />
-<line x1='40.00' y1='283.56' x2='38.01' y2='283.56' style='stroke-width: 1.07; stroke: #F6CB2F; stroke-linecap: butt;' />
-<polygon points='42.69,281.68 38.01,283.56 42.69,285.45 ' style='stroke-width: 1.07; stroke: #F6CB2F; stroke-linecap: butt; fill: #F6CB2F;' />
+<line x1='40.00' y1='283.56' x2='38.01' y2='283.56' style='stroke-width: 1.07; stroke: #AB8A00; stroke-linecap: butt;' />
+<polygon points='42.69,281.68 38.01,283.56 42.69,285.45 ' style='stroke-width: 1.07; stroke: #AB8A00; stroke-linecap: butt; fill: #AB8A00;' />
 <line x1='223.20' y1='444.12' x2='183.19' y2='444.12' style='stroke-width: 1.07; stroke: #0087DC; stroke-linecap: butt;' />
 <polygon points='187.86,442.24 183.19,444.12 187.86,446.01 ' style='stroke-width: 1.07; stroke: #0087DC; stroke-linecap: butt; fill: #0087DC;' />
 <line x1='41.50' y1='96.24' x2='42.85' y2='96.24' style='stroke-width: 1.07; stroke: #D46A4C; stroke-linecap: butt;' />
 <polygon points='38.18,98.13 42.85,96.24 38.18,94.36 ' style='stroke-width: 1.07; stroke: #D46A4C; stroke-linecap: butt; fill: #D46A4C;' />
-<line x1='39.39' y1='256.80' x2='38.01' y2='256.80' style='stroke-width: 1.07; stroke: #9999FF; stroke-linecap: butt;' />
-<polygon points='42.69,254.92 38.01,256.80 42.69,258.69 ' style='stroke-width: 1.07; stroke: #9999FF; stroke-linecap: butt; fill: #9999FF;' />
-<line x1='149.20' y1='497.64' x2='42.85' y2='497.64' style='stroke-width: 1.07; stroke: #12B6CF; stroke-linecap: butt;' />
-<polygon points='47.52,495.75 42.85,497.64 47.52,499.53 ' style='stroke-width: 1.07; stroke: #12B6CF; stroke-linecap: butt; fill: #12B6CF;' />
-<line x1='52.20' y1='363.84' x2='44.06' y2='363.84' style='stroke-width: 1.07; stroke: #B3B3B3; stroke-linecap: butt;' />
-<polygon points='48.73,361.96 44.06,363.84 48.73,365.73 ' style='stroke-width: 1.07; stroke: #B3B3B3; stroke-linecap: butt; fill: #B3B3B3;' />
-<line x1='42.69' y1='524.40' x2='36.80' y2='524.40' style='stroke-width: 1.07; stroke: #9A9A9A; stroke-linecap: butt;' />
-<polygon points='41.48,522.51 36.80,524.40 41.48,526.29 ' style='stroke-width: 1.07; stroke: #9A9A9A; stroke-linecap: butt; fill: #9A9A9A;' />
-<line x1='37.73' y1='230.04' x2='36.80' y2='230.04' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt;' />
-<polygon points='41.48,228.16 36.80,230.04 41.48,231.93 ' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt; fill: #999999;' />
-<line x1='39.33' y1='310.32' x2='36.80' y2='310.32' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt;' />
-<polygon points='41.48,308.44 36.80,310.32 41.48,312.21 ' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt; fill: #999999;' />
-<line x1='37.49' y1='123.00' x2='38.01' y2='123.00' style='stroke-width: 1.07; stroke: #B3B3B3; stroke-linecap: butt;' />
-<polygon points='33.34,124.89 38.01,123.00 33.34,121.12 ' style='stroke-width: 1.07; stroke: #B3B3B3; stroke-linecap: butt; fill: #B3B3B3;' />
-<line x1='38.13' y1='176.52' x2='38.01' y2='176.52' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt;' />
-<polygon points='42.69,174.64 38.01,176.52 42.69,178.41 ' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt; fill: #999999;' />
-<line x1='42.54' y1='337.08' x2='36.80' y2='337.08' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt;' />
-<polygon points='41.48,335.20 36.80,337.08 41.48,338.97 ' style='stroke-width: 1.07; stroke: #999999; stroke-linecap: butt; fill: #999999;' />
+<line x1='39.39' y1='256.80' x2='38.01' y2='256.80' style='stroke-width: 1.07; stroke: #8483E7; stroke-linecap: butt;' />
+<polygon points='42.69,254.92 38.01,256.80 42.69,258.69 ' style='stroke-width: 1.07; stroke: #8483E7; stroke-linecap: butt; fill: #8483E7;' />
+<line x1='149.20' y1='497.64' x2='42.85' y2='497.64' style='stroke-width: 1.07; stroke: #009BB1; stroke-linecap: butt;' />
+<polygon points='47.52,495.75 42.85,497.64 47.52,499.53 ' style='stroke-width: 1.07; stroke: #009BB1; stroke-linecap: butt; fill: #009BB1;' />
+<line x1='52.20' y1='363.84' x2='44.06' y2='363.84' style='stroke-width: 1.07; stroke: #8E8E8E; stroke-linecap: butt;' />
+<polygon points='48.73,361.96 44.06,363.84 48.73,365.73 ' style='stroke-width: 1.07; stroke: #8E8E8E; stroke-linecap: butt; fill: #8E8E8E;' />
+<line x1='42.69' y1='524.40' x2='36.80' y2='524.40' style='stroke-width: 1.07; stroke: #8E8E8E; stroke-linecap: butt;' />
+<polygon points='41.48,522.51 36.80,524.40 41.48,526.29 ' style='stroke-width: 1.07; stroke: #8E8E8E; stroke-linecap: butt; fill: #8E8E8E;' />
+<line x1='37.73' y1='230.04' x2='36.80' y2='230.04' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt;' />
+<polygon points='41.48,228.16 36.80,230.04 41.48,231.93 ' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt; fill: #8D8D8D;' />
+<line x1='39.33' y1='310.32' x2='36.80' y2='310.32' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt;' />
+<polygon points='41.48,308.44 36.80,310.32 41.48,312.21 ' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt; fill: #8D8D8D;' />
+<line x1='37.49' y1='123.00' x2='38.01' y2='123.00' style='stroke-width: 1.07; stroke: #8E8E8E; stroke-linecap: butt;' />
+<polygon points='33.34,124.89 38.01,123.00 33.34,121.12 ' style='stroke-width: 1.07; stroke: #8E8E8E; stroke-linecap: butt; fill: #8E8E8E;' />
+<line x1='38.13' y1='176.52' x2='38.01' y2='176.52' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt;' />
+<polygon points='42.69,174.64 38.01,176.52 42.69,178.41 ' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt; fill: #8D8D8D;' />
+<line x1='42.54' y1='337.08' x2='36.80' y2='337.08' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt;' />
+<polygon points='41.48,335.20 36.80,337.08 41.48,338.97 ' style='stroke-width: 1.07; stroke: #8D8D8D; stroke-linecap: butt; fill: #8D8D8D;' />
 <circle cx='42.56' cy='69.48' r='1.49' style='stroke-width: 1.07; stroke: #326760; fill: #FAF7F2;' />
-<circle cx='87.11' cy='470.88' r='1.49' style='stroke-width: 1.07; stroke: #02A95B; fill: #FAF7F2;' />
+<circle cx='87.11' cy='470.88' r='1.49' style='stroke-width: 1.07; stroke: #00A257; fill: #FAF7F2;' />
 <circle cx='42.12' cy='203.28' r='1.49' style='stroke-width: 1.07; stroke: #008672; fill: #FAF7F2;' />
 <circle cx='39.17' cy='149.76' r='1.49' style='stroke-width: 1.07; stroke: #FF0000; fill: #FAF7F2;' />
-<circle cx='56.59' cy='390.60' r='1.49' style='stroke-width: 1.07; stroke: #FFF95D; fill: #FAF7F2;' />
-<circle cx='132.86' cy='417.36' r='1.49' style='stroke-width: 1.07; stroke: #FAA61A; fill: #FAF7F2;' />
+<circle cx='56.59' cy='390.60' r='1.49' style='stroke-width: 1.07; stroke: #969100; fill: #FAF7F2;' />
+<circle cx='132.86' cy='417.36' r='1.49' style='stroke-width: 1.07; stroke: #C68100; fill: #FAF7F2;' />
 <circle cx='301.81' cy='42.72' r='1.49' style='stroke-width: 1.07; stroke: #DC241F; fill: #FAF7F2;' />
-<circle cx='40.00' cy='283.56' r='1.49' style='stroke-width: 1.07; stroke: #F6CB2F; fill: #FAF7F2;' />
+<circle cx='40.00' cy='283.56' r='1.49' style='stroke-width: 1.07; stroke: #AB8A00; fill: #FAF7F2;' />
 <circle cx='223.20' cy='444.12' r='1.49' style='stroke-width: 1.07; stroke: #0087DC; fill: #FAF7F2;' />
 <circle cx='41.50' cy='96.24' r='1.49' style='stroke-width: 1.07; stroke: #D46A4C; fill: #FAF7F2;' />
-<circle cx='39.39' cy='256.80' r='1.49' style='stroke-width: 1.07; stroke: #9999FF; fill: #FAF7F2;' />
-<circle cx='149.20' cy='497.64' r='1.49' style='stroke-width: 1.07; stroke: #12B6CF; fill: #FAF7F2;' />
-<circle cx='52.20' cy='363.84' r='1.49' style='stroke-width: 1.07; stroke: #B3B3B3; fill: #FAF7F2;' />
-<circle cx='42.69' cy='524.40' r='1.49' style='stroke-width: 1.07; stroke: #9A9A9A; fill: #FAF7F2;' />
-<circle cx='37.73' cy='230.04' r='1.49' style='stroke-width: 1.07; stroke: #999999; fill: #FAF7F2;' />
-<circle cx='39.33' cy='310.32' r='1.49' style='stroke-width: 1.07; stroke: #999999; fill: #FAF7F2;' />
-<circle cx='37.49' cy='123.00' r='1.49' style='stroke-width: 1.07; stroke: #B3B3B3; fill: #FAF7F2;' />
-<circle cx='38.13' cy='176.52' r='1.49' style='stroke-width: 1.07; stroke: #999999; fill: #FAF7F2;' />
-<circle cx='42.54' cy='337.08' r='1.49' style='stroke-width: 1.07; stroke: #999999; fill: #FAF7F2;' />
+<circle cx='39.39' cy='256.80' r='1.49' style='stroke-width: 1.07; stroke: #8483E7; fill: #FAF7F2;' />
+<circle cx='149.20' cy='497.64' r='1.49' style='stroke-width: 1.07; stroke: #009BB1; fill: #FAF7F2;' />
+<circle cx='52.20' cy='363.84' r='1.49' style='stroke-width: 1.07; stroke: #8E8E8E; fill: #FAF7F2;' />
+<circle cx='42.69' cy='524.40' r='1.49' style='stroke-width: 1.07; stroke: #8E8E8E; fill: #FAF7F2;' />
+<circle cx='37.73' cy='230.04' r='1.49' style='stroke-width: 1.07; stroke: #8D8D8D; fill: #FAF7F2;' />
+<circle cx='39.33' cy='310.32' r='1.49' style='stroke-width: 1.07; stroke: #8D8D8D; fill: #FAF7F2;' />
+<circle cx='37.49' cy='123.00' r='1.49' style='stroke-width: 1.07; stroke: #8E8E8E; fill: #FAF7F2;' />
+<circle cx='38.13' cy='176.52' r='1.49' style='stroke-width: 1.07; stroke: #8D8D8D; fill: #FAF7F2;' />
+<circle cx='42.54' cy='337.08' r='1.49' style='stroke-width: 1.07; stroke: #8D8D8D; fill: #FAF7F2;' />
 <text x='51.25' y='71.96' style='font-size: 7.20px; font-family: sans;' textLength='56.03px' lengthAdjust='spacingAndGlyphs'>SF  0.7% to 1.1%</text>
 <text x='93.09' y='473.36' style='font-size: 7.20px; font-family: sans;' textLength='57.24px' lengthAdjust='spacingAndGlyphs'>GP  6.4% to 0.6%</text>
 <text x='48.10' y='205.76' style='font-size: 7.20px; font-family: sans;' textLength='62.84px' lengthAdjust='spacingAndGlyphs'>Plaid  0.7% to 0.6%</text>

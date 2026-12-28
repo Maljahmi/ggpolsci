@@ -1,5 +1,5 @@
 test_that("every row is complete and valid", {
-  expect_true(all(is_hex(party_table$color)))
+  expect_true(all(grepl("^#[0-9A-Fa-f]{6}$", party_table$color)))
   expect_false(anyNA(party_table$checked_on))
   expect_true(all(nzchar(party_table$source_url)))
   expect_equal(anyDuplicated(party_table$partyfacts_id), 0)

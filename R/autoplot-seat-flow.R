@@ -357,8 +357,9 @@ seat_flow_caption <- function(pd, type = c("flow", "matrix"), faint = 0) {
     paste0("Seats, not voters: each ribbon is the seats that went from one party to another.",
            if (identical(pd$view, "changed")) " Seats that a party kept are left out.")
   } else {
-    "Seats, not voters: each cell counts the seats that went from the row party to the column party."
+    "Seats, not voters: each cell counts the seats that went from the row party to the column party. Diagonal: seats a party kept."
   }
+  txt <- wrap_caption(txt)
   if (pd$changed > 0) {
     redr <- if (pd$redrawn_given) {
       paste0(" (", pd$changed_redrawn, " in redrawn districts",
@@ -622,8 +623,7 @@ plot_seat_flow_matrix <- function(pd, theme, periods = c("Before", "Now")) {
   seen <- vapply(seq_len(nrow(grid)), function(i) {
     rgb_hex(mix_color(grid$fill[i], pd$paper, 1 - grid$alpha[i]))
   }, "")
-  grid$text <- ifelse(contrast_ratio(seen, pd$ink) >= contrast_ratio(seen, pd$paper),
-                      pd$ink, pd$paper)
+  grid$text <- ink_on(seen, pd$ink, pd$paper)
   grid$label <- ifelse(zero, "", as.character(grid$seats))
   grid$yy <- factor(grid$from, levels = rev(froms))
   grid$xx <- factor(grid$to, levels = tos)
@@ -640,5 +640,6 @@ plot_seat_flow_matrix <- function(pd, theme, periods = c("Before", "Now")) {
     ggplot2::labs(x = periods[2], y = periods[1], caption = seat_flow_caption(pd, "matrix")) +
     theme +
     ggplot2::theme(panel.grid = ggplot2::element_blank(),
+                   axis.title.x.top = ggplot2::element_text(margin = ggplot2::margin(b = 6)),
                    axis.ticks = ggplot2::element_blank())
 }

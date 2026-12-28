@@ -1,5 +1,6 @@
 # Checks on the party table before it is frozen into the package.
-# Used by data-raw/03_freeze.R; nothing here is exported.
+# Used by the tests and by data-raw/03_freeze.R (pkgload::load_all() loads the
+# test helpers), so it is not part of the installed package.
 
 #' Find every problem in a party table
 #'
@@ -150,4 +151,13 @@ validate_party_table <- function(tbl, countries = v1_countries(), draft = FALSE,
     add(sprintf("country %s has no rows", none))
   }
   problems
+}
+
+#' The 21 columns of the review sheet, in order
+#' @noRd
+party_columns <- function() {
+  c("partyfacts_id", "parlgov_id", "manifesto_id", "wikidata_id", "country",
+    "name_short", "name_english", "name_native", "aliases", "color",
+    "color_source", "source_url", "checked_on", "checked_by", "family",
+    "left_right", "year_first", "year_last", "valid_from", "valid_to", "notes")
 }

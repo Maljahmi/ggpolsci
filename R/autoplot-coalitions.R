@@ -19,7 +19,8 @@
 #'   members' seats, in party colors, has the majority line.
 #' * `"bars"`: horizontal bars of the seats of each coalition, one segment
 #'   for each member in party colors, with the majority line and the coalition
-#'   labels on the axis.
+#'   labels on the axis. The name of the party and its seats are written in
+#'   each segment that has room for them, so the bars read in black and white.
 #'
 #' @section Colors:
 #' The party colors come from [party_table], looked up with
@@ -191,12 +192,19 @@ over_label <- function(over) {
 
 # The layers that the two types share: the seat bar of every row, the
 # majority line and the "+n over" label
-coalition_seat_layers <- function(pd, x0, scale, label_x) {
+coalition_seat_layers <- function(pd, x0, scale, label_x, names = FALSE) {
   co <- pd$co
   rects <- data.frame(xmin = x0 + co$start * scale,
                       xmax = x0 + (co$start + co$seats) * scale,
                       ymin = co$y - 0.28, ymax = co$y + 0.28, fill = co$col,
                       stringsAsFactors = FALSE)
+  map <- ggplot2::aes(xmin = .data$xmin, xmax = .data$xmax, ymin = .data$ymin,
+                      ymax = .data$ymax, fill = .data$fill)
+  if (names) {
+    rects$name <- as.character(co$party)
+    rects$name_seats <- co$seats
+    map <- utils::modifyList(map, ggplot2::aes(name = .data$name, name_seats = .data$name_seats))
+  }
   coal <- pd$coal
   tick <- data.frame(x = x0 + (pd$need - 0.5) * scale, ymin = coal$y - 0.4,
                      ymax = coal$y + 0.4)
@@ -205,11 +213,8 @@ coalition_seat_layers <- function(pd, x0, scale, label_x) {
   list(
     ggplot2::layer(
       geom = GeomCoalitionRect, stat = "identity", position = "identity",
-      mapping = ggplot2::aes(xmin = .data$xmin, xmax = .data$xmax,
-                             ymin = .data$ymin, ymax = .data$ymax,
-                             fill = .data$fill),
-      data = rects, inherit.aes = FALSE, show.legend = FALSE,
-      params = list(linewidth = 0.2)),
+      mapping = map, data = rects, inherit.aes = FALSE, show.legend = FALSE,
+      params = list(linewidth = 0.2, tick = tick$x[1])),
     geom_coalition_tick(ggplot2::aes(x = .data$x, ymin = .data$ymin, ymax = .data$ymax), data = tick),
     ggplot2::geom_text(
       ggplot2::aes(x = .data$x, y = .data$y, label = .data$label,
@@ -277,7 +282,7 @@ plot_coalition_bars <- function(pd, theme) {
   chamber <- pd$chamber
   label_x <- max(coal$total, pd$need) + 0.02 * chamber
   ggplot2::ggplot() +
-    coalition_seat_layers(pd, 0, 1, label_x) +
+    coalition_seat_layers(pd, 0, 1, label_x, names = TRUE) +
     ggplot2::scale_x_continuous(limits = c(0, chamber * 1.1), expand = c(0, 0),
                                 breaks = function(lim) {
                                   b <- pretty(c(0, chamber))
@@ -296,16 +301,28 @@ plot_coalition_bars <- function(pd, theme) {
 # 1.5, such as a black party on a dark paper)
 #' @noRd
 GeomCoalitionRect <- ggplot2::ggproto("GeomCoalitionRect", ggplot2::GeomRect,
+  optional_aes = c("name", "name_seats"),
   default_aes = ggplot2::aes(fill = "grey50",
                              colour = ggplot2::from_theme(paper_or_white(paper)),
                              alpha = NA, linewidth = 0.2,
                              linetype = ggplot2::from_theme(bordertype),
+                             size = ggplot2::from_theme(0.8 * fontsize),
+                             family = ggplot2::from_theme(family),
                              ink = ggplot2::from_theme(ink),
                              paper = ggplot2::from_theme(paper_or_white(paper))),
-  draw_panel = function(self, data, panel_params, coord, ...) {
-    ggplot2::ggproto_parent(ggplot2::GeomRect, self)$draw_panel(
-      seat_draw_colors(data, fade = FALSE), panel_params, coord, ...
+  draw_panel = function(self, data, panel_params, coord, tick = NULL) {
+    rects <- ggplot2::ggproto_parent(ggplot2::GeomRect, self)$draw_panel(
+      seat_draw_colors(data, fade = FALSE), panel_params, coord
     )
+    if (is.null(data$name)) return(rects)
+    # the names, clear of the majority line
+    lo <- coord$transform(data.frame(x = data$xmin, y = data$ymin), panel_params)
+    hi <- coord$transform(data.frame(x = data$xmax, y = data$ymax), panel_params)
+    cut <- coord$transform(data.frame(x = tick, y = data$ymin), panel_params)$x
+    grid::grobTree(rects, segment_names_grob(
+      lo$x, hi$x, lo$y, hi$y, data$name, data$name_seats, data$fill,
+      fontsize = data$size[1] * ggplot2::.pt, family = data$family[1], cut = as.list(cut)
+    ))
   }
 )
 

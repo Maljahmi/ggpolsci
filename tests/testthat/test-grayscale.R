@@ -92,7 +92,7 @@ test_that("save_figure names pairs that print as the same gray for APSR", {
   expect_length(gray, 1)
   expect_match(gray, "APSR asks for figures that read in grayscale", fixed = TRUE)
   expect_match(gray, "Lab and Con look alike in grayscale", fixed = TRUE)
-  expect_match(gray, "Add outlines, direct labels, line types or shapes", fixed = TRUE)
+  expect_match(gray, "Add outlines, direct labels (`labels = TRUE` in the seat charts)", fixed = TRUE)
   expect_true(file.exists(f))
   msgs <- testthat::capture_messages(save_figure(p, f, journal = "PSRM"))
   expect_true(any(grepl("PSRM", msgs, fixed = TRUE)))

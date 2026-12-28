@@ -46,10 +46,10 @@
 <rect x='291.34' y='50.88' width='29.07' height='193.45' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #008AC5;' />
 <rect x='418.84' y='50.88' width='100.41' height='193.45' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #80CDEC;' />
 <rect x='519.25' y='50.88' width='0.66' height='193.45' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #003C8F;' />
-<line x1='312.15' y1='480.76' x2='312.15' y2='244.33' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='312.15' y1='265.82' x2='312.15' y2='29.39' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='311.49' y1='480.76' x2='311.49' y2='244.33' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='311.49' y1='265.82' x2='311.49' y2='29.39' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='312.15' y1='480.76' x2='312.15' y2='244.33' style='stroke-width: 0.90; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='312.15' y1='265.82' x2='312.15' y2='29.39' style='stroke-width: 0.90; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='311.49' y1='480.76' x2='311.49' y2='244.33' style='stroke-width: 0.90; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='311.49' y1='265.82' x2='311.49' y2='29.39' style='stroke-width: 0.90; stroke: #FFFFFF; stroke-linecap: butt;' />
 <line x1='312.15' y1='480.76' x2='312.15' y2='244.33' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
 <line x1='312.15' y1='265.82' x2='312.15' y2='29.39' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
 <line x1='311.49' y1='480.76' x2='311.49' y2='244.33' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />

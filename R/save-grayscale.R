@@ -67,7 +67,8 @@ inform_grayscale <- function(plot, rules) {
     "asks for figures that read in grayscale"
   msg <- paste0("save_figure(): ", short, " ", asks, ", and some colors ",
                 "print as almost the same gray: ", paste(text, collapse = "; "),
-                ". Add outlines, direct labels, line types or shapes, or use ",
+                ". Add outlines, direct labels (`labels = TRUE` in the seat ",
+                "charts), line types or shapes, or use ",
                 "colors that differ more in lightness. check_colorblind() ",
                 "shows the plot in grayscale.")
   # once per journal for the same set of pairs; other pairs give a new message

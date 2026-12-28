@@ -211,7 +211,7 @@ test_that("the caption names the years that are not from ParlGov", {
   expect_match(cap, "Source: ParlGov; 2024 from official results.", fixed = TRUE)
   expect_false(grepl("Source: ParlGov.", cap, fixed = TRUE))
   g <- ggplot2::autoplot(party_history(country = "GBR", from = 1919, top = 3))
-  expect_match(ggplot2::get_labs(g)$caption, "no figure in ParlGov or the official results", fixed = TRUE)
+  expect_match(gsub("\n", " ", ggplot2::get_labs(g)$caption), "no figure in ParlGov or the official results", fixed = TRUE)
   # several newer years: a range
   cz <- ggplot2::get_labs(ggplot2::autoplot(party_history(country = "JPN", from = 2017, top = 3)))$caption
   expect_match(cz, "Source: ParlGov; 2024-2026 from official results.", fixed = TRUE)

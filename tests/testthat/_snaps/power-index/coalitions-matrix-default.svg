@@ -45,8 +45,8 @@
 <rect x='401.69' y='333.83' width='35.69' height='99.21' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #409A3C;' />
 <rect x='437.37' y='333.83' width='68.86' height='99.21' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #000000;' />
 <rect x='506.23' y='333.83' width='18.47' height='99.21' style='stroke-width: 0.43; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #008AC5;' />
-<line x1='507.28' y1='277.14' x2='507.28' y2='135.42' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
-<line x1='507.28' y1='454.29' x2='507.28' y2='312.57' style='stroke-width: 2.62; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='507.28' y1='277.14' x2='507.28' y2='135.42' style='stroke-width: 0.90; stroke: #FFFFFF; stroke-linecap: butt;' />
+<line x1='507.28' y1='454.29' x2='507.28' y2='312.57' style='stroke-width: 0.90; stroke: #FFFFFF; stroke-linecap: butt;' />
 <line x1='507.28' y1='277.14' x2='507.28' y2='135.42' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
 <line x1='507.28' y1='454.29' x2='507.28' y2='312.57' style='stroke-width: 0.90; stroke-dasharray: 4.80,4.80; stroke-linecap: butt;' />
 <text x='534.63' y='208.76' style='font-size: 7.20px; font-family: sans;' textLength='28.23px' lengthAdjust='spacingAndGlyphs'>+12 over</text>

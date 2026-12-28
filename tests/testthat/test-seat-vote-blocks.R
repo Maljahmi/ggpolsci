@@ -1,5 +1,5 @@
 # Votes to seats (geom_seat_vote), region blocks (geom_seat_blocks) and the
-# shared helpers: fit_label(), the hidden `lumped` rule, stable groups.
+# shared helpers: fit_pick(), the hidden `lumped` rule, stable groups.
 
 w4c_uk <- function() {
   d <- subset(elections_example, country == "GBR")
@@ -238,20 +238,19 @@ test_that("blocks and votes check their arguments", {
   expect_error(ggplot2::layer_data(w4c_blocks(uk)), "seats")
 })
 
-test_that("fit_label draws a label only if it fits", {
+test_that("fit_pick takes the first label that fits", {
+  pick <- function(x, w, h = Inf, rot = 0) fit_pick(x, w, h, grid::gpar(fontsize = 10), rot)
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
-  gp <- grid::gpar(fontsize = 10)
-  expect_equal(fit_label(c("Labour 411"), width = 3, gp = gp), "Labour 411")
-  expect_equal(fit_label(c("Labour 411"), width = 0.1, gp = gp), "")
+  expect_equal(pick("Labour 411", 3), 1L)
+  expect_equal(pick("Labour 411", 0.1), NA_integer_)
   # falls back to the shorter label
-  expect_equal(fit_label(c("Labour 411", "411"), width = 0.35, gp = gp), "411")
+  expect_equal(pick(c("Labour 411", "411"), 0.35), 2L)
   # height counts too
-  expect_equal(fit_label("411", width = 3, height = 0.01, gp = gp), "")
+  expect_equal(pick("411", 3, 0.01), NA_integer_)
   # rotated text swaps width and height
-  expect_equal(fit_label("Labour 411", width = 0.2, height = 3, gp = gp, rot = 90),
-               "Labour 411")
-  expect_equal(fit_label("Labour 411", width = 3, height = 0.2, gp = gp, rot = 90), "")
+  expect_equal(pick("Labour 411", 0.2, 3, 90), 1L)
+  expect_equal(pick("Labour 411", 3, 0.2, 90), NA_integer_)
 })
 
 test_that("fit_labels_grob measures at draw time and leaves out labels that do not fit", {

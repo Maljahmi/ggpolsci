@@ -13,12 +13,6 @@ cvd_matrices <- list(
                     -0.078411,  0.930809,  0.147602,
                      0.004733,  0.691367,  0.303900), 3, byrow = TRUE))
 
-#' Is each element a #RRGGBB or #RRGGBBAA string?
-#' @noRd
-is_hex <- function(x) {
-  is.character(x) & !is.na(x) & grepl("^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$", x)
-}
-
 # sRGB (0-1) to linear RGB and back
 srgb_to_linear <- function(x) {
   ifelse(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055)^2.4)

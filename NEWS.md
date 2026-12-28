@@ -1,3 +1,14 @@
+# ggpolsci 1.5.0
+
+* New `seat_safety()`: every seat is one dot, placed by its winning margin in the row of the party that won it, so close and safe seats are seen at once.
+* New `vote_spectrum()`: the votes of the latest election in one or more countries, stacked by the left-right position of the parties. Votes for parties with no score are shown apart; a column `left_right` in your data places them.
+* Seat charts that read in black and white. `geom_parliament(labels = TRUE)` writes each party's name and seats beside its seats (`"inside"` puts them inside the half circle, which leaves room for coalition brackets), and `shapes = TRUE` gives each party a mark of its own (five shapes, then the same five hollow; with `status`, hollow marks are the parties out of the cabinet). `geom_seatbar(labels = TRUE)` writes the names in the bars. Names are measured when the chart is drawn, so they never overlap and are left out where they have no room.
+* The coalition bars (`type = "bars"`) name each party in its segment, the cabinet chart names every party that has room and not only the prime minister's, and `geom_seat_blocks()` labels smaller blocks (`min_label` is now 0.01) and writes names upward in narrow ones.
+* The majority line on seat bars and coalition bars no longer has a white gap beside it, which made one party look like two. The pale wedges of a ghost ring and the faded seats of parties out of the cabinet have an outline, pale parties get a darker arrow in `geom_seat_vote()`, and the numbers in the seat-flow table are white on dark cells.
+* `parlgov_cabinets` has the real end of six cabinets that came before years ParlGov leaves out: Dollfuss (1934), Hitler (1945), Stauning V (1940), Cajander III (1939), Mintoff I (1958) and De Geer II (1940). They ended on the day the next cabinet in ParlGov took office, up to 11 years too late. The cabinet chart leaves such a time blank.
+* The cabinet chart has a legend for long periods too. Before, it was left out with more than 14 parties, which left most parties without a name.
+* Party names at the line ends of the party history chart, and the captions of the charts, are no longer cut off in small figures.
+
 # ggpolsci 1.4.0
 
 * The seat-flow chart is easier to read. The parties are put in the order in which the ribbons cross least. Each ribbon has a label on it ("Con to Lab 182" in bold for a change, "Lab kept 193" for held seats), every block is labeled, and changes of fewer than 1.5% of the seats are faint and unlabeled, so the large moves stand out. New arguments of `autoplot()`: `periods = c("2019", "2024")` names the two elections, `view = "changed"` draws only the seats that changed hands (the party that lost each seat on the left, the party that won it on the right), and `lump = 10` draws parties with fewer than 10 seats in both elections as "Other". The ribbon labels now read "Rep to Dem 11 (7 redrawn)" instead of "11 Rep to Dem, 7 redrawn".

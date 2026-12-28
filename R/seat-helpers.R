@@ -118,6 +118,7 @@ seat_draw_colors <- function(data, fade = TRUE) {
   ink <- rlang::`%||%`(data$ink, "black")
   outline <- low_contrast_outline(data$fill, data$colour, paper, ink)
   if (fade && !is.null(data$fade)) {
+    solid <- data$fill
     data$fill <- mix_to_paper(data$fill, data$fade, paper)
     inked <- !is.na(outline) & !is.na(data$colour) &
       as.character(outline) != as.character(rep_len(data$colour, nrow(data)))
@@ -125,6 +126,9 @@ seat_draw_colors <- function(data, fade = TRUE) {
       outline[inked] <- mix_to_paper(outline[inked], data$fade[inked],
                                      paper[inked])
     }
+    # a faded seat keeps an edge of its own color, or it is lost on the paper
+    edge <- data$fade > 0 & !inked & !is.na(outline) & !is.na(solid)
+    outline[edge] <- mix_to_paper(solid[edge], data$fade[edge] / 2, paper[edge])
   }
   data$colour <- outline
   data
@@ -284,15 +288,6 @@ fit_pick <- function(candidates, width, height = Inf, gp = grid::gpar(),
   NA_integer_
 }
 
-# A label that is drawn only if it fits: the first of `candidates` that fits
-# in `width` by `height` inches, or "" when none does. Needs an open graphics
-# device, as every measurement with grid does.
-fit_label <- function(candidates, width, height = Inf, gp = grid::gpar(),
-                      rot = 0) {
-  k <- fit_pick(candidates, width, height, gp, rot)
-  if (is.na(k)) "" else candidates[k]
-}
-
 # Labels that are measured when the chart is drawn, so each is drawn only if
 # it fits, at any size of the figure. One entry of `cand` (a list of text,
 # longest first) and `rot` (a list of 0 or 90, one for each candidate) per
@@ -301,12 +296,13 @@ fit_label <- function(candidates, width, height = Inf, gp = grid::gpar(),
 # to stay inside the panel, starting `dx` points from its anchor. With
 # `flip`, a label that does not fit to one side of its anchor tries the other.
 # With `avoid`, a label that would touch one placed before it (the labels
-# are taken in order, so put the important ones first) is left out.
+# are taken in order, so put the important ones first) is left out. With
+# `center`, text that runs up is centered on its anchor, not started there.
 fit_labels_grob <- function(x, y, cand, rot = NULL, hjust = 0.5, vjust = 0.5,
                             room_w = NA_real_, room_h = NA_real_,
                             col = "black", fontsize = 8, family = "",
                             dx = 0, dy = 0, flip = FALSE, bounded = FALSE,
-                            avoid = FALSE) {
+                            avoid = FALSE, center = FALSE) {
   n <- length(x)
   if (is.null(rot)) rot <- lapply(cand, function(v) rep(0, length(v)))
   grid::gTree(
@@ -315,6 +311,7 @@ fit_labels_grob <- function(x, y, cand, rot = NULL, hjust = 0.5, vjust = 0.5,
     room_h = rep_len(room_h, n), col = rep_len(col, n),
     fontsize = rep_len(fontsize, n), family = rep_len(family, n),
     dx = dx, dy = dy, flip = flip, bounded = bounded, avoid = avoid,
+    center = center,
     cl = "ggpolsci_fit_labels"
   )
 }
@@ -352,7 +349,7 @@ makeContent.ggpolsci_fit_labels <- function(x) {
     hj <- pick$hj
     vj <- x$vjust[i]
     if (r == 90) {
-      hj <- 0
+      hj <- if (isTRUE(x$center)) 0.5 else 0
       vj <- 0.5
     }
     tg <- grid::textGrob(x$cand[[i]][pick$k], gp = gp)
@@ -368,7 +365,7 @@ makeContent.ggpolsci_fit_labels <- function(x) {
     ax <- x$x[i] * W + off / 72.27
     ay <- x$y[i] * H + x$dy / 72.27
     box <- c(if (r == 90) ax - w / 2 else ax - w * hj,
-             if (r == 90) ay else ay - h * vj, w, h)
+             if (r == 90) ay - h * hj else ay - h * vj, w, h)
     if (isTRUE(x$avoid)) {
       hit <- any(vapply(placed, function(b) {
         box[1] < b[1] + b[3] && b[1] < box[1] + box[3] &&
