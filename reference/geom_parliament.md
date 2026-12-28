@@ -26,6 +26,8 @@ geom_parliament(
   type = c("arc", "grid", "benches"),
   flip = FALSE,
   ghost = c("none", "ring", "ticks"),
+  labels = FALSE,
+  shapes = FALSE,
   na.rm = FALSE,
   show.legend = NA,
   inherit.aes = TRUE,
@@ -138,6 +140,18 @@ stat_parliament(
   election from `aes(seats_prev = )` as a ring of faded wedges outside
   the half circle; `"ticks"` marks only its boundaries. See the section
   "Ghost parliament".
+
+- labels:
+
+  `TRUE` (or `"outside"`) writes each party's name and seats beside its
+  seats, `"inside"` writes them inside the half circle, and `FALSE` (the
+  default) writes none. See the section "Party names, shapes and black
+  and white".
+
+- shapes:
+
+  `TRUE` draws the seats of each party with a mark of its own. `FALSE`
+  (the default) draws dots, or squares in a grid.
 
 - na.rm:
 
@@ -442,6 +456,40 @@ What this does not show: where seats moved. The ring and the dots
 compare each party's share then and now; they say nothing about which
 seats changed hands, or about voters moving between parties.
 
+## Party names, shapes and black and white
+
+Many party colors print as nearly the same gray. `labels = TRUE` writes
+each party's name and seats next to its seats: around the half circle,
+above the grid (below it for a party with seats only in the bottom row),
+or on the outer side of the benches. The chart then needs no legend: add
+`guide = "none"` to the fill scale. The name is the level of `fill`; map
+`label` to write another text, for example when `fill` is an ID.
+
+Names are measured when the chart is drawn. They keep their distance,
+with a thin line to the seats when a name has to move; when they do not
+all fit, they go without the seat counts, and then without the smallest
+parties. A party with no seat in the row beside the names gets none,
+because its name would point at another party's seats. With many small
+parties, lump them first with
+[`party_lump()`](https://maljahmi.github.io/ggpolsci/reference/party_lump.md),
+or keep the legend.
+
+`labels = "inside"` puts the names inside the half circle, which leaves
+the outside free for
+[`geom_parliament_bracket()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament_bracket.md).
+With a ghost ring, the names of the seats are always inside and those of
+the ring outside, with the seats of the previous election. The majority
+tick is then outside and its label under the half circle; with names
+outside, only the inner tick is drawn.
+
+`shapes = TRUE` gives each party a mark of its own, so the edge between
+two parties shows without color: circle, triangle, square, triangle
+pointing down and diamond, then the same five hollow (the marks come
+back with the eleventh party). A party keeps its mark in every facet.
+With `status`, the parties out of the cabinet are hollow instead of
+faded, so who governs shows in black and white too. The legend keys are
+plain squares of the color, so use `labels = TRUE` with it.
+
 ## Same name in ggpol
 
 The ggpol package also has a function called `geom_parliament()`. If you
@@ -487,6 +535,7 @@ uk <- data.frame(party = c("Lab", "Con", "LD", "SNP", "GP"),
                  seats = c(411, 121, 72, 9, 4))
 ggplot2::ggplot(uk, ggplot2::aes(seats = seats, fill = party)) +
   geom_parliament(majority = TRUE) +
+  scale_fill_party(country = "GBR", name = "Party", check = FALSE) +
   theme_seats()
 
 
@@ -551,6 +600,15 @@ ggplot2::ggplot(de, ggplot2::aes(seats = seats, seats_prev = seats_prev,
   ggplot2::labs(caption = paste0("Ring: seats after the 2021 election\n(",
                                  prev_total, " seats; ",
                                  unique(de$basis_prev), " results)")) +
+  theme_seats()
+
+
+# For black and white: names beside the seats, and a shape for each party
+de <- subset(de, seats > 0)
+ggplot2::ggplot(de, ggplot2::aes(seats = seats,
+                                 fill = party_factor(party, country = "DEU"))) +
+  geom_parliament(majority = TRUE, labels = TRUE, shapes = TRUE) +
+  scale_fill_party(country = "DEU", check = FALSE, guide = "none") +
   theme_seats()
 
 

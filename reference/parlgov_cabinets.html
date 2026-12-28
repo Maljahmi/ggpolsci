@@ -11,7 +11,7 @@ cabinet_timeline() and autoplot() for a timeline of who governed."><meta propert
 
     <a class="navbar-brand me-2" href="../index.html">ggpolsci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,8 +98,9 @@ cabinet_timeline() and autoplot() for a timeline of who governed."><meta propert
 <dd><p>The day the cabinet took office.</p></dd>
 
 <dt>end_date</dt>
-<dd><p>The day the next cabinet took office; 2024-08-12 for the
-last cabinet of each country.</p></dd>
+<dd><p>The day the next cabinet took office, or the day the
+cabinet ended for the six above; 2024-08-12 for the last cabinet of each
+country.</p></dd>
 
 <dt>last_in_release</dt>
 <dd><p><code>TRUE</code> for the last cabinet of each country in the
@@ -158,7 +159,11 @@ release are not in the table.</p>
 
 
 <p><code>end_date</code> of a cabinet is the <code>start_date</code> of the next cabinet of the
-country (ParlGov does not give an end date). <code>seats</code> is the party's seats in
+country (ParlGov does not give an end date). Six cabinets came before years
+of war, dictatorship or colonial rule that ParlGov leaves out, so they have
+the date they really ended: Dollfuss (Austria), Hitler (Germany), Stauning V
+(Denmark), Cajander III (Finland), Mintoff I (Malta) and De Geer II
+(Netherlands). <code>seats</code> is the party's seats in
 the election before the cabinet, not its seats on the day the cabinet was
 formed. A cabinet has no prime minister's party when ParlGov marks none
 (37 cabinets).</p>

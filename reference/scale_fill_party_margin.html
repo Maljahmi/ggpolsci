@@ -19,7 +19,7 @@ margin) gets one flat gray apart from those shades."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">ggpolsci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -212,6 +212,16 @@ legend draws every key, so every row is full. With your own <code>guide =</code>
 <code><a href="https://ggplot2.tidyverse.org/reference/guides.html" class="external-link">ggplot2::guides()</a></code>), ggplot2's own rule applies.</p>
 <p>Set the legend title with <code>name =</code>. The scale sets its own title, and a
 scale's title beats one given with <code><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggplot2::labs()</a></code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="black-and-white">Black and white<a class="anchor" aria-label="anchor" href="#black-and-white"></a></h2>
+
+
+<p>In gray, a shade can show the margin or the winner, not both: a safe seat
+of a pale party prints like a close seat of a dark one. For print without
+color, give each winner its own panel (<code>facet_grid(cols = vars(winner))</code>),
+so that the shade has only the margin to show, or use <code><a href="seat_safety.html">seat_safety()</a></code>,
+which shows the margin by position.</p>
     </div>
     <div class="section level2">
     <h2 id="readability-check">Readability check<a class="anchor" aria-label="anchor" href="#readability-check"></a></h2>

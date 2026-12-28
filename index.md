@@ -57,6 +57,8 @@ with a “not found” message.
 | Party-colored bars | [`scale_fill_party()`](https://maljahmi.github.io/ggpolsci/reference/scale_color_party.md) |
 | A seat chart | [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md) |
 | Party lifelines over many elections | `autoplot(party_history("GBR"))` |
+| Where the votes sit from left to right | `vote_spectrum(c("DEU", "GBR"))` |
+| How safe every seat is | `seat_safety(seats, winner, margin)` |
 | The number of parties over time | `autoplot(party_system("DEU"))` |
 | Which seats changed hands | `autoplot(seat_flow(new, old, id, winner))` |
 | A figure ready for a journal | [`save_figure()`](https://maljahmi.github.io/ggpolsci/reference/save_figure.md) |
@@ -183,7 +185,7 @@ charts (lifelines, seat flow, coalitions, swing).
 writes one sentence for a figure note. For the bar chart above it
 prints:
 
-> Party colors from ggpolsci 1.4.0: 6 parties; sources: Wikidata (6);
+> Party colors from ggpolsci 1.5.0: 6 parties; sources: Wikidata (6);
 > checked 2026-11-05 to 2026-11-26. Party IDs, names, families and
 > left-right scores: Party Facts (Döring and Regel 2019) and ParlGov
 > (Döring and Manow 2024).

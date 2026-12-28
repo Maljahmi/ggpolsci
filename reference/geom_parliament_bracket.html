@@ -17,7 +17,7 @@ alternatives can be compared."><meta property="og:image" content="https://maljah
 
     <a class="navbar-brand me-2" href="../index.html">ggpolsci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -246,6 +246,8 @@ when short) and <code>{bloc}</code> (the coalition's name). Unless it holds
 <code>FALSE</code> draws no label. The label sits on the bracket, at the middle of
 its longest run, on a patch of the paper. Numbers are rounded, so the
 frames between two states of an animation show whole seats.</p>
+<p>The brackets take the room outside the seats. To name the parties too, use
+<code>geom_parliament(labels = "inside")</code>.</p>
 <p>At most <code>max_brackets</code> coalitions are drawn (3 by default; 2 is better on
 a chart 3.5 inches wide): the first ones in the order of the levels of
 <code>bloc</code>, with one message naming how many were left out.</p>
@@ -282,7 +284,7 @@ label in its paper (the <code>geom</code> element of <code><a href="https://ggpl
 <span class="r-in"><span><span class="va">co</span> <span class="op">&lt;-</span> <span class="fu"><a href="coalition_options.html">coalition_options</a></span><span class="op">(</span><span class="va">de</span>, <span class="va">party</span>, <span class="va">seats</span>, country <span class="op">=</span> <span class="st">"DEU"</span>, exclude <span class="op">=</span> <span class="st">"AfD"</span>,</span></span>
 <span class="r-in"><span>                        blocs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"CDU/CSU"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CDU"</span>, <span class="st">"CSU"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">de</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>seats <span class="op">=</span> <span class="va">seats</span>, fill <span class="op">=</span> <span class="va">party</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="geom_parliament.html">geom_parliament</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="geom_parliament.html">geom_parliament</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"inside"</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu">geom_parliament_bracket</span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>bloc <span class="op">=</span> <span class="va">coalition</span>, party <span class="op">=</span> <span class="va">party</span>,</span></span>
 <span class="r-in"><span>                                       seats <span class="op">=</span> <span class="va">seats</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                          data <span class="op">=</span> <span class="va">co</span>, parliament <span class="op">=</span> <span class="va">de</span><span class="op">)</span> <span class="op">+</span></span></span>

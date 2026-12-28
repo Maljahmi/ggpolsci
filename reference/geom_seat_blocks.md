@@ -20,7 +20,7 @@ geom_seat_blocks(
   order = c("seats", "lead_share", "data"),
   party_order = c("data", "left_right"),
   country = NULL,
-  min_label = 0.04,
+  min_label = 0.01,
   labels = c("count", "share", "none"),
   na.rm = FALSE,
   show.legend = NA,
@@ -85,7 +85,7 @@ geom_seat_blocks(
 
 - min_label:
 
-  The share of all the seats (0 to 1) a block needs to be labeled. 0.04
+  The share of all the seats (0 to 1) a block needs to be labeled. 0.01
   by default.
 
 - labels:
@@ -153,13 +153,15 @@ which country's parties these are). A lumped party comes last.
 A block whose seats are at least `min_label` of all the seats gets a
 label if the label fits in the block (measured with grid when the chart
 is drawn): the party and its seats (`labels = "count"`) or its share of
-the region (`"share"`), or the number alone when the name does not fit.
-Above each column (or to the left of each row, with `orientation = "y"`)
-sits the name of the region and its seat total, written on the side or
-cut down to the total when the column is narrow. A column too narrow for
-even the total is not labeled: use `orientation = "y"` on a narrow page,
-or read the totals from the data. The hidden aesthetic `lumped` draws a
-pooled row in gray, as in
+the region (`"share"`). A block too narrow for that has the text running
+up, then the name alone; a block with no room for its name has no label.
+The names make the chart readable in black and white. Above each column
+(or to the left of each row, with `orientation = "y"`) sits the name of
+the region and its seat total, written on the side or cut down to the
+total when the column is narrow. A column too narrow for even the total
+is not labeled: use `orientation = "y"` on a narrow page, or read the
+totals from the data. The hidden aesthetic `lumped` draws a pooled row
+in gray, as in
 [`geom_seat_vote()`](https://maljahmi.github.io/ggpolsci/reference/geom_seat_vote.md).
 
 ## Axes

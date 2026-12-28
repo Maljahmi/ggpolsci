@@ -149,6 +149,16 @@ Set the legend title with `name =`. The scale sets its own title, and a
 scale's title beats one given with
 [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 
+## Black and white
+
+In gray, a shade can show the margin or the winner, not both: a safe
+seat of a pale party prints like a close seat of a dark one. For print
+without color, give each winner its own panel
+(`facet_grid(cols = vars(winner))`), so that the shade has only the
+margin to show, or use
+[`seat_safety()`](https://maljahmi.github.io/ggpolsci/reference/seat_safety.md),
+which shows the margin by position.
+
 ## Readability check
 
 With `check = TRUE`, one message names the problems among the shades in

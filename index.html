@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggpolsci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -131,6 +131,14 @@
 <td align="left"><code>autoplot(party_history("GBR"))</code></td>
 </tr>
 <tr>
+<td align="left">Where the votes sit from left to right</td>
+<td align="left"><code>vote_spectrum(c("DEU", "GBR"))</code></td>
+</tr>
+<tr>
+<td align="left">How safe every seat is</td>
+<td align="left"><code>seat_safety(seats, winner, margin)</code></td>
+</tr>
+<tr>
 <td align="left">The number of parties over time</td>
 <td align="left"><code>autoplot(party_system("DEU"))</code></td>
 </tr>
@@ -227,7 +235,7 @@
 </h2>
 <p><code><a href="reference/cite_party_colors.html">cite_party_colors()</a></code> writes one sentence for a figure note. For the bar chart above it prints:</p>
 <blockquote>
-<p>Party colors from ggpolsci 1.4.0: 6 parties; sources: Wikidata (6); checked 2026-11-05 to 2026-11-26. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024).</p>
+<p>Party colors from ggpolsci 1.5.0: 6 parties; sources: Wikidata (6); checked 2026-11-05 to 2026-11-26. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024).</p>
 </blockquote>
 <p>To cite the package itself, use <code>citation("ggpolsci")</code>. It also gives the Party Facts (Doring and Regel 2019) and ParlGov (Doring and Manow 2024) references. The package has no DOI yet.</p>
 </div>

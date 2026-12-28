@@ -10,14 +10,14 @@ Source:
 [`inst/CITATION`](https://github.com/Maljahmi/ggpolsci/blob/main/inst/CITATION)
 
 Aljahmi M (2026). *ggpolsci: Party Colors, Seat Charts and Figure Tools
-for Political Science*. R package version 1.4.0,
+for Political Science*. R package version 1.5.0,
 <https://github.com/Maljahmi/ggpolsci>.
 
     @Manual{ggpolsci,
       title = {ggpolsci: Party Colors, Seat Charts and Figure Tools for Political Science},
       author = {Mohamed Aljahmi},
       year = {2026},
-      note = {R package version 1.4.0},
+      note = {R package version 1.5.0},
       url = {https://github.com/Maljahmi/ggpolsci},
     }
 

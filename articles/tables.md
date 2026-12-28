@@ -117,7 +117,7 @@ t1
 |     | TUV           | 48,685    | 0.2                | 1     | new             |
 
 UK general election, 4 July 2024: parties that won seats.
-{#tinytable_7ituuts7mv11tfc644m8 .table .tinytable
+{#tinytable_si9n0i6gtvvzq0b5ylop .table .tinytable
 style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -170,7 +170,7 @@ t2
 | SSW    | 1     | 0.2                | 1             |
 
 Bundestag election, 23 February 2025: seats by party.
-{#tinytable_ysyheeqd9v39wjmoic9x .table .tinytable
+{#tinytable_mia6wmxhc01hsl9yfmfa .table .tinytable
 style="table-layout: fixed; width: 80% !important; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 

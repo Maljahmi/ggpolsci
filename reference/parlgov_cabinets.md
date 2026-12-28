@@ -37,8 +37,8 @@ A data frame with one row per cabinet party and these columns:
 
 - end_date:
 
-  The day the next cabinet took office; 2024-08-12 for the last cabinet
-  of each country.
+  The day the next cabinet took office, or the day the cabinet ended for
+  the six above; 2024-08-12 for the last cabinet of each country.
 
 - last_in_release:
 
@@ -96,10 +96,14 @@ the release are not in the table.
 ## Dates and seats
 
 `end_date` of a cabinet is the `start_date` of the next cabinet of the
-country (ParlGov does not give an end date). `seats` is the party's
-seats in the election before the cabinet, not its seats on the day the
-cabinet was formed. A cabinet has no prime minister's party when ParlGov
-marks none (37 cabinets).
+country (ParlGov does not give an end date). Six cabinets came before
+years of war, dictatorship or colonial rule that ParlGov leaves out, so
+they have the date they really ended: Dollfuss (Austria), Hitler
+(Germany), Stauning V (Denmark), Cajander III (Finland), Mintoff I
+(Malta) and De Geer II (Netherlands). `seats` is the party's seats in
+the election before the cabinet, not its seats on the day the cabinet
+was formed. A cabinet has no prime minister's party when ParlGov marks
+none (37 cabinets).
 
 ## References
 

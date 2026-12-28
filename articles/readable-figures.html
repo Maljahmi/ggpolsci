@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggpolsci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -244,7 +244,7 @@ a test with color-blind readers.</li>
 <span><span class="co">#&gt; save_figure(): Using American Political Science Review figure rules from https://www.cambridge.org/core/services/authors/journals-artwork-guide (checked 2026-11-05).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Package defaults: width 3.5 in.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> APSR also gives color advice, which save_figure() does not apply; see journal_specs.</span></span>
-<span><span class="co">#&gt; save_figure(): APSR asks for figures that read in grayscale, and some colors print as almost the same gray: CSU and B90/Gr look alike in grayscale (lightness difference 2.3); Linke and SPD look alike in grayscale (lightness difference 2.7); CSU and SPD look alike in grayscale (lightness difference 6.7); B90/Gr and SPD look alike in grayscale (lightness difference 9.1); CSU and Linke look alike in grayscale (lightness difference 9.5). Add outlines, direct labels, line types or shapes, or use colors that differ more in lightness. check_colorblind() shows the plot in grayscale.</span></span>
+<span><span class="co">#&gt; save_figure(): APSR asks for figures that read in grayscale, and some colors print as almost the same gray: CSU and B90/Gr look alike in grayscale (lightness difference 2.3); Linke and SPD look alike in grayscale (lightness difference 2.7); CSU and SPD look alike in grayscale (lightness difference 6.7); B90/Gr and SPD look alike in grayscale (lightness difference 9.1); CSU and Linke look alike in grayscale (lightness difference 9.5). Add outlines, direct labels (`labels = TRUE` in the seat charts), line types or shapes, or use colors that differ more in lightness. check_colorblind() shows the plot in grayscale.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span></span></code></pre></div>
@@ -300,7 +300,7 @@ gives the English names.</p>
 </h2>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cite_party_colors.html">cite_party_colors</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Party colors from ggpolsci 1.4.0: 7 parties; sources: Wikidata (6), manual (1); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "Party colors from ggpolsci 1.5.0: 7 parties; sources: Wikidata (6), manual (1); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."</span></span></code></pre></div>
 <p>The sentence names the package version, the DOI when there is one,
 where the colors come from and when they were checked. Put it in the
 figure note. Run it on the plot with the party scale:

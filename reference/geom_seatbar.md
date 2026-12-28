@@ -18,6 +18,7 @@ geom_seatbar(
   non_voting = 0,
   share = FALSE,
   layout = c("stack", "tug"),
+  labels = FALSE,
   na.rm = FALSE,
   show.legend = NA,
   inherit.aes = TRUE,
@@ -94,6 +95,11 @@ geom_seatbar(
   stacks the government from the left and the opposition from the right,
   and needs `side` mapped. See the section "Tug of war".
 
+- labels:
+
+  `TRUE` writes the name and seats of each party in its segment, where
+  they fit. `FALSE` (the default) writes none.
+
 - na.rm:
 
   If `FALSE`, the default, missing values are removed with a warning. If
@@ -152,6 +158,9 @@ A ggplot2 layer, which `+` adds to a plot.
   and the readability check of the party scales does not look at faded
   colors.
 
+- `label` (optional): the text of `labels = TRUE`, when it is not the
+  party of `fill`.
+
 - `side` (required for `layout = "tug"`): `"government"`,
   `"opposition"`, `"cross"` or `"speaker"`, one for each party of a bar.
 
@@ -179,11 +188,11 @@ With `majority = TRUE`, a dashed tick crosses each bar in the middle of
 the seat that reaches the majority, at `need - 0.5` seats. The tick is
 the line of
 [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md):
-ink dashes over a wider band of the paper, from the theme, so it shows
-on dark and light colors alike. A label such as "Majority: 316 of 630"
-sits above the top bar when every bar has the same majority and total.
-When they differ, each bar gets its own label at its right end. A number
-of seats or a share (as in
+ink dashes with the paper between them, from the theme, so it shows on
+dark and light colors alike. A label such as "Majority: 316 of 630" sits
+above the top bar when every bar has the same majority and total. When
+they differ, each bar gets its own label at its right end. A number of
+seats or a share (as in
 [`geom_parliament()`](https://maljahmi.github.io/ggpolsci/reference/geom_parliament.md))
 sets another threshold, labeled "Threshold", for example "Threshold: 420
 of 630" for `majority = 2/3`: only `majority = TRUE` is labeled
@@ -232,6 +241,14 @@ between two states, the labels show whole seats.
 What this does not show: how members vote. The tug of war is a picture
 of two sides; parties that cross the floor, abstain or support the
 government from outside (use `status` for them) are not in it.
+
+## Party names
+
+Many party colors print as nearly the same gray. `labels = TRUE` writes
+the name and the seats of each party in its segment, running up when the
+segment is narrow, or the name alone. A name with no room is left out,
+and a name stays clear of the majority tick. The name is the level of
+`fill`; map `label` to write another text.
 
 ## Outline
 
@@ -282,8 +299,10 @@ coal <- data.frame(
 )
 ggplot2::ggplot(coal, ggplot2::aes(seats = seats, fill = party, y = option,
                                    total = chamber)) +
-  geom_seatbar(majority = TRUE) +
-  ggplot2::labs(x = "Seats", y = NULL, fill = "Party")
+  geom_seatbar(majority = TRUE, labels = TRUE) +
+  scale_fill_party(country = "DEU", name = "Party", check = FALSE,
+                   extra = c("CDU/CSU" = "black")) +
+  ggplot2::labs(x = "Seats", y = NULL)
 
 
 # two chambers of different sizes as shares of their seats (made-up
@@ -313,7 +332,7 @@ two <- rbind(
 )
 ggplot2::ggplot(two, ggplot2::aes(seats = seats, fill = party, side = side,
                                   y = option)) +
-  geom_seatbar(layout = "tug", majority = TRUE) +
+  geom_seatbar(layout = "tug", majority = TRUE, labels = TRUE) +
   scale_fill_party(country = "DEU", name = "Party", check = FALSE) +
   ggplot2::scale_x_continuous(breaks = seq(0, 600, by = 200)) +
   ggplot2::labs(x = "Seats", y = NULL)

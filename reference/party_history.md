@@ -185,7 +185,8 @@ with the class `ggpolsci_warning_history_sources`.
 [parlgov_elections](https://maljahmi.github.io/ggpolsci/reference/parlgov_elections.md)
 
 Other party history:
-[`autoplot.ggpolsci_history()`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_history.md)
+[`autoplot.ggpolsci_history()`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_history.md),
+[`vote_spectrum()`](https://maljahmi.github.io/ggpolsci/reference/vote_spectrum.md)
 
 ## Examples
 

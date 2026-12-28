@@ -96,7 +96,8 @@ loses its name. With `labels = FALSE` there is a legend too.
 [`party_history()`](https://maljahmi.github.io/ggpolsci/reference/party_history.md)
 
 Other party history:
-[`party_history()`](https://maljahmi.github.io/ggpolsci/reference/party_history.md)
+[`party_history()`](https://maljahmi.github.io/ggpolsci/reference/party_history.md),
+[`vote_spectrum()`](https://maljahmi.github.io/ggpolsci/reference/vote_spectrum.md)
 
 ## Examples
 

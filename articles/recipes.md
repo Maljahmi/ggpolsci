@@ -779,7 +779,7 @@ explains the scheme.
 
 | Package         | Version |
 |:----------------|:--------|
-| ggpolsci        | 1.4.0   |
+| ggpolsci        | 1.5.0   |
 | ggplot2         | 4.0.5   |
 | modelsummary    | 2.6.0   |
 | marginaleffects | 1.0.0   |

@@ -1,5 +1,48 @@
 # Changelog
 
+## ggpolsci 1.5.0
+
+- New
+  [`seat_safety()`](https://maljahmi.github.io/ggpolsci/reference/seat_safety.md):
+  every seat is one dot, placed by its winning margin in the row of the
+  party that won it, so close and safe seats are seen at once.
+- New
+  [`vote_spectrum()`](https://maljahmi.github.io/ggpolsci/reference/vote_spectrum.md):
+  the votes of the latest election in one or more countries, stacked by
+  the left-right position of the parties. Votes for parties with no
+  score are shown apart; a column `left_right` in your data places them.
+- Seat charts that read in black and white.
+  `geom_parliament(labels = TRUE)` writes each party’s name and seats
+  beside its seats (`"inside"` puts them inside the half circle, which
+  leaves room for coalition brackets), and `shapes = TRUE` gives each
+  party a mark of its own (five shapes, then the same five hollow; with
+  `status`, hollow marks are the parties out of the cabinet).
+  `geom_seatbar(labels = TRUE)` writes the names in the bars. Names are
+  measured when the chart is drawn, so they never overlap and are left
+  out where they have no room.
+- The coalition bars (`type = "bars"`) name each party in its segment,
+  the cabinet chart names every party that has room and not only the
+  prime minister’s, and
+  [`geom_seat_blocks()`](https://maljahmi.github.io/ggpolsci/reference/geom_seat_blocks.md)
+  labels smaller blocks (`min_label` is now 0.01) and writes names
+  upward in narrow ones.
+- The majority line on seat bars and coalition bars no longer has a
+  white gap beside it, which made one party look like two. The pale
+  wedges of a ghost ring and the faded seats of parties out of the
+  cabinet have an outline, pale parties get a darker arrow in
+  [`geom_seat_vote()`](https://maljahmi.github.io/ggpolsci/reference/geom_seat_vote.md),
+  and the numbers in the seat-flow table are white on dark cells.
+- `parlgov_cabinets` has the real end of six cabinets that came before
+  years ParlGov leaves out: Dollfuss (1934), Hitler (1945), Stauning V
+  (1940), Cajander III (1939), Mintoff I (1958) and De Geer II (1940).
+  They ended on the day the next cabinet in ParlGov took office, up to
+  11 years too late. The cabinet chart leaves such a time blank.
+- The cabinet chart has a legend for long periods too. Before, it was
+  left out with more than 14 parties, which left most parties without a
+  name.
+- Party names at the line ends of the party history chart, and the
+  captions of the charts, are no longer cut off in small figures.
+
 ## ggpolsci 1.4.0
 
 - The seat-flow chart is easier to read. The parties are put in the

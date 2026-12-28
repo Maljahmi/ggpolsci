@@ -160,7 +160,7 @@ f <- save_figure(p, tempfile(fileext = ".pdf"), journal = "APSR")
 #> save_figure(): Using American Political Science Review figure rules from https://www.cambridge.org/core/services/authors/journals-artwork-guide (checked 2026-11-05).
 #> ℹ Package defaults: width 3.5 in.
 #> ℹ APSR also gives color advice, which save_figure() does not apply; see journal_specs.
-#> save_figure(): APSR asks for figures that read in grayscale, and some colors print as almost the same gray: CSU and B90/Gr look alike in grayscale (lightness difference 2.3); Linke and SPD look alike in grayscale (lightness difference 2.7); CSU and SPD look alike in grayscale (lightness difference 6.7); B90/Gr and SPD look alike in grayscale (lightness difference 9.1); CSU and Linke look alike in grayscale (lightness difference 9.5). Add outlines, direct labels, line types or shapes, or use colors that differ more in lightness. check_colorblind() shows the plot in grayscale.
+#> save_figure(): APSR asks for figures that read in grayscale, and some colors print as almost the same gray: CSU and B90/Gr look alike in grayscale (lightness difference 2.3); Linke and SPD look alike in grayscale (lightness difference 2.7); CSU and SPD look alike in grayscale (lightness difference 6.7); B90/Gr and SPD look alike in grayscale (lightness difference 9.1); CSU and Linke look alike in grayscale (lightness difference 9.5). Add outlines, direct labels (`labels = TRUE` in the seat charts), line types or shapes, or use colors that differ more in lightness. check_colorblind() shows the plot in grayscale.
 file.exists(f)
 #> [1] TRUE
 unlink(f)
@@ -232,7 +232,7 @@ p_fix +
 ``` r
 
 cite_party_colors(p)
-#> [1] "Party colors from ggpolsci 1.4.0: 7 parties; sources: Wikidata (6), manual (1); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."
+#> [1] "Party colors from ggpolsci 1.5.0: 7 parties; sources: Wikidata (6), manual (1); checked 2026-11-05. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."
 ```
 
 The sentence names the package version, the DOI when there is one, where

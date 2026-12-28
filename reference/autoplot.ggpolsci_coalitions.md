@@ -76,7 +76,9 @@ A ggplot object.
 
 - `"bars"`: horizontal bars of the seats of each coalition, one segment
   for each member in party colors, with the majority line and the
-  coalition labels on the axis.
+  coalition labels on the axis. The name of the party and its seats are
+  written in each segment that has room for them, so the bars read in
+  black and white.
 
 ## Colors
 

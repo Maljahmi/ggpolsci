@@ -179,10 +179,10 @@ cabinet_timeline(country = "NLD", from = 2000, to = 2024)
 #> 33     NLD       1648       Rutte VI 2021-01-15 2022-01-10           FALSE
 #> 34     NLD       1648       Rutte VI 2021-01-15 2022-01-10           FALSE
 #> 35     NLD       1648       Rutte VI 2021-01-15 2022-01-10           FALSE
-#> 36     NLD       1669     Rutte VII  2022-01-10 2024-08-12            TRUE
-#> 37     NLD       1669     Rutte VII  2022-01-10 2024-08-12            TRUE
-#> 38     NLD       1669     Rutte VII  2022-01-10 2024-08-12            TRUE
-#> 39     NLD       1669     Rutte VII  2022-01-10 2024-08-12            TRUE
+#> 36     NLD       1669      Rutte VII 2022-01-10 2024-08-12            TRUE
+#> 37     NLD       1669      Rutte VII 2022-01-10 2024-08-12            TRUE
+#> 38     NLD       1669      Rutte VII 2022-01-10 2024-08-12            TRUE
+#> 39     NLD       1669      Rutte VII 2022-01-10 2024-08-12            TRUE
 #>    caretaker prime_minister party_id_parlgov partyfacts_id party_name_short
 #> 1      FALSE           TRUE              742          1234             PvdA
 #> 2      FALSE          FALSE             1409           828              VVD

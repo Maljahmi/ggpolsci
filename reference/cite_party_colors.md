@@ -72,5 +72,5 @@ p <- ggplot(uk, aes(party, share, fill = party)) +
   geom_col() +
   scale_fill_party(country = "GBR", check = FALSE)
 cite_party_colors(p)
-#> [1] "Party colors from ggpolsci 1.4.0: 3 parties; sources: Wikidata (3); checked 2026-11-05 to 2026-11-26. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."
+#> [1] "Party colors from ggpolsci 1.5.0: 3 parties; sources: Wikidata (3); checked 2026-11-05 to 2026-11-26. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."
 ```

@@ -55,6 +55,8 @@ Color scales for ggplot2.
   the seats
 - [`geom_seatbar()`](https://maljahmi.github.io/ggpolsci/reference/geom_seatbar.md)
   : Seat bars: one stacked bar of seats per parliament or coalition
+- [`seat_safety()`](https://maljahmi.github.io/ggpolsci/reference/seat_safety.md)
+  : Draw every seat by how safe it is
 - [`parliament_layout()`](https://maljahmi.github.io/ggpolsci/reference/parliament_layout.md)
   : Seat positions for a half-circle or grid seat chart
 
@@ -91,6 +93,8 @@ How each party did over many elections: party lifelines.
   : How each party did over many elections
 - [`autoplot(`*`<ggpolsci_history>`*`)`](https://maljahmi.github.io/ggpolsci/reference/autoplot.ggpolsci_history.md)
   : Plot the result of party_history()
+- [`vote_spectrum()`](https://maljahmi.github.io/ggpolsci/reference/vote_spectrum.md)
+  : Draw where the votes sit from left to right
 
 ## Party system
 

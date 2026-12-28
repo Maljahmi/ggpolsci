@@ -13,7 +13,7 @@ chamber or coalition, and total to the number of seats in the chamber."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">ggpolsci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,6 +92,7 @@ chamber or coalition, and <code>total</code> to the number of seats in the chamb
 <span>  non_voting <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  share <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  layout <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stack"</span>, <span class="st">"tug"</span><span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  show.legend <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  inherit.aes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -164,6 +165,11 @@ seats".</p></dd>
 right, and needs <code>side</code> mapped. See the section "Tug of war".</p></dd>
 
 
+<dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
+<dd><p><code>TRUE</code> writes the name and seats of each party in its
+segment, where they fit. <code>FALSE</code> (the default) writes none.</p></dd>
+
+
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
 <dd><p>If <code>FALSE</code>, the default, missing values are removed with
 a warning. If <code>TRUE</code>, missing values are silently removed.</p></dd>
@@ -215,6 +221,8 @@ segments are mixed 0.35 of the way toward the theme's paper and
 opposition segments 0.65, as in <code><a href="geom_parliament.html">geom_parliament()</a></code> (see its section
 "Government status"); the legend keys are not faded, and the
 readability check of the party scales does not look at faded colors.</p></li>
+<li><p><code>label</code> (optional): the text of <code>labels = TRUE</code>, when it is not the party
+of <code>fill</code>.</p></li>
 <li><p><code>side</code> (required for <code>layout = "tug"</code>): <code>"government"</code>,
 <code>"opposition"</code>, <code>"cross"</code> or <code>"speaker"</code>, one for each party of a bar.</p></li>
 </ul><p>Parties stack from left to right in the order of the levels of <code>fill</code>, as
@@ -240,7 +248,7 @@ own seats count as the total, which suits a bar that shows a whole chamber.</p>
 
 <p>With <code>majority = TRUE</code>, a dashed tick crosses each bar in the middle of the
 seat that reaches the majority, at <code>need - 0.5</code> seats. The tick is the
-line of <code><a href="geom_parliament.html">geom_parliament()</a></code>: ink dashes over a wider band of the paper, from
+line of <code><a href="geom_parliament.html">geom_parliament()</a></code>: ink dashes with the paper between them, from
 the theme, so it shows on dark and light colors alike.
 A label such as "Majority: 316 of 630" sits above the top bar when every
 bar has the same majority and total. When they differ, each bar gets its
@@ -286,6 +294,16 @@ between two states, the labels show whole seats.</p>
 <p>What this does not show: how members vote. The tug of war is a picture
 of two sides; parties that cross the floor, abstain or support the
 government from outside (use <code>status</code> for them) are not in it.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="party-names">Party names<a class="anchor" aria-label="anchor" href="#party-names"></a></h2>
+
+
+<p>Many party colors print as nearly the same gray. <code>labels = TRUE</code> writes the
+name and the seats of each party in its segment, running up when the
+segment is narrow, or the name alone. A name with no room is left out, and
+a name stays clear of the majority tick. The name is the level of <code>fill</code>;
+map <code>label</code> to write another text.</p>
     </div>
     <div class="section level2">
     <h2 id="outline">Outline<a class="anchor" aria-label="anchor" href="#outline"></a></h2>
@@ -340,8 +358,10 @@ ticks at 0 to 100.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">coal</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>seats <span class="op">=</span> <span class="va">seats</span>, fill <span class="op">=</span> <span class="va">party</span>, y <span class="op">=</span> <span class="va">option</span>,</span></span>
 <span class="r-in"><span>                                   total <span class="op">=</span> <span class="va">chamber</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu">geom_seatbar</span><span class="op">(</span>majority <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Seats"</span>, y <span class="op">=</span> <span class="cn">NULL</span>, fill <span class="op">=</span> <span class="st">"Party"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">geom_seatbar</span><span class="op">(</span>majority <span class="op">=</span> <span class="cn">TRUE</span>, labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="scale_color_party.html">scale_fill_party</a></span><span class="op">(</span>country <span class="op">=</span> <span class="st">"DEU"</span>, name <span class="op">=</span> <span class="st">"Party"</span>, check <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>                   extra <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CDU/CSU"</span> <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Seats"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="geom_seatbar-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># two chambers of different sizes as shares of their seats (made-up</span></span></span>
@@ -371,7 +391,7 @@ ticks at 0 to 100.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">two</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>seats <span class="op">=</span> <span class="va">seats</span>, fill <span class="op">=</span> <span class="va">party</span>, side <span class="op">=</span> <span class="va">side</span>,</span></span>
 <span class="r-in"><span>                                  y <span class="op">=</span> <span class="va">option</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
-<span class="r-in"><span>  <span class="fu">geom_seatbar</span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"tug"</span>, majority <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">geom_seatbar</span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"tug"</span>, majority <span class="op">=</span> <span class="cn">TRUE</span>, labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="scale_color_party.html">scale_fill_party</a></span><span class="op">(</span>country <span class="op">=</span> <span class="st">"DEU"</span>, name <span class="op">=</span> <span class="st">"Party"</span>, check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">600</span>, by <span class="op">=</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Seats"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>

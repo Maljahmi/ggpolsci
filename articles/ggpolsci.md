@@ -133,7 +133,7 @@ the party IDs, names, families and left-right scores.
 ``` r
 
 cite_party_colors(p)
-#> [1] "Party colors from ggpolsci 1.4.0: 6 parties; sources: Wikidata (6); checked 2026-11-05 to 2026-11-26. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."
+#> [1] "Party colors from ggpolsci 1.5.0: 6 parties; sources: Wikidata (6); checked 2026-11-05 to 2026-11-26. Party IDs, names, families and left-right scores: Party Facts (Döring and Regel 2019) and ParlGov (Döring and Manow 2024)."
 ```
 
 Paste it into the note under the figure. It does not mention `tint`, so
